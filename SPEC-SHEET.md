@@ -95,7 +95,9 @@ These are what the hardware can do. Which radios are used, and how, is set by th
 | Charge current limit | v2: input behind a 0.75 A resettable fuse. v3: a 2 A charge is possible (2.6 A fuse, input limit resistor 1.1 kΩ) |
 | Fuel gauge and protection | TI **BQ27742-G1**: Impedance Track gauge reporting state of charge, remaining capacity, time to empty, voltage, current and temperature. It also protects the cell against over-voltage, under-voltage, over-current in charge and discharge, and short circuit, through a CSD83325L FET pair and a 5 mΩ sense resistor ([BQ27742-G1 datasheet SLUSBV9D](documents/power/TI_BQ27742-G1_gauge-protector_SLUSBV9D.pdf), p1) |
 | Reversed cell | v3 only: a second CSD83325L blocks a cell put in backwards |
+| Cell fuse | v3 only: a resettable fuse (BSMD1206-260-6V) in the cell's minus lead, at the contact. It holds 2.6 A and trips at 5.2 A at 25 °C, and resets when it cools. It covers a short anywhere on the board, also before the protector |
 | System rail | TPS63802 buck-boost converter, 3.11 V (v2) or 3.31 V (v3). Its input comes through an LM66200 ideal-diode switch: on v2 from USB or the charger's system output, on v3 from the system output only |
+| Switched rail | v3 only: a TPS27081A load switch, controlled by ESP32-C5 GPIO27, feeds a second 3.3 V rail. As built it carries the S12, SGP41, SHT4x, SPL07, the GNSS receiver's main supply and the header CN3; a solder jumper per part moves it to the always-on rail, and two more jumpers can move the I/O expander and the accelerometer onto the switched rail. Rise time about 1.8 ms ([TPS27081A datasheet SLVSBE9E](documents/power/TI_TPS27081A_load-switch_SLVSBE9E.pdf), Equation 3, p11) |
 | SPS30 supply | 5 V from the charger's PMID output, through a FET switch that closes when the charger reports PMID good. PMID carries the USB voltage while USB is connected and the charger's boost output on battery (3.84 to 5.2 V, set by firmware; BQ25628 datasheet, p1, p6). The SPS30's I2C lines are disconnected by a TMUX121 switch while it is off |
 
 Battery life depends on the mode and the firmware, and is not specified in this sheet.
@@ -105,7 +107,7 @@ Battery life depends on the mode and the firmware, and is not specified in this 
 | | |
 |---|---|
 | Enclosure | about 68.7 × 102.5 × 26.5 mm: the outline of the top and bottom parts in the industrial design's assembly GO v2.12 of 2026-08-27 |
-| Main board | 62.90 × 88.29 mm, 4 layers, 0.8 mm thick, with a 51.0 × 26.4 mm cut-out for the cell |
+| Main board | 62.90 × 88.29 mm, 0.8 mm thick, 4 layers (v2) or 6 layers (v3), with a 51.0 × 26.4 mm cut-out for the cell |
 | Touch pad board | 2 layers (`PCB/touch-pad`), carried by the battery holder on the display side of the main board |
 | Battery holder | moulded part. It holds the cell, carries the touch pad, and screws to the main board |
 

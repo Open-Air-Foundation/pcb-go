@@ -17,15 +17,17 @@ v2 → v3 is written out in full, with the reason and the source of every number
 | | v1 | v2 | v3 |
 |---|---|---|---|
 | Battery | LiPo pouch cell on a 2-pin connector | replaceable 18500 cell in a moulded holder, in a cut-out of the board | as v2 |
-| Cell protection, fuel gauge | BQ27427 gauge; protection is in the cell's pack | BQ27742-G1 gauge and protector on the board, CSD83325L FET pair, 5 mΩ sense resistor | as v2, plus a second CSD83325L against a reversed cell |
+| Cell protection, fuel gauge | BQ27427 gauge; protection is in the cell's pack | BQ27742-G1 gauge and protector on the board, CSD83325L FET pair, 5 mΩ sense resistor | as v2, plus a second CSD83325L against a reversed cell and a 2.6 A resettable fuse in the cell's minus lead |
 | Charger | BQ25628, input limit resistor 2.49K, input fuse 0.75 A | the same | BQ25628, 1.1K, fuse 2.6 A: a 2 A charge is possible |
 | Charger NTC | KNTC0805 10K (B 3950), divider 4.12K / 17.33K | NCP15XH103F03RC at the cell, divider 5.23k / 30.1k | as v2 |
 | System rail | TPS63802, 3.11 V (475K / 91K) | the same | TPS63802, 3.31 V (511K / 91K) |
+| Switched rail for the sensors | none | none | TPS27081A load switch, turned on and off by IO27; eight solder jumpers choose the rail of the S12, SGP41, SHT4x, SPL07, GNSS, the header CN3, the I/O expander and the accelerometer |
 | Input of that converter | two Schottky diodes: USB or the charger's SYS | LM66200 ideal-diode mux: USB through 0.47 Ω, or SYS; then a 50 mΩ shunt | LM66200 passes SYS only (the USB leg is not fitted) |
 | GNSS backup supply | 2.8 V LDO or the 3.1 V rail, through two diodes | 2.8 V LDO alone, fed from the pack | as v2 |
 | Microcontroller | ESP32-C5-MINI-1, top right, back side | ESP32-C5-MINI-1, left edge, front side | as v2 |
-| I/O expander | TCA9536, 4 ports, one used | TCA6408A, 8 ports, seven used, its interrupt output not connected | TCA6408A, all eight used, interrupt output on IO1 |
-| What can interrupt the ESP32 | touch (IO1), accelerometer (IO3) | nothing | touch, accelerometer and charger, through the expander, on IO1 |
+| I/O expander | TCA9536, 4 ports, one used | TCA6408A, 8 ports, seven used, its interrupt output not connected | TCA6408A, all eight used, interrupt output on IO6 |
+| What can interrupt the ESP32 | touch (IO1), accelerometer (IO3) | nothing | touch, accelerometer and charger, through the expander, on IO6 |
+| Sleep clock | the chip's internal RC oscillator | the same | 32.768 kHz crystal on IO0 / IO1 |
 | I2C (SDA / SCL) | IO7 / IO6, 10K pull-ups | IO7 / IO6, 10K | IO2 / IO3 (the low-power I2C pins), 100K |
 | LEDs | on a separate LED + touch board: LP5036, 10 RGB and 2 white | on the main board: LP5036, 4 RGB at the top edge | the same parts under the battery holder, half the current |
 | Touch controller | CAP1203 on the LED + touch board | CAP1203 on the touch pad | as v2 |
@@ -35,12 +37,12 @@ v2 → v3 is written out in full, with the reason and the source of every number
 | CO sensor | none | footprint only, not fitted | footprint and an unfitted read-out circuit |
 | USB ESD protection | none | none | TPD2E2U06 |
 | Board | 62.90 × 86.98 mm, no cut-out | 62.90 × 88.29 mm, cut-out 51.0 × 26.4 mm for the cell | as v2 |
-| Where the parts are | 118 of 143 footprints on the back | 157 of 184 on the front | 182 of 212 on the front |
+| Where the parts are | 118 of 143 footprints on the back | 157 of 184 on the front | 198 of 229 on the front |
 | Screw holes | 2 of 2.5 mm, and 3 of 3.2 mm for standoffs | 4 of 2.5 mm, and 2 of 2.04 mm for the holder | 4 of 1.82 mm, and the same 2 for the holder |
 | Test pads on the board | 16 | none | none |
-| Parts in the schematic, without test points | 139, of them 9 not fitted | 184, 27 not fitted | 212, 42 not fitted |
+| Parts in the schematic, without test points | 139, of them 9 not fitted | 184, 27 not fitted | 229, 42 not fitted |
 
-All three are 4-layer boards, 0.8 mm thick. Places are named as the board is seen from the front. Not changed in any version: ESP32-C5-MINI-1, BQ25628, TPS63802, the 2.8 V LDO TPS7A0228, the watchdog TPL5010 with its 51K resistor, the W25N512 NAND, the TMUX121 switch and the 5 V switch for the SPS30, SHT4x, SGP41, S12, LIS2DH12, TAU1113, the e-paper booster and its 24-pin connector, the buzzer, the USB-C connector and both buttons.
+v1 and v2 are 4-layer boards, v3 has six layers; all three are 0.8 mm thick. Places are named as the board is seen from the front. Not changed in any version: ESP32-C5-MINI-1, BQ25628, TPS63802, the 2.8 V LDO TPS7A0228, the watchdog TPL5010 with its 51K resistor, the W25N512 NAND, the TMUX121 switch and the 5 V switch for the SPS30, SHT4x, SGP41, S12, LIS2DH12, TAU1113, the e-paper booster and its 24-pin connector, the buzzer, the USB-C connector and both buttons.
 
 ## 2. Firmware
 
@@ -50,24 +52,24 @@ Bold marks a change from the version before.
 
 | GPIO | Pad | v1 | v2 | v3 |
 |---|---|---|---|---|
-| IO0 | 16 | ePaper CS | ePaper CS | **ePaper D/C** |
-| IO1 | 17 | touch alert `INT`, from the LED + touch board | **not used** | **EXP_INT**, the expander's interrupt output |
+| IO0 | 16 | ePaper CS | ePaper CS | **XTAL_32K_P**, 32.768 kHz crystal |
+| IO1 | 17 | touch alert `INT`, from the LED + touch board | **not used** | **XTAL_32K_N**, 32.768 kHz crystal |
 | IO2 | 6 | WD_RST | WD_RST | **SDA** |
 | IO3 | 7 | ACC_INT | **not used** | **SCL** |
 | IO4 | 8 | NAND CS | **not used** | **WD_RST** |
 | IO5 | 9 | QON | QON | QON |
-| IO6 | 10 | SCL | SCL | **ePaper CS** |
+| IO6 | 10 | SCL | SCL | **EXP_INT**, the expander's interrupt output |
 | IO7 | 19 | SDA | SDA | **NAND CS** |
 | IO8 | 20 | BUZZ | BUZZ | BUZZ |
 | IO9 | 21 | ePaper RES | ePaper RES | **EEPA** (S12 rev 2, "EEPROM write in progress") |
 | IO10 | 22 | ePaper BUSY | ePaper BUSY | ePaper BUSY |
 | IO13, IO14 | 23, 24 | USB D-, D+ | USB D-, D+ | USB D-, D+ |
-| IO15 | 26 | ePaper D/C | **not used** | not used |
+| IO15 | 26 | ePaper D/C | **not used** | **ePaper CS** |
 | IO23 | 31 | SCLK | SCLK | SCLK, 33 Ω in each branch |
 | IO24 | 32 | MISO | MISO | MISO, 33 Ω |
 | IO25 | 33 | MOSI | MOSI | MOSI, 33 Ω in each branch |
-| IO26 | 34 | EN_PM1 (I2C switch of the SPS30) | **not used** | not used |
-| IO27 | 35 | pull-up only, 10K | pull-up only, **100K** | pull-up only, 100K |
+| IO26 | 34 | EN_PM1 (I2C switch of the SPS30) | **not used** | **ePaper D/C** |
+| IO27 | 35 | pull-up only, 10K | pull-up only, **100K** | **EN_SW**: turns the sensors' switched rail on (high, or left alone with its 100K pull-up) and off (low) |
 | IO28 | 4 | SW2 | SW2 | SW2 |
 | TXD0, RXD0 | 39, 40 | GNSS UART | GNSS UART | GNSS UART **through 499 Ω** |
 | EN | 45 | reset from the watchdog | the same | the same |
@@ -85,7 +87,7 @@ Bold marks a change from the version before.
 | P5 | | **ACC_INT** | ACC_INT |
 | P6 | | **SD_CS** | SD_CS |
 | P7 | | not connected | **CO_MENB** |
-| Interrupt output | not connected | not connected | **EXP_INT, to IO1** |
+| Interrupt output | not connected | not connected | **EXP_INT, to IO6** |
 
 ### What else differs for firmware
 
@@ -98,7 +100,7 @@ Bold marks a change from the version before.
 | Accelerometer INT1 | IO3, an interrupt | expander P5, polled | expander P5, interrupt through EXP_INT |
 | Charger interrupt | not connected | not connected | expander P3; a 256 µs pulse that the expander does not hold |
 | NAND chip select | IO4 | an I2C write to the expander | IO7 |
-| Display D/C | IO15 | an I2C write to the expander | IO0 |
+| Display D/C | IO15 | an I2C write to the expander | IO26 |
 | Display reset | IO9 | IO9 | an I2C write to the expander |
 | microSD | none | CS on expander P6, socket not fitted | as v2 |
 | S12 | enable pin pulled with 10K | pulled with 100K | 100K; `EEPA` on IO9 |
@@ -133,14 +135,14 @@ PCB revision 2.0 (branch `v2.0`) was the prototype of v2. Revision 2.1, the tag 
 
 The outline, the holder and every connector, switch and sensor stay where v2 has them. `CHANGES-v3.md` has each item with its reason.
 
-- Pins: I2C on IO2 / IO3; NAND CS and display D/C back on ESP32 pins; the expander's interrupt output on IO1, with touch, accelerometer and charger behind it; watchdog on IO4; `EEPA` from the S12 on IO9.
-- Power: rail 3.11 V → 3.31 V; a 2 A charge made possible on the input side; protection against a reversed cell; the converter no longer sees raw USB voltage.
+- Pins: I2C on IO2 / IO3; NAND CS and display D/C back on ESP32 pins; the expander's interrupt output on IO6, with touch, accelerometer and charger behind it; watchdog on IO4; `EEPA` from the S12 on IO9; a 32.768 kHz crystal on IO0 / IO1; display CS on IO15.
+- Power: rail 3.11 V → 3.31 V; a 2 A charge made possible on the input side; protection against a reversed cell and a fuse at the cell; the converter no longer sees raw USB voltage; a load switch on IO27 for the sensors' rail, with a jumper per part.
 - Signals: series resistors on SPI and UART0; an ESD part on USB; I2C pull-ups 100K; LED current halved.
 - GNSS antenna: matching network, pads and clear area as its manual draws them.
 - LEDs moved under the battery holder.
 - CO sensor: an unfitted read-out circuit.
 - The four screw holes at the bottom corners: 1.82 mm instead of 2.5 mm.
-- All copper redrawn, with one inner layer as unbroken ground.
+- All copper redrawn, with one inner layer as unbroken ground. Six layers instead of four: the two new ones carry the switched rail and a second ground plane.
 
 ## 5. The other boards
 

@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "schematic": "/Users/formylife/Documents/Work/AirGradient/PCB/airgradient-go-pcb/PCB/airgradient-go-main/airgradient-go-main.kicad_sch",
+ "block": "rtc32k",
+ "items": {
+  "99476109-f2b8-580e-8437-e9200a0112f7": "[\"wire\", [[490.22, 318.77], [485.14, 318.77]]]",
+  "8879c75b-25fe-5b21-bdd1-d16fb0f4fcf9": "[\"wire\", [[485.14, 318.77], [482.6, 318.77]]]",
+  "c53c66fd-2de5-5ec4-84c9-8c4ca1296879": "[\"label\", \"XTAL_32K_P\", [482.6, 318.77, 180.0]]",
+  "63c0d36f-0e17-5062-acc1-d0207158c072": "[\"wire\", [[497.84, 318.77], [502.92, 318.77]]]",
+  "fa1306df-e39e-512e-b782-a92346f5aaad": "[\"wire\", [[502.92, 318.77], [505.46, 318.77]]]",
+  "931cd4a0-6f3a-5aca-ab80-49decfe7dd9e": "[\"label\", \"XTAL_32K_N\", [505.46, 318.77, 0.0]]",
+  "8e825708-54af-56aa-bea4-9adbaa76a0c6": "[\"junction\", [485.14, 318.77]]",
+  "14222015-8dac-597f-9895-b7eb7a7a9349": "[\"junction\", [502.92, 318.77]]",
+  "86b3b143-79c0-59bd-b6b8-6103bfb8f55e": "[\"symbol\", \"Device:Crystal\", [494.03, 318.77, 0.0], \"\", \"32.768kHz CL6pF\"]",
+  "29b35d0e-0f06-5a75-b905-c99faed7b987": "[\"symbol\", \"Device:C\", [485.14, 322.58, 0.0], \"\", \"8.2pF/50V\"]",
+  "db677554-ebaf-5fbe-b234-6456d76ebff6": "[\"symbol\", \"Device:C\", [502.92, 322.58, 0.0], \"\", \"8.2pF/50V\"]",
+  "75c36294-f308-5d2a-9daf-9cd5bc6334ed": "[\"symbol\", \"power:Earth\", [485.14, 326.39, 0.0], \"\", \"GND\"]",
+  "d75b9385-bcec-5a15-94b3-fd22b8968bbe": "[\"symbol\", \"power:Earth\", [502.92, 326.39, 0.0], \"\", \"GND\"]",
+  "0bada3e4-6e00-54a0-ae91-81f99f64a09d": "[\"rectangle\", [449.58, 302.26], [534.67, 354.33]]",
+  "7097356e-c62a-5c77-9516-89008fd7b1ab": "[\"text\", \"RTC 32K\", [452.12, 304.8, 0.0]]",
+  "b8e42800-ba61-55d6-97ce-11b240b8f029": "[\"text\", \"Y1 FC-135R CL 6 pF, ESR 50 kOhm max (FC-135R p2)\\nESP32-C5 limit ESR <= 70 kOhm (MINI-1 v1.3 Fig 9-1 p49)\\nC87 = C88 = 2 x (CL - Cstray) = 2 x (6 - 2) = 8.2 pF C0G (R-V3-36)\\nXTAL_32K_P/N = U4 IO0/IO1 (R-V3-36)\\nMoved off those pins (R-V3-37): EXP_INT to IO6,\\n  ePaper CS to IO15, ePaper D/C to IO26\", [453.39, 336.55, 0.0]]"
+ },
+ "pwr": {
+  "C87.2#2": "#PWR112",
+  "C88.2#2": "#PWR113"
+ }
+}

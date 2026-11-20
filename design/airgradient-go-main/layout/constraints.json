@@ -1,6 +1,6 @@
 {
  "board": {
-  "layers": 4
+  "layers": 6
  },
  "net_classes": [],
  "rules": [
@@ -15,9 +15,12 @@
    "id": "RT-02",
    "type": "junctions",
    "min_angle": 90,
-   "strict_nets": [],
+   "strict_nets": [
+    "/XTAL_32K_P",
+    "/XTAL_32K_N"
+   ],
    "status": "approved",
-   "source": "house: harmless junctions (crystal strict nets removed with Y1 in v3)"
+   "source": "house: harmless junctions; the crystal is a strict net again (R-V3-36)"
   },
   {
    "id": "RT-03",
@@ -75,10 +78,10 @@
    "id": "R-V3-06",
    "type": "near",
    "a": "R61.1",
-   "b": "U4.17",
-   "max": 2.0,
+   "b": "U17.11",
+   "max": 4.0,
    "status": "approved",
-   "source": "v3 requirements R-V3-06: EXP_INT pull-up at the wake pin (IO1)"
+   "source": "R-V3-06 as changed by R-V3-37: the EXP_INT pull-up stands on the line's way out of U17 pin 11; the wake pin is IO6 now"
   },
   {
    "id": "GEN-02",
@@ -106,6 +109,453 @@
    "max": 2,
    "status": "approved",
    "source": "v3 NAND CS on IO7: one via at pad 19 + the existing trunk via to U1/U2"
+  },
+  {
+   "id": "XT-01",
+   "type": "near",
+   "a": "Y1.1",
+   "b": "U4.16",
+   "max": 3.0,
+   "status": "approved",
+   "source": "Epson FC-135R p7: shortest line pattern (R-V3-36)"
+  },
+  {
+   "id": "XT-01",
+   "type": "near",
+   "a": "Y1.2",
+   "b": "U4.17",
+   "max": 3.0,
+   "status": "approved",
+   "source": "Epson FC-135R p7: shortest line pattern (R-V3-36)"
+  },
+  {
+   "id": "HS-32",
+   "type": "near",
+   "a": "C87.1",
+   "b": "Y1.1",
+   "max": 1.0,
+   "status": "approved",
+   "source": "load cap at the crystal pad; HS-32, Epson FC-135R p7"
+  },
+  {
+   "id": "HS-32",
+   "type": "near",
+   "a": "C88.1",
+   "b": "Y1.2",
+   "max": 1.0,
+   "status": "approved",
+   "source": "load cap at the crystal pad; HS-32"
+  },
+  {
+   "id": "GEN-02",
+   "type": "gnd_via_near",
+   "pad": "C87.2",
+   "max": 0.5,
+   "status": "approved",
+   "source": "pcb-layout-rules GEN-02: via G2"
+  },
+  {
+   "id": "GEN-02",
+   "type": "gnd_via_near",
+   "pad": "C88.2",
+   "max": 0.5,
+   "status": "approved",
+   "source": "pcb-layout-rules GEN-02: via G1"
+  },
+  {
+   "id": "GEN-02",
+   "type": "gnd_via_near",
+   "pad": "R62.2",
+   "max": 0.5,
+   "status": "approved",
+   "source": "plane via on the pad's net: R62.2 +3.3V down to In2 (R-V3-37)"
+  },
+  {
+   "id": "RF-21",
+   "type": "net_vias",
+   "nets": [
+    "/XTAL_32K_P",
+    "/XTAL_32K_N"
+   ],
+   "max": 0,
+   "status": "approved",
+   "source": "RF-21 (by analogy for the 32 kHz crystal)"
+  },
+  {
+   "id": "RF-22",
+   "type": "no_trace_under",
+   "ref": "Y1",
+   "layers": [
+    "F.Cu"
+   ],
+   "except_nets": [
+    "GND"
+   ],
+   "status": "approved",
+   "source": "Epson FC-135R p4 shaded area; RF-22, on the crystal's own layer"
+  },
+  {
+   "id": "RF-22",
+   "type": "no_trace_under",
+   "ref": "Y1",
+   "except_nets": [
+    "GND"
+   ],
+   "severity": "warn",
+   "status": "approved",
+   "source": "RF-22 on every layer, reported: CHG_INT and QON pass under Y1 on B.Cu, with the solid In1 ground plane between (R-V3-36)"
+  },
+  {
+   "id": "RT-08",
+   "type": "apart",
+   "nets_a": [
+    "/XTAL_32K_P",
+    "/XTAL_32K_N"
+   ],
+   "nets_b": [
+    "*"
+   ],
+   "except_b": [
+    "GND"
+   ],
+   "min": 0.5,
+   "status": "approved",
+   "source": "house crystal guard; RF-21/22, HS-32"
+  },
+  {
+   "id": "LS-01",
+   "type": "near",
+   "a": "U25.4",
+   "b": "C37.2",
+   "max": 3.0,
+   "status": "approved",
+   "source": "TPS27081A SLVSBE9E p17: VIN bypass as close as possible. C37 is the regulator's output capacitor; since the third layout (2026-11-19) VIN reaches it through the +3.3V plane, see the next rule (R-V3-39)"
+  },
+  {
+   "id": "LS-01",
+   "type": "gnd_via_near",
+   "pad": "U25.4",
+   "max": 0.5,
+   "status": "approved",
+   "source": "VIN goes to the +3.3V plane (In2) by two vias 0.4 mm below the pad: on F.Cu the gate track closes pin 4 in (R-V3-39, third layout)"
+  },
+  {
+   "id": "LS-02",
+   "type": "near",
+   "a": "R76.1",
+   "b": "U25.6",
+   "max": 1.0,
+   "status": "approved",
+   "source": "slew-rate parts at their pins (R-V3-39)"
+  },
+  {
+   "id": "LS-02",
+   "type": "near",
+   "a": "C89.1",
+   "b": "U25.6",
+   "max": 2.0,
+   "status": "approved",
+   "source": "slew-rate parts at their pins (R-V3-39)"
+  },
+  {
+   "id": "LS-02",
+   "type": "near",
+   "a": "R77.1",
+   "b": "U25.1",
+   "max": 1.5,
+   "status": "approved",
+   "source": "slew-rate parts at their pins (R-V3-39)"
+  },
+  {
+   "id": "GEN-02",
+   "type": "gnd_via_near",
+   "pad": "R77.2",
+   "max": 0.5,
+   "status": "approved",
+   "source": "pcb-layout-rules GEN-02: a ground via at the pad (a stitching via 0.3 mm north of it)"
+  },
+  {
+   "id": "LS-03",
+   "type": "gnd_via_near",
+   "pad": "U25.2",
+   "max": 0.5,
+   "status": "approved",
+   "source": "TPS27081A SLVSBE9E p17: VOUT short and wide. Two vias into the In3 pour: one under the body between pins 2 and 3, one below pin 3 (R-V3-41, third layout)"
+  },
+  {
+   "id": "LS-05",
+   "type": "near",
+   "a": "C90.1",
+   "b": "U25.2",
+   "max": 1.0,
+   "status": "approved",
+   "source": "TPS27081A SLVSBE9E p17: output bypass close to the pin (R-V3-39)"
+  },
+  {
+   "id": "GEN-02",
+   "type": "gnd_via_near",
+   "pad": "C90.2",
+   "max": 0.5,
+   "status": "approved",
+   "source": "pcb-layout-rules GEN-02: a ground via at the capacitor"
+  },
+  {
+   "id": "LS-04",
+   "type": "near",
+   "a": "JP4.2",
+   "b": "C50.2",
+   "max": 1.5,
+   "status": "approved",
+   "source": "the jumper of the S12 stands beside its part: the node is local copper on the jumper's layer (R-V3-40)"
+  },
+  {
+   "id": "LS-04",
+   "type": "near",
+   "a": "JP6.2",
+   "b": "C40.2",
+   "max": 2.5,
+   "status": "approved",
+   "source": "the jumper of the CN3 stands beside its part: the node is local copper on the jumper's layer (R-V3-40)"
+  },
+  {
+   "id": "LS-04",
+   "type": "near",
+   "a": "JP1.2",
+   "b": "R41.2",
+   "max": 2.5,
+   "status": "approved",
+   "source": "the jumper of the SGP41 stands beside its part: the node is local copper on the jumper's layer (R-V3-40)"
+  },
+  {
+   "id": "LS-04",
+   "type": "near",
+   "a": "JP8.2",
+   "b": "R59.2",
+   "max": 1.0,
+   "status": "approved",
+   "source": "the jumper of the accelerometer stands beside its part: the node is local copper on the jumper's layer (R-V3-40)"
+  },
+  {
+   "id": "LS-06",
+   "type": "gnd_via_near",
+   "pad": "JP1.1",
+   "max": 0.5,
+   "status": "approved",
+   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it; JP4.3 and JP6.3 stand in the F.Cu pour of +3.3V instead (R-V3-40, R-V3-41)"
+  },
+  {
+   "id": "LS-06",
+   "type": "gnd_via_near",
+   "pad": "JP1.3",
+   "max": 0.5,
+   "status": "approved",
+   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it; JP4.3 and JP6.3 stand in the F.Cu pour of +3.3V instead (R-V3-40, R-V3-41)"
+  },
+  {
+   "id": "LS-06",
+   "type": "gnd_via_near",
+   "pad": "JP2.1",
+   "max": 0.5,
+   "status": "approved",
+   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it; JP4.3 and JP6.3 stand in the F.Cu pour of +3.3V instead (R-V3-40, R-V3-41)"
+  },
+  {
+   "id": "LS-06",
+   "type": "gnd_via_near",
+   "pad": "JP2.3",
+   "max": 0.5,
+   "status": "approved",
+   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it; JP4.3 and JP6.3 stand in the F.Cu pour of +3.3V instead (R-V3-40, R-V3-41)"
+  },
+  {
+   "id": "LS-06",
+   "type": "gnd_via_near",
+   "pad": "JP3.1",
+   "max": 0.5,
+   "status": "approved",
+   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it; JP4.3 and JP6.3 stand in the F.Cu pour of +3.3V instead (R-V3-40, R-V3-41)"
+  },
+  {
+   "id": "LS-06",
+   "type": "gnd_via_near",
+   "pad": "JP3.3",
+   "max": 0.5,
+   "status": "approved",
+   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it; JP4.3 and JP6.3 stand in the F.Cu pour of +3.3V instead (R-V3-40, R-V3-41)"
+  },
+  {
+   "id": "LS-06",
+   "type": "gnd_via_near",
+   "pad": "JP4.1",
+   "max": 0.5,
+   "status": "approved",
+   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it; JP4.3 and JP6.3 stand in the F.Cu pour of +3.3V instead (R-V3-40, R-V3-41)"
+  },
+  {
+   "id": "LS-06",
+   "type": "gnd_via_near",
+   "pad": "JP5.1",
+   "max": 0.5,
+   "status": "approved",
+   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it; JP4.3 and JP6.3 stand in the F.Cu pour of +3.3V instead (R-V3-40, R-V3-41)"
+  },
+  {
+   "id": "LS-06",
+   "type": "gnd_via_near",
+   "pad": "JP5.3",
+   "max": 0.5,
+   "status": "approved",
+   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it; JP4.3 and JP6.3 stand in the F.Cu pour of +3.3V instead (R-V3-40, R-V3-41)"
+  },
+  {
+   "id": "LS-06",
+   "type": "gnd_via_near",
+   "pad": "JP6.1",
+   "max": 0.5,
+   "status": "approved",
+   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it; JP4.3 and JP6.3 stand in the F.Cu pour of +3.3V instead (R-V3-40, R-V3-41)"
+  },
+  {
+   "id": "LS-06",
+   "type": "gnd_via_near",
+   "pad": "JP7.1",
+   "max": 0.5,
+   "status": "approved",
+   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it; JP4.3 and JP6.3 stand in the F.Cu pour of +3.3V instead (R-V3-40, R-V3-41)"
+  },
+  {
+   "id": "LS-06",
+   "type": "gnd_via_near",
+   "pad": "JP7.3",
+   "max": 0.5,
+   "status": "approved",
+   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it; JP4.3 and JP6.3 stand in the F.Cu pour of +3.3V instead (R-V3-40, R-V3-41)"
+  },
+  {
+   "id": "LS-06",
+   "type": "gnd_via_near",
+   "pad": "JP8.1",
+   "max": 0.5,
+   "status": "approved",
+   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it; JP4.3 and JP6.3 stand in the F.Cu pour of +3.3V instead (R-V3-40, R-V3-41)"
+  },
+  {
+   "id": "LS-06",
+   "type": "gnd_via_near",
+   "pad": "JP8.3",
+   "max": 0.5,
+   "status": "approved",
+   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it; JP4.3 and JP6.3 stand in the F.Cu pour of +3.3V instead (R-V3-40, R-V3-41)"
+  },
+  {
+   "id": "LS-07",
+   "type": "review",
+   "what": "JP3 (SPL07), JP7 (expander), JP2 (SHT4x) and JP5 (GNSS) do not stand beside their parts: In3 tracks of 11.7, 13.0, 21.4 and 9.4 mm join them. Beside U13 no via fits (USB CC1 and CC2 on B.Cu), beside U17 lie BUZZ, EXP_INT and SCL next to the crystal, the SHT4x neck takes no more copper, round U18 pin 8 lie the boost converter and three LED tracks.",
+   "status": "open",
+   "source": "R-V3-40; layout/eco_2026-11-18_load_switch.py"
+  },
+  {
+   "id": "LS-08",
+   "type": "keepout",
+   "rect": [
+    54.94,
+    58.46,
+    63.04,
+    65.31
+   ],
+   "items": [
+    "footprints"
+   ],
+   "except": [
+    "U16"
+   ],
+   "status": "approved",
+   "source": "no part where the plug of CN3's cable goes: from the header's mouth to the board edge (Tanapat, 2026-11-19, drawn on the 3D view). The rule area 'cn3-plug' on F.Cu; U16, the S12, is on the other side of the board (R-V3-39, R-V3-40)"
+  },
+  {
+   "id": "CF-01",
+   "type": "near",
+   "a": "F2.1",
+   "b": "BT1.2",
+   "max": 0.5,
+   "status": "approved",
+   "source": "the cell fuse stands against the minus pad: BT1- is the pad, the fuse's pad and the copper between them (Tanapat, 2026-11-19)"
+  },
+  {
+   "id": "CF-02",
+   "type": "gnd_via_near",
+   "pad": "F2.2",
+   "max": 0.5,
+   "status": "approved",
+   "source": "the fuse's far pad goes straight into the battery-return zone on In2 (R-V3-42; layout/eco_2026-11-19_cell_fuse.py)"
+  },
+  {
+   "id": "CF-03",
+   "type": "keepout",
+   "rect": [
+    58.77,
+    21.61,
+    62.72,
+    25.56
+   ],
+   "items": [
+    "vias"
+   ],
+   "status": "approved",
+   "source": "no via in the rule area 'bt1-plus-pad': round a BT1 pad or under a clip of the holder (R-V3-42; layout/eco_2026-11-19_cell_fuse.py)"
+  },
+  {
+   "id": "CF-03",
+   "type": "keepout",
+   "rect": [
+    56.14,
+    20.46,
+    59.84,
+    26.86
+   ],
+   "items": [
+    "vias"
+   ],
+   "status": "approved",
+   "source": "no via in the rule area 'bt1-plus-clip': round a BT1 pad or under a clip of the holder (R-V3-42; layout/eco_2026-11-19_cell_fuse.py)"
+  },
+  {
+   "id": "CF-03",
+   "type": "keepout",
+   "rect": [
+    0.3,
+    21.6,
+    4.25,
+    25.55
+   ],
+   "items": [
+    "vias"
+   ],
+   "status": "approved",
+   "source": "no via in the rule area 'bt1-minus-pad': round a BT1 pad or under a clip of the holder (R-V3-42; layout/eco_2026-11-19_cell_fuse.py)"
+  },
+  {
+   "id": "CF-03",
+   "type": "keepout",
+   "rect": [
+    3.14,
+    20.46,
+    6.84,
+    26.86
+   ],
+   "items": [
+    "vias"
+   ],
+   "status": "approved",
+   "source": "no via in the rule area 'bt1-minus-clip': round a BT1 pad or under a clip of the holder (R-V3-42; layout/eco_2026-11-19_cell_fuse.py)"
+  },
+  {
+   "id": "CF-04",
+   "type": "review",
+   "what": "no pour within 0.6 mm of either BT1 pad on any layer, and none under either clip plate on F.Cu and B.Cu",
+   "done": "measured on the filled board 2026-11-19: other copper is 0.58 mm (F.Cu, PRTRG) to 0.68 mm from the BAT+ pad and 0.60 mm or more from the minus pad on five layers; on F.Cu the INT track passes the minus pad at 0.17 mm, as before. No pour and no via under the clip plates; SDA, SCL (B.Cu, BAT+) and a thermistor line (B.Cu, minus) stay there",
+   "status": "approved",
+   "source": "R-V3-42; layout/eco_2026-11-19_cell_fuse.py"
   }
  ]
 }

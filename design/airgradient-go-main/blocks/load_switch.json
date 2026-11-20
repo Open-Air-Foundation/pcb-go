@@ -1,0 +1,494 @@
+{
+  "block": "load_switch",
+  "title": "LOAD SWITCH",
+  "frame": [
+    494.03,
+    162.56,
+    581.66,
+    245.11
+  ],
+  "defaults": {
+    "ground": "power:Earth",
+    "supply": "power:VDD",
+    "stub": 2.54
+  },
+  "symbols": [
+    {
+      "ref": "U25",
+      "lib_id": "easyeda2kicad-oaf:TPS27081ADDCR",
+      "at": [
+        518.16,
+        205.74
+      ],
+      "value": "TPS27081ADDCR",
+      "footprint": "easyeda2kicad-oaf:SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
+      "datasheet": "https://www.ti.com/lit/ds/symlink/tps27081a.pdf",
+      "description": "TPS27081ADDCR",
+      "fields": {
+        "LCSC Part": "C128404"
+      }
+    },
+    {
+      "ref": "R76",
+      "lib_id": "Device:R",
+      "value": "100K",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "attach": {
+        "to": "U25.6",
+        "mode": "shunt",
+        "gap": 2.54,
+        "toward": "left"
+      },
+      "datasheet": "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount_100KR-1003-1_C60491.html",
+      "fields": {
+        "LCSC Part": "C60491"
+      }
+    },
+    {
+      "lib_id": "Device:C",
+      "value": "0.1uF/25V",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "ref": "C89",
+      "attach": {
+        "to": "U25.6",
+        "mode": "shunt",
+        "gap": 7.62,
+        "toward": "right"
+      },
+      "datasheet": "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_SAMSUNG_CL05A104KA5NNNC_100nF-104-10-25V_C100072.html",
+      "fields": {
+        "LCSC Part": "C100072"
+      }
+    },
+    {
+      "ref": "R77",
+      "lib_id": "Device:R",
+      "value": "10K",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "attach": {
+        "to": "U25.1",
+        "mode": "series",
+        "gap": 2.54
+      },
+      "datasheet": "https://lcsc.com/product-detail/Others_Huaxin-S-T-MR04X1002FTL_C327797.html",
+      "fields": {
+        "LCSC Part": "C327797"
+      }
+    },
+    {
+      "ref": "C90",
+      "lib_id": "Device:C",
+      "value": "0.1uF/25V",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "attach": {
+        "to": "U25.2",
+        "mode": "shunt",
+        "gap": 10.16,
+        "toward": "down"
+      },
+      "datasheet": "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_SAMSUNG_CL05A104KA5NNNC_100nF-104-10-25V_C100072.html",
+      "fields": {
+        "LCSC Part": "C100072"
+      }
+    },
+    {
+      "ref": "JP1",
+      "lib_id": "AG_lib-oaf:SolderJumper_3_Bridged12_Supply",
+      "at": [
+        568.96,
+        175.26
+      ],
+      "mirror": "x",
+      "value": "1-2",
+      "footprint": "AG-lib-oaf:SolderJumper-3_P0.9mm_Bridged12_Pad0.6x1.0mm",
+      "in_bom": false,
+      "in_pos_files": false
+    },
+    {
+      "ref": "JP7",
+      "lib_id": "AG_lib-oaf:SolderJumper_3_Bridged12_Supply",
+      "at": [
+        553.72,
+        175.26
+      ],
+      "mirror": "x",
+      "value": "1-2",
+      "footprint": "AG-lib-oaf:SolderJumper-3_P0.9mm_Bridged12_Pad0.6x1.0mm",
+      "in_bom": false,
+      "in_pos_files": false
+    },
+    {
+      "ref": "JP2",
+      "lib_id": "AG_lib-oaf:SolderJumper_3_Bridged12_Supply",
+      "at": [
+        568.96,
+        187.96
+      ],
+      "mirror": "x",
+      "value": "1-2",
+      "footprint": "AG-lib-oaf:SolderJumper-3_P0.9mm_Bridged12_Pad0.6x1.0mm",
+      "in_bom": false,
+      "in_pos_files": false
+    },
+    {
+      "ref": "JP8",
+      "lib_id": "AG_lib-oaf:SolderJumper_3_Bridged12_Supply",
+      "at": [
+        553.72,
+        187.96
+      ],
+      "mirror": "x",
+      "value": "1-2",
+      "footprint": "AG-lib-oaf:SolderJumper-3_P0.9mm_Bridged12_Pad0.6x1.0mm",
+      "in_bom": false,
+      "in_pos_files": false
+    },
+    {
+      "ref": "JP3",
+      "lib_id": "AG_lib-oaf:SolderJumper_3_Bridged12_Supply",
+      "at": [
+        568.96,
+        200.66
+      ],
+      "mirror": "x",
+      "value": "1-2",
+      "footprint": "AG-lib-oaf:SolderJumper-3_P0.9mm_Bridged12_Pad0.6x1.0mm",
+      "in_bom": false,
+      "in_pos_files": false
+    },
+    {
+      "ref": "JP4",
+      "lib_id": "AG_lib-oaf:SolderJumper_3_Bridged12_Supply",
+      "at": [
+        568.96,
+        213.36
+      ],
+      "mirror": "x",
+      "value": "1-2",
+      "footprint": "AG-lib-oaf:SolderJumper-3_P0.9mm_Bridged12_Pad0.6x1.0mm",
+      "in_bom": false,
+      "in_pos_files": false
+    },
+    {
+      "ref": "JP5",
+      "lib_id": "AG_lib-oaf:SolderJumper_3_Bridged12_Supply",
+      "at": [
+        568.96,
+        226.06
+      ],
+      "mirror": "x",
+      "value": "1-2",
+      "footprint": "AG-lib-oaf:SolderJumper-3_P0.9mm_Bridged12_Pad0.6x1.0mm",
+      "in_bom": false,
+      "in_pos_files": false
+    },
+    {
+      "ref": "JP6",
+      "lib_id": "AG_lib-oaf:SolderJumper_3_Bridged12_Supply",
+      "at": [
+        568.96,
+        238.76
+      ],
+      "mirror": "x",
+      "value": "1-2",
+      "footprint": "AG-lib-oaf:SolderJumper-3_P0.9mm_Bridged12_Pad0.6x1.0mm",
+      "in_bom": false,
+      "in_pos_files": false
+    }
+  ],
+  "connect": [
+    {
+      "pin": "R76.2",
+      "power": "+3.3V"
+    },
+    {
+      "wire": [
+        "C89.2",
+        "U25.2"
+      ]
+    },
+    {
+      "pin": "U25.4",
+      "power": "+3.3V"
+    },
+    {
+      "pin": "U25.5",
+      "label": "EN_SW"
+    },
+    {
+      "pin": "U25.2",
+      "power": "VDD_SW",
+      "stub": 12.7
+    },
+    {
+      "pin": "R77.2",
+      "power": "GND"
+    },
+    {
+      "pin": "C90.2",
+      "power": "GND"
+    },
+    {
+      "pin": "JP1.2",
+      "power": "VDD_SGP"
+    },
+    {
+      "pin": "JP7.2",
+      "power": "VDD_EXP"
+    },
+    {
+      "pin": "JP7.1",
+      "power": "+3.3V",
+      "stub": 2.54
+    },
+    {
+      "pin": "JP1.1",
+      "power": "VDD_SW",
+      "stub": 2.54
+    },
+    {
+      "pin": "JP1.3",
+      "power": "+3.3V",
+      "stub": 2.54
+    },
+    {
+      "wire": [
+        [
+          558.8000000000001,
+          175.26
+        ],
+        [
+          561.34,
+          175.26
+        ]
+      ]
+    },
+    {
+      "pin": "JP2.2",
+      "power": "VDD_SHT"
+    },
+    {
+      "pin": "JP8.2",
+      "power": "VDD_ACC"
+    },
+    {
+      "wire": [
+        [
+          548.64,
+          187.96
+        ],
+        [
+          546.1,
+          187.96
+        ]
+      ]
+    },
+    {
+      "wire": [
+        [
+          563.88,
+          187.96
+        ],
+        [
+          561.34,
+          187.96
+        ]
+      ]
+    },
+    {
+      "wire": [
+        [
+          574.0400000000001,
+          187.96
+        ],
+        [
+          576.58,
+          187.96
+        ]
+      ]
+    },
+    {
+      "wire": [
+        [
+          558.8000000000001,
+          187.96
+        ],
+        [
+          561.34,
+          187.96
+        ]
+      ]
+    },
+    {
+      "pin": "JP3.2",
+      "power": "VDD_SPL"
+    },
+    {
+      "wire": [
+        [
+          563.88,
+          200.66
+        ],
+        [
+          561.34,
+          200.66
+        ]
+      ]
+    },
+    {
+      "wire": [
+        [
+          574.0400000000001,
+          200.66
+        ],
+        [
+          576.58,
+          200.66
+        ]
+      ]
+    },
+    {
+      "pin": "JP4.2",
+      "power": "VDD_S12"
+    },
+    {
+      "wire": [
+        [
+          563.88,
+          213.36
+        ],
+        [
+          561.34,
+          213.36
+        ]
+      ]
+    },
+    {
+      "wire": [
+        [
+          574.0400000000001,
+          213.36
+        ],
+        [
+          576.58,
+          213.36
+        ]
+      ]
+    },
+    {
+      "pin": "JP5.2",
+      "power": "VDD_GPS"
+    },
+    {
+      "wire": [
+        [
+          563.88,
+          226.06
+        ],
+        [
+          561.34,
+          226.06
+        ]
+      ]
+    },
+    {
+      "wire": [
+        [
+          574.0400000000001,
+          226.06
+        ],
+        [
+          576.58,
+          226.06
+        ]
+      ]
+    },
+    {
+      "pin": "JP6.2",
+      "power": "VDD_CN3"
+    },
+    {
+      "wire": [
+        [
+          563.88,
+          238.76
+        ],
+        [
+          561.34,
+          238.76
+        ]
+      ]
+    },
+    {
+      "wire": [
+        [
+          574.0400000000001,
+          238.76
+        ],
+        [
+          576.58,
+          238.76
+        ]
+      ]
+    },
+    {
+      "wire": [
+        [
+          546.1,
+          175.26
+        ],
+        [
+          546.1,
+          187.96
+        ]
+      ]
+    },
+    {
+      "wire": [
+        [
+          561.34,
+          175.26
+        ],
+        [
+          561.34,
+          238.76
+        ]
+      ]
+    },
+    {
+      "wire": [
+        [
+          576.58,
+          175.26
+        ],
+        [
+          576.58,
+          238.76
+        ]
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "text": "R76 100K, R77 10K, C89 0.1uF (R-V3-39)\ntRISE = 3.9 R77 C89 / VIN^(2/3) = 1.8 ms\nVGS 3.0 V: 44 mOhm typ. 30 uA while on\nEN_SW = IO27 with R33: on at power-up",
+      "at": [
+        496.57,
+        170.18
+      ]
+    },
+    {
+      "text": "JP1-8: pad 2 feeds the part.\n1-2 is bridged: JP1-6 on VDD_SW,\nJP7-8 on +3.3V. For the other rail\ncut 1-2 and solder 2-3 (R-V3-40).",
+      "at": [
+        496.57,
+        236.22
+      ]
+    },
+    {
+      "text": "C90: bypass at VOUT\n(SLVSBE9E p17)",
+      "at": [
+        533.4,
+        224.79
+      ]
+    }
+  ]
+}

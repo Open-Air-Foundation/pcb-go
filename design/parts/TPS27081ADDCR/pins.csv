@@ -1,0 +1,7 @@
+pin,name,type,function,page
+1,R2,passive,source of the control NMOS Q2: to ground directly or through the slew-rate resistor R2,3
+2,VOUT,power_out,drain of the power PFET Q1: the switched output,3
+3,VOUT,passive,drain of the power PFET Q1: same node as pin 2,3
+4,VIN,power_in,source of the power PFET Q1: supply input 1.0 to 8 V,3
+5,ON/OFF,input,active-high enable (gate of Q2); needs a defined level while its driver is high impedance,3
+6,R1/C1,passive,gate of the power PFET Q1: pull-up R1 to VIN and slew capacitor C1 to VOUT,3

@@ -1,0 +1,4 @@
+pin,name,type,function,page
+1,A,passive,end pad bridged to the centre pad in copper: the supply a part gets as built,-
+2,C,power_out,centre pad: the part's supply node. Typed power output so ERC sees the node as fed (the jumper stands in for a PWR_FLAG),-
+3,B,passive,end pad left open: the other supply. Cut the 1-2 bridge and solder 2-3 to select it,-

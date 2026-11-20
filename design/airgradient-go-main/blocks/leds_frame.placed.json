@@ -1,0 +1,10 @@
+{
+ "version": 1,
+ "schematic": "/Users/formylife/Documents/Work/AirGradient/PCB/airgradient-go-pcb/PCB/airgradient-go-main/airgradient-go-main.kicad_sch",
+ "block": "leds_frame",
+ "items": {
+  "deb09ecb-d7fb-5de2-b1fd-803ea8367fb8": "[\"rectangle\", [494.03, 92.71], [581.66, 162.56]]",
+  "16b3716f-f2b2-5a41-b624-60ed21c45e9f": "[\"text\", \"LEDS\", [496.57, 95.25, 0.0]]"
+ },
+ "pwr": {}
+}

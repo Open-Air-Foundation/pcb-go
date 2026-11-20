@@ -1,0 +1,5 @@
+# Cell fuse, intent 2026-11-19 (R-V3-42). F2 = BSMD1206-260-6V (C976306, the part of F1) in the BT1- lead, before Q6. Sources: BHFUSE BSMD1206 Series datasheet Revision 2025 p3 (ratings), p5 (derating), p10 (warnings); Cowon INR18490NP cell spec A0 p4 (impedance, currents)
+ref,pin,pin_name,net,note
+BT1,2,-,BT1-,cell - contact: nothing on this net but the fuse
+F2,1,1,BT1-,2.6 A hold / 5.2 A trip at 25 degC; Imax 100 A at 6 V; 10 to 60 mohm
+F2,2,2,CELL-,on to Q6 (connections/reverse_battery.csv)

@@ -1,6 +1,6 @@
 # Reverse-battery FET, intent 2026-11-10 (R-V3-15). Q6 = CSD83325L, both halves in series in the BT1- lead.
 ref,pin,pin_name,net,note
-BT1,2,-,CELL-,cell - terminal
+F2,2,2,CELL-,the fused side of the cell's - terminal; BT1.2 itself is on BT1- since R-V3-42 (connections/cell_fuse.csv)
 Q6,A1,S,CELL-,
 Q6,C1,S,CELL-,
 Q6,A2,S,BAT-,

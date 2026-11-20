@@ -73,6 +73,7 @@ The board carries the module. Take pad numbers and limits from the module datash
 | TI TPS63802, buck-boost converter | `U8` | datasheet SLVSEU9D, January 2021 | 38 | [TI_TPS63802_buck-boost_SLVSEU9D.pdf](power/TI_TPS63802_buck-boost_SLVSEU9D.pdf) |
 | TI TPS7A02, LDO (fitted: TPS7A0228) | `U9` | datasheet SBVS277C, September 2022 | 48 | [TI_TPS7A02_LDO_SBVS277C.pdf](power/TI_TPS7A02_LDO_SBVS277C.pdf) |
 | TI TPL5010, watchdog timer | `U7` | datasheet SNAS651A, September 2018 | 27 | [TI_TPL5010_watchdog-timer_SNAS651A.pdf](power/TI_TPL5010_watchdog-timer_SNAS651A.pdf) |
+| TI TPS27081A, load switch with slew-rate control | `U25` in v3 | datasheet SLVSBE9E, June 2015 | 26 | [TI_TPS27081A_load-switch_SLVSBE9E.pdf](power/TI_TPS27081A_load-switch_SLVSBE9E.pdf) |
 | Murata NCP15XH103F03RC, NTC thermistor | `NTC1`, `NTC2` | Murata's catalogue of the NCP series | 49 | [Murata_NTC-thermistors_NCP-series_catalog.pdf](power/Murata_NTC-thermistors_NCP-series_catalog.pdf) |
 
 ### Sensors: `sensors/`

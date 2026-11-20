@@ -3,5 +3,5 @@ ref,pin,pin_name,net,note
 U5,11,~{INT},CHG_INT,was NC flag; open drain, 256 us low pulse
 U17,5,P3,CHG_INT,R-V3-30: was on U4 IO0 (R-V3-08); the expander passes the pulse on as EXP_INT and does not hold it
 U17,11,~{INT},EXP_INT,was floating; open drain, aggregates P4 touch INT and P5 ACC_INT
-U4,17,IO1,EXP_INT,v3 2026-11-03: moved from IO7 (pad 19) to LP_GPIO1 so it wakes from deep sleep; internal pull-up (R-V3-02)
+U4,10,IO6,EXP_INT,2026-11-18: moved from IO1 (pad 17) to LP_GPIO6 when the crystal took IO0 and IO1; it still wakes from deep sleep (R-V3-37). Before: IO7 until 2026-11-03 (R-V3-02)
 U5,10,STAT,NC,unchanged

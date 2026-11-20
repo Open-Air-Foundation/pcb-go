@@ -23,7 +23,7 @@ Three designs of the main board are in this repository. Before you read the desi
 | What the repository holds: boards, key parts, toolchain | `README.md` |
 | How v1, v2 and v3 differ; the pin maps of all three; why v1 → v2 changed | `VERSIONS.md` |
 | What changed from v2 to v3 and why; what it means for firmware; open points | `CHANGES-v3.md` |
-| Why one v3 change was made, with its numbers and datasheet pages (IDs `R-V3-01` to `R-V3-35`) | `design/requirements.md` |
+| Why one v3 change was made, with its numbers and datasheet pages (IDs `R-V3-01` to `R-V3-43`) | `design/requirements.md` |
 | How a changed block is meant to be connected, pin by pin | `design/airgradient-go-main/connections/*.csv` |
 | Product-level specifications; the display, the battery and the cables, which the BOM does not define | `SPEC-SHEET.md` |
 | A part's datasheet: the ESP32-C5 module, the charger, the fuel gauge, the sensors, the display, the battery, the Senseair S12 | `documents/README.md`, then the PDF it names |

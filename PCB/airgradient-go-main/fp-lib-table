@@ -9,4 +9,5 @@
 	(lib (name "Senserion-oaf") (type "KiCad") (uri "${KIPRJMOD}/../../libraries/My-lib/SGP41-D-R4/SGP41-D-R4.pretty") (options "") (descr ""))
 	(lib (name "SGP41-D-R4-oaf") (type "KiCad") (uri "${KIPRJMOD}/../../libraries/My-lib/SGP41-D-R4/SGP41-D-R4.pretty") (options "") (descr ""))
 	(lib (name "RF_GPS-oaf") (type "KiCad") (uri "${KIPRJMOD}/../../libraries/RF_GPS/RF_GPS.pretty") (options "") (descr ""))
+	(lib (name "airgradient-go-memory") (type "KiCad") (uri "${KIPRJMOD}/../../libraries/airgradient-go-memory/airgradient-go-memory.pretty") (options "") (descr "GO memory module: GO_Memory_Module_Land (3D model included)"))
 )

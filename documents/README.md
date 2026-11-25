@@ -96,7 +96,8 @@ The Senseair S12 is in section 1.
 | TI TCA6408A, I/O expander | `U17` | datasheet SCPS192E, January 2023 | 50 | [TI_TCA6408A_io-expander_SCPS192E.pdf](peripherals/TI_TCA6408A_io-expander_SCPS192E.pdf) |
 | TI TMUX121, I2C switch for the SPS30 | `U15` | datasheet SCDS381, August 2023 | 18 | [TI_TMUX121_i2c-switch_SCDS381.pdf](peripherals/TI_TMUX121_i2c-switch_SCDS381.pdf) |
 | TI LP5036, LED driver | `U20` | datasheet SLVSEH1B, January 2019 | 62 | [TI_LP5036_led-driver_SLVSEH1B.pdf](peripherals/TI_LP5036_led-driver_SLVSEH1B.pdf) |
-| TI TPD2E2U06, USB ESD protection | `U21`, v3 only | datasheet SLLSEG9C, December 2019 | 23 | [TI_TPD2E2U06_usb-esd_SLLSEG9C.pdf](peripherals/TI_TPD2E2U06_usb-esd_SLLSEG9C.pdf) |
+| TI TPD1E05U06, USB ESD protection, one line | `D7`, `D8`, v3 since R-V3-48 | datasheet SLVSBO7O, August 2024 | 39 | [TI_TPD1E05U06_usb-esd_SLVSBO7O.pdf](peripherals/TI_TPD1E05U06_usb-esd_SLVSBO7O.pdf) |
+| TI TPD2E2U06, USB ESD protection | `U21`, v3 until R-V3-48 (still on branch `v3-reroute`) | datasheet SLLSEG9C, December 2019 | 23 | [TI_TPD2E2U06_usb-esd_SLLSEG9C.pdf](peripherals/TI_TPD2E2U06_usb-esd_SLLSEG9C.pdf) |
 | Winbond W25N512GV, NAND flash | `U1` | datasheet Revision C, 2018-11-21 | 74 | [Winbond_W25N512GV_nand-flash_RevC.pdf](peripherals/Winbond_W25N512GV_nand-flash_RevC.pdf) |
 | Microchip CAP1203, touch controller | on the touch pad board | datasheet DS00001572B | 60 | [Microchip_CAP1203_touch-controller_DS00001572B.pdf](peripherals/Microchip_CAP1203_touch-controller_DS00001572B.pdf) |
 

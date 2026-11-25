@@ -1,0 +1,31 @@
+# Memory module ECO, intent 2026-11-23 (R-V3-47, with option B). U26 (GO_Memory_Module on TF1's land) on the NAND bus after
+# the 33R series resistors; /CS on IO7. The module carries the NAND's decoupling and its 100K pull-ups (/CS, /WP, /HOLD).
+# R3, R54, R58, C71, C42 are not fitted: they serve a microSD socket fitted on the same land instead of the module.
+ref,pin,pin_name,net,note
+U26,1,DAT2,SD_DAT2,not on the module; for a socket
+U26,2,/CS,NAND CS,
+U26,3,DI,NAND MOSI,
+U26,4,VDD,+3.3V,
+U26,5,CLK,NAND SCLK,
+U26,6,GND,GND,
+U26,7,DO,NAND MISO,
+U26,8,DAT1,SD_DAT1,not on the module; for a socket
+U26,9,GND,GND,
+U26,10,GND,GND,
+U26,11,GND,GND,
+U26,12,GND,GND,
+U4,19,,NAND CS,IO7: strapping pin; held high by the module's 100K (or R3 with a socket)
+R64,2,,NAND SCLK,33R from IO23
+R66,2,,NAND MOSI,33R from IO25
+R67,2,,NAND MISO,33R to IO24
+R3,1,,+3.3V,not fitted
+R3,2,,NAND CS,
+R54,1,,+3.3V,not fitted
+R54,2,,SD_DAT2,
+R58,1,,+3.3V,not fitted
+R58,2,,SD_DAT1,
+C71,1,,+3.3V,not fitted
+C71,2,,GND,
+C42,1,,+3.3V,not fitted
+C42,2,,GND,
+U17,9,P6,EN_SW,R-V3-52 (load_switch.csv); SD_CS was only ever wired to R53 (removed)

@@ -1,0 +1,13 @@
+pin,name,type,function,page
+1,DAT2,passive,not on the module; TF1 DAT2 for a microSD socket on the same land: pull-up R54 (not fitted),R-V3-47
+2,/CS,input,NAND chip select (TF1 DAT3); pulled up 100K on the module,airgradient-go-memory R-05
+3,DI,input,NAND data in (TF1 CMD),airgradient-go-memory R-05
+4,VDD,power_in,+3.3V supply 2.7 to 3.6 V; 35 mA max (TF1 VDD),airgradient-go-memory R-02 R-03
+5,CLK,input,NAND serial clock (TF1 CLK),airgradient-go-memory R-05
+6,GND,power_in,ground (TF1 VSS),airgradient-go-memory R-05
+7,DO,output,NAND data out; high impedance while /CS is high (TF1 DAT0),airgradient-go-memory R-05; W25N512GV p11
+8,DAT1,passive,not on the module; TF1 DAT1 for a microSD socket on the same land: pull-up R58 (not fitted),R-V3-47
+9,GND,passive,ground: shield tab 9 half-hole,airgradient-go-memory R-07
+10,GND,passive,ground: shield tab 10 half-hole (left leg),airgradient-go-memory R-07
+11,GND,passive,ground: shield tab 11 half-hole (right leg),airgradient-go-memory R-07
+12,GND,passive,ground: shield tab 12 half-hole,airgradient-go-memory R-07

@@ -15,7 +15,7 @@ R61,1,,EXP_INT,100K pull-up unchanged in the schematic
 U4,26,IO15,ePaper CS,was unused; GPIO15 on a module without PSRAM; pulled up at reset
 R39,2,,ePaper CS,100K pull-up kept
 FPC1,12,,ePaper CS,display CS
-U4,34,IO26,/ePaper D/C,was unused; boot strap that only counts while GPIO27 = 0 (R33 holds it at 1)
+U4,34,IO26,/ePaper D/C,was unused; boot strap that only counts while GPIO27 = 0 (the internal pull-up and R60 hold it at 1 since R-V3-52)
 R40,2,,/ePaper D/C,100K pull-up kept
 R37,1,,/ePaper D/C,10K not fitted: the strap option of pad 34 stays on its pad
 FPC1,11,,/ePaper D/C,display D/C

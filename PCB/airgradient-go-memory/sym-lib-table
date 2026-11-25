@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "airgradient-go-memory") (type "KiCad") (uri "${KIPRJMOD}/../../libraries/airgradient-go-memory/airgradient-go-memory.kicad_sym") (options "") (descr "GO memory module: W25N512GVEIG (typed), castellated TF land"))
+)

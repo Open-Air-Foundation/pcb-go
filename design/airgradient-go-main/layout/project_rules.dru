@@ -1,0 +1,30 @@
+(version 1)
+
+# The project's custom DRC rules. The repository's .gitignore leaves *.kicad_dru out, so this file is the source:
+# new_layout_route.sh and relayout_2026-11-24_usb.py copy it to PCB/airgradient-go-main/airgradient-go-main.kicad_dru.
+# Every number needs its unit: KiCad reads a bare number as nanometres.
+
+# The VBUS strip from F1 to the charger (In2 and In3) carries 2.27 A: no via of another net stands in it.
+# Areas 'vbus-corridor' and 'vbus-margin': design/airgradient-go-main/layout/new_layout_planes.py.
+(rule "vbus_corridor"
+	(constraint disallow via)
+	(condition "(A.intersectsArea('vbus-corridor') || A.intersectsArea('vbus-margin')) && A.NetName != 'VBUS'"))
+
+# USB D+/D- (pcb-layout-rules HS-11, HS-12): skew inside each pair <= 0.13 mm, length <= 100 mm. KiCad counts every
+# track of a net, so both legs of USB1's flipped pad pairs and the C31/C32 stubs are in its lengths.
+# Uncoupled length (house rule, no vendor number): KiCad measures 8.4 mm (2026-11-24, after U21 became D7/D8): the two
+# legs of each Y at USB1 (its pad order is D-, D+, D-, D+), D- alone from its via below the pad row up to D+'s, D+'s
+# skew loop beside D7, and the split to R27/R28. It was 10.4 mm with U21. The limit keeps it from growing.
+(rule "usb_pair"
+	(condition "A.inDiffPair('/USB_D') || A.inDiffPair('/USB')")
+	(constraint skew (max 0.13mm) (within_diff_pairs))
+	(constraint length (max 100mm))
+	(constraint diff_pair_uncoupled (max 9mm)))
+
+# The pair's run on B.Cu over In4 GND2 (HS-10 90 ohm +-10 %): 0.2 mm tracks, gap 0.3 mm. Prepreg 0.1164 mm, er 4.16
+# (the board's stack-up), IPC-2141 microstrip: gap 0.25 -> 88 ohm, 0.3 -> 90 ohm, 0.55 -> 93 ohm, so the whole range
+# stays inside the tolerance. The 0.55 mm top lets the two short pieces where the lines leave U21's pad columns pass.
+(rule "usb_pair_gap"
+	(layer "B.Cu")
+	(condition "A.inDiffPair('/USB_D')")
+	(constraint diff_pair_gap (min 0.25mm) (opt 0.3mm) (max 0.55mm)))

@@ -1,0 +1,291 @@
+{
+  "block": "memory",
+  "values": {
+    "VDD": "3.335 3.75%",
+    "ILI": 2e-06,
+    "ILO": 2e-06,
+    "kVIH": 0.7,
+    "CIN": "6p",
+    "C_EXT": "15p",
+    "R1": "100K 1%",
+    "R2": "100K 1%",
+    "R3": "100K 1%",
+    "C1": "0.1uF/16V",
+    "C2": "1uF/25V",
+    "VR_C1": 16,
+    "VR_C2": 25,
+    "ICC1_MAX": 5e-05,
+    "IIH_U4": 5e-08,
+    "kVIH_U4": 0.75,
+    "IOL_TEST": 0.0021,
+    "TCLQV": "7n",
+    "F_SCK": "10M",
+    "R_DRV_FAST": 16.5,
+    "R_DRV_SLOW": 33,
+    "T_R_FAST": "0.5n",
+    "T_R_SLOW": "2n",
+    "R_SER_MB": 33,
+    "R_SER_TF": 22,
+    "R_SER_EPD": 33,
+    "Z0_MB": 58,
+    "TD_MB": "0.27n",
+    "TD_EPD": "0.53n",
+    "C_MOD": "1p",
+    "C_EPD": "10p",
+    "R_PU_TF_MB": "10K",
+    "T_RAMP_33": "21u",
+    "VCC_MIN": 2.7,
+    "TVSL": "200u"
+  },
+  "assertions": [
+    {
+      "id": "MEM-01",
+      "claim": "VCC inside 2.7-3.6 V at both ends of +3.3V",
+      "source": "R-02; main board R-V3-13 (3.21-3.46 V); W25N512GV RevC p60 §9.2",
+      "kind": "calc",
+      "expr": "VDD",
+      "min": 2.7,
+      "max": 3.6,
+      "unit": "V"
+    },
+    {
+      "id": "MEM-02",
+      "claim": "/CS high through R1 against input leakage",
+      "source": "W25N512GV RevC p62: ILI +-2 uA, VIH >= 0.7 VCC",
+      "kind": "calc",
+      "expr": "VDD - ILI*R1 - kVIH*VDD",
+      "min": 0,
+      "unit": "V"
+    },
+    {
+      "id": "MEM-03",
+      "claim": "/WP high through R2 against I/O leakage",
+      "source": "W25N512GV RevC p62: ILO +-2 uA (I/O pin), VIH >= 0.7 VCC; p11 /WP low = read-only with WP-E",
+      "kind": "calc",
+      "expr": "VDD - ILO*R2 - kVIH*VDD",
+      "min": 0,
+      "unit": "V"
+    },
+    {
+      "id": "MEM-04",
+      "claim": "/HOLD high through R3 against I/O leakage",
+      "source": "W25N512GV RevC p62: ILO +-2 uA, VIH >= 0.7 VCC; p11 /HOLD low pauses the device",
+      "kind": "calc",
+      "expr": "VDD - ILO*R3 - kVIH*VDD",
+      "min": 0,
+      "unit": "V"
+    },
+    {
+      "id": "MEM-06",
+      "claim": "Decoupling capacitors rated above the rail maximum",
+      "source": "C1 C1525 16 V, C2 C52923 25 V (LCSC); rail max from R-V3-13",
+      "kind": "calc",
+      "expr": "min(VR_C1, VR_C2) - VDD",
+      "min": 0,
+      "unit": "V"
+    },
+    {
+      "id": "MEM-07",
+      "claim": "Decoupling at VCC: 0.1 uF at pin 8 and 1 uF",
+      "source": "R-12 (main board U1: C15, C19); the datasheet asks for no value",
+      "kind": "review",
+      "done": "reviewer 2026-11-23: searched all 74 pages of Rev C for capacitor, decoupling and bypass: no value or placement is asked; C1 0.1 uF and C2 1 uF equal main board C15 0.1 uF and C19 1 uF on U1.8 (netlist of the main schematic, working copy on 2b22412). Placing C1 at pin 8 is a layout check"
+    },
+    {
+      "id": "MEM-08",
+      "claim": "No pin that must not float is left floating",
+      "source": "W25N512GV RevC p11: /CS tracks VCC, /WP, /HOLD active low; p68 exposed pad float or GND",
+      "kind": "review",
+      "done": "reviewer 2026-11-23: memory.csv against Rev C: /CS R1, /WP R2, /HOLD R3 to +3.3V (p11 §4.1 '/CS ... pull-up resistor can be used', §4.4 '/HOLD ... must be driven high by the host, or an external pull-up resistor must be placed'); pin 9 to GND (p68 'left floating or connected to the device ground', printed under the 6x5 package; p69, the 8x6 page, has no note). DI and CLK are don't-care while /CS is high; their level in reset and sleep is MEM-29"
+    },
+    {
+      "id": "MEM-09",
+      "claim": "No pull-up rests against a low line in sleep",
+      "source": "R-03 standby; main board drives /CS high or leaves it high-impedance when the NAND is idle",
+      "kind": "review",
+      "done": "reviewer 2026-11-23: R2 and R3 load only U1 pins 3 and 7 (memory.csv), at most ILO 2 uA each (p62, MEM-21). R1's line is driven only by U4 IO7, which has no pull and floats through reset (ESP32-C5 chip datasheet v1.5 Table 2-1 p19, GPIO7 'IE') and idles high as an SPI chip select. Holds while firmware does not park IO7 low in sleep (that would cost 3.46 V / 99 kOhm = 35 uA)"
+    },
+    {
+      "id": "MEM-10",
+      "claim": "DO load near the 30 pF test load of the read timing",
+      "source": "W25N512GV RevC p63: CL 30 pF is the AC measurement condition of tCLQV, not a rating (review F5); main board: R67 33 ohm and the ESP32 IO24 input",
+      "kind": "calc",
+      "expr": "C_EXT",
+      "max": "30p",
+      "unit": "F"
+    },
+    {
+      "id": "MEM-11",
+      "claim": "Signals reach TF1's pads as R-05 maps them",
+      "source": "R-05; intent table connections/memory.csv, net_diff after drawing",
+      "kind": "review",
+      "done": "Claude 2026-11-23: net_diff --strict of the drawn sheet against connections/memory.csv, 29 pins, 0 errors; J1 pads 2/3/5/7/4/6/9-12 on NAND_CS/DI/CLK/DO/+3.3V/GND as R-05"
+    },
+    {
+      "id": "MEM-12",
+      "claim": "VCC at the rail maximum under the absolute maximum supply rating",
+      "source": "W25N512GV RevC p60 §9.1 prints VCC -0.6 to +2.5 V, under its own operating range 2.7-3.6 V (§9.2 p60) and under the rail's 3.46 V (R-V3-13); the PDF's title metadata reads 'W25N512GW Datasheet', the 1.8 V part; requirements open question 5. Needs a Winbond document that states the 3 V part's rating",
+      "kind": "review",
+      "done": ""
+    },
+    {
+      "id": "MEM-13",
+      "claim": "No signal pin driven above VCC + 0.4 V at DC, also with the NAND unpowered",
+      "source": "W25N512GV RevC p60 VIO -0.6 to VCC+0.4 V; main board netlist (working copy on 2b22412): U4.3 3V3 and TF1.4 VDD both on +3.3V; R-V3-40: no jumper for the memory; memory.csv: R1-R3 to +3.3V",
+      "kind": "review",
+      "done": "reviewer 2026-11-23: every driver of NAND_CS, NAND_DI and NAND_CLK (U4 IO7, IO25, IO23) and every pull-up (R1-R3) sits on +3.3V, the NAND's own VCC, so a DC high equals VCC and the NAND cannot be off while U4 drives it. Edge overshoot is MEM-14 and MEM-15"
+    },
+    {
+      "id": "MEM-14",
+      "claim": "CLK and DI overshoot at the NAND pin under VCC + 0.4 V",
+      "source": "W25N512GV RevC p60 VIO VCC+0.4 V (the <20 ns transient limit VIOT is VCC+2.0 V). Bench case f: R_DRV_FAST 16.5 ohm and T_R_FAST 0.5 ns as main board R-V3-10 (ESP32-C5-MINI-1 v1.4 p32 Table 6-3: IOH 40 mA at VOH >= 2.64 V); R_SER_MB 33 ohm = R64/R66 and R_SER_TF 22 ohm = R51/R52 (main board netlist; R51/R52 DNP, the ECO decides); Z0_MB 58 ohm (R-V3-10); TD_MB 0.27 ns = 40 mm (C_EXT note) x 6.7 ps/mm (er_eff 4, estimate); C_MOD 1 pF (8 mm module trace at 0.1 pF/mm plus pad, estimate); CIN 6 pF p62; ePaper branch left off (more overshoot)",
+      "kind": "sim",
+      "bench": "memory_spi_edge.cir",
+      "meas": "ov_f",
+      "max": 0.4,
+      "unit": "V"
+    },
+    {
+      "id": "MEM-15",
+      "claim": "CLK and DI undershoot at the NAND pin above -0.6 V",
+      "source": "W25N512GV RevC p60 VIO -0.6 V (VIOT -2.0 V for <20 ns). Bench case f, values as MEM-14",
+      "kind": "sim",
+      "bench": "memory_spi_edge.cir",
+      "meas": "vmin_f",
+      "min": -0.6,
+      "unit": "V"
+    },
+    {
+      "id": "MEM-16",
+      "claim": "CLK slew at the NAND pin at least 0.1 V/ns",
+      "source": "W25N512GV RevC p64 tCLCH / tCHCL clock rise and fall 0.1 V/ns min. Bench case s: R_DRV_SLOW 33 ohm (default 20 mA drive, ESP32-C5 chip datasheet v1.5 p20 note 3, as R-V3-10); T_R_SLOW 2 ns (R-V3-10 estimate); ePaper SCLK branch on the same pad: R_SER_EPD 33 ohm = R63 (netlist), TD_EPD 0.53 ns = 78.7 mm (R-V3-10) x 6.7 ps/mm, C_EPD 10 pF (R-V3-12 estimate); other values as MEM-14",
+      "kind": "sim",
+      "bench": "memory_spi_edge.cir",
+      "meas": "slew_s",
+      "min": "100M",
+      "unit": "V/s"
+    },
+    {
+      "id": "MEM-17",
+      "claim": "CLK and DI 10-90 % edge within the 5 ns the AC timings assume",
+      "source": "W25N512GV RevC p63 §9.5 AC measurement conditions: input rise and fall 5 ns max between 0.1 and 0.9 VCC; the timings of p64-65 (tCLQV, tDVCH, tCHDX) are specified under it. Bench case s, values as MEM-16",
+      "kind": "sim",
+      "bench": "memory_spi_edge.cir",
+      "meas": "t1090_s",
+      "max": "5n",
+      "unit": "s"
+    },
+    {
+      "id": "MEM-18",
+      "claim": "Read path fits half an SPI period: highest SCK it allows",
+      "source": "R-V3-09 (design/requirements.md): NAND SCLK 10 MHz; W25N512GV RevC p64 tCLQV 7 ns max, specified at CL 30 pF (p63), which C_EXT stays under (MEM-10); mode 0: DO changes on the falling edge, U4 samples on the next rising edge. CLK out through R_DRV_SLOW + R_SER_MB + R_SER_TF, DO back through R_SER_TF + R_SER_MB, both into C_EXT; TD_MB each way (values as MEM-14, MEM-16). Not included: U4's GPIO-matrix input delay and setup time, which are in the ESP32-C5 TRM, not on file",
+      "kind": "calc",
+      "expr": "1/(2*(TCLQV + 2*TD_MB + 0.69*(R_DRV_SLOW + R_SER_MB + R_SER_TF)*C_EXT + 0.69*(R_SER_TF + R_SER_MB)*C_EXT))",
+      "min": "10M",
+      "unit": "Hz"
+    },
+    {
+      "id": "MEM-19",
+      "claim": "/CS reads high from VCC(min) through tVSL while +3.3V ramps",
+      "source": "W25N512GV RevC p11 §4.1, p15 §6.2 and p61 Figure 33b (/CS tracks VCC until VCC(min) and tVSL), p61 tVSL 200 us, p60 VCC(min) 2.7 V, p62 VIH 0.7 VCC, ILI 2 uA, CIN 6 pF; ESP32-C5-MINI-1 v1.4 p19 §4.4 (GPIO7 has no internal pull) and p32 IIH 50 nA; T_RAMP_33 21 us = the fastest +3.3V can rise: 73.2 uF of fitted capacitors on +3.3V (main board netlist, working copy on 2b22412) halved for DC bias (assumed: the capacitors' curves are not on file) x 3.31 V / 5.75 A (TPS63802 SLVSEU9D p6, peak current limit max), ignoring the soft-start ramp of that limit (Tramp 224 us typ, p6, §9.3.5 p11), which only slows it; the bench margin reaches 0 near a 12 us ramp; C_EXT as MEM-10. Replaces MEM-05's tVSL/10 limit",
+      "kind": "sim",
+      "bench": "memory_cs_powerup.cir",
+      "meas": "cs_margin",
+      "min": 0,
+      "unit": "V"
+    },
+    {
+      "id": "MEM-20",
+      "claim": "VCC at which /CS first reads high during the ramp",
+      "source": "As MEM-19. Rev C prints no write-inhibit threshold VWI (Figure 33a p61 has no numbers, §6.2 p15 names it only), so the limit is VCC(min) 2.7 V (p60)",
+      "kind": "sim",
+      "bench": "memory_cs_powerup.cir",
+      "meas": "vcc_hi",
+      "max": 2.7,
+      "unit": "V"
+    },
+    {
+      "id": "MEM-21",
+      "claim": "Module standby current, with pin leakage through R1-R3",
+      "source": "R-03 standby <= 50 uA; W25N512GV RevC p62 ICC1 50 uA max (measured with /CS = VCC, VIN = GND or VCC, so pin current is not in it), ILI and ILO 2 uA max each, fed from +3.3V through R1, R2, R3; ESP32-C5-MINI-1 v1.4 p32 IIH 50 nA (IO7, also through R1); accepted by Tanapat 2026-11-23: R-03 restated as 56 uA worst case (ICC1 plus pin leakage), about 10 uA typical; same circuit as U1 on the main board",
+      "kind": "calc",
+      "expr": "ICC1_MAX + ILI + 2*ILO + IIH_U4",
+      "max": "50u",
+      "unit": "A",
+      "severity": "warn"
+    },
+    {
+      "id": "MEM-22",
+      "claim": "U4 strap GPIO7 reads a defined high through reset via R1",
+      "source": "ESP32-C5-MINI-1 v1.4 p16 Table 4-1 (GPIO7 strap, floating by default), p19 §4.4 ('no internal pull resistors and the strapping value must be controlled by the external circuit that cannot be in a high impedance state'), p32 VIH 0.75 VDD and IIH 50 nA; W25N512GV RevC p62 ILI 2 uA; requirements §7 and R-04: IO7 is /NAND CS once the ECO joins TF1 DAT3 to it",
+      "kind": "calc",
+      "expr": "VDD - (ILI + IIH_U4)*R1 - kVIH_U4*VDD",
+      "min": 0,
+      "unit": "V"
+    },
+    {
+      "id": "MEM-23",
+      "claim": "DO sinks the main board's optional 10K DAT0 pull-up within the VOL test current",
+      "source": "W25N512GV RevC p62 VOL 0.4 V max at IOL 2.1 mA; main board netlist: R57 10K (DNP) from TF1 DAT0 to +3.3V, which the ECO may fit for a microSD drop-in (requirements open question 4)",
+      "kind": "calc",
+      "expr": "VDD/R_PU_TF_MB/IOL_TEST",
+      "max": 1,
+      "unit": ""
+    },
+    {
+      "id": "MEM-24",
+      "claim": "Ambient at the NAND inside its operating range",
+      "source": "W25N512GV RevC p60 §9.2 TA -40 to +85 C (Rev C gives no theta-JA and no junction limit; peak dissipation 35 mA x 3.46 V = 0.12 W in program and erase bursts, p62); SPEC-SHEET.md lists the GO's operating range as not yet given, its narrowest parts stop at 60 C (S12). Needs the GO's ambient range",
+      "kind": "review",
+      "done": ""
+    },
+    {
+      "id": "MEM-25",
+      "claim": "No hot-plugged pin on the module",
+      "source": "R-07 and X-01: soldered by castellations, inside the enclosure; checks.md 'Every part' hot-plug row",
+      "kind": "review",
+      "done": "reviewer 2026-11-23: the module is soldered to the main board and powered only through it; no pin is plugged live in use. A bench supply on the castellations before soldering is a lab case, outside this check"
+    },
+    {
+      "id": "MEM-26",
+      "claim": "Externally reachable pins: none after soldering",
+      "source": "X-01 'none on the module: it is inside the enclosure and soldered in place'; W25N512GV RevC p60 VESD +-2000 V HBM (JESD22-A114A) for handling",
+      "kind": "review",
+      "done": "reviewer 2026-11-23: after soldering no castellation is reachable from outside the enclosure; before, the part's 2 kV HBM rating covers handling under ESD control at assembly"
+    },
+    {
+      "id": "MEM-27",
+      "claim": "Effective capacitance at DC bias meets the IC's minimum",
+      "source": "checks.md Capacitors row 2; W25N512GV RevC: no minimum capacitance anywhere in the 74 pages (searched capacitor, decoupling, bypass)",
+      "kind": "review",
+      "done": "reviewer 2026-11-23: the NAND states no minimum, so there is no limit for the DC-bias factor to meet; C1 and C2 are decoupling only, on a rail the main board already holds with 22 uF parts (C21, C36, C37)"
+    },
+    {
+      "id": "MEM-28",
+      "claim": "Main board joins TF1 DAT3, CMD, CLK, DAT0 to /NAND CS (IO7), /NAND MOSI, /NAND SCLK, /NAND MISO",
+      "source": "R-04, R-05, requirements §7 (IO7 /NAND CS) and open question 4; main board netlist (working copy on 2b22412): TF1.2 DAT3 -R53 22R DNP- /SD_CS = U17 P6; TF1.3 CMD -R52 DNP- /NAND MOSI; TF1.5 CLK -R51 DNP- /NAND SCLK; TF1.7 DAT0 -R50 DNP- /NAND MISO; CHANGES-v3.md line 71 and R-V3-03 (CS on IO7 so the NAND and SD drivers need no expander call). Needs the main-board ECO",
+      "kind": "review",
+      "done": ""
+    },
+    {
+      "id": "MEM-29",
+      "claim": "CLK and DI at a defined level while U4 is in reset or asleep",
+      "source": "W25N512GV RevC p62 ICC1 specified with VIN = GND or VCC; ESP32-C5 chip datasheet v1.5 Table 2-1 p19-20: GPIO23 and GPIO25 'IE' only, no pull, at and after reset; main board netlist: no pull on /NAND SCLK, /NAND MOSI, /SCLK, /MOSI. Needs a firmware decision (hold the pins in sleep) or a pull on the main board",
+      "kind": "review",
+      "done": "Tanapat 2026-11-23: the firmware holds IO23 (CLK) and IO25 (DI) at a level in sleep; no part added. Recorded in requirements §10"
+    },
+    {
+      "id": "MEM-30",
+      "claim": "Host waits tVSL after VCC(min) before /CS low, and tPUW before a write",
+      "source": "W25N512GV RevC p61 §9.3 tVSL 200 us, tPUW 1 ms (characterized only). The NAND shares U4's +3.3V, so this applies at power-up only; the wait is firmware's, and U4's boot time is not on file",
+      "kind": "review",
+      "done": ""
+    }
+  ],
+  "notes": {
+    "C_EXT": "estimate, not measured: ~40 mm of main-board trace from TF1 to U4 at ~0.1 pF/mm plus one CMOS input of up to 10 pF",
+    "VDD": "3.21 to 3.46 V: main board R-V3-13 worst case",
+    "C1/C2/R1-R3": "LCSC C1525, C52923, C25741: JLCPCB basic parts with the main board's values (main board: C100072, C7500380, C60491, extended)",
+    "reviewer 2026-11-23": "values from ICC1_MAX down added by the review; each is cited in the assertion that uses it. TD_MB, TD_EPD, C_MOD and T_RAMP_33 are estimates for a layout that does not exist yet (the main board was stripped at 2b22412): take them from the routed copper and run again. R_SER_TF is the 22R of R50-R53 as the main board has them (DNP); for a 0R write 0.001, since ngspice stalls on a 0 ohm resistor. Benches run at VDD's nominal 3.335 V, 25 mV over the 3.31 V of R-02"
+  }
+}

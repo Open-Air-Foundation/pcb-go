@@ -1,0 +1,10 @@
+pin,name,type,function,page
+1,/CS,input,chip select; must track VCC at power-up and power-down: a pull-up does that,8;11
+2,DO(IO1),bidirectional,data output in standard SPI (IO1 in dual and quad),8
+3,/WP(IO2),bidirectional,write protect input (IO2 in quad SPI); with WP-E = 1 a low level makes the whole device read-only,8;11
+4,GND,power_in,ground,8
+5,DI(IO0),bidirectional,data input in standard SPI (IO0 in dual and quad),8
+6,CLK,input,serial clock,8
+7,/HOLD(IO3),bidirectional,hold input (IO3 in quad SPI); low while /CS is low pauses the device,8;11
+8,VCC,power_in,supply 2.7 to 3.6 V,8;60
+9,GND,ep,exposed pad: not connected inside; may float or go to GND; no exposed vias under it,68

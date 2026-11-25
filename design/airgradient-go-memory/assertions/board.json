@@ -1,0 +1,70 @@
+{
+  "block": "board",
+  "values": {
+    "VDD": "3.335 3.75%",
+    "kVOH_U4": 0.8,
+    "kVOL_U4": 0.1,
+    "kVIH_U4": 0.75,
+    "kVIL_U4": 0.25,
+    "kVIH_U1": 0.7,
+    "kVIL_U1": 0.3,
+    "VOH_U1": 2.4,
+    "VOL_U1": 0.4
+  },
+  "assertions": [
+    {
+      "id": "BRD-01",
+      "claim": "+3.3V stays inside the NAND's supply range",
+      "source": "R-02; main board R-V3-13 worst case 3.21 to 3.46 V (VDD covers it); W25N512GV RevC p60 §9.2 2.7 to 3.6 V",
+      "kind": "calc",
+      "expr": "VDD",
+      "min": 2.7,
+      "max": 3.6,
+      "unit": "V"
+    },
+    {
+      "id": "BRD-02",
+      "claim": "IF-01 high: ESP32 VOH min over NAND VIH min",
+      "source": "ESP32-C5-MINI-1 v1.4 p32 Table 6-3 VOH >= 0.8 VDD; W25N512GV RevC p62 VIH >= 0.7 VCC; same rail",
+      "kind": "calc",
+      "expr": "kVOH_U4*VDD - kVIH_U1*VDD",
+      "min": 0,
+      "unit": "V"
+    },
+    {
+      "id": "BRD-03",
+      "claim": "IF-01 low: ESP32 VOL max under NAND VIL max",
+      "source": "ESP32-C5-MINI-1 v1.4 p32 VOL <= 0.1 VDD; W25N512GV RevC p62 VIL <= 0.3 VCC",
+      "kind": "calc",
+      "expr": "kVIL_U1*VDD - kVOL_U4*VDD",
+      "min": 0,
+      "unit": "V"
+    },
+    {
+      "id": "BRD-04",
+      "claim": "IF-02 high: NAND VOH min over ESP32 VIH min",
+      "source": "W25N512GV RevC p62 VOH >= 2.4 V at IOH -400 uA; ESP32-C5-MINI-1 v1.4 p32 VIH >= 0.75 VDD; accepted by Tanapat 2026-11-23: VOH is specified at -400 uA, the ESP32 input takes <= 50 nA (p32 IIH), and the circuit is U1's on the main board",
+      "kind": "calc",
+      "expr": "VOH_U1 - kVIH_U4*VDD",
+      "min": 0,
+      "unit": "V",
+      "severity": "warn"
+    },
+    {
+      "id": "BRD-05",
+      "claim": "IF-02 low: NAND VOL max under ESP32 VIL max",
+      "source": "W25N512GV RevC p62 VOL <= 0.4 V at 2.1 mA; ESP32-C5-MINI-1 v1.4 p32 VIL <= 0.25 VDD",
+      "kind": "calc",
+      "expr": "kVIL_U4*VDD - VOL_U1",
+      "min": 0,
+      "unit": "V"
+    },
+    {
+      "id": "BRD-06",
+      "claim": "+3.3V budget holds the NAND's 35 mA peak",
+      "source": "R-03; W25N512GV RevC p62 ICC3-5 35 mA max; main board power-path tool pp_run.py LOADS_33 U1.8 0.040 A",
+      "kind": "review",
+      "done": "Claude 2026-11-23: the main board's +3.3V budget already carries U1 at 0.040 A; the module moves the same load, no new current"
+    }
+  ]
+}

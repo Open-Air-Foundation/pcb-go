@@ -72,7 +72,7 @@
    "type": "class_width",
    "floor": 0.15,
    "status": "approved",
-   "source": "DFM-01"
+   "source": "DFM-01. Below the floor on the routed board of 2026-11-21: only copper of v3-reroute that is carried unchanged, LED4's three lines in its pocket (0.12 mm, eco_2026-11-11_led4_pocket.py) and the gate stub of Q6 (0.1 mm); v3-reroute had 14 nets below it"
   },
   {
    "id": "R-V3-06",
@@ -341,7 +341,7 @@
    "pad": "JP1.1",
    "max": 0.5,
    "status": "approved",
-   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it; JP4.3 and JP6.3 stand in the F.Cu pour of +3.3V instead (R-V3-40, R-V3-41)"
+   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it (R-V3-40, R-V3-41; new layout: route.json jp3, jp4 and pad_vias)"
   },
   {
    "id": "LS-06",
@@ -349,7 +349,7 @@
    "pad": "JP1.3",
    "max": 0.5,
    "status": "approved",
-   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it; JP4.3 and JP6.3 stand in the F.Cu pour of +3.3V instead (R-V3-40, R-V3-41)"
+   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it (R-V3-40, R-V3-41; new layout: route.json jp3, jp4 and pad_vias)"
   },
   {
    "id": "LS-06",
@@ -357,7 +357,7 @@
    "pad": "JP2.1",
    "max": 0.5,
    "status": "approved",
-   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it; JP4.3 and JP6.3 stand in the F.Cu pour of +3.3V instead (R-V3-40, R-V3-41)"
+   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it (R-V3-40, R-V3-41; new layout: route.json jp3, jp4 and pad_vias)"
   },
   {
    "id": "LS-06",
@@ -365,7 +365,7 @@
    "pad": "JP2.3",
    "max": 0.5,
    "status": "approved",
-   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it; JP4.3 and JP6.3 stand in the F.Cu pour of +3.3V instead (R-V3-40, R-V3-41)"
+   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it (R-V3-40, R-V3-41; new layout: route.json jp3, jp4 and pad_vias)"
   },
   {
    "id": "LS-06",
@@ -373,7 +373,7 @@
    "pad": "JP3.1",
    "max": 0.5,
    "status": "approved",
-   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it; JP4.3 and JP6.3 stand in the F.Cu pour of +3.3V instead (R-V3-40, R-V3-41)"
+   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it (R-V3-40, R-V3-41; new layout: route.json jp3, jp4 and pad_vias)"
   },
   {
    "id": "LS-06",
@@ -381,7 +381,7 @@
    "pad": "JP3.3",
    "max": 0.5,
    "status": "approved",
-   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it; JP4.3 and JP6.3 stand in the F.Cu pour of +3.3V instead (R-V3-40, R-V3-41)"
+   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it (R-V3-40, R-V3-41; new layout: route.json jp3, jp4 and pad_vias)"
   },
   {
    "id": "LS-06",
@@ -389,7 +389,7 @@
    "pad": "JP4.1",
    "max": 0.5,
    "status": "approved",
-   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it; JP4.3 and JP6.3 stand in the F.Cu pour of +3.3V instead (R-V3-40, R-V3-41)"
+   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it (R-V3-40, R-V3-41; new layout: route.json jp3, jp4 and pad_vias)"
   },
   {
    "id": "LS-06",
@@ -397,7 +397,7 @@
    "pad": "JP5.1",
    "max": 0.5,
    "status": "approved",
-   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it; JP4.3 and JP6.3 stand in the F.Cu pour of +3.3V instead (R-V3-40, R-V3-41)"
+   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it (R-V3-40, R-V3-41; new layout: route.json jp3, jp4 and pad_vias)"
   },
   {
    "id": "LS-06",
@@ -405,7 +405,7 @@
    "pad": "JP5.3",
    "max": 0.5,
    "status": "approved",
-   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it; JP4.3 and JP6.3 stand in the F.Cu pour of +3.3V instead (R-V3-40, R-V3-41)"
+   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it (R-V3-40, R-V3-41; new layout: route.json jp3, jp4 and pad_vias)"
   },
   {
    "id": "LS-06",
@@ -413,7 +413,7 @@
    "pad": "JP6.1",
    "max": 0.5,
    "status": "approved",
-   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it; JP4.3 and JP6.3 stand in the F.Cu pour of +3.3V instead (R-V3-40, R-V3-41)"
+   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it (R-V3-40, R-V3-41; new layout: route.json jp3, jp4 and pad_vias)"
   },
   {
    "id": "LS-06",
@@ -421,7 +421,7 @@
    "pad": "JP7.1",
    "max": 0.5,
    "status": "approved",
-   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it; JP4.3 and JP6.3 stand in the F.Cu pour of +3.3V instead (R-V3-40, R-V3-41)"
+   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it (R-V3-40, R-V3-41; new layout: route.json jp3, jp4 and pad_vias)"
   },
   {
    "id": "LS-06",
@@ -429,7 +429,7 @@
    "pad": "JP7.3",
    "max": 0.5,
    "status": "approved",
-   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it; JP4.3 and JP6.3 stand in the F.Cu pour of +3.3V instead (R-V3-40, R-V3-41)"
+   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it (R-V3-40, R-V3-41; new layout: route.json jp3, jp4 and pad_vias)"
   },
   {
    "id": "LS-06",
@@ -437,7 +437,7 @@
    "pad": "JP8.1",
    "max": 0.5,
    "status": "approved",
-   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it; JP4.3 and JP6.3 stand in the F.Cu pour of +3.3V instead (R-V3-40, R-V3-41)"
+   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it (R-V3-40, R-V3-41; new layout: route.json jp3, jp4 and pad_vias)"
   },
   {
    "id": "LS-06",
@@ -445,32 +445,24 @@
    "pad": "JP8.3",
    "max": 0.5,
    "status": "approved",
-   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it; JP4.3 and JP6.3 stand in the F.Cu pour of +3.3V instead (R-V3-40, R-V3-41)"
+   "source": "a rail pad of a jumper has its own via to the plane of that rail, in the pad or beside it (R-V3-40, R-V3-41; new layout: route.json jp3, jp4 and pad_vias)"
   },
   {
    "id": "LS-07",
    "type": "review",
-   "what": "JP3 (SPL07), JP7 (expander), JP2 (SHT4x) and JP5 (GNSS) do not stand beside their parts: In3 tracks of 11.7, 13.0, 21.4 and 9.4 mm join them. Beside U13 no via fits (USB CC1 and CC2 on B.Cu), beside U17 lie BUZZ, EXP_INT and SCL next to the crystal, the SHT4x neck takes no more copper, round U18 pin 8 lie the boost converter and three LED tracks.",
+   "what": "JP2 (SHT4x), JP5 (GNSS) and JP3 (SPL07) do not stand beside their parts. JP2 is between the buttons: the root of the sensor's tab lies in the module's antenna clearance and under the buzzer, and the tab's neck takes four tracks and no more. JP5 is in the top corner right of the notch: round U18 pin 8 lie the display's boost converter and the FPC socket. JP3 is 8 mm from U13, between TF1's shield pad and F1: beside U13 stand TF1, the CC resistors and USB1. JP7 stands 2 mm from U17 since the new layout of 2026-11-20.",
    "status": "open",
-   "source": "R-V3-40; layout/eco_2026-11-18_load_switch.py"
+   "source": "R-V3-40; layout/plan.py",
+   "done": "routed board of 2026-11-21, track from the jumper's middle pad to the part: VDD_SHT (JP2 to U12) 31.3 mm, VDD_GPS (JP5 to U18 pin 8) 10.5 mm, VDD_SPL (JP3 to U13) 13.6 mm, VDD_EXP (JP7 to U17) 10.7 mm; v3-reroute had 32.6, 10.5, 15.1 and 18.4 mm"
   },
   {
    "id": "LS-08",
-   "type": "keepout",
-   "rect": [
-    54.94,
-    58.46,
-    63.04,
-    65.31
-   ],
-   "items": [
-    "footprints"
-   ],
-   "except": [
-    "U16"
-   ],
+   "type": "at_edge",
+   "ref": "CN3",
+   "side": "top",
+   "max": 0.8,
    "status": "approved",
-   "source": "no part where the plug of CN3's cable goes: from the header's mouth to the board edge (Tanapat, 2026-11-19, drawn on the 3D view). The rule area 'cn3-plug' on F.Cu; U16, the S12, is on the other side of the board (R-V3-39, R-V3-40)"
+   "source": "CN3 stands beside CN2 with its mouth at the top edge, so no part of the board lies where its plug goes (new layout 2026-11-20; replaces the plug corridor of R-V3-43, which Tanapat drew on 2026-11-19)"
   },
   {
    "id": "CF-01",
@@ -553,9 +545,114 @@
    "id": "CF-04",
    "type": "review",
    "what": "no pour within 0.6 mm of either BT1 pad on any layer, and none under either clip plate on F.Cu and B.Cu",
-   "done": "measured on the filled board 2026-11-19: other copper is 0.58 mm (F.Cu, PRTRG) to 0.68 mm from the BAT+ pad and 0.60 mm or more from the minus pad on five layers; on F.Cu the INT track passes the minus pad at 0.17 mm, as before. No pour and no via under the clip plates; SDA, SCL (B.Cu, BAT+) and a thermistor line (B.Cu, minus) stay there",
+   "done": "measured on the filled board 2026-11-19: other copper is 0.58 mm (F.Cu, PRTRG) to 0.68 mm from the BAT+ pad and 0.60 mm or more from the minus pad on five layers; on F.Cu the INT track passes the minus pad at 0.17 mm, as before. No pour and no via under the clip plates. New layout, 2026-11-21: nothing lies under the BAT+ plate on B.Cu any more (SDA and SCL went to F.Cu and In3, route.json rail-east); under the minus plate lies the charger's thermistor line (B.Cu, route.json ntc1)",
    "status": "approved",
    "source": "R-V3-42; layout/eco_2026-11-19_cell_fuse.py"
+  },
+  {
+   "id": "NL-02",
+   "type": "near",
+   "a": "R8.1",
+   "b": "BT1.1",
+   "max": 14.0,
+   "status": "approved",
+   "source": "new layout 2026-11-20: the sense resistor below the BAT+ contact (81 mm of track before)"
+  },
+  {
+   "id": "NL-03",
+   "type": "far",
+   "a": "NTC1",
+   "b": "F2",
+   "min": 4.0,
+   "status": "approved",
+   "source": "new layout 2026-11-20: the charger's thermistor out from under the cell fuse, which runs warm (R-V3-42 open point; Xin, AGFW-878 item 2)"
+  },
+  {
+   "id": "NL-04",
+   "type": "far",
+   "a": "NTC2",
+   "b": "F2",
+   "min": 4.0,
+   "status": "approved",
+   "source": "as NL-03, the gauge's thermistor"
+  },
+  {
+   "id": "NL-05",
+   "type": "keepout",
+   "rect": [
+    32.14,
+    38.66,
+    44.04,
+    48.96
+   ],
+   "items": [
+    "footprints"
+   ],
+   "except": [
+    "CN1",
+    "REF**"
+   ],
+   "status": "approved",
+   "source": "no part where the SPS30's cable runs: from CN1's mouth north to the tab of the cell cut-out (Tanapat, 2026-11-20, drawn on the 3D view: wires pass there, nothing may stand there). Rule area 'cn1-cable' on F.Cu. Excepted: CN1 itself, whose outline touches the area, and the SPS30's body outline (REF**), which is on the other side of the board"
+  },
+  {
+   "id": "NL-06",
+   "type": "keepout",
+   "rect": [
+    16.84,
+    1.96,
+    21.24,
+    9.46
+   ],
+   "items": [
+    "footprints"
+   ],
+   "except": [
+    "LED2"
+   ],
+   "status": "approved",
+   "source": "no part before CN2's mouth, where the plug of the touch pad's cable goes: from the header to the notch (same reason as NL-05; not asked for, kept free on v3-reroute too). Rule area 'cn2-plug' on F.Cu. Excepted: LED2, on the other side of the board"
+  },
+  {
+   "id": "PWR-70",
+   "type": "kelvin",
+   "group": "bat-rs-sense",
+   "pads": [
+    "R8.2",
+    "C73.2",
+    "R12.1"
+   ],
+   "min": 0.1,
+   "stage": "routing",
+   "status": "approved",
+   "source": "the gauge's sense line leaves R8 pad 2 by itself, on the side away from the current (TI SLUA450 Kelvin connection; route.json bat-rs-sense)"
+  },
+  {
+   "id": "NL-10",
+   "type": "review",
+   "stage": "routing",
+   "what": "VDD_SW reaches the jumpers north of the cell (JP5 for the GNSS, JP6) from the load switch, although In3 carries signal lines in both rails",
+   "done": "2026-11-21: a track of its own, 0.3 mm on In3 through the left rail (x 105.3) to a via at (111.6, 98.6), 0.4 mm of B.Cu over the gauge's two lines to a via at (110.4, 99.8) in the pour of the south-west part; KiCad's DRC reports the net whole (route.json sensor-rail)",
+   "status": "approved",
+   "source": "R-V3-41: the switched rail has In3"
+  },
+  {
+   "id": "NL-11",
+   "type": "review",
+   "stage": "routing",
+   "what": "no via of another net in the VBUS strip from F1 to the charger (rule areas vbus-corridor and vbus-margin on In2)",
+   "done": "2026-11-21: the rule vbus_corridor of the .kicad_dru reports none; U22 (not fitted) stands over the strip and has its vias north and east of it (route.json co-supply, co-ground, co-analog). The same day the leg north of F1 went 0.49 mm wider to the west (vbus-margin) and the strip got a piece on In3 at the charger: the vias of U19-VIN1 and VDD_CO that stood at the old edge are 0.5 mm further west, the rule reports none. At the charger the strip keeps the six ground vias of the charger's capacitors it had on v3-reroute: that leg is in neither area",
+   "status": "approved",
+   "source": "routing point of the new layout, 2026-11-20; v3-reroute had a CO_MENB via in the strip"
+  },
+  {
+   "id": "NL-12",
+   "type": "review",
+   "stage": "routing",
+   "what": "the lines with fast edges in the right rail (GNSS UART, the display's reset) run on In3 between two planes beside the GNSS antenna; SDA and SCL, with slow edges, are the ones on F.Cu",
+   "done": "2026-11-21: route.json rail-east; no copper inside the rule area gnss-antenna",
+   "status": "approved",
+   "source": "electrical review of the new layout, 2026-11-21"
   }
  ]
 }

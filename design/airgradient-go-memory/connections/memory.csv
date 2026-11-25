@@ -1,0 +1,32 @@
+# MEMORY block intent, 2026-11-23 (requirements R-01, R-05, R-12). The NAND of the GO main board (its U1, C15, C19, R2, R3, R14)
+# on the castellated land J1 over TF1's pads, microSD SPI-mode map: /CS on DAT3, DI on CMD, CLK on CLK, DO on DAT0.
+ref,pin,pin_name,net,note
+U1,1,/CS,NAND_CS,R1 holds it high while the main board's pin is high-impedance (p11)
+U1,2,DO(IO1),NAND_DO,
+U1,3,/WP(IO2),NAND_WP,not driven by the main board: R2 holds it high
+U1,4,GND,GND,
+U1,5,DI(IO0),NAND_DI,
+U1,6,CLK,NAND_CLK,
+U1,7,/HOLD(IO3),NAND_HOLD,not driven by the main board: R3 holds it high
+U1,8,VCC,+3.3V,
+U1,9,GND,GND,exposed pad: no exposed vias under it (p68)
+C1,1,,+3.3V,0.1 uF at U1 pin 8
+C1,2,,GND,
+C2,1,,+3.3V,1 uF
+C2,2,,GND,
+R1,1,,+3.3V,100K /CS pull-up
+R1,2,,NAND_CS,
+R2,1,,+3.3V,100K /WP pull-up
+R2,2,,NAND_WP,
+R3,1,,+3.3V,100K /HOLD pull-up
+R3,2,,NAND_HOLD,
+J1,2,CD/DAT3,NAND_CS,TF1 pad 2
+J1,3,CMD,NAND_DI,TF1 pad 3
+J1,4,VDD,+3.3V,TF1 pad 4: supply from the main board
+J1,5,CLK,NAND_CLK,TF1 pad 5
+J1,6,VSS,GND,TF1 pad 6
+J1,7,DAT0,NAND_DO,TF1 pad 7
+J1,9,GND,GND,TF1 shield tab 9
+J1,10,GND,GND,TF1 shield tab 10 (left leg)
+J1,11,GND,GND,TF1 shield tab 11 (right leg)
+J1,12,GND,GND,TF1 shield tab 12

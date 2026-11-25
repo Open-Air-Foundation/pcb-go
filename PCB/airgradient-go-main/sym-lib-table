@@ -7,4 +7,5 @@
 	(lib (name "RF_GPS-oaf") (type "KiCad") (uri "${KIPRJMOD}/../../libraries/RF_GPS/RF_GPS.kicad_sym") (options "") (descr ""))
 	(lib (name "AG_lib-oaf") (type "KiCad") (uri "${KIPRJMOD}/../../libraries/AirGradient/AG_lib/AG_lib.kicad_sym") (options "") (descr ""))
 	(lib (name "AG_display-oaf") (type "KiCad") (uri "${KIPRJMOD}/../../libraries/AirGradient/AG_display/AG_display.kicad_sym") (options "") (descr ""))
+	(lib (name "airgradient-go-memory") (type "KiCad") (uri "${KIPRJMOD}/../../libraries/airgradient-go-memory/airgradient-go-memory.kicad_sym") (options "") (descr "GO memory module: GO_Memory_Module, W25N512GVEIG (typed)"))
 )

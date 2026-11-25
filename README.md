@@ -67,7 +67,7 @@ Documents in this checkout:
 | Battery charger, up to 2 A | BQ25628 | U5 |
 | Fuel gauge and cell protection | BQ27742-G1, with the CSD83325L FET pair | U3, Q3 |
 | Reverse-cell protection | CSD83325L | Q6 |
-| Cell fuse, resettable, 2.6 A | BSMD1206-260-6V | F2 |
+| Cell fuse, resettable, 3.5 A | BSMD1206L-350 | F2 |
 | Input power switch | LM66200 ideal-diode switch | U19 |
 | Buck-boost converter (3.3 V rail) | TPS63802 | U8 |
 | Load switch for the sensors' rail, with a solder jumper per part | TPS27081A | U25, JP1 to JP8 |
@@ -88,7 +88,7 @@ Documents in this checkout:
 | LED driver, 4 RGB LEDs under the battery holder | LP5036 | U20, LED1–LED4 |
 | Buzzer | HYG-8503A | U6 |
 | USB-C connector | GT-USB-7010ASV | USB1 |
-| USB ESD protection | TPD2E2U06 | U21 |
+| USB ESD protection, one diode per line | TPD1E05U06 | D7, D8 |
 | CO sensor read-out (not fitted): sensor, potentiostat, ADC, LDO | ES1-CO-100-01, LMP91002, ADS1115, TPS7A2030 | U11, U22, U23, U24 |
 
 The cable connectors are HCZZ0032-5 (5-pin, 1.0 mm), referenced `CN1` to `CN3`:

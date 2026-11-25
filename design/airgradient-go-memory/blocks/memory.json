@@ -1,0 +1,259 @@
+{
+  "block": "memory",
+  "title": "MEMORY",
+  "defaults": {
+    "ground": "power:Earth",
+    "supply": "power:VDD",
+    "stub": 2.54
+  },
+  "symbols": [
+    {
+      "ref": "J1",
+      "lib_id": "airgradient-go-memory:TF_LAND_CASTELLATED",
+      "at": [
+        101.6,
+        99.06
+      ],
+      "value": "TF land, castellated",
+      "footprint": "airgradient-go-memory:TF-CARD-XG8P_Land_Castellated",
+      "description": "Castellated half-holes over TF1's land on the GO main board 3.0 (R-05 to R-08); part of the PCB, not a bought part",
+      "in_bom": false
+    },
+    {
+      "ref": "U1",
+      "lib_id": "airgradient-go-memory:W25N512GVEIG",
+      "at": [
+        160.02,
+        101.6
+      ],
+      "value": "W25N512GVEIG",
+      "footprint": "easyeda2kicad-oaf:WSON-8_L8.0-W6.0-P1.27-TL-1",
+      "datasheet": "https://www.lcsc.com/product-detail/C3024446.html",
+      "description": "W25N512GVEIG 512 Mbit SPI NAND, WSON-8 8x6 (R-01)",
+      "fields": {
+        "LCSC Part": "C3024446"
+      }
+    },
+    {
+      "ref": "C1",
+      "lib_id": "Device:C",
+      "attach": {
+        "to": "U1.8",
+        "mode": "shunt",
+        "gap": 5.08,
+        "toward": "right"
+      },
+      "value": "0.1uF/16V",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "datasheet": "https://www.lcsc.com/product-detail/C1525.html",
+      "description": "CL05B104KO5NNNC; at U1 pin 8 (R-12)",
+      "fields": {
+        "LCSC Part": "C1525"
+      }
+    },
+    {
+      "ref": "C2",
+      "lib_id": "Device:C",
+      "attach": {
+        "to": "U1.8",
+        "mode": "shunt",
+        "gap": 12.7,
+        "toward": "left"
+      },
+      "value": "1uF/25V",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "datasheet": "https://www.lcsc.com/product-detail/C52923.html",
+      "description": "CL05A105KA5NQNC; U1 VCC (R-12)",
+      "fields": {
+        "LCSC Part": "C52923"
+      }
+    },
+    {
+      "ref": "R1",
+      "lib_id": "Device:R",
+      "attach": {
+        "to": "U1.1",
+        "mode": "shunt",
+        "gap": 7.62,
+        "toward": "up",
+        "near_pin": "2"
+      },
+      "value": "100K",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "datasheet": "https://www.lcsc.com/product-detail/C25741.html",
+      "description": "0402WGF1003TCE; /CS pull-up: /CS tracks VCC at power-up (W25N512GV p11, R-12)",
+      "fields": {
+        "LCSC Part": "C25741"
+      }
+    },
+    {
+      "ref": "R2",
+      "lib_id": "Device:R",
+      "value": "100K",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "datasheet": "https://www.lcsc.com/product-detail/C25741.html",
+      "description": "0402WGF1003TCE; /WP pull-up, not driven by the main board (R-05, R-12)",
+      "fields": {
+        "LCSC Part": "C25741"
+      },
+      "at": [
+        129.54,
+        116.84
+      ],
+      "rot": 90
+    },
+    {
+      "ref": "R3",
+      "lib_id": "Device:R",
+      "value": "100K",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "datasheet": "https://www.lcsc.com/product-detail/C25741.html",
+      "description": "0402WGF1003TCE; /HOLD pull-up, not driven by the main board (R-05, R-12)",
+      "fields": {
+        "LCSC Part": "C25741"
+      },
+      "at": [
+        129.54,
+        124.46
+      ],
+      "rot": 90
+    },
+    {
+      "ref": "#FLG01",
+      "lib_id": "power:PWR_FLAG",
+      "at": [
+        124.46,
+        83.82
+      ],
+      "rot": 180
+    },
+    {
+      "ref": "#FLG02",
+      "lib_id": "power:PWR_FLAG",
+      "at": [
+        88.9,
+        124.46
+      ]
+    }
+  ],
+  "connect": [
+    {
+      "pin": "J1.4",
+      "power": "+3.3V",
+      "symbol": "power:VDD"
+    },
+    {
+      "pin": "J1.2",
+      "label": "NAND_CS"
+    },
+    {
+      "pin": "J1.3",
+      "label": "NAND_DI"
+    },
+    {
+      "pin": "J1.5",
+      "label": "NAND_CLK"
+    },
+    {
+      "pin": "J1.7",
+      "label": "NAND_DO"
+    },
+    {
+      "pin": "J1.VSS",
+      "power": "GND",
+      "symbol": "power:Earth"
+    },
+    {
+      "pin": "J1.GND",
+      "power": "GND",
+      "symbol": "power:Earth"
+    },
+    {
+      "pin": "U1.8",
+      "stub": 20.32,
+      "power": "+3.3V",
+      "symbol": "power:VDD"
+    },
+    {
+      "pin": "U1.4",
+      "power": "GND",
+      "symbol": "power:Earth"
+    },
+    {
+      "pin": "U1.1",
+      "label": "NAND_CS"
+    },
+    {
+      "pin": "U1.6",
+      "label": "NAND_CLK"
+    },
+    {
+      "pin": "U1.5",
+      "label": "NAND_DI"
+    },
+    {
+      "pin": "U1.2",
+      "label": "NAND_DO"
+    },
+    {
+      "pin": "C1.2",
+      "power": "GND",
+      "symbol": "power:Earth"
+    },
+    {
+      "pin": "C2.2",
+      "power": "GND",
+      "symbol": "power:Earth"
+    },
+    {
+      "pin": "R1.1",
+      "power": "+3.3V",
+      "symbol": "power:VDD"
+    },
+    {
+      "pin": "R2.1",
+      "power": "+3.3V",
+      "symbol": "power:VDD"
+    },
+    {
+      "pin": "R3.1",
+      "power": "+3.3V",
+      "symbol": "power:VDD"
+    },
+    {
+      "pin": "#FLG01.1",
+      "power": "+3.3V",
+      "symbol": "power:VDD"
+    },
+    {
+      "pin": "#FLG02.1",
+      "power": "GND",
+      "symbol": "power:Earth"
+    },
+    {
+      "pin": "U1.3",
+      "label": "NAND_WP"
+    },
+    {
+      "pin": "U1.7",
+      "label": "NAND_HOLD"
+    },
+    {
+      "pin": "R2.2",
+      "label": "NAND_WP"
+    },
+    {
+      "pin": "R3.2",
+      "label": "NAND_HOLD"
+    }
+  ],
+  "notes": [
+    {
+      "text": "GO memory module (R-01, R-05): W25N512GVEIG on TF1's land of the GO main board 3.0\nJ1 castellated, microSD SPI mode: /CS = DAT3, DI = CMD, CLK = CLK, DO = DAT0; DAT1, DAT2 not used\n100K pull-ups: /CS tracks VCC at power-up (p11); /WP, /HOLD not driven by the main board\nStandby <= 56 uA worst case (R-03); firmware holds CLK and DI at a level in sleep",
+      "at": [
+        83.82,
+        142.24
+      ]
+    }
+  ]
+}

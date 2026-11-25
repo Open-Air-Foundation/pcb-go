@@ -1,0 +1,74 @@
+{
+ "outline": {
+  "type": "user",
+  "origin": [
+   100,
+   100
+  ],
+  "note": "Tanapat's Edge.Cuts of 2026-11-23: the U of the earlier polygon with every outer corner rounded 0.5 mm and the pocket's inner corners as arcs; footprints/outline.json holds it around J1"
+ },
+ "layers": 2,
+ "thickness": 0.8,
+ "fixed": [
+  {
+   "ref": "J1",
+   "at": [
+    6.88,
+    8.06
+   ],
+   "rot": 0,
+   "side": "top"
+  }
+ ],
+ "keepouts": [
+  {
+   "name": "tf1-pad1-under",
+   "rect": [
+    9.58,
+    8.55,
+    10.58,
+    9.61
+   ],
+   "layers": "B.Cu",
+   "no": [
+    "tracks",
+    "vias",
+    "pour"
+   ]
+  },
+  {
+   "name": "tf1-pad8-under",
+   "rect": [
+    1.88,
+    8.55,
+    2.88,
+    9.61
+   ],
+   "layers": "B.Cu",
+   "no": [
+    "tracks",
+    "vias",
+    "pour"
+   ]
+  }
+ ],
+ "pours": [
+  {
+   "name": "gnd-top",
+   "net": "GND",
+   "layer": "F.Cu"
+  },
+  {
+   "name": "gnd-bottom",
+   "net": "GND",
+   "layer": "B.Cu"
+  }
+ ],
+ "zone_connections": {
+  "J1.6": "solid",
+  "J1.9": "solid",
+  "J1.10": "solid",
+  "J1.11": "solid",
+  "J1.12": "solid"
+ }
+}

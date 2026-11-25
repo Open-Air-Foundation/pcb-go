@@ -14,8 +14,11 @@ R77,1,,Net-(U25-R2),R2 10K: tRISE = 3.9 x R2 x C1 / VIN^(2/3) = 1.8 ms
 R77,2,,GND,
 C90,1,,VDD_SW,0.1 uF at VOUT: the output bypass the datasheet asks for close to the pins (SLVSBE9E p17); added with the second layout (R-V3-39)
 C90,2,,GND,
-U4,35,IO27,EN_SW,was the spare label IO27; boot strap with pull-up
-R33,1,,EN_SW,100K pull-up: the switch is on while U4 does not drive the pin
+U17,9,P6,EN_SW,R-V3-52: was U4 IO27; P6 is an input after power-up and after reset
+R33,1,,EN_SW,1M pull-up (R-V3-52): the switch is on while U17 P6 is an input
+U4,35,IO27,EXP_RST,R-V3-52: into U17 ~RESET; reads high at reset (internal pull-up and R60)
+U17,1,~RESET,EXP_RST,R-V3-52
+R60,1,,EXP_RST,R-V3-52: reset pull-up
 R33,2,,+3.3V,
 # R-V3-40: pad 2 of each jumper is the part's supply node; pad 1 is bridged to it in copper
 # JP1 to JP6: built on VDD_SW

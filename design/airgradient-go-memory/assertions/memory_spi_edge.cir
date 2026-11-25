@@ -1,0 +1,45 @@
+* MEMORY bench (reviewer, 2026-11-23): the SPI clock edge at the NAND's CLK pin on the module.
+* DI (MOSI) has the same parts on the main board (R66 33R near U4, R52 22R at TF1, an ePaper branch
+* through R65), so this bench answers DI as well.
+*
+* Path: U4 IO23 driver -> R64 33R -> ~40 mm main-board trace -> R51 22R at TF1 (DNP today, the
+* main-board ECO decides) -> castellation and module trace -> U1 CLK input (CIN).
+*
+* Case f (fast): strong driver, fast edge, no ePaper branch -> the worst overshoot and undershoot.
+* Case s (slow): default driver, slow edge, with the ePaper branch on the same pin -> the slowest edge.
+*
+* Values come from memory.values.inc (written by assert_check.py from memory.json):
+*   VDD, F_SCK, R_DRV_FAST, R_DRV_SLOW, T_R_FAST, T_R_SLOW, R_SER_MB, R_SER_TF, Z0_MB, TD_MB,
+*   C_MOD, CIN, R_SER_EPD, TD_EPD, C_EPD. Sources are cited in assertions MEM-14 to MEM-17.
+.include memory.values.inc
+
+* ---- case f: U4 pad driver at PAD_DRIVER = 3, 0.5 ns edge
+Vf   drvf 0 PULSE(0 {VDD} 2n {T_R_FAST} {T_R_FAST} {0.5/F_SCK-T_R_FAST} {1/F_SCK})
+Rdf  drvf padf {R_DRV_FAST}
+Rsf  padf af {R_SER_MB}
+Tf   af 0 bf 0 Z0={Z0_MB} TD={TD_MB}
+Rtf  bf cf {R_SER_TF}
+Cmf  cf 0 {C_MOD}
+Cif  cf 0 {CIN}
+
+* ---- case s: U4 pad driver at the default 20 mA, 2 ns edge, ePaper SCLK branch on the same pad
+Vs   drvs 0 PULSE(0 {VDD} 2n {T_R_SLOW} {T_R_SLOW} {0.5/F_SCK-T_R_SLOW} {1/F_SCK})
+Rds  drvs pads {R_DRV_SLOW}
+Rss  pads as {R_SER_MB}
+Ts   as 0 bs 0 Z0={Z0_MB} TD={TD_MB}
+Rts  bs cs {R_SER_TF}
+Cms  cs 0 {C_MOD}
+Cis  cs 0 {CIN}
+Rse  pads ae {R_SER_EPD}
+Te   ae 0 be 0 Z0={Z0_MB} TD={TD_EPD}
+Ce   be 0 {C_EPD}
+
+.tran 2p 300n
+* overshoot over VDD and undershoot under ground at the NAND pin, fast case
+.meas tran vmax_f MAX v(cf) FROM=0 TO=300n
+.meas tran ov_f PARAM='vmax_f-VDD'
+.meas tran vmin_f MIN v(cf) FROM=0 TO=300n
+* 10 % to 90 % rise at the NAND pin and the slew over it, slow case
+.meas tran t1090_s TRIG v(cs) VAL='0.1*VDD' RISE=1 TARG v(cs) VAL='0.9*VDD' RISE=1
+.meas tran slew_s PARAM='0.8*VDD/t1090_s'
+.end

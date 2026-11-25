@@ -1,0 +1,26 @@
+* MEMORY bench (reviewer, 2026-11-23): does /CS track VCC while +3.3V ramps up?
+* The datasheet asks /CS to track VCC until VCC(min) and tVSL are reached (W25N512GV Rev C p11, p15,
+* p61 Figure 33b). On the module only R1 holds /CS: U4 IO7 floats through reset (no internal pull,
+* ESP32-C5-MINI-1 v1.4 p19 §4.4; chip datasheet v1.5 Table 2-1 p19, GPIO7 "IE").
+*
+* Model: VCC ramps 0 -> VDD in T_RAMP_33; R1 from VCC to /CS; /CS node capacitance CIN + C_EXT;
+* worst-case leakage out of the node: U1 ILI plus U4 IIH, as a constant sink (pessimistic at low VCC).
+* "Reads high" means v(cs) >= kVIH * v(vcc) (VIH = 0.7 VCC, p62).
+*
+* Values from memory.values.inc: VDD, T_RAMP_33, R1, CIN, C_EXT, ILI, IIH_U4, kVIH, VCC_MIN, TVSL.
+* Sources are cited in assertions MEM-19 and MEM-20.
+.include memory.values.inc
+
+Vcc   vcc 0 PWL(0 0 10u 0 {10u+T_RAMP_33} {VDD})
+Rpu   vcc cs {R1}
+Ccs   cs 0 {CIN+C_EXT}
+Ilk   cs 0 {ILI+IIH_U4}
+Bm    m 0 V=v(cs)-kVIH*v(vcc)
+
+.tran 10n {10u+T_RAMP_33+TVSL+20u}
+* margin of /CS over VIH from the moment VCC reaches VCC(min) until tVSL later
+.meas tran cs_margin MIN v(m) FROM={10u+T_RAMP_33*VCC_MIN/VDD} TO={10u+T_RAMP_33*VCC_MIN/VDD+TVSL}
+* the VCC at which /CS first reads high
+.meas tran t_hi WHEN v(m)=0 RISE=1
+.meas tran vcc_hi FIND v(vcc) WHEN v(m)=0 RISE=1
+.end

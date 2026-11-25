@@ -45,7 +45,7 @@ The schematic (`.kicad_sch`, 1.2 MB) and the board (`.kicad_pcb`, 3.7 MB) are S-
 - **Test points.** The 16 test points (TP1 to TP17) are in the schematic only. The board has none.
 - **Reference designators** were renumbered between v1 and v2 (the charger is U3 in v1, U5 afterwards). Across versions, match parts by part number and by net.
 - **Rail name.** The system rail's net is `+3.1V` in v2 and `+3.3V` in v3: the same rail, renamed when its voltage was raised.
-- **Known and deliberate.** `CHANGES-v3.md`, section 6, lists the open points and the choices made against a reviewer's advice (the 100 kΩ I2C pull-ups are one). Look there and in `design/requirements.md` first; report as new only what neither has.
+- **Known and deliberate.** `CHANGES-v3.md`, section 6, lists the open points and the choices made against a reviewer's advice (the GNSS antenna left where it was, not turned along the top edge, is one). Look there and in `design/requirements.md` first; report as new only what neither has.
 
 ## Changing the design
 

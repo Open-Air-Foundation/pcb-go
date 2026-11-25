@@ -1,0 +1,158 @@
+{
+ "board": {
+  "layers": 2
+ },
+ "net_classes": [
+  {
+   "name": "Default",
+   "track": 0.15,
+   "clearance": 0.15,
+   "via_dia": 0.6,
+   "via_drill": 0.3,
+   "source": "DFM-01/03/04 (JLCPCB 2-layer minimums 0.1/0.1); SPI at 10 MHz, mA currents; via 0.6/0.3 for an annular ring of 0.15 (DFM)"
+  },
+  {
+   "name": "Power",
+   "nets": [
+    "+3.3V",
+    "GND"
+   ],
+   "track": 0.25,
+   "clearance": 0.15,
+   "via_dia": 0.6,
+   "via_drill": 0.3,
+   "source": "R-03: 35 mA peak; 0.25 mm outer carries far more (PWR-60), sized for low drop and the room on the board; via 0.6/0.3 for an annular ring of 0.15 (DFM)"
+  }
+ ],
+ "rules": [
+  {
+   "id": "GEN-01",
+   "type": "near",
+   "a": "C1.1",
+   "max": 2.0,
+   "status": "set",
+   "source": "pcb-layout-rules GEN-01 (placeholder until the datasheet says otherwise)",
+   "b": "U1.8"
+  },
+  {
+   "id": "GEN-02",
+   "type": "gnd_via_near",
+   "pad": "C1.2",
+   "max": 0.5,
+   "status": "set",
+   "source": "pcb-layout-rules GEN-02"
+  },
+  {
+   "id": "GEN-01",
+   "type": "near",
+   "a": "C2.1",
+   "max": 2.0,
+   "status": "set",
+   "source": "pcb-layout-rules GEN-01 (placeholder until the datasheet says otherwise)",
+   "b": "U1.8"
+  },
+  {
+   "id": "GEN-02",
+   "type": "gnd_via_near",
+   "pad": "C2.2",
+   "max": 0.5,
+   "status": "set",
+   "source": "pcb-layout-rules GEN-02"
+  },
+  {
+   "id": "PWR-53",
+   "type": "review",
+   "claim": "No exposed via under U1's exposed pad: none at all, or tented",
+   "status": "set",
+   "source": "W25N512GV RevC p68 'Avoid placement of exposed PCB vias under the pad'",
+   "done": "Claude 2026-11-23: no via under U1's exposed pad (x 5.18-8.58); the three GND vias under the body are outside it and tented"
+  },
+  {
+   "id": "DFM-24",
+   "type": "courtyard",
+   "min_gap": 0.2,
+   "status": "set",
+   "source": "pcb-layout-rules DFM-24 (0.30 recommended)"
+  },
+  {
+   "id": "DFM-08",
+   "type": "edge",
+   "what": "copper",
+   "min": 0.3,
+   "except": [
+    "J1"
+   ],
+   "status": "set",
+   "source": "pcb-layout-rules DFM-08 (edge-mount connectors excepted)"
+  },
+  {
+   "id": "RT-01",
+   "type": "bends",
+   "min_angle": 135,
+   "status": "set",
+   "source": "pcb-layout-rules RT-01"
+  },
+  {
+   "id": "RT-02",
+   "type": "junctions",
+   "min_angle": 90,
+   "strict_nets": [],
+   "allow": [],
+   "status": "set",
+   "source": "pcb-layout-rules RT-02"
+  },
+  {
+   "id": "RT-03",
+   "type": "pour_redundant",
+   "nets": [
+    "GND"
+   ],
+   "max_stub": 0.8,
+   "status": "set",
+   "source": "pcb-layout-rules RT-03; list every net that gets an outer pour"
+  },
+  {
+   "id": "RT-05",
+   "type": "detour",
+   "max_ratio": 2.0,
+   "min_len": 4.0,
+   "except": [
+    "GND"
+   ],
+   "severity": "warn",
+   "status": "set",
+   "source": "pcb-layout-rules RT-05; add the plane nets to except"
+  },
+  {
+   "id": "RT-09",
+   "type": "class_width",
+   "floor": 0.15,
+   "status": "set",
+   "source": "pcb-layout-rules RT-09, DFM-01"
+  },
+  {
+   "id": "HAND-01",
+   "type": "review",
+   "claim": "C1 (0.1 uF) is the capacitor closest to U1 pin 8",
+   "status": "set",
+   "source": "pcb-handoff.md; GEN-01",
+   "done": "Claude 2026-11-23: C1 pad 1 0.27 mm from U1 pin 8 (pcb_check GEN-01); C2 next, about 1 mm"
+  },
+  {
+   "id": "HAND-02",
+   "type": "review",
+   "claim": "Silk mark of pin 1 / orientation that matches TF1's outline",
+   "status": "set",
+   "source": "pcb-handoff.md",
+   "done": "Claude 2026-11-23: the module cannot go on turned: the half-holes are on one edge and the legs only fit TF1's lower tabs; references are on Fab (no room on silk)"
+  },
+  {
+   "id": "HAND-03",
+   "type": "review",
+   "claim": "Bottom side: no copper but the castellations and the GND pour; nothing under TF1's pads 1 and 8 (keepouts)",
+   "status": "set",
+   "source": "pcb-handoff.md; R-10",
+   "done": "Claude 2026-11-23: B.Cu holds the GND pour, the castellations and the +3.3V spine (0.25 mm, under mask, against the main board's mask); keepouts under TF1's pads 1 and 8"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+/SCL
+/SDA
+/CO_ZERO
+/CO_VOUT
+/CO_MENB
+Pack+
+/CO_AIN1
+Net-(U19-ST)
+/CO_CE
+/CO_RE
++5V
+VDD_CO

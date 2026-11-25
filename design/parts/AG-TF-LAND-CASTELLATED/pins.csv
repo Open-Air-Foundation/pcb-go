@@ -1,0 +1,11 @@
+pin,name,type,function,page
+2,CD/DAT3,passive,castellation over TF1 pad 2: NAND /CS,R-05
+3,CMD,passive,castellation over TF1 pad 3: NAND DI,R-05
+4,VDD,passive,castellation over TF1 pad 4: +3.3V from the main board,R-05
+5,CLK,passive,castellation over TF1 pad 5: NAND CLK,R-05
+6,VSS,passive,castellation over TF1 pad 6: GND,R-05
+7,DAT0,passive,castellation over TF1 pad 7: NAND DO,R-05
+9,GND,passive,castellation over TF1 shield tab 9 (upper left): GND,R-06
+10,GND,passive,castellation over TF1 shield tab 10 (lower left, on the left leg): GND,R-06
+11,GND,passive,castellation over TF1 shield tab 11 (lower right, on the right leg): GND,R-06
+12,GND,passive,castellation over TF1 shield tab 12 (upper right): GND,R-06

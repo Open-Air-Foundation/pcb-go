@@ -15,7 +15,7 @@ For v1 as well, with the three versions next to each other, see `VERSIONS.md`.
 
 In short: v3 keeps the outline, the mounting holes and every connector, switch and sensor where v2 has them; the four screw holes at the bottom corners are drilled smaller. It changes which ESP32 pin does what (ten pins), wires the interrupt lines so touch, motion and the charger can wake the chip from deep sleep, adds a 32.768 kHz crystal for the sleep clock, raises the rail from 3.11 V to 3.31 V, makes a 2 A charge possible, adds protection against a reversed cell and a fuse at the cell, moves the four LEDs under the battery holder, gives the GNSS antenna the matching network of its manual, and adds an unfitted read-out circuit for a CO sensor. It puts the sensors behind a load switch, with a solder jumper per part to try out which can go there, and for that the board has six layers instead of four. All copper was redrawn.
 
-The full record, with the reason and the source for every number, is `design/requirements.md` (rows R-V3-01 to R-V3-43). IDs in the tables below point there.
+The full record, with the reason and the source for every number, is `design/requirements.md` (rows R-V3-01 to R-V3-43 and R-V3-47). IDs in the tables below point there.
 
 ## 1. Firmware: pin map
 
@@ -30,19 +30,19 @@ The full record, with the reason and the source for every number, is `design/req
 | IO4 | 8 | not used | **WD_RST** | TPL5010 DONE |
 | IO5 | 9 | QON | QON | |
 | IO6 | 10 | SCL | **EXP_INT** | expander `~INT`, open drain, 100K pull-up R61. LP GPIO, so it can wake from deep sleep (R-V3-02, 06, 37) |
-| IO7 | 19 | SDA | **NAND CS** | was on the expander. 100K pull-up R3 keeps the NAND deselected at reset (R-V3-03) |
+| IO7 | 19 | SDA | **NAND CS** | was on the expander. A 100K pull-up keeps the NAND deselected at reset: R3 until R-V3-47, now on the memory module (R-V3-03, 47) |
 | IO8 | 20 | BUZZ | BUZZ | |
 | IO9 | 21 | ePaper RES | **EEPA** | S12 rev 2 pin 6, "EEPROM write in progress". Input. Polarity not in the S12 documents yet (R-V3-07) |
 | IO10 | 22 | ePaper BUSY | ePaper BUSY | |
 | IO11 (TXD0) | 39 | MCU_TX | MCU_TX through 499 Ω | R74 (R-V3-25) |
 | IO12 (RXD0) | 40 | MCU_RX | MCU_RX through 499 Ω | R75 |
-| IO13, IO14 | 23, 24 | USB D-, D+ | USB D-, D+ | ESD array U21 added |
+| IO13, IO14 | 23, 24 | USB D-, D+ | USB D-, D+ | ESD diodes D7 (D+) and D8 (D-) added |
 | IO15 | 26 | not used | **ePaper CS** | 100K pull-up R39 (R-V3-37) |
 | IO23 | 31 | SCLK | SCLK | 33 Ω in each branch (R63 display, R64 NAND) |
 | IO24 | 32 | MISO | MISO | 33 Ω (R67) |
 | IO25 | 33 | MOSI | MOSI | 33 Ω in each branch (R65 display, R66 NAND) |
 | IO26 | 34 | strap resistor, not fitted | **ePaper D/C** | native now, no I2C write per transfer (R-V3-30, 37). 100K pull-up R40. A boot strap that counts only while IO27 is low |
-| IO27 | 35 | strap resistor | **EN_SW** | ON/OFF of the load switch U25: high, or left as an input with the 100K pull-up R33, is on; low is off (R-V3-39) |
+| IO27 | 35 | strap resistor | **EXP_RST** | U17 ~RESET (pull-up R60): a low pulse resets the expander. `EN_SW` was here (R-V3-39) and is on U17 P6 since R-V3-52 |
 | IO28 | 4 | SW2 | SW2 | |
 
 ### I/O expander TCA6408A (U17, I2C 0x20)
@@ -55,32 +55,32 @@ The full record, with the reason and the source for every number, is `design/req
 | P3 | ePaper D/C | **CHG_INT** | input, 100K pull-up R62 |
 | P4 | INT (touch) | INT (touch) | input |
 | P5 | ACC_INT | ACC_INT | input |
-| P6 | SD_CS | SD_CS | output |
+| P6 | SD_CS | **EN_SW** | output: low turns the sensors' rail off; as an input (the default) R33 1M keeps it on (R-V3-52). A microSD socket on the module's land uses NAND CS (IO7) (R-V3-47) |
 | P7 | not connected | **CO_MENB** | output, only used when the CO circuit is fitted |
 | `~INT` | not connected | **EXP_INT** to IO6 | |
 
 ## 2. Firmware: what follows from it
 
-- **I2C** moves from IO7/IO6 to IO2/IO3. The pull-ups R26 and R30 go from 10K to 100K. With an estimated 150 to 200 pF on the bus the rise time is 13 to 17 µs, so expect to need a clock near 10 kHz. If that is too slow, 2.2K to 4.7K fits the same pads (R-V3-22).
+- **I2C** moves from IO7/IO6 to IO2/IO3. The pull-ups R26 and R30 are 4.7K (R-V3-51; 100K from R-V3-22 until 2026-11-25). With the routed bus at 98 to 154 pF the rise time is 0.39 to 0.61 µs: 100 kHz, not 400 kHz. In sleep leave IO2/IO3 as inputs or with the weak pull-up, never output low or the weak pull-down: a line held low draws 0.70 mA. An idle bus carries only the pins' leakage, the same as with 100K.
 - **Interrupts.** In v2 neither the expander's nor the charger's interrupt was connected. In v3 touch (P4), the accelerometer (P5) and the charger (P3) all arrive on `EXP_INT` (IO6), which is an EXT1 wake pin.
   - Touch and accelerometer hold the line until the port is read.
   - The charger does not: the BQ25628 pulls `~INT` low for 256 µs and the expander passes the pulse on without holding it. When `EXP_INT` fires and neither P4 nor P5 changed, read the charger's flag registers (they latch until read). Whether a 256 µs pulse wakes the chip from deep sleep has to be tried on the first boards.
   - P3 is an input now: read the port once after setting its direction.
 - **Display.** D/C is on IO26 (direct), CS on IO15, RES on expander P2, BUSY unchanged.
 - **Sleep clock.** A 32.768 kHz crystal sits on IO0 and IO1: select `CONFIG_RTC_CLK_SRC_EXT_CRYS`. The two pins are not GPIOs any more.
-- **NAND.** CS is on IO7 (direct), so the NAND and SD drivers need no expander call in the chip-select path.
+- **NAND.** CS is on IO7 (direct), so the NAND driver needs no expander call in the chip-select path. The NAND sits on the memory module U26 (R-V3-47): same part, same bus; expander P6 is not connected. The land still takes a microSD socket instead (fit R3, R54, R58, C42, C71; pins 1 and 8 by hand): it then answers on the same bus and CS. Hold SCLK (IO23) and MOSI (IO25) at a level in sleep: the NAND's standby current is specified only with its inputs at GND or VCC.
 - **Watchdog.** TPL5010 DONE is on IO4.
 - **S12.** `EEPA` on IO9 tells when the sensor writes its EEPROM, so power is not cut during a write.
 - **UART0** keeps its pins. The 499 Ω resistors do not matter at GNSS baud rates.
 - **Rail.** The system rail is 3.31 V (3.11 V in v2).
-- **Switched rail.** `EN_SW` is IO27. High, or left as an input (pull-up R33), turns the load switch on; driven low it turns it off. Firmware that never touches the pin runs with everything powered, as before.
+- **Switched rail.** `EN_SW` is U17 P6 (R-V3-52). As an input (the default) the pull-up R33 turns the load switch on; P6 as an output driven low turns it off, from the HP core or from the LP core over LP I2C in deep sleep. Firmware that never touches U17's configuration runs with everything powered, as before. `EXP_RST` (IO27) resets U17 when pulsed low: the way back if the bus is held while the rail is off. JP7 must keep U17 on `+3.3V`.
   - As built, the S12, SGP41, SHT4x, SPL07, the GNSS receiver's VCC and the header CN3 are on the switched rail. The I/O expander and the accelerometer are not (section 5 has the jumpers).
   - After switching on, wait for the rail (1.8 ms, ±20 %) and then for each part's own start-up. The SGP41 needs its conditioning again.
   - Do not switch off while the S12 writes its EEPROM (`EEPA`).
   - With the rail off, the unpowered parts probably hold SDA and SCL low, so I2C to everything else stops, and U0TXD at 3.3 V can feed the GNSS receiver through R74. End I2C traffic and drive U0TXD low first. Neither is measured yet (section 6).
 - **LEDs.** Full-scale current is 7.35 mA (14.4 mA in v2), so the same brightness value gives about half the light. The LEDs stay on the same LP5036 outputs.
-- **Charging.** The input current limit set by the ILIM pin is 2.05 to 2.50 A (about 1.0 A in v2) and the input fuse holds 2.6 A, so a 2 A charge is possible. What the charger actually draws is still what firmware writes to IINDPM and ICHG. With USB plugged in, the 3.3 V system now always runs through the charger (VBUS, U5, SYS); there is no direct VBUS path any more.
-- **Cell fuse.** F2 sits between the cell and everything else, the gauge included. The gauge measures the cell through it: 10 to 60 mΩ more, on top of Q6's 11 mΩ. It holds 2.6 A at 25 °C and 2.0 A at 50 °C, so a 2 A charge in a warm device may trip it; it then cuts the cell off until it cools, and the device restarts as after a battery change. It stands over the two battery thermistors and warms them while current flows.
+- **Charging.** The input current limit set by the ILIM pin is 2.05 to 2.50 A (about 1.0 A in v2) and the input fuse holds 3.5 A (2.45 A at 60 °C, R-V3-50), so a 2 A charge is possible. Keep the charger's thermal regulation at 120 °C (TREG = 1, the reset value). What the charger actually draws is still what firmware writes to IINDPM and ICHG. With USB plugged in, the 3.3 V system now always runs through the charger (VBUS, U5, SYS); there is no direct VBUS path any more.
+- **Cell fuse.** F2 sits between the cell and everything else, the gauge included. The gauge measures the cell through it: 2 to 13 mΩ more, on top of Q6's 11 mΩ. It holds 3.5 A at 25 °C, 2.65 A at 50 °C and 2.45 A at 60 °C (R-V3-50; the first part held 2.0 A at 50 °C), so a 2 A charge holds in a warm device; if it ever trips, it cuts the cell off until it cools, and the device restarts as after a battery change. It stands over the two battery thermistors and warms them while current flows.
 - **CO circuit** (not fitted): LMP91002 at 0x48, answering only while `CO_MENB` (P7) is low; ADS1115 at 0x49, read AIN1 - AIN3.
 
 ## 3. Hardware changes and why
@@ -90,24 +90,25 @@ The full record, with the reason and the source for every number, is `design/req
 | Deep-sleep wake | expander and charger interrupts not connected | `EXP_INT` on IO6 with R61; charger `~INT` on expander P3 with R62 | touch, motion and charger events must wake the chip | R-V3-02, 06, 08, 30, 37 |
 | Sleep clock | the chip's internal RC oscillator | 32.768 kHz crystal Y1 (Epson FC-135R) on IO0 and IO1, with C87 and C88, 8.2 pF | an accurate sleep clock for Bluetooth modem sleep and light sleep; the two signals on those pins and the display CS moved for it (section 1) | R-V3-36, 37, 38 |
 | Pin map | see section 1 | see section 1 | NAND CS and display D/C off the expander (each change was an I2C write); I2C on the LP pins; IO0 and IO1 for the crystal | R-V3-03, 07, 30, 37 |
+| Storage | W25N512 NAND U1 on the main board; microSD socket place TF1 and an SD-NAND alternative U2, both not fitted | memory module U26 on TF1's land: the W25N512GV with its decoupling and pull-ups on a castellated 2-layer board; U1, U2, TF1 and 13 passives gone, a microSD socket still fits the land | fewer parts on the main board | R-V3-47 |
 | System rail | 3.11 V (R22 475K) | 3.31 V (R22 511K), net `+3.1V` renamed `+3.3V` | at 3.11 V, tolerance plus the Wi-Fi transmit dip took the module and the S12 under their minimum | R-V3-13 |
 | Sensor rail | every part on the one 3.3 V rail | load switch U25 (TPS27081A, the part of OpenAir MAX) makes `VDD_SW` from `+3.3V`; R76 100K, R77 10K and C89 0.1 µF give a 1.8 ms rise, C90 0.1 µF bypasses the output; `EN_SW` on IO27. Solder jumpers JP1 to JP8 put the S12, SGP41, SHT4x, SPL07, GNSS, CN3, the expander and the accelerometer on either rail | to cut what the sensors draw at rest, and to find out on the prototype which parts can go behind the switch | R-V3-39, 40 |
 | Layers | four | six, still 0.8 mm: one for the switched rail and its tracks, one more ground plane | on four layers the switched rail needs about 158 mm of track through a full board | R-V3-41 |
 | Reverse battery | none | Q6 (CSD83325L) in the cell's minus lead, R68 10K | a cell put in backwards reached the gauge and the charger | R-V3-15 |
-| Battery short | nothing before the protector: a short at the contacts, or on the 81 mm of BAT+ track to the sense resistor, was neither seen nor cut | F2, a 2.6 A resettable fuse (the part of F1), in the cell's minus lead at the contact; no copper pour within 0.6 mm of the battery pads or under the holder's clips | v2.1 units burned when a clip touched ground copper through scratched solder mask | R-V3-42 |
+| Battery short | nothing before the protector: a short at the contacts, or on the 81 mm of BAT+ track to the sense resistor, was neither seen nor cut | F2, a 3.5 A resettable fuse (the part of F1, R-V3-50), in the cell's minus lead at the contact; no copper pour within 0.6 mm of the battery pads or under the holder's clips | v2.1 units burned when a clip touched ground copper through scratched solder mask | R-V3-42, 50 |
 | Charge input | F1 0.75 A hold, R21 2.49K | F1 2.6 A hold (same 1206 footprint), R21 1.1K | F1 heated and cut a 2 A charge down to 1.5 A | R-V3-16 |
 | Power mux input | U19 VIN1 on VBUS through R35 | R35 and R46 not fitted: U19 passes SYS only | VIN1 saw raw VBUS with nothing to clamp it (6 V absolute maximum) | R-V3-19 |
 | Cell capacitor | C75 alone across the cell | C75 and C82 in series | one shorted capacitor must not short the cell | R-V3-20 |
-| USB | no ESD part | U21 TPD2E2U06 on D+ and D- | | R-V3-14 |
+| USB | no ESD part | D7, D8 TPD1E05U06, one on each of D+ and D- (U21 TPD2E2U06 until R-V3-48) | one part per line lets the pair stay together past them | R-V3-14, 48 |
 | SPI | direct | 33 Ω per branch on SCLK and MOSI, 33 Ω on MISO | the clock splits into two long branches; without them it overshot in simulation | R-V3-10, 12 |
 | UART0 | direct | 499 Ω in each line | Espressif asks for it on U0TXD; it also lets a tool drive RXD0 against the GNSS | R-V3-25 |
-| I2C pull-ups | 10K | 100K | lower current while a line is low; see the note in section 2 | R-V3-22 |
+| I2C pull-ups | 10K | 4.7K | 100 kHz on the routed bus; 100K (R-V3-22) needed about 10 kHz and kept the ESP32 awake ten times as long per byte; see the note in section 2 | R-V3-22, R-V3-51 |
 | LED current | R49 5.1K, 14.4 mA | R49 10K, 7.35 mA | green and blue could not get 14.4 mA from the rail, so colour moved with the rail voltage | R-V3-23 |
 | LED positions | along the top edge | under the battery holder (section 5) | they glared at the top edge | R-V3-28, 32 |
 | GNSS antenna | series 0 Ω, two unfitted capacitors, no matching | T network of the antenna's manual: L4 6.2 nH, L5 6.2 nH, C86 100 pF; pads and clear area as the manual draws them | the antenna was never matched | R-V3-31 |
 | GNSS module | | U18 moved 1.0 mm west | its ground pad sat under the battery holder's flange | R-V3-18 |
 | S12 | pin 6 not connected | `EEPA` to IO9; lands for S12 rev 2, pads 5 to 8 end inside the board | new S12 revision | R-V3-07, 21 |
-| CO sensor | footprint only | read-out circuit: U22 LMP91002, U23 ADS1115, U24 3.0 V LDO, all not fitted | to be tested apart from the board first | R-V3-17, 24, 26 |
+| CO sensor | footprint only | read-out circuit: U22 LMP91002, U23 ADS1115, both not fitted, on U9's always-on 2.8 V (U24's own 3.0 V LDO until R-V3-49) | to be tested apart from the board first | R-V3-17, 24, 26, 49 |
 | Charger NTC divider | R18, R19 part numbers of other values | part numbers match the values (5.23k, 30.1k) | the assembly BOM is built from that field; values did not change | R-V3-27 |
 | Accelerometer | address pin on ground through pour slivers only | track from U14 pad 3 to ground | if the sliver broke, the address would move from 0x18 to 0x19 | R-V3-33 |
 | Screw holes | four plated holes at the bottom corners, drilled 2.5 mm in a 2.6 mm pad | drilled 1.82 mm, same pad | under the upper two the enclosure has a boss with a 1.5 mm pilot bore, so only a screw passes the board there. The 2.5 mm drill left a 0.05 mm ring | R-V3-35 |
@@ -115,22 +116,26 @@ The full record, with the reason and the source for every number, is `design/req
 
 ## 4. Parts
 
-Fitted, new in v3: C82, C86, C87, C88, C89, C90, F2, L4, L5, Q6, R61 to R68, R74 to R77, U21, U25, Y1.
+Fitted, new in v3: C82, C86, C87, C88, C89, C90, F2, L4, L5, Q6, R61 to R68, R74 to R77, D7, D8, U25, Y1.
 
 Solder jumpers, new in v3: JP1 to JP8, three pads of 0.6 × 1.0 mm each. They are bare pads, in neither the BOM nor the position file.
 
-Not fitted, new in v3 (CO circuit): C76, C77, C79, C80, C81, C84, C85, R69 to R73, U22, U23, U24.
+Not fitted, new in v3 (CO circuit): C76, C77, C79, C80, C81, R69 to R73, U22, U23 (C84, C85 and U24 removed by R-V3-49).
 
-Removed: R45, C61, C62 (the old antenna network).
+Removed: R45, C61, C62 (the old antenna network); U1, C15, C19, R2, R14 (to the memory module), U2, C14, C18, TF1, R50 to R53, R55 to R57 (R-V3-47).
+
+Not fitted any more: R3 (the module has its own /CS pull-up). Kept, not fitted, for a microSD socket on the module's land: R3, R54, R58, C42, C71 (R-V3-47).
+
+New in v3, not on LCSC: U26, the memory module (`PCB/airgradient-go-memory`), built as its own board and soldered on TF1's land by hand or in reflow (R-V3-47).
 
 Changed:
 
 | Ref | v2 | v3 |
 |---|---|---|
-| F1 | BSMD1206-075-6V (C883127) | BSMD1206-260-6V (C976306) |
+| F1 | BSMD1206-075-6V (C883127) | BSMD1206L-350 (C960022; BSMD1206-260-6V until R-V3-50) |
 | R21 | 2.49K (C25884) | 1.1K (C2845203) |
 | R22 | 475K (C5713272) | 511K (C5126239) |
-| R26, R30 | 10K (C327797) | 100K (C60491) |
+| R26, R30 | 10K (C327797) | 4.7K (C25900; 100K C60491 until R-V3-51) |
 | R49 | 5.1K (C105872) | 10K (C327797) |
 | R18 | 5.23k (C25907) | 5.23k (C2933105) |
 | R35, R46 | fitted | not fitted |
@@ -211,18 +216,18 @@ The battery holder has a foot on the top side round its screw at (155.47, 71.15)
 | A tag for v3 | not yet (see the top) |
 | LEDs about 1 cm in from the top edge, behind the battery holder | all four are under the holder now (section 5): LED1 and LED4 13 mm below the top edge, LED2 and LED3 still 2 mm below it, under the holder's bar. The places come from a sketch made after the meeting and are not confirmed yet |
 | The antenna turned along the top edge | not done. Its feed pad would sit 0.8 mm from the GNSS module's pads, and its manual asks for 2 mm to ground (R-V3-28) |
-| CO circuit: keep the footprint, do not fit it, give it its own low-noise LDO and a filter at VREF | footprints kept, nothing fitted, LDO U24 added. No separate RC at the LMP91002's VREF: there is no room for two more parts at that pin, so VREF shares the LDO's rail with VDD (R-V3-26) |
+| CO circuit: keep the footprint, do not fit it, give it its own low-noise LDO and a filter at VREF | footprints kept, nothing fitted, LDO U24 added. No separate RC at the LMP91002's VREF: there is no room for two more parts at that pin, so VREF shares the LDO's rail with VDD (R-V3-26) Its LDO U24 went again in R-V3-49: U9 (2.8 V, not low-noise) feeds the block, by Tanapat's choice. |
 | F1: a footprint that takes a resettable fuse, a one-time fuse or 0 Ω | the 1206 footprint takes all three. A 2.6 A resettable fuse is fitted; the part for production is not chosen |
 | 2 A charge as a user setting | firmware. The hardware allows it (section 2); a full charge with logged temperatures has not been run |
 | A smaller LED driver | no change, the LP5036 stays |
 
-The I2C pull-ups are 100K by choice, for the current while a line is low. The design review of the same day asked for 2.2 to 3.3 kΩ; see section 2.
+The I2C pull-ups were 100K by choice, for the current while a line is low; the design review of the same day asked for 2.2 to 3.3 kΩ. On 2026-11-25 they became 4.7K (R-V3-51): on the routed bus 100K allowed only about 10 kHz, and the time the ESP32 waits on a slow bus costs more than the pull-ups save; see section 2.
 
 ### To check on the first boards
 
 - The cell fuse F2 at a 2 A charge: does it hold when the device is warm, and how much warmer do the two thermistors under it read than the cell?
 - The gauge with F2 and Q6 in the cell's lead: its voltage thresholds and its learning under load.
-- I2C at 100K pull-ups: rise time on a scope, and the clock it allows.
+- I2C at 4.7K pull-ups: rise time on a scope at 100 kHz, and the sleep current with IO2/IO3 left as inputs.
 - Does the charger's 256 µs pulse on `EXP_INT` wake the chip from deep sleep? Do touch and motion, now that the line is on IO6?
 - The 32.768 kHz crystal: that it starts, and its frequency against the 48 MHz crystal. The load capacitors assume a 6 pF crystal, a figure that comes from the distributor and not from Epson.
 - The display CS on IO15: the pad's default function is the chip select of a PSRAM that this module does not have. Look at the line during boot.

@@ -15,6 +15,9 @@
 # Uncoupled length (house rule, no vendor number): KiCad measures 8.4 mm (2026-11-24, after U21 became D7/D8): the two
 # legs of each Y at USB1 (its pad order is D-, D+, D-, D+), D- alone from its via below the pad row up to D+'s, D+'s
 # skew loop beside D7, and the split to R27/R28. It was 10.4 mm with U21. The limit keeps it from growing.
+# Tanapat's hand route of 2026-11-24 (two bumps of the length tuner on D+ in place of the loop) measured 9.14 mm;
+# 8.76 mm since 2026-11-27 (relayout_2026-11-27_usb_uncoupled.py: D-'s via 0.15 mm nearer USB1's pad row, the bumps
+# 0.075 mm lower).
 (rule "usb_pair"
 	(condition "A.inDiffPair('/USB_D') || A.inDiffPair('/USB')")
 	(constraint skew (max 0.13mm) (within_diff_pairs))

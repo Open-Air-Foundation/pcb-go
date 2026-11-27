@@ -5,10 +5,7 @@ U4,17,IO1,XTAL_32K_N,the crystal is back (R-V3-36); was EXP_INT (R-V3-02)
 U17,11,~{INT},EXP_INT,unchanged; open drain, aggregates P4 touch INT and P5 ACC_INT
 U4,19,IO7,NAND CS,was EXP_INT; JTAG-source strap ignored while EFUSE_JTAG_SEL_ENABLE = 0 (R-V3-03)
 U17,4,P2,ePaper RES,was NAND CS (v2); now the display reset so IO9 is free for EEPA (R-V3-07)
-U17,10,P7,CO_MENB,was NC; now drives the CO AFE enable (R-V3-17)
-U1,1,/CS,NAND CS,W25N512GV chip select
-U2,2,DATA3,NAND CS,ZDSD512 CS (SPI mode)
-R3,1,,NAND CS,100K pull-up keeps CS high at reset
+U17,10,P7,NC,CO_MENB in R-V3-17; NC again, MENB tied to GND (R-V3-54)
 U5,11,~{INT},CHG_INT,BQ25628 open drain; 256 us pulse (R-V3-08)
 U17,5,P3,CHG_INT,was ePaper D/C; input, wakes U4 through EXP_INT (R-V3-30)
 U4,26,IO15,ePaper CS,display CS since R-V3-37; was the spare non-LP GPIO (R-V3-08)

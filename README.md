@@ -4,7 +4,7 @@
 
 <!-- ![AirGradient GO](graphics/airgradient Final-02.png) -->
 
-**This checkout is v3:** main board PCB revision 3.0, a prototype (branch `v3-reroute`, not tagged yet). The produced boards are v2, tag `v2`.
+**This checkout is v3:** main board PCB revision 3.1, a prototype (branch `v3-reroute`, not tagged yet). Revision 3.0 was the first v3 layout, not ordered; 3.1 is its new layout (`CHANGES-v3.md`, section 5). The produced boards are v2, tag `v2`.
 
 ## Overview
 
@@ -38,7 +38,7 @@ This repository contains the complete electronics design: schematics, PCB layout
 |---|---|---|---|
 | v1 | tag `v1.0` | 1.0 | the first product: pouch cell, separate LED + touch board |
 | v2 | tag `v2`, branch `main` | 2.1 | the produced boards |
-| v3 | branch `v3-reroute` | 3.0 | **prototype** (this checkout) |
+| v3 | branch `v3-reroute` | 3.1 | **prototype** (this checkout) |
 
 Documents in this checkout:
 
@@ -59,7 +59,7 @@ Documents in this checkout:
 | LED + touch controller | `PCB/led-touch/` | `AG-GO-LED_1.0` | 2 | v1 only | RGB LEDs, LED driver and touch controller of v1 |
 | SCD4x module | `PCB/scd4x-module/` | `SCD4x_module_0.1` | 2 | optional | CO₂ daughterboard. The standard configuration uses the on-board Senseair S12 |
 
-## Key components (main board 3.0)
+## Key components (main board 3.1)
 
 | Function | Part | Ref |
 |---|---|---|
@@ -73,9 +73,7 @@ Documents in this checkout:
 | Load switch for the sensors' rail, with a solder jumper per part | TPS27081A | U25, JP1 to JP8 |
 | LDO, GNSS backup supply | TPS7A0228 | U9 |
 | Hardware watchdog | TPL5010 | U7 |
-| NAND flash (512 Mb) | W25N512GVEIG | U1 |
-| NAND flash, alternative footprint (not fitted) | ZDSD512MLGEAG | U2 |
-| microSD socket (not fitted) | TF-CARD XG8P | TF1 |
+| NAND flash (512 Mb), on the memory module soldered on the microSD socket's land (`PCB/airgradient-go-memory`) | W25N512GVEIG | U26 |
 | CO₂ sensor module | Senseair S12 (revision 2 footprint) | U16 |
 | VOC/NOx sensor | SGP41 | U10 |
 | Temperature/humidity sensor | SHT40 | U12 |
@@ -89,7 +87,7 @@ Documents in this checkout:
 | Buzzer | HYG-8503A | U6 |
 | USB-C connector | GT-USB-7010ASV | USB1 |
 | USB ESD protection, one diode per line | TPD1E05U06 | D7, D8 |
-| CO sensor read-out (not fitted): sensor, potentiostat, ADC, LDO | ES1-CO-100-01, LMP91002, ADS1115, TPS7A2030 | U11, U22, U23, U24 |
+| CO sensor read-out (not fitted): sensor, potentiostat, ADC | ES1-CO-100-01, LMP91002, ADS1115 | U11, U22, U23 |
 
 The cable connectors are HCZZ0032-5 (5-pin, 1.0 mm), referenced `CN1` to `CN3`:
 - `CN1` takes the Sensirion SPS30 PM module.
@@ -126,7 +124,7 @@ AGENTS.md                    # Points other AI agents to CLAUDE.md
 
 Each board's `production/` directory holds a ready-to-order set: Gerber zip, BOM, designators, and pick-and-place positions in JLCPCB-compatible format (generated with Fabrication Toolkit). For v3 the sets are `Airgradient-GO_3.0` (main board) and `Touch_sensor_v2.1` (touch pad, unchanged from v2). The v2 sets are on tag `v2`.
 
-The main board 3.0 is 6 layers, 0.8 mm thick (JLCPCB stack-up JLC06081H-2116, ENIG or OSP, vias filled and capped: it has vias in pads). Revisions 1.0 and 2.1 are 4 layers. The touch, LED and SCD4x boards are 2 layers.
+The main board 3.1 is 6 layers, 0.8 mm thick (JLCPCB stack-up JLC06081H-2116, ENIG or OSP, vias filled and capped: it has vias in pads). Revisions 1.0 and 2.1 are 4 layers. The touch, LED and SCD4x boards are 2 layers.
 
 ## BOM & sourcing
 

@@ -5,8 +5,8 @@ Three designs of the main board (`PCB/airgradient-go-main`) in https://github.co
 | | Where | PCB revision | State |
 |---|---|---|---|
 | v1 | tag `v1.0` (commit 96f6503) | 1.0 | the first product |
-| v2 | tag `v2` (commit 58b90d4, also the head of `main`) | 2.1 | the boards that were produced |
-| v3 | branch `v3-reroute` | 3.0 | prototype, not ordered yet, not tagged yet |
+| v2 | tag `v2` (commit 0d888ea, also the head of `main`) | 2.1 | the boards that were produced |
+| v3 | branch `v3-reroute` | 3.1 (3.0 was the first v3 layout, not ordered) | prototype, not ordered yet, not tagged yet |
 
 The tables are read from the KiCad files of the three designs: a netlist exported from each schematic, and the three board files. Reference designators were renumbered between v1 and v2 (the charger is U3 in v1 and U5 afterwards), so parts are named here by what they do and by part number. The reasons in section 3 are the designer's.
 
@@ -40,7 +40,7 @@ v2 → v3 is written out in full, with the reason and the source of every number
 | Where the parts are | 118 of 143 footprints on the back | 157 of 184 on the front | 198 of 229 on the front |
 | Screw holes | 2 of 2.5 mm, and 3 of 3.2 mm for standoffs | 4 of 2.5 mm, and 2 of 2.04 mm for the holder | 4 of 1.82 mm, and the same 2 for the holder |
 | Test pads on the board | 16 | none | none |
-| Parts in the schematic, without test points | 139, of them 9 not fitted | 184, 27 not fitted | 229, 42 not fitted |
+| Parts in the schematic, without test points | 139, of them 9 not fitted | 184, 27 not fitted | 214, 28 not fitted |
 
 v1 and v2 are 4-layer boards, v3 has six layers; all three are 0.8 mm thick. Places are named as the board is seen from the front. Not changed in any version: ESP32-C5-MINI-1, BQ25628, TPS63802, the 2.8 V LDO TPS7A0228, the watchdog TPL5010 with its 51K resistor, the W25N512 NAND, the TMUX121 switch and the 5 V switch for the SPS30, SHT4x, SGP41, S12, LIS2DH12, TAU1113, the e-paper booster and its 24-pin connector, the buzzer, the USB-C connector and both buttons.
 
@@ -79,14 +79,14 @@ Bold marks a change from the version before.
 | | v1 | v2 | v3 |
 |---|---|---|---|
 | Part | TCA9536 (4 ports) | **TCA6408A** (8 ports) | TCA6408A |
-| P0 | PRTRG (GNSS) | PRTRG | PRTRG |
+| P0 | PRTRG (GNSS) | PRTRG | **not connected** (R-V3-53) |
 | P1 | not connected | **EN_PM1** | EN_PM1 |
 | P2 | not connected | **NAND CS** | **ePaper RES** |
 | P3 | not connected | **ePaper D/C** | **CHG_INT** (charger interrupt, input) |
 | P4 | | **INT** (touch alert) | INT (touch alert) |
 | P5 | | **ACC_INT** | ACC_INT |
 | P6 | | **SD_CS** | **EN_SW** (the switched rail; R33 1M keeps it on) |
-| P7 | | not connected | **CO_MENB** |
+| P7 | | not connected | not connected (was CO_MENB; MENB tied to GND, R-V3-54) |
 | Interrupt output | not connected | not connected | **EXP_INT, to IO6** |
 
 ### What else differs for firmware
@@ -95,7 +95,7 @@ Bold marks a change from the version before.
 |---|---|---|---|
 | Fuel gauge | BQ27427 | BQ27742-G1, which is also the protector | as v2 |
 | Pressure sensor | DPS368 | SPL07-003 | as v2 |
-| LED driver | LP5036 on the LED + touch board, reached over its 5-pin cable | LP5036 on the main board; LED1 to LED4 on outputs 0 to 11 | the same outputs; full-scale current 7.35 mA instead of 14.4 mA |
+| LED driver | LP5036 on the LED + touch board, reached over its 5-pin cable | LP5036 on the main board; LED1 to LED4 on outputs 0 to 11 | LED1 to LED3 on outputs 0 to 8, **LED4 on outputs 15 to 17** (R-V3-55); full-scale current 7.35 mA instead of 14.4 mA |
 | Touch alert | IO1, an interrupt | expander P4, polled | expander P4, interrupt through EXP_INT |
 | Accelerometer INT1 | IO3, an interrupt | expander P5, polled | expander P5, interrupt through EXP_INT |
 | Charger interrupt | not connected | not connected | expander P3; a 256 µs pulse that the expander does not hold |

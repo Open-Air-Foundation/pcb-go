@@ -2,7 +2,7 @@
 
 Status: approved 2026-11-23 by Tanapat ("ความสูงพอ บัดกรีมือกับโรงงานหรือเข้า re-flow ทำต่อได้เลย")
 
-A small board with the GO's NAND flash and its passives. It is soldered onto the GO main board 3.0 by castellated half-holes on TF1's land, so the main board loses the memory parts. Written from the main board on branch `v3-fixed-parts` at 2b22412 (uncommitted work on top).
+A small board with the GO's NAND flash and its passives. It is soldered onto the GO main board 3.0 by castellated half-holes on TF1's land, so the main board loses the memory parts. Written from the main board on branch `v3-fixed-parts` at aaef590 (uncommitted work on top).
 
 Each row has an ID that later steps cite. "Datasheet" means `documents/peripherals/Winbond_W25N512GV_nand-flash_RevC.pdf`; page numbers are the PDF's.
 

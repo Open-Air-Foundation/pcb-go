@@ -77,15 +77,6 @@ C74,2,,VDD_ACC,
 R59,2,,VDD_ACC,CS pull-up
 # no jumper, on +3.3V as before: touch pad board, memory, display, LED driver and LEDs (drawn as JP9 to JP12 first, cut the same day: R-V3-40)
 CN2,1,,+3.3V,touch pad board
-U1,8,VCC,+3.3V,
-C15,2,,+3.3V,
-C19,2,,+3.3V,
-R2,2,,+3.3V,WP pull-up
-R3,2,,+3.3V,CS pull-up
-R14,2,,+3.3V,HOLD pull-up
-U2,8,VDD,+3.3V,not fitted
-C14,2,,+3.3V,not fitted
-C18,2,,+3.3V,not fitted
 FPC1,15,,+3.3V,
 FPC1,16,,+3.3V,
 C43,2,,+3.3V,

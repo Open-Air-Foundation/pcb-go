@@ -1,5 +1,5 @@
 #!/bin/sh
-# The placed board of the new layout, made again from the stripped board (commit 2b22412) and the schematic.
+# The placed board of the new layout, made again from the stripped board (commit aaef590) and the schematic.
 # Run from the repository root with the board and the schematic closed in KiCad.
 set -e
 KPY=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3
@@ -9,7 +9,7 @@ B=PCB/airgradient-go-main/airgradient-go-main.kicad_pcb
 L=design/airgradient-go-main/layout
 OLD=$(mktemp -t v3reroute).kicad_pcb
 
-git show 2b22412:$B > $B                                    # the board with the ten fixed parts only
+git show aaef590:$B > $B                                    # the board with the ten fixed parts only
 git show v3-reroute:$B > "$OLD"                             # the footprints as v3-reroute had them
 $KPY $SKILL/pcb_import.py $SCH $B --blocks design/airgradient-go-main/blocks
 python3 $L/plan.py > $L/placement.json

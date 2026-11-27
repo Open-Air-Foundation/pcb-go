@@ -22,9 +22,7 @@ C77,1,,CO_C1,
 C77,2,,CO_C2,
 U22,3,SCL,SCL,
 U22,4,SDA,SDA,
-U22,2,MENB,CO_MENB,
-R70,1,,CO_MENB,100K pull-up: AFE off the bus by default
-R70,2,,VDD_BAK,
+U22,2,MENB,GND,tied low: always on the I2C bus at 0x48 (R-V3-54)
 U22,5,NC,NC,NC flag
 U23,8,VDD,VDD_BAK,same rail as U22 so its inputs never sit above its supply
 C79,1,,VDD_BAK,U23 decoupling
@@ -48,4 +46,4 @@ U23,10,SCL,SCL,
 U23,9,SDA,SDA,
 U23,1,ADDR,VDD_BAK,address 0x49
 U23,2,ALERT/RDY,NC,NC flag
-U17,10,P7,CO_MENB,expander output drives MENB low to talk to U22
+U17,10,P7,NC,not used since R-V3-54 (MENB tied to GND)

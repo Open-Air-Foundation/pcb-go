@@ -67,3 +67,6 @@ analysis/
 
 # VS Code Local History extension
 .history/
+
+# Python byte code
+__pycache__/

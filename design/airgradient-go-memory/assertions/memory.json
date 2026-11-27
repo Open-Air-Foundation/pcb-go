@@ -89,7 +89,7 @@
       "claim": "Decoupling at VCC: 0.1 uF at pin 8 and 1 uF",
       "source": "R-12 (main board U1: C15, C19); the datasheet asks for no value",
       "kind": "review",
-      "done": "reviewer 2026-11-23: searched all 74 pages of Rev C for capacitor, decoupling and bypass: no value or placement is asked; C1 0.1 uF and C2 1 uF equal main board C15 0.1 uF and C19 1 uF on U1.8 (netlist of the main schematic, working copy on 2b22412). Placing C1 at pin 8 is a layout check"
+      "done": "reviewer 2026-11-23: searched all 74 pages of Rev C for capacitor, decoupling and bypass: no value or placement is asked; C1 0.1 uF and C2 1 uF equal main board C15 0.1 uF and C19 1 uF on U1.8 (netlist of the main schematic, working copy on aaef590). Placing C1 at pin 8 is a layout check"
     },
     {
       "id": "MEM-08",
@@ -131,7 +131,7 @@
     {
       "id": "MEM-13",
       "claim": "No signal pin driven above VCC + 0.4 V at DC, also with the NAND unpowered",
-      "source": "W25N512GV RevC p60 VIO -0.6 to VCC+0.4 V; main board netlist (working copy on 2b22412): U4.3 3V3 and TF1.4 VDD both on +3.3V; R-V3-40: no jumper for the memory; memory.csv: R1-R3 to +3.3V",
+      "source": "W25N512GV RevC p60 VIO -0.6 to VCC+0.4 V; main board netlist (working copy on aaef590): U4.3 3V3 and TF1.4 VDD both on +3.3V; R-V3-40: no jumper for the memory; memory.csv: R1-R3 to +3.3V",
       "kind": "review",
       "done": "reviewer 2026-11-23: every driver of NAND_CS, NAND_DI and NAND_CLK (U4 IO7, IO25, IO23) and every pull-up (R1-R3) sits on +3.3V, the NAND's own VCC, so a DC high equals VCC and the NAND cannot be off while U4 drives it. Edge overshoot is MEM-14 and MEM-15"
     },
@@ -187,7 +187,7 @@
     {
       "id": "MEM-19",
       "claim": "/CS reads high from VCC(min) through tVSL while +3.3V ramps",
-      "source": "W25N512GV RevC p11 §4.1, p15 §6.2 and p61 Figure 33b (/CS tracks VCC until VCC(min) and tVSL), p61 tVSL 200 us, p60 VCC(min) 2.7 V, p62 VIH 0.7 VCC, ILI 2 uA, CIN 6 pF; ESP32-C5-MINI-1 v1.4 p19 §4.4 (GPIO7 has no internal pull) and p32 IIH 50 nA; T_RAMP_33 21 us = the fastest +3.3V can rise: 73.2 uF of fitted capacitors on +3.3V (main board netlist, working copy on 2b22412) halved for DC bias (assumed: the capacitors' curves are not on file) x 3.31 V / 5.75 A (TPS63802 SLVSEU9D p6, peak current limit max), ignoring the soft-start ramp of that limit (Tramp 224 us typ, p6, §9.3.5 p11), which only slows it; the bench margin reaches 0 near a 12 us ramp; C_EXT as MEM-10. Replaces MEM-05's tVSL/10 limit",
+      "source": "W25N512GV RevC p11 §4.1, p15 §6.2 and p61 Figure 33b (/CS tracks VCC until VCC(min) and tVSL), p61 tVSL 200 us, p60 VCC(min) 2.7 V, p62 VIH 0.7 VCC, ILI 2 uA, CIN 6 pF; ESP32-C5-MINI-1 v1.4 p19 §4.4 (GPIO7 has no internal pull) and p32 IIH 50 nA; T_RAMP_33 21 us = the fastest +3.3V can rise: 73.2 uF of fitted capacitors on +3.3V (main board netlist, working copy on aaef590) halved for DC bias (assumed: the capacitors' curves are not on file) x 3.31 V / 5.75 A (TPS63802 SLVSEU9D p6, peak current limit max), ignoring the soft-start ramp of that limit (Tramp 224 us typ, p6, §9.3.5 p11), which only slows it; the bench margin reaches 0 near a 12 us ramp; C_EXT as MEM-10. Replaces MEM-05's tVSL/10 limit",
       "kind": "sim",
       "bench": "memory_cs_powerup.cir",
       "meas": "cs_margin",
@@ -263,7 +263,7 @@
     {
       "id": "MEM-28",
       "claim": "Main board joins TF1 DAT3, CMD, CLK, DAT0 to /NAND CS (IO7), /NAND MOSI, /NAND SCLK, /NAND MISO",
-      "source": "R-04, R-05, requirements §7 (IO7 /NAND CS) and open question 4; main board netlist (working copy on 2b22412): TF1.2 DAT3 -R53 22R DNP- /SD_CS = U17 P6; TF1.3 CMD -R52 DNP- /NAND MOSI; TF1.5 CLK -R51 DNP- /NAND SCLK; TF1.7 DAT0 -R50 DNP- /NAND MISO; CHANGES-v3.md line 71 and R-V3-03 (CS on IO7 so the NAND and SD drivers need no expander call). Needs the main-board ECO",
+      "source": "R-04, R-05, requirements §7 (IO7 /NAND CS) and open question 4; main board netlist (working copy on aaef590): TF1.2 DAT3 -R53 22R DNP- /SD_CS = U17 P6; TF1.3 CMD -R52 DNP- /NAND MOSI; TF1.5 CLK -R51 DNP- /NAND SCLK; TF1.7 DAT0 -R50 DNP- /NAND MISO; CHANGES-v3.md line 71 and R-V3-03 (CS on IO7 so the NAND and SD drivers need no expander call). Needs the main-board ECO",
       "kind": "review",
       "done": ""
     },
@@ -286,6 +286,6 @@
     "C_EXT": "estimate, not measured: ~40 mm of main-board trace from TF1 to U4 at ~0.1 pF/mm plus one CMOS input of up to 10 pF",
     "VDD": "3.21 to 3.46 V: main board R-V3-13 worst case",
     "C1/C2/R1-R3": "LCSC C1525, C52923, C25741: JLCPCB basic parts with the main board's values (main board: C100072, C7500380, C60491, extended)",
-    "reviewer 2026-11-23": "values from ICC1_MAX down added by the review; each is cited in the assertion that uses it. TD_MB, TD_EPD, C_MOD and T_RAMP_33 are estimates for a layout that does not exist yet (the main board was stripped at 2b22412): take them from the routed copper and run again. R_SER_TF is the 22R of R50-R53 as the main board has them (DNP); for a 0R write 0.001, since ngspice stalls on a 0 ohm resistor. Benches run at VDD's nominal 3.335 V, 25 mV over the 3.31 V of R-02"
+    "reviewer 2026-11-23": "values from ICC1_MAX down added by the review; each is cited in the assertion that uses it. TD_MB, TD_EPD, C_MOD and T_RAMP_33 are estimates for a layout that does not exist yet (the main board was stripped at aaef590): take them from the routed copper and run again. R_SER_TF is the 22R of R50-R53 as the main board has them (DNP); for a 0R write 0.001, since ngspice stalls on a 0 ohm resistor. Benches run at VDD's nominal 3.335 V, 25 mV over the 3.31 V of R-02"
   }
 }

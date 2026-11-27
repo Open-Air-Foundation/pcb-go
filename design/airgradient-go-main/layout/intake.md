@@ -1,8 +1,8 @@
 # New layout of GO main 3.0: intake (branch `v3-fixed-parts`, 2026-11-20)
 
 Why a new layout: Tanapat, 2026-11-20, after the electrical check of the whole board and Xin's review in
-AGFW-878: the board of `v3-reroute` (f7fcb4b) is the v2 placement with ten ECOs on top. He had the board
-stripped to the parts the enclosure fixes (2b22412) and asked for a new layout of everything else.
+AGFW-878: the board of `v3-reroute` (7a187ca) is the v2 placement with ten ECOs on top. He had the board
+stripped to the parts the enclosure fixes (aaef590) and asked for a new layout of everything else.
 
 ## 1. Outline
 The outline of v2/v3, unchanged (63.00 x 88.39 mm with the cell cut-out and the sensor tab). Answer: Tanapat
@@ -347,6 +347,373 @@ together: board 1f50d3f4 (from 46ea37c5). Copper kept or moved from the board be
    has two vias at the same distance from the pin, each on its own lead (0.7/0.4 north, 0.5/0.3 north-east); A1B12 a
    0.5/0.3 via below its first. After: CHARGE worst 82 %, BATTERY 51 %, no neck. DRC 115 -> 115, parity 0.
    Board 2af555c0 (copy `_usbgnd_f403a7a0.kicad_pcb`). No GND pours on the outer layers (Tanapat, same message).
+27. The rest of USB (Tanapat: "ลากส่วนของ usb ให้เสร็จ"; `relayout_2026-11-25_usb_cc.py` with its .json, tools in
+   `tools/usb_cc/`): CC1 (A5 to R7), CC2 (B5 to R11) and the shield net (four shell legs, R1, C1), group 'usb-cc'.
+   ccd19ab5's copper of these nets where it does not clash, the gaps by the grid router with In3 closed (CC2 had gone onto
+   In3 across VDD_SW), CC2 routed before CC1; ends redrawn straight or at 45 degrees. CC1 9.2 mm (north of A5, B.Cu y
+   129.19), CC2 13.8 mm (F.Cu under the connector, B.Cu to R11), shell legs on 0.2 mm links plus ccd19ab5's 1.0 mm 2-3.
+   DRC 115 -> 115, parity 0, unconnected 115 -> 108; pours unchanged; bend check unchanged. Board 48b051fe (copy
+   `_usbcc_2af555c0.kicad_pcb`).
+28. USB1's shell-leg links all 1.0 mm (Tanapat: "ทำไมไม่เท่ากัน", then "ทำให้ใหญ่เท่ากัน"; `relayout_2026-11-25_usb_shield.py`):
+   legs 1-4 at x 148.59 (0.15 mm west of the leg centres, 0.22 mm from the GND and SDA vias) and 4-3 at y 135.695
+   (0.155 mm from the GND and SCL vias), as 2-3 already was. DRC 115 -> 115, parity 0, unconnected 108.
+   Board bfab1db9 (copy `_usbshield_48b051fe.kicad_pcb`).
+29. The sensors (Tanapat: "ต่อไปทำ SGP41, SHT40, presure sensor, accelarometor ให้เสร็จ"; `relayout_2026-11-25_sensors.py`
+   with its .json, tools in `tools/sensors/`): SHT40 and SPL07 had nothing open. Net-(U10-VDD) (SGP41's VDD filter, 9.2
+   mm), Net-(U14-CS) (6.8 mm, via under U14 as on ccd19ab5) and /ACC_INT (U14.12 to U17.8, 56.2 mm, F.Cu then B.Cu at 45
+   degrees under U4), group 'sensors'. U17's west GND lead (step 25) blocked pins 7 and 8: replaced by a via in the EP's
+   corner. Vias let into In2's 'bat-return' for this (the router keeps them out of In2 power zones): it stays one piece,
+   CELL- F2 to Q6 at 2 A 11.9 -> 12.1 mV. DRC 115 -> 115, parity 0, unconnected 108 -> 104; bend check unchanged.
+   Board df5c6945 (copy `_sensors_bfab1db9.kicad_pcb`).
+30. USB1 A1B12's GND first (Tanapat: "ขยับ trace อื่นหรือ via ออกให้ GND อันนี้เป็น priority หลัก";
+   `relayout_2026-11-25_a1b12_gnd.py`): SDA's In3-to-B.Cu via north of the pin moved to (151.05, 131.75) on one straight In3
+   line; a 0.5/0.3 GND via right above the pin on a 0.5 mm lead. DC solver CHARGE: that via 0.83 A (83 %), A1B12 and B1A12
+   now share the USB return about equally (1.12 / 1.15 A), GND 1.9 -> 1.7 mOhm.
+31. Every bend fixed (Tanapat: "แก้จุดหัก"; `relayout_2026-11-25_bends.py`, tools in `tools/bends/`): 167 pad exits off the
+   45-degree grid (75 of them in ungrouped copper), FPC1's C58/C53/C51 nodes, the six old corners (+5V x2, REGN, VBUS In2,
+   Q3 gate, BAT+_RS at Q3.A1). Bend check 6 -> 0, no pad exit off the grid. DRC 115 -> 115, parity 0, unconnected 104;
+   BAT+_RS 4.6 -> 4.7 mOhm, other power nets unchanged. Board e93a246f (copy `_a1bends_df5c6945.kicad_pcb`).
+32. One net routed twice side by side (Tanapat, a screenshot of SDA leaving U4.6 on two parallel tracks, already redrawn
+   by hand: "เช็คว่ามีแบบนี้อีกไหมถ้ามีแก้"; `relayout_2026-11-25_twins.py`, tools in `tools/twins/`): SDA's U14 branch,
+   which ran back on B.Cu beside the trunk from the SGP41, now leaves the via at U13.4 (SDA 260.8 -> 255.3 mm, a via fewer);
+   SCL at U4.7 one via instead of two; the two joins of the hand edit at U4 straightened; 21 doubled pieces removed (a stub
+   beside a lead, pieces on a lead or wholly in a pad). DRC 115 -> 115, parity 0, unconnected 104 (same items), bend check
+   2 -> 0, DC solver unchanged. Start a440560c (copy `airgradient-go-main_saved-by-user_a440560c.kicad_pcb`).
+33. SDA through the SGP41's pin 3 as Tanapat drew it in green ("ทำไมไม่ลากแบบเส้นเขียว", then "ถ้าลงไม่ได้ก็ฃองขยัง via อื่น";
+   `relayout_2026-11-25_sgp_sda.py`, tools in `tools/sgp_sda/`): down from the via straight into U10.3, out west to the trunk,
+   no stub. The two vias in the way moved the least that clears them: the 'usb' GND via 0.26 mm to (152.35, 132.375), the
+   Net-(U10-VDD) via 0.35 mm west onto its own lead. Copper >= 0.17 mm, hole >= 0.27 mm; DRC 115 -> 115, parity 0,
+   unconnected 104 (same items), bend check 0, DC solver unchanged. Board ac53bf7e (copy `_sgpsda_8e458ed6.kicad_pcb`).
+   Rule added to pcb-layout-rules `routing-quality.md` §Blocked best path.
+34. Whole check of ac53bf7e (Tanapat: "เช็คทั้งวงจรอีกรอบ"; summary in Reports/.../check-2026-11-25-ac53bf7e): schematic and
+   board agree pin by pin, DRC 115 as before, every power net and GND inside its limits, I2C as R-V3-22. Its two notes
+   fixed ("แก้"; `relayout_2026-11-25_check_notes.py`, tools in `tools/check_notes/`): ePaper SCLK and D/C on In3 moved
+   east out of the keepout `bt1-minus-pad` (no plane there on any inner layer), lengths unchanged; rule area
+   `usb1-leg-sliver` (In1, In2) takes out the plane lobe at USB1.4 that hung on a 0.034 mm neck. DRC 115 -> 113 (the two
+   connection-width warnings), parity 0, unconnected 104, bend check 0, DC solver unchanged. Board b4a080e5 (copy
+   `_checknotes_ac53bf7e.kicad_pcb`).
+35. C90, U25's VOUT bypass, straight onto U25.2 (Tanapat circled the two VDD_SW vias of U25.2 and C90.1: "มีอะไรแบบนี้อีกไหม",
+   then "แก้เลย"; `relayout_2026-11-25_c90.py`, tools in `tools/c90/`): U25.2 -> C90.1 on F.Cu, then C90's via; U25's own
+   via goes (TPS27081A SLVSBE9E 10.1 p17). The scans found no other cap of this kind (look-alikes and why they stay in
+   `tools/c90/README.md`). In Tanapat's hand edit (2442186f): VDD_S12's diagonal to C50.2 made one piece (bend check
+   2 -> 0) and a doubled 0.05 mm +3.3V piece in R76.2 removed. DRC 113 -> 113, parity 0, unconnected 104 (same items);
+   VDD_SW 24.5 -> 25.4 mOhm. Board 0489caa6 (copy `airgradient-go-main_saved-by-user_2442186f.kicad_pcb`).
+36. Each rail jumper near its load (Tanapat: "เอา jumper ของแต่ละตัวไปไว้ใกล้กับ sensor ตัวนั้นอย่างของ U13 ยังอยู่ไกล";
+   `relayout_2026-11-25_jp3.py`, tools in `tools/jumpers/`): JP1, JP2, JP4, JP6, JP7 were 1.8-3.5 mm from their loads,
+   JP8 4.5 mm (its caps 1.2-2.5); JP3 (VDD_SPL) stood 16.2 mm from U13 and moves to (143.1, 131.7) rot 90, in-pad vias as
+   the other jumpers, VDD_SPL 19.5 -> 6.3 mm, no via (supersedes R-V3-43's JP3 place). JP5 (VDD_GPS, 9.5 mm from U18)
+   has no free spot within 8 mm and stays. DRC 113 -> 113, parity 0, unconnected 104, bend check 0, VDD_SPL
+   48 -> 6.2 mOhm. Board 319cfb33 (copy `_jp3_0489caa6.kicad_pcb`).
+37. The two push buttons and the buzzer (Tanapat: "เิดิน routing ของ switch กับ buzzer"; `relayout_2026-11-26_switch_buzzer.py`,
+   tools in `tools/switch_buzzer/`, group `ui`): /QON (SW1, Q7, U5.7), /QON_3V3, /IO28 (SW2), /BUZZ, Q4 base and
+   collector. ccd19ab5's copper where the parts stand as there (its In3 pieces left out), the rest by the router with In3
+   closed; U5.7 escapes through a 0.3/0.15 via under U5's body (the Pack+ and SW pours close it in). DRC 113 -> 113,
+   parity 0, unconnected 104 -> 93, bend check 0; SW's worst via 1.06 -> 1.11 A (95 % of PWR-52). Board 96d0fb6d (copy
+   `airgradient-go-main_saved-by-user_72bb4460.kicad_pcb`).
+38. The charger's signal pins and the S12's last nets (Tanapat: "ทำ s12 กับ charger ให้เสร็จ"; offered three ways when U5's pins had
+   no way out, chose "ย้าย R เล็กเข้าใกล้ขา (Recommended)"; `relayout_2026-11-26_charger_s12.py`, tools in `tools/charger_sig/`,
+   group `chg-sig`): R10 above U5 pins 2-3, R18 above pins 4-5, R19 in R10's old place; REGN's B.Cu branch out (3.0 mm,
+   no via); the middle Pack+ via moved; charger-pgnd zone A and the SYS pour notched; hand escapes (REGN, ILIM, TS, CHG_INT,
+   SDA, CE, SCL, TS to NTC1); the rest by the router with 0.3/0.15 vias. PMID_GD, ILIM, TS_BIAS, TS, CE, CHG_INT, U5's
+   SDA/SCL, Q2-D, EEPA, U16-EN routed; QON and REGN laid again. DRC 113 -> 113, parity 0, unconnected 93 -> 77, bend
+   check 0; Pack+ 11.6 -> 11.9 mOhm, CELL- 6.0 -> 6.4. Board 62690e8e (copy `_chgs12_96d0fb6d.kicad_pcb`).
+39. Every track on the 45-degree grid (Tanapat: "มีอันไหนที่ไม่ได้หัก 90 องศาอีกไหม", then "แก้ทุกมุมหักให้เป็น 45 องศาหรือเส้นโค้ง";
+   `relayout_2026-11-26_angles.py`, tools in `tools/angles/`): no corner was sharper than 45 degrees, but 62 pieces lay off
+   the grid (28 visible, up to 0.2 mm) and 10 cuts were shorter than the track width. 69 runs slid or split onto the grid
+   (copper moved <= 0.097 mm), 11 cuts grown to 1-2 x the width, 4 dead ends inside one via removed; no arcs drawn.
+   angles.py 0, bend check 0, DRC 113 -> 113, parity 0, unconnected 77 the same; U19 to R32 1.0 -> 1.1 mOhm. Board a060a09c
+   (copy `_angles_62690e8e.kicad_pcb`).
+40. Watchdog and memory (Tanapat: "ทำ watchdog กับ memory"; `relayout_2026-11-26_wd_mem.py`, tools in `tools/wd_mem/`, group
+   `wd-mem`; start: Tanapat's board c785cf3f, VDD_SW on B.Cu moved up and two QON pieces redrawn by hand, kept). U7's EN
+   and DELAY copied from ccd19ab5, WD_RST laid again (22.2 mm, 2 vias, its F.Cu leg in the pocket under U4). NAND CS's
+   F.Cu diagonal blocked SCLK, MISO and MOSI (blocked best path): out; SCLK straight on F.Cu (0 vias), MISO and MOSI 2
+   vias each, CS through a via under U26.2 onto its B.Cu run, SD_DAT1/SD_DAT2 to the not-fitted R58/R54. Rule area
+   `cs-old-via-lobe` (In1, In2) after CS's old via left plane necks. DRC 113 -> 113, parity 0, unconnected 77 -> 67, angles
+   0, bend check 0. Board 21d59cf7 (copy `airgradient-go-main_saved-by-user_c785cf3f.kicad_pcb`).
+41. Pad ends at the centre (Tanapat circled U26.8: "ลากให้มันเริ่มที่จุดกึ่งกลางของ pad สิเพิ่มในกฏด้วยแล้วก็เช็คใหม่ทั้งวงจร"; rule RT-10
+   in the pcb-layout-rules skill; `relayout_2026-11-26_pad_centres.py`, `tools/angles/pad_centres.py`): the 14 ends of the
+   watchdog and memory step jog to their pads' centres, each jog turning <= 45 degrees (13 inside the pad, SD_DAT2's at
+   U26.1 starts 0.34 mm out). Board c6b06365 (copy `_padc_21d59cf7.kicad_pcb`; a first version with 90-degree jogs,
+   ca95a946, was replaced). Whole check `Reports/GO-v3-new-layout-2026-11-21/check-2026-11-26-c6b06365/summary.md`: 264
+   pad ends off centre on the rest of the board (234 fit inside their pads, 13 change copper outside, 17 by hand), 2
+   in-pad 90-degree turns; new yellow: Pack+ 0.2 mm via at (149.48, 117.55) 84 % of PWR-52.
+42. Every pad of every part (Tanapat: "เช็คทุกตัวที่อยู่ใน pcb ทุก pad", then "แก้ทั้งหมด"; `relayout_2026-11-26_pad_entries.py`,
+   tools in `tools/pad_fix/` and `tools/angles/`): audit of 811 pads (742 on a net; the 139 joined to nothing are the 46
+   unrouted nets, single-pad nets and Q1.2/Q1.5 through Q1.8's copper). Fixed: 229 ends inside a pad off its centre, 14
+   stubs, U4.21's dangling /EEPA stub, C25.1 (edge), C20.2 and L3.1 (through), CN1.1, R42.2, C1.1 (T inside), C6.2,
+   R77.2, U10.7 (crossing), two loose GND pieces in U22.15; 24 vias off their pads or to a pad's centre (6 dropped to
+   0.3/0.15: 4 signals, two GND vias carrying 0.11 and 0.02 A). Kept in their pads: U5.15/U5.16 and L1.1 (charger SW and
+   GND current), thermal pads, vias at a pad's centre. DRC 172 -> 172 (all severities; USB pair uncoupled 9.134 -> 9.140
+   mm, over 9 mm before), parity 0, unconnected 67, angles 0, bend check 0; GND via at USB1 0.85 -> 0.88 A. Board ca6e8d22
+   (copy `_padent_c6b06365.kicad_pcb`).
+43. The ESP32's last signals (Tanapat: "ลาก signal ของ esp32 ให้เสร็จ"; start: his save 8a81b2b1, two GND vias by U9/U23 and
+   SDA there redrawn, every group dissolved, kept; `relayout_2026-11-26_esp_signals.py`, tools in `tools/esp_sig/`). The
+   32 kHz crystal by hand on F.Cu, no via (N 3.28, P 3.37 mm to Y1); BUZZ, which ran between U4's crystal pads and Y1, laid
+   again west of them (blocked best path). F.Cu and B.Cu alone left EXP_INT, EXP_RST and MCU_RX open and UART0 at 60 mm
+   with 8 vias; asked, Tanapat chose "ใช้ In2 ช่วงสั้น ๆ": 28 mm of In2, kept out of the +3.3V plane's strips beside the
+   battery cut-out (it stays one piece, -27 mm2). EXP_INT 29.9 mm (6 vias), EXP_RST 18.8 (5), U0TXD 37.9 (3), U0RXD 36.6
+   (4), MCU_TX 64.4 (5), MCU_RX 70.7 (5). DRC 172 -> 172, parity 0, unconnected 67 -> 55, angles 0, pad audit 0; +3.3V
+   6.5 -> 6.6 mV. Board 1d555aaf (copy `airgradient-go-main_saved-by-user_8a81b2b1.kicad_pcb`).
+44. EN_PM1 from U17 (Tanapat: "ลากของ U17"; asked about INT, PRTRG and EN_SW, he chose "หาที่ใหม่ให้ U17", EN_PM1 first;
+   `relayout_2026-11-26_en_pm1.py`): U17.3 to R38.1 and U15.8, F.Cu and B.Cu, 42.9 mm, 4 vias; its via by R38 moved
+   0.015 mm off R38.2 (hole clearance). DRC 172 -> 172, unconnected 55 -> 53. Board 35fea22d (copy `_enpm1_1d555aaf`).
+45. U17's INT and EN_SW, and MCU_TX/RX out of AE1's clear area (`relayout_2026-11-26_u17.py`, tools in `tools/u17_sig/`,
+   `Reports/GO-v3-new-layout-2026-11-21/u17-place-2026-11-26/`). No place near U17 fits its group (the south half has no
+   free 5 x 5 mm window; only the top corners, where nine of its nets would have to cross the full strips): Tanapat chose
+   "คง U17 แก้รอบตัว". Found on the way: the ESP32 step (43) ran MCU_TX/MCU_RX on a B.Cu diagonal through AE1's clear area
+   (R-V3-31, 2.0 mm on every layer; the rule area `gnss-antenna` forbids pours only, so DRC and the router never saw it),
+   MCU_RX 0.25 mm from the feed pad. Asked, he chose "จัดคอคอดใหม่ตอนนี้", "ใช้ In3 แถบตะวันตก" (INT: the east strip
+   cannot reach CN2), "ใช้ In3 + via มือที่ U25", and, shown the neck's capacity (0.769 mm of copper per layer between BT1's
+   screw hole and AE1's clear area), "ห้ามย้าย U4 ทำต่อแบบที่แนะนำ". MCU_TX/RX by hand on B.Cu north of MOSI, 0.12 mm wide,
+   east between AE1's clear area and LED4, into their old F.Cu lanes down the strip (64.4 -> 68.3 and 70.7 -> 76.1 mm,
+   5 vias each); SCL, SDA, MOSI untouched; In2 closed in the corner. INT down the west strip on In3, 40.6 mm, 2 vias, In3
+   26.7 mm; its last part, CHG_INT and U5-TS by U17 by hand (the router fits two of the three). EN_SW: via in U17.9's
+   centre, In3 to R33 (10.0 mm), F.Cu/B.Cu to U25.5 (escape by hand), 60.8 mm, 11 vias. Items within 2 mm of AE1's pads
+   7 -> 1 (the VDD_SW In3 track at 1.96 mm, older). DRC 172 -> 172 the same items (scratch copies; 113 in the project folder,
+   where the libraries resolve), parity 0, unconnected 53 -> 50; angles 0, bend check 0, pad audit 0; planes the same pieces
+   (VDD_SW In3 -51 mm2); +3.3V 6.6 -> 6.7 mV. PRTRG (U18.18 to U17.2): no way left; dropped in step 46 (In3 at the corner closed by
+   ePaper BUSY and AE1's clear area, the neck full on F.Cu and B.Cu, the west strip's In3 taken by INT, the top band full).
+   Board 53df8381 (copy `_u17_35fea22d.kicad_pcb`).
+46. PRTRG not connected (Tanapat: "PRTRG ไม่ต้องต่อแล้ว"; asked how to record it, "ตัดออกจาก schematic"; R-V3-53,
+   `eco/sch_eco_2026-11-26_prtrg_nc.py`, `pcb_import.py`): no-connects on U17 P0 (pin 2) and U18 PRTRG (pin 18) in place of
+   the wire and label. The GNSS starts in normal mode with PRTRG floating. Lost: the deep-sleep wake trigger and the host's
+   boot-mode entry, which the TAU1113 datasheet asks designs to keep (reflash: short U18.18 to GND during power-up). ERC
+   243 -> 243 the same items; netlist `/PRTRG` gone, nothing else; board: two pad nets, copper identical; DRC 113 -> 113,
+   parity 0, unconnected 50 -> 49. BOM.csv unchanged (no part changes). Schematic 5b0cbebb, board 51c71991 (copies
+   `_prtrg_3a996de5.kicad_sch`, `_prtrg_53df8381.kicad_pcb` in relayout-c).
+47. The load switch's last nets (Tanapat: "วาด load switch ต่อ"; `relayout_2026-11-26_load_switch.py`, `tools/load_switch/`):
+   Net-(U25-R1/C1) (C89.1, R76.1, U25.6) and Net-(U25-R2) (U25.1, R77.1), by hand. Three things were in the way:
+   - +3.3V ran U25.4 -> R76.2 -> JP4.3 through the R76/C89 column and walled in C89.1. No via fits under the column (U16's
+     B.Cu pads), and In2 under U25 is Pack+. U25.4 gets its own +3.3V plane via at (148.20, 110.54), in the via row between
+     U16 pads 4 and 3, and the piece R76.2 -> JP4.3 goes.
+   - EN_SW's via from step 45 stood between R76.1 and U25.6. It moves under U25's body (150.40, 112.305). VDD_S12's F.Cu run
+     there goes; VDD_S12 drops to its B.Cu run at a new 0.5/0.3 via.
+   - The GND track R77.2 -> via ran between U25.1 and R77.1. It goes; a GND via at (150.20, 114.00) replaces it. On the C50
+     GND line itself the via cut PMID's 0.5 mm In2 strip.
+   DRC 113 -> 113 (project folder), parity 0, unconnected 49 -> 46; angles 0, bend check 0, pad audit 0; planes the same
+   pieces; VDD_S12 JP4 -> U16 23.8 -> 8.4 mOhm. Board f3fce8f8 (copy `_ls_51c71991.kicad_pcb`).
+48. LED step, part 1 (Tanapat: "ต่อไปต่อ LED"; asked, he chose In2 for LED1/LED2 and a trial of In2 for LED4; shown what
+   blocks them, "ติดตั้งส่วนที่เสร็จ แล้วค่อยคิด LED1/2/4"; `relayout_2026-11-26_led_part1.py`, `tools/led/`).
+   - MCU_TX moved off the B.Cu north of U20, where step 45 had put it over U20's twelve LED outputs. It now runs on F.Cu
+     round U18's top beside MCU_RX.
+   - LED3 is routed on B.Cu at 0.12 mm. U20's IREF, VCAP and ADDR0 (R47-R48) are routed.
+   - Open: ADDR0 to U20.38 (walled in by C69's GND via and track); LED1, LED2 and LED4.
+     - The top band is crossed only south of the board's notch at x 122-137, where only In2 is free. The way down to it
+       east of the notch is closed by the e-paper booster's vias: GND (137.41, 64.49), (137.66, 63.49); Q5-D
+       (138.51, 64.59); C48 (138.01, 65.89); PREVGH (136.31, 66.14).
+     - A router left free on In2 cut the +3.3V plane into 6 pieces, and kept to a corridor it routed 1 line of 6.
+     - LED4's pads are walled in by the MCU lanes and MOSI on B.Cu.
+   DRC 113 -> 113 (project folder), parity 0, unconnected 46 -> 40; angles 0, bend check 0, pad audit 0; planes the same
+   pieces. Board bc01adfa (copy `_led1_f3fce8f8.kicad_pcb`).
+49. LED step, part 2 (Tanapat: "ต่อ LED ให้เสร็จ", then "ทำต่อจนเสร็จ ... ลากที่ละส่วน ... เช็ค overall ... หัก 45 องศาเท่านั้น";
+   `relayout_2026-11-26_led_part2.py`, routes in `tools/led/led_plan.py`, drawn and checked by `tools/hand/hand.py`).
+   - LED1, LED2 and LED4 are routed on In2, as he chose. U20 pin 38 (ADDR0) is routed. Every LED line is 0.12 mm.
+   - U20's pins 1-6 drop to In2 in two via rows (y 62.75/62.60). LED3 was drawn again above them.
+   - The six LED1/LED2 lanes run west under U18, south beside the notch, round its SE corner and along the band.
+     The booster's Q5-D via (into L3.2) and C48-Pad2 via, and FPC1.26's GND via (into the pad), moved out of the lanes.
+     VDD_BAK hops onto In2 at LED1.
+   - LED4 passes the In2 neck between BT1's screw hole and AE1.1's 2 mm area. That neck held the top band's only +3.3V
+     link (a 0.15 mm track). A 0.2 mm In2 track under the screw hole now takes that role: the hole's bottom + 0.2 to the
+     board edge - 0.2 leaves 0.22 mm.
+   - ADDR0: C69's GND via moved into C69.1's centre; F.Cu VDD_BAK above C69 was redrawn straight.
+   - DRC 113 -> 113 (project folder), parity 0, unconnected 40 -> 30. angles, bends and pad audit 0. Five new vias in
+     pads, all at the centre.
+   - +3.3V on In2 is now 2 fill pieces joined by the new track (was 1).
+   - DC solver: +3.3V 6.7 -> 7.8 mV at 0.81 A.
+   Board 99b87086 (copy `_led2_bc01adfa.kicad_pcb`).
+50. GPS step (`relayout_2026-11-26_gps.py`, routes in `tools/gps/gps_plan.py`): the GNSS feed of R-V3-31/R-V3-34 drawn
+   again as 7a187ca had it; the parts had not moved.
+   - AE1.1 to L4 to L5 is 0.5 mm; L5 to C86 to U18 pin 11 is 0.25 mm. A 45-degree piece inside AE1.1 takes the end to
+     the pad's centre (RT-10).
+   - Ground vias stand at (153.55, 68.45), (153.50, 66.25) and (152.40, 70.50) (U18 pin 10). The old vias at
+     (153.46, 69.75) (now ePaper BUSY/MOSI) and (152.16, 68.16) (rule 7 at U18 pin 12) do not return.
+   - No other F.Cu signal is within 1 mm of the feed. Ground vias within 1 mm: 2.
+   - DRC 113 -> 113, unconnected 30 -> 26. angles, bends and pad audit 0. AE1: the feed (GNSS_T 1.34 mm) and VDD_SW
+     (In3) as before.
+   Board 00c6bbd5 (copy `_gps_99b87086.kicad_pcb`).
+51. PM bus (`relayout_2026-11-26_pm_bus.py`, `tools/pm_bus/pm_plan.py`): PM_SDA/PM_SCL, U15 to CN1, F.Cu 0.2 mm as 7a187ca had
+   them. DRC 113 -> 113, unconnected 26 -> 24; every other check as before. Board 1fc7e41d (copy `_pm_00c6bbd5.kicad_pcb`).
+52. C75-C82 middle node (`relayout_2026-11-26_c75.py`): one 0.3 mm F.Cu track as 7a187ca had it. Unconnected 24 -> 23. Board a72d975e.
+53. CO read-out block, part 1 (`relayout_2026-11-26_co_part1.py`; every part is DNP). 21 of 23 links joined.
+   - Tools: `tools/co/co_pre.py` (hand), the router (`Reports/.../co-2026-11-26/route_batch_e.sh`, In2 at cost 1.0),
+     then `tools/co/co_fix.py` (hand).
+   - The block sits where B.Cu is striped edge to edge (the BMS lines, ePaper MOSI, BAT+_RS, VDD_BAK, EEPA) and F.Cu
+     is crossed by MCU_TX/RX and SCL/SDA. In2 carries CO_RE, CO_CE, CO_VOUT, WE, CO_ZERO and VDD_BAK hops.
+   - Vias in pad centres: R70.2 and C76.1 (straight onto B.Cu VDD_BAK), U22.13 (CO_RE).
+   - DRC 113 -> 113, unconnected 23 -> 2 (CO_MENB). Every other check as before.
+   - +3.3V on In2 still 2 pieces (-38.5 mm2). DC: +3.3V 8.2 mV; Pack+ charger path +0.6 mOhm.
+   Board 4cc4804e (copy `_co1_a72d975e.kicad_pcb`).
+54. VDD_SW's In3 link through the BT1/AE1 neck (Tanapat marked it on a screenshot: "เช็คอันนี้หน่อย";
+   `relayout_2026-11-26_vdd_sw_neck.py`, `tools/ae1/vdd_sw_neck.py`).
+   - The 0.3 mm track joins the top band's VDD_SW pour (In3, 123 mm2) to the main pour. It came 1.964 mm from AE1's pads
+     (R-V3-31: 2.0). It moved 0.1 mm towards BUSY: 2.06 mm. Only the GNSS feed is left within 2 mm.
+   - Installed on Tanapat's save d743dce1: KiCad 10 had added `units`/`pintype`/`ki_fp_filters` metadata, no copper
+     change; it was kept. Board b663e021 (copy `_neck_d743dce1.kicad_pcb`).
+55. CO_MENB R70.1-U22.2 on In3 (Tanapat: "ใช้ IN3 แทน"; `relayout_2026-11-26_co_menb_local.py`, `tools/co/menb_local.py`).
+   - A via in U22.2's centre; R70.1's stub to a via at (144.6, 104.6); In3 between them. Unconnected 2 -> 1.
+   - U17.10 has no way out on any layer:
+     - F.Cu: the BAT- via, EXP_INT's drop and the CELL- vias.
+     - B.Cu: EN_SW, BAT- and EXP_INT.
+     - In3: a via in the pad hits ePaper D/C.
+   - Tanapat chose option (a): tie MENB to GND in the schematic and drop U17 P7.
+   Board 8e23dd3e (copy `_menb_b663e021.kicad_pcb`).
+56. MENB to GND (R-V3-54; Tanapat: "เลือก (ก)").
+   - Schematic `eco/sch_eco_2026-11-26_menb_gnd.py`: R70 and its VDD_BAK symbol out, U22 pin 2 to GND, a no-connect on
+     U17 pin 10. ERC 243 -> 243.
+   - Board `tools/co/menb_gnd_board.py` (before `pcb_import`): R70's footprint and CO_MENB's copper out. The via in
+     U22.2's centre stays as a GND via. R70.2's VDD_BAK via stays: it links VDD_BAK's In2 diagonal to B.Cu.
+   - Then `pcb_import.py` (2 pad nets set). Record: `relayout_2026-11-26_menb_gnd.json` (remove 6, add 1).
+   - DRC 113 -> 113, parity 0, **unconnected 0**. Every other check as before.
+   - `blocks/co_afe.json` and `co_afe.placed.json` still describe R70 and the CO_MENB label: the drawing is now edited by
+     hand there.
+   Board c19edce5, schematic 9bdee0d2 (copies `_menbgnd_8e23dd3e.kicad_pcb`, `_menbgnd_5b0cbebb.kicad_sch`).
+57. LED4 from U20 pins 16-18 and ground vias beside the GNSS feed (R-V3-55, R-V3-56; Tanapat: "v1 เลือก3แก้ที่เหลือเลย").
+   - Before it, nine agents checked the routed board c19edce5, one small scope each: netlist against board, bends,
+     AE1 and the feed, plane continuity, current in the two neck links, the LED nets, the CO block, copper that should
+     not have changed, the documents. Merged report: `Reports/.../co-2026-11-26/VERIFY-2026-11-26.md`.
+   - Found: LED4's In2 lines ran down x 154.75-155.45 in the antenna's clear area and crossed under the feed with no
+     ground between; 3 ground vias within 1 mm of the feed where R-V3-34 counts six.
+   - Schematic `eco/sch_eco_2026-11-26_led4_out15.py`: LED4 on OUT15-17. ERC 243 -> 243. Then `pcb_import.py` (6 pad
+     nets set) and `relayout_2026-11-26_led4_out15.py` (plans `tools/led/led4_east_plan.py`, `tools/gps/gnd_vias_plan.py`).
+   - LED4: B.Cu east from pins 16-18 to vias at (152.47, 65.63), (152.81, 65.23), (153.15, 64.83); In2 south at
+     x 151.99-152.45, east at y 69.00-69.46, then the old diagonals through the neck (now 0.312 mm apart).
+   - Ground vias: (152.95, 66.70); U18 pin 10's centre (151.202, 70.103), for which ePaper MOSI (B.Cu) steps 0.16 mm
+     north for 1.5 mm; (161.30, 71.06). `tools/gps/gnd_via_spots.py` shows no other legal spot in the ground area.
+   - In1 ground over LED4's crossings under the feed: 0 % -> 100 %. Ground vias within 1 mm of the feed: 3 -> 5.
+   - DRC 113 -> 113, parity 0, unconnected 0. +3.3V on In2 still 2 pieces (-9.7 mm2). DC: +3.3V 8.2 -> 8.3 mV.
+   Board 993c923e, schematic de6d385b (copies `_led4out15_c19edce5.kicad_pcb`, `_led4out15_9bdee0d2.kicad_sch`).
+58. Twelve bends from the same check (`relayout_2026-11-26_bends2.py`, plan `tools/bends/bends_plan.py`).
+   - The checker reads what `tools/angles/angles.py` does not: a 90 or 135 degree turn beside a via instead of in its
+     centre (3), and a 45-degree piece shorter than the track is wide (10). All on copper from before 2026-11-26.
+   - Redrawn: ePaper CS at its via (131.295, 70.607); +3.3V at R39/R40; SDA at (151.35, 70.95) and at (153.579, 104.321);
+     VDD_EXP at U17 pins 14/15; GND from C39.1 to U12.4 and at C32.1; +3.3V at CN2.1; Q3's gate; C48.2 to D4.2.
+   - Left: the USB shell's 1.0 mm track into USB1.3/USB1.4 (the 0.29 mm pieces lie inside the pads; the straight line
+     between the pads is closed by the GND via at (151.262, 134.84)), and 12 branches at pad centres, under the pads.
+   - Checker: turns to fix 3 -> 0, short pieces to fix 10 -> 1. DRC 113 -> 113. Every other check as before.
+   Board 266bbf57 (copy `_bends2_993c923e.kicad_pcb`).
+59. VDD_SW's neck beside USB1 on In3 (`relayout_2026-11-26_vdd_sw_usb_neck.py`, plan `tools/planes/vdd_sw_usb_neck.py`).
+   - The main VDD_SW pour (2036 mm2) hung together through one neck 0.254 mm wide at (149.49, 134.63), between the
+     clearances of USB1 pad 4 and of C44.1's ground via. The zone's minimum width is 0.25 mm.
+   - The via moves from (149.962, 134.29) to (150.197, 134.29), straight above C44.1.
+   - The pour now stays whole with every neck under 0.45 mm opened. DRC 113 -> 113. Every other check as before.
+   Board 481a6154 (copy `_usbneck_266bbf57.kicad_pcb`).
+60. Q6 and NT1 beside the cell fuse F2; no cell-return zone on In2 (R-V3-57; Tanapat: "ถ้าหากว่าย้าย mosfet สีเหลืองแล้ว
+   ลดขนาด zone ให้อยู่แถวนั้นหละ", then "ทำเลย").
+   - Asked first: would `bat-return` on In1 help? Tried on a copy: +3.3V on In2 becomes one piece, but In1 gets a 93 mm2
+     hole under 14 F.Cu nets and U17, and the ground return gets worse (1.8 -> 3.0 mV). Dropped.
+   - `tools/west/q6_to_f2_board.py`: Q6 to (102.732, 90.20) and NT1 to (103.55, 92.00), both turned to 270; three F.Cu
+     zones reshaped (/CELL- `cell-f2`, /BAT- `bat-q6`, `nt1-gnd`); the second /CELL- zone on F.Cu and `bat-return` on
+     In2 removed; the front logo from (104.05, 90.60) to (103.35, 96.60); the labels of Q6 and NT1 to x 104.95.
+   - `relayout_2026-11-27_q6_to_f2.py` (plan `tools/west/q6_to_f2_plan.py`): /CELL-'s eight vias out; the gate as a Y
+     out of Q6 between its pads and down x 102.732 to R68; the /BAT- sense line down x 104.6 to its via (110.40, 99.90);
+     four ground vias 0.5/0.3 round NT1 pad 2 (x <= 103.90: In3 INT at x 104.512, B.Cu VDD_BAK at x 104.40).
+   - A first try stood 0.45 mm higher: Q6's pin-1 dot lay on F2's silk outline, and the logo on Q6's pads.
+   - +3.3V on In2: 2 pieces -> 1. The top band's feeds: the 0.2 mm track under BT1's screw (0.20 A for 10 K) and the
+     west strip (1.16 mm at its narrowest beside BT1's minus pad, 0.73 A for 10 K). U8 to the top band 43.1 -> 16.8 mOhm;
+     the track takes 36 % of the band's current, so the band may draw 0.57 A before the track reaches 0.20 A.
+   - DC solver: CELL- F2 to Q6 13.2 -> 1.4 mV at 2 A; battery-side copper 28 -> 22 mOhm; ground 1.8 -> 2.3 mV
+     (battery) and 5.6 -> 6.5 mV (charge); +3.3V to the farthest load 8.3 -> 4.4 mV.
+   - 3D sweep (`tools/clash_sweep.py`, margin 0 and 0.3): the same lists as before. DRC 113 -> 113, parity 0,
+     unconnected 0. angles.py 0, bend check 0, AE1, necks, twins as before.
+   Board 3fdb56c1 (copy `_q6f2_481a6154.kicad_pcb`).
+61. Tanapat's own edit in KiCad, 2026-11-27 (saved 09:06), read and kept as it is.
+   - ePaper BUSY on In3 no longer passes the neck north-east of BT1's screw: it goes round the hole on the south-west
+     side, (154.062, 69.82) - (154.062, 71.574) - (154.934, 72.446) - (156.688, 72.446) - (157.812, 73.57). It stands
+     0.200 mm from the hole's edge, the rule's limit.
+   - ePaper MOSI's In3 run beside BT1's plus pad moved from x 158.562 to x 158.182. The VDD_SW strip there (between
+     MOSI's clearance and the pad's rule area) is 0.69 mm wide now.
+   - VDD_SW on In3: 3 pieces -> 2. The pour itself now passes the neck; the 0.3 mm track of step 54 lies inside it.
+     Narrowest width between the top band and U25's side: 0.364 mm at (154.2, 68.45), between the clearance of the
+     ground via (153.55, 68.45) and the antenna rule area's west border (x 154.39): 0.31 A for 10 K (IPC-2221, inner).
+     The diagonal band by the screw is 0.74 mm at its narrowest, the strip beside BT1 pad 1 0.69 mm.
+   - DRC 113, the same items; unconnected 0, parity 0. angles.py 0; only the feed within 2 mm of AE1.
+   - Open: MOSI turns 90 degrees at (158.562, 92.54), where the old diagonal meets the new 0.54 mm piece.
+   Board 4d646206.
+62. L3 and C45 change sides (R-V3-58; Tanapat: "ย้ายจากฝั่งขวามาอยู่ฝั่งซ้ายได้ไหม", then "ทำเลย";
+   `relayout_2026-11-27_l3_swap.py`, plan `tools/boost/l3_swap_plan.py`).
+   - Start: Tanapat's second save of the morning, board fdb90697. In it he had taken MOSI's 90-degree corner of step
+     61 out himself: the In3 diagonal ends at x 158.182 and goes straight up.
+   - L3 (139.502, 63.61) -> (138.45, 62.95); C45 (137.982, 62.48) -> (139.75, 63.03). L3's pads to U18's UART pads
+     0.41 -> 1.46 mm. A ground via in C45 pad 1's centre (139.75, 63.51); the +3.3V via (139.902, 63.51) and C45's
+     old ground via (137.662, 63.49) out. Labels: L3's between its pads, C45's below C45, D5's hidden.
+   - Order matters: old copper out, then the parts, then the new copper. In the first try the parts moved first, and
+     three GND pieces under L3's new pad came back from the save as Net-(Q5-D).
+   - **A first version was installed and taken back within minutes** (board 47b5795d, project DRC 122): C45's
+     courtyard lay 0.10 mm inside U18's and D5's silk on L3 pad 2. The scratch DRC had shown these nine items, but the
+     lines were cut off the summary that was read, and "the same items" was reported to Tanapat. Since then
+     `tools/drcfull.py A.json B.json` prints every differing item and a summary line last, and the scratch check script
+     ends with that line.
+   - DRC 113 -> 113, item for item; unconnected 0, parity 0. angles.py 0, bend check 0; necks, twins, AE1 and the
+     planes as before. +3.3V to the farthest load 4.4 -> 4.7 mV.
+   Board 8d3b3a25 (copy `_l3swap_fdb90697.kicad_pcb`).
+63. Studied and not done: the display boost at the left end of FPC1 (Tanapat marked the place, x 122-126, y 66-69:
+   "ต้องการย้ายมาตรงนี้", then "ลองย้าย diode กับ L ดูก่อน", then "ย้าย q5 มาด้วย"). Nothing on the board changed.
+   - Why there: GDR and RESE leave FPC1 at pins 2 and 3 (left end) and run 17.6 and 17.9 mm to Q5; the cell would
+     stand 13 mm from the GNSS module instead of 1.5 mm.
+   - Only L3 and D5 moved: the switch node would span 15.0 mm (5.1 mm now) and PREVGH 10.8 mm; Q5 stays beside U18.
+   - The whole cell (L3, C45, Q5, R43, D5, D3, D4, C48): its pads take 14.4 mm2, 26.8 mm2 with 0.25 mm round each
+     part. The front between the slot's edge, C41, R39/R40 and ePaper D/C offers about 5.1 x 2.0 mm, the back 3.4 x
+     2.9 mm left of FPC1 pad 26. A new signal via can stand on 3.1 mm2 only: In2 has LED1's and LED2's six lanes at
+     y 66.54-67.64, FPC1 pad 26 is ground on the back, R39/R40 and CN2's plug area (`cn2-plug`) close the west.
+   - Lanes for the two long outputs would exist on In3 (y 67.04 and y 69.54, GDR's and RESE's today).
+   - To do it: move R39, R40, R42, C41 and the +3.3V via, shift ePaper D/C and CS on F.Cu, and know where the
+     display's cable lies on the back. Not started.
+64. 73 stitching vias between In1 and In4 (R-V3-59; Tanapat: "ตรวจหน่อยว่าต้องเชื่อม GND1 กับ GND2 เข้าด้วยกันไหม ถ้าต้อง
+   เชื่อม via ทำเลย"; `relayout_2026-11-27_gnd_stitch.py`, positions by `tools/planes/gnd_stitch.py --plan`).
+   - Before: 163 ties; a point of the planes up to 11.3 mm from one; 36 signal vias over 5.08 mm from a ground via.
+   - Limits of the tool: every layer's clearances and rule 7; both ground fills present; outside every rule area; not
+     under a part; 0.5 mm from power zones; inside +3.3V (In2) and VDD_SW (In3) only with 0.6 mm of copper round the
+     clearance hole. A first run without the last three gave 110 vias, 38 of them under parts.
+   - After: 236 ties; median 1.74 mm, 95 % 4.30 mm, worst 8.96 mm beside the battery's minus contact; 8 signal vias
+     over 5.08 mm.
+   - +3.3V on In2 one piece, VDD_SW on In3 two, narrowest widths unchanged. DC: +3.3V 4.7 -> 4.8 mV.
+   - **Correction to step 60:** the +3.3V way from the west to the loads east of x 130 (U20, LED3, FPC1, L3) is
+     0.84 mm at its narrowest, at (130.3, 69.6) in FPC1's via row, not 1.16 mm: 0.58 A for 10 K. The 1.16 mm point
+     beside BT1's minus pad is the narrowest only as far as LED1, LED2 and CN2.
+   - DRC 113 -> 113, item for item (`tools/drcfull.py`); unconnected 0, parity 0; angles.py 0; bend check 0.
+   Board 8affab19 (copy `_stitch_8d3b3a25.kicad_pcb`).
+65. 18 more stitching vias, under the larger parts (R-V3-59, second step; to "ถ้ายอมให้วางใต้ชิ้นส่วนได้ จะเพิ่มได้อีกราว 37 ตัว"
+   Tanapat: "ทำเลย"; `relayout_2026-11-27_gnd_stitch_under.py`, positions by
+   `tools/planes/gnd_stitch.py --plan OUT --under-parts --keep-clear U12,U10,Y1`).
+   - 18, not 37: the first count of 110 was made before the limits on power copper, which still hold.
+   - Under: U26 5, U4 4, U6 3, U16 3, CN2 2, CN1 1 (25, 42, 3, 49, 6, 4 vias under them before). Smallest ring-to-pad
+     distance 0.16 mm (U16 pads 5 and 7). Vias are tented on both sides (board setup).
+   - Kept clear: two-pad parts (F2: R-V3-42; a first trial had two vias between F2's pads and one under C36), U12
+     SHT4x (SEN-02), U10 SGP41, Y1 (RF-22). So the gap beside the minus contact stays: 8.96 mm at (106.3, 84.5).
+   - After: 254 ties; median 1.60 mm, 95 % 3.95 mm; 178 mm2 beyond 3.7 mm; 8 signal vias over 5.08 mm (unchanged:
+     SCL on the sensor finger 6.45 mm, /BAT- and Q3's gate in the east strip 5.97 and 5.85 mm).
+   - +3.3V on In2 one piece (0.84 mm), VDD_SW on In3 two (0.36 mm), unchanged. DC: +3.3V 5.9 -> 6.0 mOhm.
+   - DRC 113 -> 113, item for item (`tools/drcfull.py`); unconnected 0, parity 0; angles.py 0; bend check 0.
+   Board 8395071b (copy `_stitch2_8affab19.kicad_pcb`).
+66. The USB pair's uncoupled length under its limit (Tanapat, with the DRC item "Differential uncoupled length too long
+   (usb_pair maximum uncoupled length 9.0000 mm; actual 9.1401 mm)": "ตรวจแล้วแก้หน่อย";
+   `relayout_2026-11-27_usb_uncoupled.py`).
+   - The item: in DRC since his hand route of 2026-11-24 (step 11), which put the tuner's two bumps on D+. The limit is
+     a house rule (`project_rules.dru`, set at 9 mm when the pair measured 8.4 mm). KiCad's figure = the longer net's
+     length minus the coupled length, both Y legs at USB1 and the C31/C32 stubs counted.
+   - Ways weighed: D+'s via nearer the pad row alone leaves the path lengths as they are but raises KiCad's skew
+     (it counts both legs) past 0.13 mm before the item clears; both vias without the bumps costs 0.05 to 0.09 mm of
+     real skew; raising the limit changes no copper. Taken: D-'s via 0.15 mm north, (152.812, 131.950) ->
+     (152.812, 131.800), and the bumps 0.075 mm lower (0.554 -> 0.479 mm), so D+ loses the 0.30 mm D-'s path lost.
+   - The ten moved tracks and arcs stay members of the tuning pattern (17 members, arcs r 0.152 mm as before); its
+     stored target follows: 47.5676 -> 47.2676 mm (that figure is one path, pad A6 to the series part, vias included).
+   - KiCad's figures (probe rules on scratch copies): uncoupled 9.1401 -> 8.7598 mm; D+ 48.9627 -> 48.6627 mm,
+     D- 49.0371 -> 48.5871 mm; skew 0.074 -> 0.076 mm (limit 0.13). One path: D- longer by 0.0004 mm before and after.
+   - D-'s legs pass the corners of pad A6 (D+) at 0.142 mm (0.248 before; rule 0.1); via to A6 0.292 mm; the GND via
+     at (152.350, 132.375) is 0.74 mm from D-'s via.
+   - DRC 113 -> 112: that item gone, nothing new (errors 81 -> 80); unconnected 0, parity 0; angles.py 0; bend check 0;
+     necks and zone pieces as before. The twin scan counts 23 pairs for 19, all inside the tuning pattern (it does
+     not follow arcs; a lower bump brings more of its own pieces within 0.4 mm).
+   - `tools/drcfull.py` no longer leaves the pair's item out of its summary: one that comes back is a new item.
+   Board 597a1559 (copy `_usbunc_8395071b.kicad_pcb`).
+67. Revision 3.1 (Tanapat: "แก้ version ใน REV"; asked which number, he chose 3.1). Text edits of the two files, KiCad
+   closed: `rev` 3.0 -> 3.1 and `date` 2026-11-27 in the title blocks of the schematic and the board (the dates read
+   2026-01-16 and 2026-05-13), and the board's name text on F.SilkS, "GO-mainboard v3.1". README.md, VERSIONS.md and
+   CHANGES-v3.md name the revision 3.1; 3.0 was the first v3 layout, not ordered.
+   - ERC 243 -> 243; DRC 112 -> 112, item for item; unconnected 0, parity 0.
+   - Not done: production/ is still the `Airgradient-GO_3.0` set of the first layout (the next set takes the name
+     3.1); the schematic's company field reads "Arigradient".
+   Board 80d83495, schematic a085c627 (copies `_rev31_597a1559.kicad_pcb`, `_rev31_de6d385b.kicad_sch`).
 Checks after steps 1 to 4: DRC 114 -> 113 (the C38/U26 courtyard item went with re-layout C), parity 0, every net of these blocks one piece but:
 the BMS sense taps (R5, R6, R9, C5, C10, C73, R12), Pack+ to U9/C35 (GNSS backup) and U24/C84 (CO LDO), the unfitted joins
 (R35, R46, C23) and the +3.3V distribution (the plane comes later).

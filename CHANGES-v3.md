@@ -5,7 +5,7 @@ This compares two designs of the main board (`PCB/airgradient-go-main`) in https
 | | Where | PCB revision | State |
 |---|---|---|---|
 | Old | tag `v2` (commit 0d888ea, also the head of `main`) | 2.1 | the boards that were produced |
-| New | branch `v3-reroute` | 3.1 (3.0 was the first v3 layout, not ordered) | prototype, not ordered yet, not tagged yet |
+| New | branch `v3-reroute` | 3.1 (3.0 was the first v3 layout, on four layers; prototype boards of it were made) | prototype, not ordered yet, not tagged yet |
 
 v3 is not tagged yet: it gets its tag when the design is final. Until then the branch is the design. Section 7 says how to get both designs and which files to give a reviewer or an AI.
 
@@ -15,7 +15,7 @@ For v1 as well, with the three versions next to each other, see `VERSIONS.md`.
 
 In short: v3 keeps the outline, the mounting holes and every connector, switch and sensor where v2 has them; the four screw holes at the bottom corners are drilled smaller. It changes which ESP32 pin does what (ten pins), wires the interrupt lines so touch, motion and the charger can wake the chip from deep sleep, adds a 32.768 kHz crystal for the sleep clock, raises the rail from 3.11 V to 3.31 V, makes a 2 A charge possible, adds protection against a reversed cell and a fuse at the cell, moves the four LEDs under the battery holder, gives the GNSS antenna the matching network of its manual, and adds an unfitted read-out circuit for a CO sensor. It puts the sensors behind a load switch, with a solder jumper per part to try out which can go there, and for that the board has six layers instead of four. All copper was redrawn.
 
-The full record, with the reason and the source for every number, is `design/requirements.md` (rows R-V3-01 to R-V3-43 and R-V3-47 to R-V3-61). IDs in the tables below point there.
+The full record, with the reason and the source for every number, is `design/requirements.md` (rows R-V3-01 to R-V3-43 and R-V3-47 to R-V3-62). IDs in the tables below point there.
 
 ## 1. Firmware: pin map
 
@@ -189,6 +189,8 @@ The crystal Y1 stands upright at (124.50, 121.60), between the module's pads 16 
 
 **Ground stitching** (R-V3-59). 91 more vias tie the two ground planes (In1 and In4) together, 254 ties in all: a point of the planes is now 1.6 mm from the nearest tie at the median (2.4 mm before), and 8 signal vias are further than 5 mm from a ground via (36 before). 18 of the new vias stand under the larger parts (the ESP32-C5 module, the memory module, the S12, the buzzer, two connectors), which had vias under them already. None stands under a two-pad part (the cell fuse among them), the SHT4x, the SGP41 or the crystal, in the battery contacts' areas or in the antenna's clear area.
 
+**The planes beside the antenna** (R-V3-62). The 3.3 V plane and the switched rail's pour (layers 3 and 4) end 1.0 mm further from the antenna's clear area than the two ground planes (layers 2 and 5), which end on its edge as before. Two more ground vias stand in that band on the west side: the ties between the ground planes there are 2.8 mm apart at most (5.7 mm before). On the south side, through the neck beside the battery holder's screw and past LED4, there is room for none: 8.1 mm without a tie. The 0.3 mm track that feeds the switched rail's pour at the top edge (the GNSS receiver's supply) is drawn again: 1.25 mm of it lay 0.12 mm inside the clear area, and now none of it does; it is 2.07 mm from the antenna's pads as before. Why: a board of revision 3.0 was measured (section 6), and the copper round the antenna is where this layout differs from it.
+
 **Six layers** (R-V3-41). The stack is top / ground / power / `SW` / ground / bottom, JLCPCB's JLC06081H-2116, 0.8 mm. Layers 2 and 3 are those of the four-layer board. Layer 4 carries the switched rail as a pour; cut into it are `EN_SW` and a track for each of the four parts whose jumper does not stand beside it (104 mm in all). Layer 5 is a second ground plane, so the bottom layer has ground beneath it instead of the split power layer. The board has vias in pads now; JLCPCB fills and caps the vias of a six-layer board by default, and offers it with ENIG or OSP only.
 
 The load switch U25 lies below C37, the regulator's output capacitor, at (155.40, 114.65). R77 is north of it, the output capacitor C90 west, R76 and C89 east; its input goes to the 3.3 V plane through two vias below the pin. **Nothing stands east of CN3**, where the plug of its cable goes: the rule area `cn3-plug` on the top layer keeps footprints out, from the header's mouth to the board edge (R-V3-43; the layout of 2026-11-18 had R77, C90 and JP3 there). A jumper stands beside its part where the board has room for it. Where it has none, the jumper stands as near as it can, and a track on layer 4 joins it to the part. The jumper is a small one, a third of the area of KiCad's: three pads of 0.6 × 1.0 mm with the usual 0.3 mm gaps.
@@ -237,7 +239,7 @@ The I2C pull-ups were 100K by choice, for the current while a line is low; the d
 - Does the charger's 256 µs pulse on `EXP_INT` wake the chip from deep sleep? Do touch and motion, now that the line is on IO6?
 - The 32.768 kHz crystal: that it starts, and its frequency against the 48 MHz crystal. The load capacitors assume a 6 pF crystal, a figure that comes from the distributor and not from Epson.
 - The display CS on IO15: the pad's default function is the chip select of a PSRAM that this module does not have. Look at the line during boot.
-- GNSS: C/N0 against a v2 unit, then tune L4, L5 and C86 with a network analyzer on a complete unit. The fitted values are those of the antenna maker's test board.
+- GNSS: on a board of revision 3.0 the antenna path measured −10.3 dB at 1568 MHz and −10.8 dB at 1576 MHz with the fitted L4, L5 and C86 (S11 at a U.FL socket on the board, 2026-11-27, about ±1.5 dB; R-V3-62), so the values stay. Still to do: the same measurement on the first board of revision 3.1 and on a complete unit with battery and enclosure, then C/N0 against a v2 unit.
 - LED4 and C86 against a real battery holder.
 - A full 2 A charge with temperatures.
 - SPI clock edges at the display and at the NAND with the 33 Ω resistors.

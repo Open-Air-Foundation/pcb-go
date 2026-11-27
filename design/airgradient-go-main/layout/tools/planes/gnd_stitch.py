@@ -1,6 +1,7 @@
 """Are the two ground planes (In1 "GND", In4 "GND2") tied together often enough, and where could more vias stand?
 (2026-11-27; Tanapat: "ตรวจหน่อยว่าต้องเชื่อม GND1 กับ GND2 เข้าด้วยกันไหม ถ้าต้องเชื่อม via ทำเลย")
 usage: KPY gnd_stitch.py BOARD [--plan OUT.json] [--reach R] [--edge E] [--margin M] [--under-parts [--keep-clear REF,REF]]
+       KPY gnd_stitch.py BOARD --fence AREA [--within W] [--pitch P] [--plan OUT.json]
 
 Every GND through via and every plated GND hole ties In1 to In4. The script measures, over the area where both planes
 have copper, how far each point is from the nearest tie, and the same along the board's outer edge. Limits, from
@@ -23,6 +24,17 @@ Two more limits keep what the board already has:
 - not into power copper: 0.5 mm clear of every power zone's fill, except inside the two board-wide planes (+3.3V on
   In2, VDD_SW on In3), where a via may stand with --margin (default 0.6 mm) of that plane's copper all round its
   clearance hole, so it makes no sliver; the planes' pieces and necks are checked again after the refill.
+
+--fence AREA (2026-11-27, the antenna's side of the planes; Tanapat, to the proposal of pulling the two power planes
+back from the gnss-antenna area and tying GND to GND2 along it: "ที่ตามที่แนะนำ", read as "do as recommended") looks
+only at the band round the rule area AREA: the ties of In1 to In4 that stand within --within (default 1.0 mm) + 0.5 mm
+of AREA's outline, and the gaps between them measured along the outline where it lies on the board. With --plan it
+proposes vias until no gap is
+longer than --pitch (default 2.5 mm: lambda/20 at 1575 MHz in FR-4 is 4.6 mm, GEN-05 and RF-12, taken at 0.55 of it as
+RF-12 does at 2.4 GHz) or no legal spot is left in the gap. A spot is legal as above, with two differences: its pad
+lies wholly between AREA's outline and W from it, and the rule area AREA-setback (which keeps the power planes W away
+from AREA, so the band holds no power copper) does not keep a via out; the margin test of the two planes is not made
+there. Run it on the board that already has AREA-setback and its refill.
 """
 import json, math, sys
 
@@ -37,6 +49,8 @@ opt = lambda name, default: float(args[args.index(name) + 1]) if name in args el
 REACH, EDGE, MARGIN = opt("--reach", 3.7), opt("--edge", 3.0), opt("--margin", 0.6)
 PLAN = args[args.index("--plan") + 1] if "--plan" in args else None
 UNDER = "--under-parts" in args
+FENCE = args[args.index("--fence") + 1] if "--fence" in args else None
+WITHIN, PITCH = opt("--within", 1.0), opt("--pitch", 2.5)
 KEEP = set(args[args.index("--keep-clear") + 1].split(",")) if "--keep-clear" in args else set()
 D, DR, CLR, HOLE_CLR, HOLE_HOLE, EDGE_CLR, AE1_CLR, R7, STEP = 0.4, 0.2, 0.1, 0.2, 0.2, 0.2, 2.0, 0.05, 0.25
 b = pcbnew.LoadBoard(args[0])
@@ -99,7 +113,7 @@ for f in b.GetFootprints():
                 other.append(g)
             if f.GetReference() == "AE1":
                 ae1.append(g)
-rule = unary_union([poly_of(z.Outline(), 0) for z in b.Zones() if z.GetIsRuleArea()])
+rule = unary_union([poly_of(z.Outline(), 0) for z in b.Zones() if z.GetIsRuleArea() and not (FENCE and z.GetZoneName() == FENCE + "-setback")])
 other_u, pads_u, holes_u, ae1_u = unary_union(other), unary_union(pads), unary_union(holes), unary_union(ae1)
 from shapely.geometry import box as _box
 parts, small = {}, {}
@@ -136,13 +150,74 @@ edge_line = board.boundary
 band = board.difference(board.buffer(-1.5)).intersection(both)           # the 1.5 mm inside the outline
 
 
-def legal(x, y):
+def legal(x, y, planes=True):
     pt = Point(x, y)
-    return (both.contains(pt) and not rule.contains(pt) and not parts_u.contains(pt) and power_u.distance(pt) >= 0.5 and plane_ok(pt)
+    return (both.contains(pt) and not rule.contains(pt) and not parts_u.contains(pt) and power_u.distance(pt) >= 0.5 and (not planes or plane_ok(pt))
             and other_u.distance(pt) >= max(D / 2 + CLR, DR / 2 + HOLE_CLR)
             and holes_u.distance(pt) >= max(D / 2 + HOLE_CLR, DR / 2 + HOLE_HOLE) and pads_u.distance(pt) >= D / 2 + R7
             and edge_line.distance(pt) >= D / 2 + EDGE_CLR and ae1_u.distance(pt) >= D / 2 + AE1_CLR)
 
+
+if FENCE:
+    from shapely.ops import linemerge
+    area = [poly_of(z.Outline(), 0) for z in b.Zones() if z.GetIsRuleArea() and z.GetZoneName() == FENCE][0]
+    on_board = area.exterior.intersection(board.buffer(-EDGE_CLR))                  # AREA's outline where it lies on the board
+    if on_board.geom_type != "LineString":
+        on_board = max(getattr(linemerge(on_board), "geoms", [linemerge(on_board)]), key=lambda g: g.length)
+    path = on_board
+    at = lambda s: "(%.2f, %.2f)" % path.interpolate(s).coords[0]
+    fence = sorted((path.project(Point(t)), t) for t in ties if 0 < area.distance(Point(t)) <= WITHIN + 0.5)
+    ax0, ay0, ax1, ay1 = area.buffer(WITHIN).bounds
+    FSTEP = 0.05
+    cand = []
+    for i in range(int((ax1 - ax0) / FSTEP) + 1):
+        for j in range(int((ay1 - ay0) / FSTEP) + 1):
+            x, y = ax0 + i * FSTEP, ay0 + j * FSTEP
+            d = area.distance(Point(x, y))
+            if D / 2 <= d <= WITHIN - D / 2 and legal(x, y, planes=False):
+                cand.append((path.project(Point(x, y)), d, x, y))
+
+
+    def gaps(marks):
+        m = [0.0] + sorted(marks) + [path.length]
+        return [(m[k + 1] - m[k], m[k], m[k + 1]) for k in range(len(m) - 1)]
+
+
+    def show(label, marks):
+        g = gaps(marks)
+        print("%s: %d ties within %.1f mm of %s's outline (%.1f mm of it on the board); gaps along it: %s" % (
+            label, len(marks), WITHIN + 0.5, FENCE, path.length, ", ".join("%.1f" % w for w, _, _ in g)))
+        print("   longer than %.1f mm: %s" % (PITCH, "; ".join("%.1f mm from %s to %s" % (w, at(lo), at(hi)) for w, lo, hi in g if w > PITCH) or "none"))
+
+
+    show("now", [s for s, _ in fence])
+    runs = []                                                # stretches of the outline that have a legal spot beside them
+    for s in sorted(c[0] for c in cand):
+        if runs and s - runs[-1][1] < 0.3:
+            runs[-1][1] = s
+        else:
+            runs.append([s, s])
+    print("   legal spots in the band: %.2f mm2, beside the outline from %s" % (
+        len(cand) * FSTEP * FSTEP, "; ".join("%s to %s" % (at(lo), at(hi)) for lo, hi in runs) or "nowhere"))
+    if PLAN:
+        marks, new, stuck = [s for s, _ in fence], [], set()
+        while True:
+            open_ = [g for g in gaps(marks) if g[0] > PITCH and (round(g[1], 3), round(g[2], 3)) not in stuck]
+            if not open_:
+                break
+            w, lo, hi = max(open_)
+            fit = [c for c in cand if lo + 0.6 <= c[0] <= hi - 0.6 and all(math.hypot(c[2] - nx, c[3] - ny) >= 1.0 for nx, ny in new)]
+            if not fit:
+                stuck.add((round(lo, 3), round(hi, 3)))
+                continue
+            s, d, x, y = min(fit, key=lambda c: (round(abs(c[0] - (lo + hi) / 2), 1), abs(c[1] - WITHIN / 2)))
+            marks.append(s)
+            new.append((x, y))
+        show("with %d new vias" % len(new), marks)
+        for x, y in new:
+            print("   new via (%.2f, %.2f): %.2f mm from the outline, %.2f mm from AE1's pads" % (x, y, area.distance(Point(x, y)), ae1_u.distance(Point(x, y)) - D / 2))
+        json.dump({"remove": [], "tracks": [], "vias": [{"net": "GND", "at": [round(x, 3), round(y, 3)], "d": D, "drill": DR} for x, y in new]}, open(PLAN, "w"), indent=1)
+    sys.exit(0)
 
 x0, y0, x1, y1 = board.bounds
 pb, pband = prep(both), prep(band)

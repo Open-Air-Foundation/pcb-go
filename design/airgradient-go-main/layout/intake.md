@@ -709,7 +709,7 @@ together: board 1f50d3f4 (from 46ea37c5). Copper kept or moved from the board be
 67. Revision 3.1 (Tanapat: "แก้ version ใน REV"; asked which number, he chose 3.1). Text edits of the two files, KiCad
    closed: `rev` 3.0 -> 3.1 and `date` 2026-11-27 in the title blocks of the schematic and the board (the dates read
    2026-01-16 and 2026-05-13), and the board's name text on F.SilkS, "GO-mainboard v3.1". README.md, VERSIONS.md and
-   CHANGES-v3.md name the revision 3.1; 3.0 was the first v3 layout, not ordered.
+   CHANGES-v3.md name the revision 3.1; 3.0 was the first v3 layout, not ordered (wrong, put right in step 70: boards of 3.0 were made).
    - ERC 243 -> 243; DRC 112 -> 112, item for item; unconnected 0, parity 0.
    - Not done: production/ is still the `Airgradient-GO_3.0` set of the first layout (the next set takes the name
      3.1); the schematic's company field reads "Arigradient".
@@ -742,6 +742,25 @@ together: board 1f50d3f4 (from 46ea37c5). Copper kept or moved from the board be
      as it was named then.
    Board 9d0fb60a, schematic root 1039b1a5 and five sheet files (copies `_hier_80d83495.kicad_pcb`,
    `_hier_af58543f.kicad_sch`).
+70. The power planes back from the antenna's clear area (R-V3-62; Tanapat: "ที่ตามที่แนะนำ", read as "do as
+   recommended"; `relayout_2026-11-27_gnss_setback.py`). The proposal came with his S11 measurement of a 3.0 board
+   (-10.95 dB at 1588 MHz with the fitted parts) and the comparison of the copper round the antenna, 3.0 against 3.1.
+   - `tools/ae1/plane_setback.py`: rule area `gnss-antenna-setback` on In2 and In3, the outline of `gnss-antenna`
+     grown by 1.0 mm, no pours. +3.3V and VDD_SW end 1.0 mm behind GND and GND2.
+   - `tools/ae1/vdd_sw_link.py`: VDD_SW's link through the BT1/AE1 neck drawn to where the pour now is. I had
+     proposed to leave it; its two ends stood in pour that the setback takes away. First try: a 0.283 mm cut at the
+     outline's corner, which `tools/angles` reads as a square corner (shorter than the 0.3 mm track); the cut is
+     0.424 mm now. The whole link lies outside the outline of `gnss-antenna` and under both ground planes.
+   - `tools/planes/gnd_stitch.py --fence gnss-antenna` (new mode): ties within 1.5 mm of the outline, gaps along it,
+     vias where a legal spot is. Two vias, (153.64, 64.45) and (154.14, 61.65). West edge 5.7 -> 2.8 mm at most;
+     the south side stays at 8.1 mm (the neck and LED4: no legal spot).
+   - Overall check, before against after: DRC 171 -> 171 with every severity, item for item (112 -> 112 in the
+     project folder, where the footprint libraries are found); unconnected 0, parity 0; angles 0, bends 0, necks,
+     twins, duplicates, copper ends, vias in pads, AE1's 2.0 mm as before. +3.3V one piece; VDD_SW's top band a piece
+     of its own, joined by the link. DC: VDD_SW to JP5 39.4 -> 61.0 mOhm (1.3 mV at 20 mA); +3.3V unchanged.
+   - README, VERSIONS and CHANGES said revision 3.0 was not ordered. Boards of 3.0 exist: the one measured is one of
+     them. The three lines now say so.
+   Board 8c3e6696 (copy `_setback_9d0fb60a.kicad_pcb`, DRC `drc_setback.json`).
 Checks after steps 1 to 4: DRC 114 -> 113 (the C38/U26 courtyard item went with re-layout C), parity 0, every net of these blocks one piece but:
 the BMS sense taps (R5, R6, R9, C5, C10, C73, R12), Pack+ to U9/C35 (GNSS backup) and U24/C84 (CO LDO), the unfitted joins
 (R35, R46, C23) and the +3.3V distribution (the plane comes later).

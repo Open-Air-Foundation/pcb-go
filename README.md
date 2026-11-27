@@ -4,7 +4,7 @@
 
 <!-- ![AirGradient GO](graphics/airgradient Final-02.png) -->
 
-**This checkout is v3:** main board PCB revision 3.1, a prototype (branch `v3-reroute`, not tagged yet). Revision 3.0 was the first v3 layout, not ordered; 3.1 is its new layout (`CHANGES-v3.md`, section 5). The produced boards are v2, tag `v2`.
+**This checkout is v3:** main board PCB revision 3.1, a prototype (branch `v3-reroute`, not tagged yet). Revision 3.0 was the first v3 layout, on four layers; prototype boards of it were made. 3.1 is its new layout on six layers (`CHANGES-v3.md`, section 5) and is not ordered yet. The produced boards are v2, tag `v2`.
 
 ## Overview
 

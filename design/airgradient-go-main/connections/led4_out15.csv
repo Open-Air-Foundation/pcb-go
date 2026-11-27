@@ -2,12 +2,12 @@
 # OUT15/16/17. LED4 moved so that its lines pass the GNSS feed under the In1 ground. The labels at U20 changed places:
 # the unused outputs 9 to 11 carry LED_6_B/G/R now.
 ref,pin,pin_name,net,note
-U20,16,OUT15,LED_4_B,was LED_6_B (unused)
-U20,17,OUT16,LED_4_G,was LED_6_G (unused)
-U20,18,OUT17,LED_4_R,was LED_6_R (unused)
-U20,10,OUT9,LED_6_B,unused; was LED_4_B
-U20,11,OUT10,LED_6_G,unused; was LED_4_G
-U20,12,OUT11,LED_6_R,unused; was LED_4_R
-LED4,2,,LED_4_B,
-LED4,3,,LED_4_G,
-LED4,4,,LED_4_R,
+U20,16,OUT15,/LEDs/LED_4_B,was LED_6_B (unused)
+U20,17,OUT16,/LEDs/LED_4_G,was LED_6_G (unused)
+U20,18,OUT17,/LEDs/LED_4_R,was LED_6_R (unused)
+U20,10,OUT9,/LEDs/LED_6_B,unused; was LED_4_B
+U20,11,OUT10,/LEDs/LED_6_G,unused; was LED_4_G
+U20,12,OUT11,/LEDs/LED_6_R,unused; was LED_4_R
+LED4,2,,/LEDs/LED_4_B,
+LED4,3,,/LEDs/LED_4_G,
+LED4,4,,/LEDs/LED_4_R,

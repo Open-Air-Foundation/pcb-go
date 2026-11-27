@@ -1369,9 +1369,9 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/8e0461e9-f9fb-48fa-8d6c-bdfc2e6fa8d7")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/bb6d4a02-10c2-5e23-be45-495d237be76a/8e0461e9-f9fb-48fa-8d6c-bdfc2e6fa8d7")
+		(sheetname "/Display/")
+		(sheetfile "display.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -1738,9 +1738,9 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/6fd5ccee-0540-4cf9-8b3a-3c3b2448d4ee")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/b41f9eb8-2b2d-5ebb-8db8-2f00bf317d21/6fd5ccee-0540-4cf9-8b3a-3c3b2448d4ee")
+		(sheetname "/Sensors/")
+		(sheetfile "sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -1922,9 +1922,9 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/7c9cccac-f77e-440f-8463-f79327dae10e")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/bb6d4a02-10c2-5e23-be45-495d237be76a/7c9cccac-f77e-440f-8463-f79327dae10e")
+		(sheetname "/Display/")
+		(sheetfile "display.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -2292,9 +2292,9 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/94cf7287-6b0b-4acf-b825-a553148790ca")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/b41f9eb8-2b2d-5ebb-8db8-2f00bf317d21/94cf7287-6b0b-4acf-b825-a553148790ca")
+		(sheetname "/Sensors/")
+		(sheetfile "sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -2461,9 +2461,9 @@
 				)
 			)
 		)
-		(path "/368508c2-045f-4f44-953d-f34df2b7d249")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/bb6d4a02-10c2-5e23-be45-495d237be76a/368508c2-045f-4f44-953d-f34df2b7d249")
+		(sheetname "/Display/")
+		(sheetfile "display.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -3060,9 +3060,9 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
-		(path "/800a6d66-35c2-417a-8b06-c8d2e2e1aea3")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/bb6d4a02-10c2-5e23-be45-495d237be76a/800a6d66-35c2-417a-8b06-c8d2e2e1aea3")
+		(sheetname "/Display/")
+		(sheetfile "display.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -3794,9 +3794,9 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/5353a105-63a3-4486-af04-3009492a54df")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/b41f9eb8-2b2d-5ebb-8db8-2f00bf317d21/5353a105-63a3-4486-af04-3009492a54df")
+		(sheetname "/Sensors/")
+		(sheetfile "sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -7782,9 +7782,9 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/a5f7dbbc-abe1-5c95-b85d-e87c9db1e9a1")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/f18fd1c2-d0af-584a-bc20-32b3041c8698/a5f7dbbc-abe1-5c95-b85d-e87c9db1e9a1")
+		(sheetname "/CO/")
+		(sheetfile "co.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -7851,7 +7851,7 @@
 			(size 0.56 0.62)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/CO_ZERO")
+			(net "/CO/CO_ZERO")
 			(pintype "passive")
 			(uuid "d21591dc-6ae6-46ee-9882-071f08083e7e")
 		)
@@ -8724,9 +8724,9 @@
 				)
 			)
 		)
-		(path "/e82693cd-3fbb-4ad5-8f29-53cb05ee6b21")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/bb6d4a02-10c2-5e23-be45-495d237be76a/e82693cd-3fbb-4ad5-8f29-53cb05ee6b21")
+		(sheetname "/Display/")
+		(sheetfile "display.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -8822,7 +8822,7 @@
 			(at 0.9 0.65 270)
 			(size 0.94 0.5)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/GDR")
+			(net "/Display/GDR")
 			(pinfunction "G_1")
 			(pintype "unspecified")
 			(uuid "856e3675-214e-40d7-b900-bc62139f5d53")
@@ -8831,7 +8831,7 @@
 			(at 0.9 -0.65 270)
 			(size 0.94 0.5)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/RESE")
+			(net "/Display/RESE")
 			(pinfunction "S_2")
 			(pintype "unspecified")
 			(uuid "750a1b66-f6ee-470b-b60e-b74c24e490bd")
@@ -9666,9 +9666,9 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/0c58708c-19ec-5c05-87b6-d61abd8a86d2")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/f18fd1c2-d0af-584a-bc20-32b3041c8698/0c58708c-19ec-5c05-87b6-d61abd8a86d2")
+		(sheetname "/CO/")
+		(sheetfile "co.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -9850,9 +9850,9 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
-		(path "/07912b07-0947-4ed0-885c-7cd772730fbc")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/bb6d4a02-10c2-5e23-be45-495d237be76a/07912b07-0947-4ed0-885c-7cd772730fbc")
+		(sheetname "/Display/")
+		(sheetfile "display.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -9928,7 +9928,7 @@
 			(size 0.54 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/GDR")
+			(net "/Display/GDR")
 			(pintype "passive")
 			(uuid "765a0b18-648a-4fc2-b64b-aeaf4ace9fc9")
 		)
@@ -10164,9 +10164,9 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
-		(path "/ddb9e225-86f8-45bd-8ec6-9c59d7ddd8cd")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/b41f9eb8-2b2d-5ebb-8db8-2f00bf317d21/ddb9e225-86f8-45bd-8ec6-9c59d7ddd8cd")
+		(sheetname "/Sensors/")
+		(sheetfile "sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -10518,9 +10518,9 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
-		(path "/b43a7a8f-3206-53c8-8d8f-2040eabb6dd5")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/f18fd1c2-d0af-584a-bc20-32b3041c8698/b43a7a8f-3206-53c8-8d8f-2040eabb6dd5")
+		(sheetname "/CO/")
+		(sheetfile "co.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -10596,7 +10596,7 @@
 			(size 0.54 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/CO_ZERO")
+			(net "/CO/CO_ZERO")
 			(pintype "passive")
 			(uuid "618f711e-b2c7-4299-a721-61acad183fb5")
 		)
@@ -11057,9 +11057,9 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/af4ae134-e447-5cb9-a7b2-0489d0025965")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/f18fd1c2-d0af-584a-bc20-32b3041c8698/af4ae134-e447-5cb9-a7b2-0489d0025965")
+		(sheetname "/CO/")
+		(sheetfile "co.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -11126,7 +11126,7 @@
 			(size 0.56 0.62)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/CO_AIN1")
+			(net "/CO/CO_AIN1")
 			(pintype "passive")
 			(uuid "0dc3b6b4-c31d-4999-a868-092d39879a37")
 		)
@@ -11411,9 +11411,9 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
-		(path "/883868bd-8448-57e1-a2b9-29989643954c")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/f18fd1c2-d0af-584a-bc20-32b3041c8698/883868bd-8448-57e1-a2b9-29989643954c")
+		(sheetname "/CO/")
+		(sheetfile "co.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -11480,7 +11480,7 @@
 			(size 0.54 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/CO_ZERO")
+			(net "/CO/CO_ZERO")
 			(pintype "passive")
 			(uuid "54567fda-b089-45d0-bd6d-61a5d32d00a9")
 		)
@@ -13238,9 +13238,9 @@
 				)
 			)
 		)
-		(path "/529cef6a-5475-4296-be31-08408de6f899")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/bb6d4a02-10c2-5e23-be45-495d237be76a/529cef6a-5475-4296-be31-08408de6f899")
+		(sheetname "/Display/")
+		(sheetfile "display.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -13364,7 +13364,7 @@
 			(at 0.35 0 180)
 			(size 0.4 0.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/PREVGL")
+			(net "/Display/PREVGL")
 			(pinfunction "2_2")
 			(pintype "unspecified")
 			(uuid "dcf0603f-1791-456c-b9cd-338f22da82ee")
@@ -13457,9 +13457,9 @@
 			)
 		)
 		(property ki_fp_filters "TSSOP*3x3mm*P0.5mm*")
-		(path "/c9303068-7d6e-502b-b108-7e58425e5955")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/f18fd1c2-d0af-584a-bc20-32b3041c8698/c9303068-7d6e-502b-b108-7e58425e5955")
+		(sheetname "/CO/")
+		(sheetfile "co.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -13728,7 +13728,7 @@
 			(size 1.45 0.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/CO_AIN1")
+			(net "/CO/CO_AIN1")
 			(pinfunction "AIN1_5")
 			(pintype "input")
 			(uuid "fdaa3c2d-3ac6-410c-8dba-a01fe972f7bb")
@@ -13748,7 +13748,7 @@
 			(size 1.45 0.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/CO_ZERO")
+			(net "/CO/CO_ZERO")
 			(pinfunction "AIN3_7")
 			(pintype "input")
 			(uuid "3e019c45-ecf9-4cb9-abe4-cc8f99970d1d")
@@ -15249,9 +15249,9 @@
 				)
 			)
 		)
-		(path "/e69c720f-f11a-4112-a4e3-d24958381094")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/b41f9eb8-2b2d-5ebb-8db8-2f00bf317d21/e69c720f-f11a-4112-a4e3-d24958381094")
+		(sheetname "/Sensors/")
+		(sheetfile "sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -15576,9 +15576,9 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/cba4233d-1852-4bd6-b1bf-6792a685f3be")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/b41f9eb8-2b2d-5ebb-8db8-2f00bf317d21/cba4233d-1852-4bd6-b1bf-6792a685f3be")
+		(sheetname "/Sensors/")
+		(sheetfile "sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -15760,9 +15760,9 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/d697ff41-0778-41b1-bca6-10e7be5f900d")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/bb6d4a02-10c2-5e23-be45-495d237be76a/d697ff41-0778-41b1-bca6-10e7be5f900d")
+		(sheetname "/Display/")
+		(sheetfile "display.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -15930,9 +15930,9 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
-		(path "/542a7a7a-e24c-5c84-ac50-c0fed8bb0486")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/f18fd1c2-d0af-584a-bc20-32b3041c8698/542a7a7a-e24c-5c84-ac50-c0fed8bb0486")
+		(sheetname "/CO/")
+		(sheetfile "co.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -15999,7 +15999,7 @@
 			(size 0.54 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/CO_VOUT")
+			(net "/CO/CO_VOUT")
 			(pintype "passive")
 			(uuid "6fb55ca7-dadd-4473-9644-9e9577107e17")
 		)
@@ -16008,7 +16008,7 @@
 			(size 0.54 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/CO_AIN1")
+			(net "/CO/CO_AIN1")
 			(pintype "passive")
 			(uuid "e01c06d7-1dc3-4384-9afc-4cc0fcd39793")
 		)
@@ -16299,9 +16299,9 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/fff2c0f4-9d71-4fe9-9ac5-60a2a56e5158")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/bb6d4a02-10c2-5e23-be45-495d237be76a/fff2c0f4-9d71-4fe9-9ac5-60a2a56e5158")
+		(sheetname "/Display/")
+		(sheetfile "display.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -16851,9 +16851,9 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/a140ffb7-3b69-4065-abb5-854f804949f2")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/74a13c26-6abc-5fb7-b593-13ff262017c3/a140ffb7-3b69-4065-abb5-854f804949f2")
+		(sheetname "/GNSS/")
+		(sheetfile "gnss.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -16920,7 +16920,7 @@
 			(size 0.56 0.62)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/GNSS_T")
+			(net "/GNSS/GNSS_T")
 			(pintype "passive")
 			(uuid "60d6df98-fbb8-4586-8fc9-2798bbdfc1e4")
 		)
@@ -16929,7 +16929,7 @@
 			(size 0.56 0.62)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/GNSS_RF")
+			(net "/GNSS/GNSS_RF")
 			(pintype "passive")
 			(uuid "41d487af-bdcf-4396-b467-c91264c90066")
 		)
@@ -17035,9 +17035,9 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/846f29cb-fe1b-4340-954d-12509d1df646")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/bb6d4a02-10c2-5e23-be45-495d237be76a/846f29cb-fe1b-4340-954d-12509d1df646")
+		(sheetname "/Display/")
+		(sheetfile "display.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -17113,7 +17113,7 @@
 			(size 0.56 0.62)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/PREVGL")
+			(net "/Display/PREVGL")
 			(pintype "passive")
 			(uuid "681a444c-d393-4188-8be2-cc9103396962")
 		)
@@ -17828,9 +17828,9 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/d5b2bf69-a66a-4d63-b3b9-a6d692fea928")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/bb6d4a02-10c2-5e23-be45-495d237be76a/d5b2bf69-a66a-4d63-b3b9-a6d692fea928")
+		(sheetname "/Display/")
+		(sheetfile "display.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -19227,9 +19227,9 @@
 				)
 			)
 		)
-		(path "/6e600225-1d73-4bd5-a3c3-196a4af7a8fc")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/b41f9eb8-2b2d-5ebb-8db8-2f00bf317d21/6e600225-1d73-4bd5-a3c3-196a4af7a8fc")
+		(sheetname "/Sensors/")
+		(sheetfile "sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -19874,9 +19874,9 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/aad184ae-a74a-4f13-8019-2f65f31a9ded")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/bb6d4a02-10c2-5e23-be45-495d237be76a/aad184ae-a74a-4f13-8019-2f65f31a9ded")
+		(sheetname "/Display/")
+		(sheetfile "display.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -19952,7 +19952,7 @@
 			(size 0.56 0.62)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/PREVGH")
+			(net "/Display/PREVGH")
 			(pintype "passive")
 			(uuid "96b393a6-6f5f-4d36-a993-32be5498c076")
 		)
@@ -20228,9 +20228,9 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/27030fb0-5041-4076-a34d-d741c76b22ce")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/bb6d4a02-10c2-5e23-be45-495d237be76a/27030fb0-5041-4076-a34d-d741c76b22ce")
+		(sheetname "/Display/")
+		(sheetfile "display.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -20306,7 +20306,7 @@
 			(size 0.56 0.62)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/VCOM")
+			(net "/Display/VCOM")
 			(pintype "passive")
 			(uuid "d392216d-1c18-4bb9-93f0-7f1b92d8d93b")
 		)
@@ -20574,9 +20574,9 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
-		(path "/9bd1d51d-cf24-51af-8b48-a64d70841e34")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/f18fd1c2-d0af-584a-bc20-32b3041c8698/9bd1d51d-cf24-51af-8b48-a64d70841e34")
+		(sheetname "/CO/")
+		(sheetfile "co.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -20652,7 +20652,7 @@
 			(size 0.54 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/CO_S")
+			(net "/CO/CO_S")
 			(pintype "passive")
 			(uuid "d9052c09-77ec-407e-8626-ff4d671c3b7d")
 		)
@@ -20958,9 +20958,9 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
-		(path "/b63ce604-b45a-445b-a06d-a0bdb328b7e5")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/b41f9eb8-2b2d-5ebb-8db8-2f00bf317d21/b63ce604-b45a-445b-a06d-a0bdb328b7e5")
+		(sheetname "/Sensors/")
+		(sheetfile "sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -21130,9 +21130,9 @@
 				)
 			)
 		)
-		(path "/2234b175-3536-499a-9bc0-80334ea478d9")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/bb6d4a02-10c2-5e23-be45-495d237be76a/2234b175-3536-499a-9bc0-80334ea478d9")
+		(sheetname "/Display/")
+		(sheetfile "display.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -21247,7 +21247,7 @@
 			(at -0.35 0)
 			(size 0.4 0.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/PREVGH")
+			(net "/Display/PREVGH")
 			(pinfunction "1_1")
 			(pintype "unspecified")
 			(uuid "17fb4871-b7e1-4a41-ac17-0692bbdfa416")
@@ -21547,9 +21547,9 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/d95516c4-66d1-4ded-8137-7c883ec64e6b")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/b41f9eb8-2b2d-5ebb-8db8-2f00bf317d21/d95516c4-66d1-4ded-8137-7c883ec64e6b")
+		(sheetname "/Sensors/")
+		(sheetfile "sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -22469,9 +22469,9 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/3f9277c2-7f3e-5c59-a628-271f3556a9a8")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/f18fd1c2-d0af-584a-bc20-32b3041c8698/3f9277c2-7f3e-5c59-a628-271f3556a9a8")
+		(sheetname "/CO/")
+		(sheetfile "co.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -22653,9 +22653,9 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/10dc90c0-0acc-468e-a58b-9ec7bdd8eb9b")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/b41f9eb8-2b2d-5ebb-8db8-2f00bf317d21/10dc90c0-0acc-468e-a58b-9ec7bdd8eb9b")
+		(sheetname "/Sensors/")
+		(sheetfile "sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -23006,9 +23006,9 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/efb4153f-93e1-582a-96c9-772ed7e0c112")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/f18fd1c2-d0af-584a-bc20-32b3041c8698/efb4153f-93e1-582a-96c9-772ed7e0c112")
+		(sheetname "/CO/")
+		(sheetfile "co.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -23188,9 +23188,9 @@
 			)
 		)
 		(property ki_fp_filters "Choke_* *Coil* Inductor_* L_*")
-		(path "/2b3709cc-b843-4a84-9e81-e6bf5bebe4c0")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/74a13c26-6abc-5fb7-b593-13ff262017c3/2b3709cc-b843-4a84-9e81-e6bf5bebe4c0")
+		(sheetname "/GNSS/")
+		(sheetfile "gnss.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -23247,7 +23247,7 @@
 			(size 0.59 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/GNSS_T")
+			(net "/GNSS/GNSS_T")
 			(pinfunction "2_2")
 			(pintype "passive")
 			(uuid "84963179-6b96-4c0c-b28e-d5dd52757240")
@@ -25381,9 +25381,9 @@
 				)
 			)
 		)
-		(path "/82d11c88-c530-4980-9db0-619e86b8c86f")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/74a13c26-6abc-5fb7-b593-13ff262017c3/82d11c88-c530-4980-9db0-619e86b8c86f")
+		(sheetname "/GNSS/")
+		(sheetfile "gnss.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -26082,9 +26082,9 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
-		(path "/15fba8bd-dbc4-4cb9-a47a-f7346d010e1f")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/bb6d4a02-10c2-5e23-be45-495d237be76a/15fba8bd-dbc4-4cb9-a47a-f7346d010e1f")
+		(sheetname "/Display/")
+		(sheetfile "display.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -28980,9 +28980,9 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/61a58992-72d5-4262-be54-ed57a5a6adcc")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/b41f9eb8-2b2d-5ebb-8db8-2f00bf317d21/61a58992-72d5-4262-be54-ed57a5a6adcc")
+		(sheetname "/Sensors/")
+		(sheetfile "sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -29511,9 +29511,9 @@
 			)
 		)
 		(property ki_fp_filters "Quectel*L70*R*")
-		(path "/7d1ec22d-c777-4bff-99bb-0ada56e5a7d8")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/74a13c26-6abc-5fb7-b593-13ff262017c3/7d1ec22d-c777-4bff-99bb-0ada56e5a7d8")
+		(sheetname "/GNSS/")
+		(sheetfile "gnss.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -29792,7 +29792,7 @@
 			(size 1.8 0.8)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/GNSS_RF")
+			(net "/GNSS/GNSS_RF")
 			(pinfunction "RF_IN_11")
 			(pintype "input")
 			(uuid "64dc25f0-cfe8-4ce1-a547-aeacf54cfb6d")
@@ -29822,7 +29822,7 @@
 			(size 1.8 0.8)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/ANT_BIAS")
+			(net "/GNSS/ANT_BIAS")
 			(pinfunction "ANT_BIAS_14")
 			(pintype "power_out")
 			(uuid "a96f7eb9-06c6-424b-81ab-75d415ba1ad3")
@@ -30519,9 +30519,9 @@
 			)
 		)
 		(property ki_fp_filters "Choke_* *Coil* Inductor_* L_*")
-		(path "/988ab9c1-1d7a-4346-97fb-0ef77b1183dd")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/74a13c26-6abc-5fb7-b593-13ff262017c3/988ab9c1-1d7a-4346-97fb-0ef77b1183dd")
+		(sheetname "/GNSS/")
+		(sheetfile "gnss.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -30568,7 +30568,7 @@
 			(size 0.59 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/GNSS_T")
+			(net "/GNSS/GNSS_T")
 			(pinfunction "1_1")
 			(pintype "passive")
 			(uuid "3feec931-52df-44d0-848e-1acb5535f7b6")
@@ -30814,9 +30814,9 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/f68b2337-721e-4d9b-92c0-0a90ff5f787e")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/b41f9eb8-2b2d-5ebb-8db8-2f00bf317d21/f68b2337-721e-4d9b-92c0-0a90ff5f787e")
+		(sheetname "/Sensors/")
+		(sheetfile "sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -31378,9 +31378,9 @@
 				)
 			)
 		)
-		(path "/78a924a6-14c6-4d9f-8388-57ec7d727dbb")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/b41f9eb8-2b2d-5ebb-8db8-2f00bf317d21/78a924a6-14c6-4d9f-8388-57ec7d727dbb")
+		(sheetname "/Sensors/")
+		(sheetfile "sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -31702,9 +31702,9 @@
 			)
 		)
 		(property ki_fp_filters "Sensirion?DFN*1.5x1.5mm*P0.8mm*SHT4x*")
-		(path "/fe91580d-9b3f-4f0c-bf51-69ecdd89f5d0")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/b41f9eb8-2b2d-5ebb-8db8-2f00bf317d21/fe91580d-9b3f-4f0c-bf51-69ecdd89f5d0")
+		(sheetname "/Sensors/")
+		(sheetfile "sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -33302,9 +33302,9 @@
 				)
 			)
 		)
-		(path "/a0a88fcd-b486-4e76-b472-831d7d2d5c45")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/b41f9eb8-2b2d-5ebb-8db8-2f00bf317d21/a0a88fcd-b486-4e76-b472-831d7d2d5c45")
+		(sheetname "/Sensors/")
+		(sheetfile "sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -34249,9 +34249,9 @@
 				)
 			)
 		)
-		(path "/2063a0b7-1b6b-4c6d-a0e1-6dac84308b41")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/b41f9eb8-2b2d-5ebb-8db8-2f00bf317d21/2063a0b7-1b6b-4c6d-a0e1-6dac84308b41")
+		(sheetname "/Sensors/")
+		(sheetfile "sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -34344,7 +34344,7 @@
 			(at -1 -1.95 180)
 			(size 0.5 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/PM_SDA")
+			(net "/Sensors/PM_SDA")
 			(pinfunction "2_2")
 			(pintype "unspecified")
 			(uuid "9d12a26a-2a05-49b7-baf5-781aaf0756b4")
@@ -34353,7 +34353,7 @@
 			(at 0 -1.95 180)
 			(size 0.5 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/PM_SCL")
+			(net "/Sensors/PM_SCL")
 			(pinfunction "3_3")
 			(pintype "unspecified")
 			(uuid "9986e779-6085-4940-86cc-c35b8cb6ec99")
@@ -34853,9 +34853,9 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/7259c64f-5775-47d3-870f-1db87800380f")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/b41f9eb8-2b2d-5ebb-8db8-2f00bf317d21/7259c64f-5775-47d3-870f-1db87800380f")
+		(sheetname "/Sensors/")
+		(sheetfile "sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -35221,9 +35221,9 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/c95b08f1-2144-479d-b9e6-d461de080d51")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/b41f9eb8-2b2d-5ebb-8db8-2f00bf317d21/c95b08f1-2144-479d-b9e6-d461de080d51")
+		(sheetname "/Sensors/")
+		(sheetfile "sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -37710,9 +37710,9 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
-		(path "/b6993a52-b5a8-411d-ac74-295c1359824e")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/bb6d4a02-10c2-5e23-be45-495d237be76a/b6993a52-b5a8-411d-ac74-295c1359824e")
+		(sheetname "/Display/")
+		(sheetfile "display.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -37788,7 +37788,7 @@
 			(size 0.54 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/RESE")
+			(net "/Display/RESE")
 			(pintype "passive")
 			(uuid "fc09a3af-110b-4d84-968d-a6eb6f50a4d1")
 		)
@@ -38087,9 +38087,9 @@
 				)
 			)
 		)
-		(path "/cb124432-e24b-48f8-b4ad-cd9f9c36f30d")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/b41f9eb8-2b2d-5ebb-8db8-2f00bf317d21/cb124432-e24b-48f8-b4ad-cd9f9c36f30d")
+		(sheetname "/Sensors/")
+		(sheetfile "sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -38253,7 +38253,7 @@
 			(at 0.81 0)
 			(size 0.56 0.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/PM_SDA")
+			(net "/Sensors/PM_SDA")
 			(pinfunction "S2A_4")
 			(pintype "unspecified")
 			(uuid "d5841857-c56f-405a-9471-7b10df3ff2a6")
@@ -38262,7 +38262,7 @@
 			(at 0.81 -0.4)
 			(size 0.56 0.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/PM_SCL")
+			(net "/Sensors/PM_SCL")
 			(pinfunction "S1A_5")
 			(pintype "unspecified")
 			(uuid "200f1e68-6b61-479c-9156-c86576b53b04")
@@ -39181,9 +39181,9 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/1a1bb37a-71e4-4272-8e0d-a9b8037adfb7")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/bb6d4a02-10c2-5e23-be45-495d237be76a/1a1bb37a-71e4-4272-8e0d-a9b8037adfb7")
+		(sheetname "/Display/")
+		(sheetfile "display.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -39521,9 +39521,9 @@
 				)
 			)
 		)
-		(path "/5553b24c-aa3c-5eb2-8fa4-bca6391b14be")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/f18fd1c2-d0af-584a-bc20-32b3041c8698/5553b24c-aa3c-5eb2-8fa4-bca6391b14be")
+		(sheetname "/CO/")
+		(sheetfile "co.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -39674,7 +39674,7 @@
 			(at 1.5 -1.91 90)
 			(size 0.28 0.66)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/CO_VOUT")
+			(net "/CO/CO_VOUT")
 			(pinfunction "VOUT_8")
 			(pintype "output")
 			(uuid "2cbf7a81-5690-4de0-9c66-e7ebe63f813f")
@@ -39719,7 +39719,7 @@
 			(at -1 -1.91 90)
 			(size 0.28 0.66)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/CO_RE")
+			(net "/CO/CO_RE")
 			(pinfunction "RE_13")
 			(pintype "input")
 			(uuid "9e240b1f-9690-47da-ba1c-486560737b08")
@@ -39728,7 +39728,7 @@
 			(at -1.5 -1.91 90)
 			(size 0.28 0.66)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/CO_CE")
+			(net "/CO/CO_CE")
 			(pinfunction "CE_14")
 			(pintype "output")
 			(uuid "55bc8877-2d2d-40c0-b125-f943e0038917")
@@ -41126,9 +41126,9 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
-		(path "/74e4ad9d-df51-48ce-b501-a98b7a797ddb")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/3853811d-72bd-5d71-b598-223eb512db71/74e4ad9d-df51-48ce-b501-a98b7a797ddb")
+		(sheetname "/LEDs/")
+		(sheetfile "leds.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -41486,9 +41486,9 @@
 				(justify mirror)
 			)
 		)
-		(path "/83646d83-f8f9-4ae4-bc55-598a0b958da5")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/3853811d-72bd-5d71-b598-223eb512db71/83646d83-f8f9-4ae4-bc55-598a0b958da5")
+		(sheetname "/LEDs/")
+		(sheetfile "leds.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -41564,7 +41564,7 @@
 			(at 0.8 -0.3 180)
 			(size 0.9 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/LED_3_B")
+			(net "/LEDs/LED_3_B")
 			(pinfunction "-_2")
 			(pintype "unspecified")
 			(uuid "53a49ea7-79dd-4539-b4a9-15b8423c5692")
@@ -41573,7 +41573,7 @@
 			(at 0.8 0.3 180)
 			(size 0.9 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/LED_3_G")
+			(net "/LEDs/LED_3_G")
 			(pinfunction "-_3")
 			(pintype "unspecified")
 			(uuid "ada9700b-d618-49bf-997c-f3b54991e9d9")
@@ -41582,7 +41582,7 @@
 			(at -0.8 0.3 180)
 			(size 0.9 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/LED_3_R")
+			(net "/LEDs/LED_3_R")
 			(pinfunction "-_4")
 			(pintype "unspecified")
 			(uuid "f9277736-0cac-4f2f-871a-904c7661779b")
@@ -41696,9 +41696,9 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/f5461576-6292-45a1-9429-cbb7fc4a5f08")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/b41f9eb8-2b2d-5ebb-8db8-2f00bf317d21/f5461576-6292-45a1-9429-cbb7fc4a5f08")
+		(sheetname "/Sensors/")
+		(sheetfile "sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -41874,9 +41874,9 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
-		(path "/e153563e-8b99-4cfb-8754-8e6708216120")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/3853811d-72bd-5d71-b598-223eb512db71/e153563e-8b99-4cfb-8754-8e6708216120")
+		(sheetname "/LEDs/")
+		(sheetfile "leds.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -42039,9 +42039,9 @@
 				(justify mirror)
 			)
 		)
-		(path "/8c98188c-6ac7-490c-adec-ad42fc0808a6")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/3853811d-72bd-5d71-b598-223eb512db71/8c98188c-6ac7-490c-adec-ad42fc0808a6")
+		(sheetname "/LEDs/")
+		(sheetfile "leds.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -42117,7 +42117,7 @@
 			(at 0.8 -0.3)
 			(size 0.9 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/LED_1_B")
+			(net "/LEDs/LED_1_B")
 			(pinfunction "-_2")
 			(pintype "unspecified")
 			(uuid "a8fee7ec-750c-4b93-8cce-81bba0d67c73")
@@ -42126,7 +42126,7 @@
 			(at 0.8 0.3)
 			(size 0.9 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/LED_1_G")
+			(net "/LEDs/LED_1_G")
 			(pinfunction "-_3")
 			(pintype "unspecified")
 			(uuid "b73ff466-a78a-48a8-b44c-9d49b091c768")
@@ -42135,7 +42135,7 @@
 			(at -0.8 0.3)
 			(size 0.9 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/LED_1_R")
+			(net "/LEDs/LED_1_R")
 			(pinfunction "-_4")
 			(pintype "unspecified")
 			(uuid "d7076a87-66bd-40de-84c4-c04ed4a0fbcf")
@@ -42236,9 +42236,9 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
-		(path "/fd3f546f-d37d-44b9-8a64-32479e7c0f0b")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/3853811d-72bd-5d71-b598-223eb512db71/fd3f546f-d37d-44b9-8a64-32479e7c0f0b")
+		(sheetname "/LEDs/")
+		(sheetfile "leds.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -42390,9 +42390,9 @@
 				(justify mirror)
 			)
 		)
-		(path "/90ea3e1a-d49e-4ac2-8cba-6c2e78f12b84")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/f18fd1c2-d0af-584a-bc20-32b3041c8698/90ea3e1a-d49e-4ac2-8cba-6c2e78f12b84")
+		(sheetname "/CO/")
+		(sheetfile "co.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -42748,7 +42748,7 @@
 			(drill 0.5)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/CO_RE")
+			(net "/CO/CO_RE")
 			(pinfunction "R_1")
 			(pintype "bidirectional")
 			(uuid "1d990b06-49f6-4611-8124-c8d5f28c678f")
@@ -42759,7 +42759,7 @@
 			(drill 0.5)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/CO_S")
+			(net "/CO/CO_S")
 			(pinfunction "S_2")
 			(pintype "bidirectional")
 			(uuid "2c219eaa-4a2a-4f9d-a4a5-79df795eac53")
@@ -42770,7 +42770,7 @@
 			(drill 0.5)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/CO_CE")
+			(net "/CO/CO_CE")
 			(pinfunction "C_3")
 			(pintype "bidirectional")
 			(uuid "7fc168e0-d1bd-422f-983b-0a99481456d4")
@@ -43199,9 +43199,9 @@
 				(justify mirror)
 			)
 		)
-		(path "/cb03ce78-bd8f-4e41-a4ea-ee0856418921")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/b41f9eb8-2b2d-5ebb-8db8-2f00bf317d21/cb03ce78-bd8f-4e41-a4ea-ee0856418921")
+		(sheetname "/Sensors/")
+		(sheetfile "sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -43470,9 +43470,9 @@
 				(justify mirror)
 			)
 		)
-		(path "/907f3e23-4fd2-4144-a9dd-3c23432dd15d")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/3853811d-72bd-5d71-b598-223eb512db71/907f3e23-4fd2-4144-a9dd-3c23432dd15d")
+		(sheetname "/LEDs/")
+		(sheetfile "leds.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -43548,7 +43548,7 @@
 			(at 0.8 -0.3)
 			(size 0.9 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/LED_4_B")
+			(net "/LEDs/LED_4_B")
 			(pinfunction "-_2")
 			(pintype "unspecified")
 			(uuid "815e1cf6-48fa-438d-b86b-de6f0585e85d")
@@ -43557,7 +43557,7 @@
 			(at 0.8 0.3)
 			(size 0.9 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/LED_4_G")
+			(net "/LEDs/LED_4_G")
 			(pinfunction "-_3")
 			(pintype "unspecified")
 			(uuid "36700096-899f-4388-829f-8bd3b6c77d25")
@@ -43566,7 +43566,7 @@
 			(at -0.8 0.3)
 			(size 0.9 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/LED_4_R")
+			(net "/LEDs/LED_4_R")
 			(pinfunction "-_4")
 			(pintype "unspecified")
 			(uuid "9426a8cb-c70e-47f4-86d6-31c51b23d14a")
@@ -43653,9 +43653,9 @@
 				(justify mirror)
 			)
 		)
-		(path "/f059aee2-8808-4aea-8751-e8daefbe05fb")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/3853811d-72bd-5d71-b598-223eb512db71/f059aee2-8808-4aea-8751-e8daefbe05fb")
+		(sheetname "/LEDs/")
+		(sheetfile "leds.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -43731,7 +43731,7 @@
 			(at 0.8 -0.3)
 			(size 0.9 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/LED_2_B")
+			(net "/LEDs/LED_2_B")
 			(pinfunction "-_2")
 			(pintype "unspecified")
 			(uuid "02fa00b4-88d4-408e-b2f7-5cf8b8ecb800")
@@ -43740,7 +43740,7 @@
 			(at 0.8 0.3)
 			(size 0.9 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/LED_2_G")
+			(net "/LEDs/LED_2_G")
 			(pinfunction "-_3")
 			(pintype "unspecified")
 			(uuid "6dec7f2b-162c-412c-a7ec-80ad66ec7f09")
@@ -43749,7 +43749,7 @@
 			(at -0.8 0.3)
 			(size 0.9 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/LED_2_R")
+			(net "/LEDs/LED_2_R")
 			(pinfunction "-_4")
 			(pintype "unspecified")
 			(uuid "15cac43f-464b-467e-a56d-0a483d3736f9")
@@ -43849,9 +43849,9 @@
 				(justify mirror)
 			)
 		)
-		(path "/ca8a59cc-891e-4f2a-9464-0b4302f60d79")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/bb6d4a02-10c2-5e23-be45-495d237be76a/ca8a59cc-891e-4f2a-9464-0b4302f60d79")
+		(sheetname "/Display/")
+		(sheetfile "display.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -44285,9 +44285,9 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/a4dde84f-22c4-44b5-b0ba-8b17f1313a0d")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/bb6d4a02-10c2-5e23-be45-495d237be76a/a4dde84f-22c4-44b5-b0ba-8b17f1313a0d")
+		(sheetname "/Display/")
+		(sheetfile "display.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -44462,9 +44462,9 @@
 			)
 		)
 		(property ki_fp_filters "VQFN?46?1EP?5x6mm?P0.4mm?EP2.8x3.8mm*")
-		(path "/23b65703-d780-4e07-9134-774a4d56a102")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/3853811d-72bd-5d71-b598-223eb512db71/23b65703-d780-4e07-9134-774a4d56a102")
+		(sheetname "/LEDs/")
+		(sheetfile "leds.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -44840,7 +44840,7 @@
 			(size 0.825 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_1_B")
+			(net "/LEDs/LED_1_B")
 			(pinfunction "OUT0_1")
 			(pintype "power_out")
 			(uuid "f600f063-64e5-48a5-b93d-e08d3ca72d5d")
@@ -44850,7 +44850,7 @@
 			(size 0.825 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_1_G")
+			(net "/LEDs/LED_1_G")
 			(pinfunction "OUT1_2")
 			(pintype "power_out")
 			(uuid "1d3587d0-37c8-4509-b4c1-b301fd79dcf6")
@@ -44860,7 +44860,7 @@
 			(size 0.825 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_1_R")
+			(net "/LEDs/LED_1_R")
 			(pinfunction "OUT2_3")
 			(pintype "power_out")
 			(uuid "ae4afdcc-b3f9-4eab-bedb-447e46e336bc")
@@ -44870,7 +44870,7 @@
 			(size 0.825 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_2_B")
+			(net "/LEDs/LED_2_B")
 			(pinfunction "OUT3_4")
 			(pintype "power_out")
 			(uuid "77952767-4686-47dc-9d9e-57fd4d3eadd7")
@@ -44880,7 +44880,7 @@
 			(size 0.825 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_2_G")
+			(net "/LEDs/LED_2_G")
 			(pinfunction "OUT4_5")
 			(pintype "power_out")
 			(uuid "0b57f205-0088-4474-a9be-1af35f77a215")
@@ -44890,7 +44890,7 @@
 			(size 0.825 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_2_R")
+			(net "/LEDs/LED_2_R")
 			(pinfunction "OUT5_6")
 			(pintype "power_out")
 			(uuid "a715313c-2e93-4627-969e-362deeb48d2b")
@@ -44900,7 +44900,7 @@
 			(size 0.825 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_3_B")
+			(net "/LEDs/LED_3_B")
 			(pinfunction "OUT6_7")
 			(pintype "power_out")
 			(uuid "c6fb36f8-f95a-442e-81dc-835df6fb5ed2")
@@ -44910,7 +44910,7 @@
 			(size 0.825 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_3_G")
+			(net "/LEDs/LED_3_G")
 			(pinfunction "OUT7_8")
 			(pintype "power_out")
 			(uuid "800f0a9a-bff9-464a-ae7b-102bdda5be9f")
@@ -44920,7 +44920,7 @@
 			(size 0.825 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_3_R")
+			(net "/LEDs/LED_3_R")
 			(pinfunction "OUT8_9")
 			(pintype "power_out")
 			(uuid "0ec81cea-517e-48bf-bd42-b14f39ad4840")
@@ -44930,7 +44930,7 @@
 			(size 0.825 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_6_B")
+			(net "/LEDs/LED_6_B")
 			(pinfunction "OUT9_10")
 			(pintype "power_out")
 			(uuid "7b15176e-6dd0-48c5-9f3b-59b865f4be19")
@@ -44940,7 +44940,7 @@
 			(size 0.825 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_6_G")
+			(net "/LEDs/LED_6_G")
 			(pinfunction "OUT10_11")
 			(pintype "power_out")
 			(uuid "ccd50ca8-b8d0-445f-8648-1a4df5f79680")
@@ -44950,7 +44950,7 @@
 			(size 0.825 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_6_R")
+			(net "/LEDs/LED_6_R")
 			(pinfunction "OUT11_12")
 			(pintype "power_out")
 			(uuid "1269ee67-5106-466a-99a7-cd66d0c51644")
@@ -44960,7 +44960,7 @@
 			(size 0.825 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_5_B")
+			(net "/LEDs/LED_5_B")
 			(pinfunction "OUT12_13")
 			(pintype "power_out")
 			(uuid "d66bc32a-9abf-4192-b163-b7e928a8e5b5")
@@ -44970,7 +44970,7 @@
 			(size 0.2 0.825)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_5_G")
+			(net "/LEDs/LED_5_G")
 			(pinfunction "OUT13_14")
 			(pintype "power_out")
 			(uuid "73540685-8276-481c-8d91-198a63dbf2af")
@@ -44980,7 +44980,7 @@
 			(size 0.2 0.825)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_5_R")
+			(net "/LEDs/LED_5_R")
 			(pinfunction "OUT14_15")
 			(pintype "power_out")
 			(uuid "109ca1e6-58c5-4622-bbc3-122d279d7ca9")
@@ -44990,7 +44990,7 @@
 			(size 0.2 0.825)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_4_B")
+			(net "/LEDs/LED_4_B")
 			(pinfunction "OUT15_16")
 			(pintype "power_out")
 			(uuid "290891e1-6d59-4e2b-bdfb-3f8f2bd2eeb1")
@@ -45000,7 +45000,7 @@
 			(size 0.2 0.825)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_4_G")
+			(net "/LEDs/LED_4_G")
 			(pinfunction "OUT16_17")
 			(pintype "power_out")
 			(uuid "61d7b51f-23a4-4bcf-90cb-1ace013e0b67")
@@ -45010,7 +45010,7 @@
 			(size 0.2 0.825)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_4_R")
+			(net "/LEDs/LED_4_R")
 			(pinfunction "OUT17_18")
 			(pintype "power_out")
 			(uuid "df6d4140-0893-43f3-bb5e-8383cd69b88b")
@@ -45020,7 +45020,7 @@
 			(size 0.2 0.825)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_7_B")
+			(net "/LEDs/LED_7_B")
 			(pinfunction "OUT18_19")
 			(pintype "power_out")
 			(uuid "d1bc564b-8151-4405-93e1-1336c84f3cdc")
@@ -45030,7 +45030,7 @@
 			(size 0.2 0.825)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_7_G")
+			(net "/LEDs/LED_7_G")
 			(pinfunction "OUT19_20")
 			(pintype "power_out")
 			(uuid "aec7bec7-471d-4d57-8f6d-f4ac6a0db90f")
@@ -45040,7 +45040,7 @@
 			(size 0.2 0.825)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_7_R")
+			(net "/LEDs/LED_7_R")
 			(pinfunction "OUT20_21")
 			(pintype "power_out")
 			(uuid "9a656724-c50c-4c89-b3ab-226f08b78602")
@@ -45050,7 +45050,7 @@
 			(size 0.2 0.825)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_8_B")
+			(net "/LEDs/LED_8_B")
 			(pinfunction "OUT21_22")
 			(pintype "power_out")
 			(uuid "c2d80212-4324-460a-b295-47e52bbf1d4e")
@@ -45060,7 +45060,7 @@
 			(size 0.2 0.825)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_8_G")
+			(net "/LEDs/LED_8_G")
 			(pinfunction "OUT22_23")
 			(pintype "power_out")
 			(uuid "52b465dc-d58d-4a4b-87e2-e2ae4195d3c7")
@@ -45070,7 +45070,7 @@
 			(size 0.825 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_8_R")
+			(net "/LEDs/LED_8_R")
 			(pinfunction "OUT23_24")
 			(pintype "power_out")
 			(uuid "58ad6cd9-bc61-4bcb-b881-1ad3246f0d66")
@@ -45080,7 +45080,7 @@
 			(size 0.825 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_9_B")
+			(net "/LEDs/LED_9_B")
 			(pinfunction "OUT24_25")
 			(pintype "power_out")
 			(uuid "55997458-2ff5-4b45-9160-4fa220a97f2d")
@@ -45090,7 +45090,7 @@
 			(size 0.825 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_9_G")
+			(net "/LEDs/LED_9_G")
 			(pinfunction "OUT25_26")
 			(pintype "power_out")
 			(uuid "76d025f6-68ca-441f-bfe5-95b59a738e9e")
@@ -45100,7 +45100,7 @@
 			(size 0.825 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_9_R")
+			(net "/LEDs/LED_9_R")
 			(pinfunction "OUT26_27")
 			(pintype "power_out")
 			(uuid "821de83b-dd50-4d75-8a57-1c80c66b8c23")
@@ -45110,7 +45110,7 @@
 			(size 0.825 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_10_B")
+			(net "/LEDs/LED_10_B")
 			(pinfunction "OUT27_28")
 			(pintype "power_out")
 			(uuid "a6f23520-411f-401b-8f1c-f2b43d89a513")
@@ -45120,7 +45120,7 @@
 			(size 0.825 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_10_G")
+			(net "/LEDs/LED_10_G")
 			(pinfunction "OUT28_29")
 			(pintype "power_out")
 			(uuid "e2aa8fee-1336-488c-a596-69933209044b")
@@ -45130,7 +45130,7 @@
 			(size 0.825 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_10_R")
+			(net "/LEDs/LED_10_R")
 			(pinfunction "OUT29_30")
 			(pintype "power_out")
 			(uuid "941e481d-8dd0-4531-b727-70c4d231d5da")
@@ -45140,7 +45140,7 @@
 			(size 0.825 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_11_B")
+			(net "/LEDs/LED_11_B")
 			(pinfunction "OUT30_31")
 			(pintype "power_out")
 			(uuid "9c8490c2-b42a-4cb8-8f8b-adc91c8f4a36")
@@ -45150,7 +45150,7 @@
 			(size 0.825 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_11_G")
+			(net "/LEDs/LED_11_G")
 			(pinfunction "OUT31_32")
 			(pintype "power_out")
 			(uuid "9ea434e9-1d5e-412f-9241-e67ef89ac71b")
@@ -45160,7 +45160,7 @@
 			(size 0.825 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_11_R")
+			(net "/LEDs/LED_11_R")
 			(pinfunction "OUT32_33")
 			(pintype "power_out")
 			(uuid "10608cbf-be70-4957-9228-ad70a146ef1e")
@@ -45170,7 +45170,7 @@
 			(size 0.825 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_12_B")
+			(net "/LEDs/LED_12_B")
 			(pinfunction "OUT33_34")
 			(pintype "power_out")
 			(uuid "4de3ff98-594f-4a56-a8e1-68724038abd9")
@@ -45180,7 +45180,7 @@
 			(size 0.825 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_12_G")
+			(net "/LEDs/LED_12_G")
 			(pinfunction "OUT34_35")
 			(pintype "power_out")
 			(uuid "d379c543-cc54-41a9-b307-6964e208f87c")
@@ -45190,7 +45190,7 @@
 			(size 0.825 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_12_R")
+			(net "/LEDs/LED_12_R")
 			(pinfunction "OUT35_36")
 			(pintype "power_out")
 			(uuid "2d37ca96-8b24-4e64-b840-e7902f36627d")
@@ -45555,9 +45555,9 @@
 				(justify mirror)
 			)
 		)
-		(path "/61b2a11c-3d50-4b03-9022-cb1df4302e45")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/b41f9eb8-2b2d-5ebb-8db8-2f00bf317d21/61b2a11c-3d50-4b03-9022-cb1df4302e45")
+		(sheetname "/Sensors/")
+		(sheetfile "sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -45904,9 +45904,9 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
-		(path "/2699b537-e560-4cd7-9a14-cdd4834391c8")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/b41f9eb8-2b2d-5ebb-8db8-2f00bf317d21/2699b537-e560-4cd7-9a14-cdd4834391c8")
+		(sheetname "/Sensors/")
+		(sheetfile "sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -46216,9 +46216,9 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/f1166fc7-44c7-4e69-8a54-dacc883bc54d")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/3853811d-72bd-5d71-b598-223eb512db71/f1166fc7-44c7-4e69-8a54-dacc883bc54d")
+		(sheetname "/LEDs/")
+		(sheetfile "leds.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -46408,9 +46408,9 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/4601cc36-4a7d-4728-935f-0a9b47f0da3c")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/74a13c26-6abc-5fb7-b593-13ff262017c3/4601cc36-4a7d-4728-935f-0a9b47f0da3c")
+		(sheetname "/GNSS/")
+		(sheetfile "gnss.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -46587,9 +46587,9 @@
 				(justify mirror)
 			)
 		)
-		(path "/a5e39f36-b347-4a52-8f84-29fb130e96fe")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/bb6d4a02-10c2-5e23-be45-495d237be76a/a5e39f36-b347-4a52-8f84-29fb130e96fe")
+		(sheetname "/Display/")
+		(sheetfile "display.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -47006,7 +47006,7 @@
 			(at -5.25 1.12)
 			(size 0.4 1.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/GDR")
+			(net "/Display/GDR")
 			(pinfunction "2_2")
 			(pintype "unspecified")
 			(uuid "637f9948-5869-48ba-998f-20c5d197e87e")
@@ -47015,7 +47015,7 @@
 			(at -4.75 -1.12)
 			(size 0.4 1.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/RESE")
+			(net "/Display/RESE")
 			(pinfunction "3_3")
 			(pintype "unspecified")
 			(uuid "d7ff9761-2338-400f-b267-5aaa6501a7a6")
@@ -47177,7 +47177,7 @@
 			(at 4.25 -1.12)
 			(size 0.4 1.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/PREVGH")
+			(net "/Display/PREVGH")
 			(pinfunction "21_21")
 			(pintype "unspecified")
 			(uuid "24e5ae62-7cd2-4c21-a25b-29d56e5d7d41")
@@ -47195,7 +47195,7 @@
 			(at 5.25 -1.12)
 			(size 0.4 1.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/PREVGL")
+			(net "/Display/PREVGL")
 			(pinfunction "23_23")
 			(pintype "unspecified")
 			(uuid "991ab869-1133-4ea1-ac1c-6ac81c5094bf")
@@ -47204,7 +47204,7 @@
 			(at 5.75 1.12)
 			(size 0.4 1.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/VCOM")
+			(net "/Display/VCOM")
 			(pinfunction "24_24")
 			(pintype "unspecified")
 			(uuid "9c2f74fd-ce88-45a6-a445-4d09a82a668d")
@@ -47336,9 +47336,9 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/305b6b50-e237-4d5d-8687-d3d026345750")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/b41f9eb8-2b2d-5ebb-8db8-2f00bf317d21/305b6b50-e237-4d5d-8687-d3d026345750")
+		(sheetname "/Sensors/")
+		(sheetfile "sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -47515,9 +47515,9 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/f876a516-6268-4e19-9d57-0ada478d6798")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/3853811d-72bd-5d71-b598-223eb512db71/f876a516-6268-4e19-9d57-0ada478d6798")
+		(sheetname "/LEDs/")
+		(sheetfile "leds.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -47911,9 +47911,9 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/47c162f8-f152-4b06-8bf3-35e019846b37")
-		(sheetname "/")
-		(sheetfile "airgradient-go-main.kicad_sch")
+		(path "/74a13c26-6abc-5fb7-b593-13ff262017c3/47c162f8-f152-4b06-8bf3-35e019846b37")
+		(sheetname "/GNSS/")
+		(sheetfile "gnss.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -64109,7 +64109,7 @@
 		(end 155.795 108.055)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_ZERO")
+		(net "/CO/CO_ZERO")
 		(uuid "020f03a3-0c91-4022-a8ab-8414e3d5aff8")
 	)
 	(segment
@@ -64117,7 +64117,7 @@
 		(end 152.962 109.39)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_ZERO")
+		(net "/CO/CO_ZERO")
 		(uuid "498d00c2-5d2e-4145-8e19-9ff0061178f7")
 	)
 	(segment
@@ -64125,7 +64125,7 @@
 		(end 154.025 108.755)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_ZERO")
+		(net "/CO/CO_ZERO")
 		(uuid "4a60e1c8-4e38-4363-b0b4-8adcd783f1d2")
 	)
 	(segment
@@ -64133,7 +64133,7 @@
 		(end 153.212 108.84)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_ZERO")
+		(net "/CO/CO_ZERO")
 		(uuid "54de04c8-4811-4201-850c-26984aa03d5b")
 	)
 	(segment
@@ -64141,7 +64141,7 @@
 		(end 153.262 108.84)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_ZERO")
+		(net "/CO/CO_ZERO")
 		(uuid "67d4431d-efd8-4ab8-95f3-7cf44f34b96c")
 	)
 	(segment
@@ -64149,7 +64149,7 @@
 		(end 148.262 109.64)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_ZERO")
+		(net "/CO/CO_ZERO")
 		(uuid "75de8b35-3d71-4069-a023-9b39d53a9df6")
 	)
 	(segment
@@ -64157,7 +64157,7 @@
 		(end 155.562 107.158)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_ZERO")
+		(net "/CO/CO_ZERO")
 		(uuid "7e542147-6983-40a8-9934-8f05ed5e775a")
 	)
 	(segment
@@ -64165,7 +64165,7 @@
 		(end 153.012 109.39)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_ZERO")
+		(net "/CO/CO_ZERO")
 		(uuid "830967e6-1446-44ea-8f21-291bea7d2d29")
 	)
 	(segment
@@ -64173,7 +64173,7 @@
 		(end 152.712 109.64)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_ZERO")
+		(net "/CO/CO_ZERO")
 		(uuid "8cdd439e-ff29-4d12-90fc-de1660a27f37")
 	)
 	(segment
@@ -64181,7 +64181,7 @@
 		(end 155.562 107.822)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_ZERO")
+		(net "/CO/CO_ZERO")
 		(uuid "97253fb9-8891-415f-8c0e-28d7285dc9a2")
 	)
 	(segment
@@ -64189,7 +64189,7 @@
 		(end 156.162 107.59)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_ZERO")
+		(net "/CO/CO_ZERO")
 		(uuid "97f305f9-f49c-4e70-b29b-d8e1a86f773d")
 	)
 	(segment
@@ -64197,7 +64197,7 @@
 		(end 153.012 109.04)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_ZERO")
+		(net "/CO/CO_ZERO")
 		(uuid "a3a7ea97-17b8-425b-ab6e-c4fbffe4240c")
 	)
 	(segment
@@ -64205,7 +64205,7 @@
 		(end 155.765 106.955)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_ZERO")
+		(net "/CO/CO_ZERO")
 		(uuid "aa65d6f0-634e-4ff7-a0c3-ade699c7316a")
 	)
 	(segment
@@ -64213,7 +64213,7 @@
 		(end 153.312 109.69)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_ZERO")
+		(net "/CO/CO_ZERO")
 		(uuid "ae3e0dd5-6d2a-4565-b720-e73dfe2858f4")
 	)
 	(segment
@@ -64221,7 +64221,7 @@
 		(end 153.94 108.84)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_ZERO")
+		(net "/CO/CO_ZERO")
 		(uuid "c10edddb-a8b7-4400-b89f-fecb5823c13c")
 	)
 	(segment
@@ -64229,7 +64229,7 @@
 		(end 156.012 107.74)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_ZERO")
+		(net "/CO/CO_ZERO")
 		(uuid "d0838590-4591-4307-b26c-cf91fef461f3")
 	)
 	(segment
@@ -64237,7 +64237,7 @@
 		(end 156.212 107.59)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_ZERO")
+		(net "/CO/CO_ZERO")
 		(uuid "e10a42f5-b250-4bda-b52a-ab6dca13c183")
 	)
 	(segment
@@ -64245,7 +64245,7 @@
 		(end 147.785 109.155)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_ZERO")
+		(net "/CO/CO_ZERO")
 		(uuid "e3b500c2-631e-429c-8053-d44f55058088")
 	)
 	(segment
@@ -64253,7 +64253,7 @@
 		(end 155.795 108.055)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_ZERO")
+		(net "/CO/CO_ZERO")
 		(uuid "f3e9b67b-78f2-4a02-9691-afba77622306")
 	)
 	(segment
@@ -64261,7 +64261,7 @@
 		(end 147.785 109.163)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_ZERO")
+		(net "/CO/CO_ZERO")
 		(uuid "f6d02ef4-3f09-49af-af75-b56fd159b611")
 	)
 	(via
@@ -64270,7 +64270,7 @@
 		(drill 0.15)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
-		(net "/CO_ZERO")
+		(net "/CO/CO_ZERO")
 		(uuid "2372fecc-8a1c-40d9-8c88-d29bf66c3afa")
 	)
 	(via
@@ -64279,7 +64279,7 @@
 		(drill 0.15)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
-		(net "/CO_ZERO")
+		(net "/CO/CO_ZERO")
 		(uuid "c7c033a2-629a-4b9b-816d-3f7d06752c01")
 	)
 	(segment
@@ -64287,7 +64287,7 @@
 		(end 155.362 109.09)
 		(width 0.15)
 		(layer "In2.Cu")
-		(net "/CO_ZERO")
+		(net "/CO/CO_ZERO")
 		(uuid "00b0f0d4-0a6d-4aca-8c59-3c0db26d92a5")
 	)
 	(segment
@@ -64295,7 +64295,7 @@
 		(end 154.712 109.09)
 		(width 0.15)
 		(layer "In2.Cu")
-		(net "/CO_ZERO")
+		(net "/CO/CO_ZERO")
 		(uuid "abaa5976-ca7f-4e89-8ac9-f06214e69b35")
 	)
 	(segment
@@ -64303,7 +64303,7 @@
 		(end 156.212 108.24)
 		(width 0.15)
 		(layer "In2.Cu")
-		(net "/CO_ZERO")
+		(net "/CO/CO_ZERO")
 		(uuid "c982bd6e-5b48-43da-859a-54b48225349d")
 	)
 	(segment
@@ -64311,7 +64311,7 @@
 		(end 154.112 109.69)
 		(width 0.15)
 		(layer "In2.Cu")
-		(net "/CO_ZERO")
+		(net "/CO/CO_ZERO")
 		(uuid "fbc7115e-c47f-4b2f-a013-27fcea3af54f")
 	)
 	(segment
@@ -64580,7 +64580,7 @@
 		(end 127.981559 69.870441)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/GDR")
+		(net "/Display/GDR")
 		(uuid "04884af2-5dbf-436e-85d0-8153962ab540")
 	)
 	(segment
@@ -64588,7 +64588,7 @@
 		(end 138.841559 67.86)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/GDR")
+		(net "/Display/GDR")
 		(uuid "503a7a09-0ff1-4a56-a514-8a1a6a2c6e15")
 	)
 	(segment
@@ -64596,7 +64596,7 @@
 		(end 128.762 69.09)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/GDR")
+		(net "/Display/GDR")
 		(uuid "51c91e33-402d-4074-b349-3663b94368a1")
 	)
 	(segment
@@ -64604,7 +64604,7 @@
 		(end 126.614057 69.455)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/GDR")
+		(net "/Display/GDR")
 		(uuid "5b3e42e1-cb72-4f7a-aa4e-c082d3b59ee8")
 	)
 	(segment
@@ -64612,7 +64612,7 @@
 		(end 125.684061 69.262502)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/GDR")
+		(net "/Display/GDR")
 		(uuid "65a7843d-b5e8-4e9e-b6ad-20a5832c5220")
 	)
 	(segment
@@ -64620,7 +64620,7 @@
 		(end 127.981559 70.005)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/GDR")
+		(net "/Display/GDR")
 		(uuid "8f2388ef-801a-4134-ae23-f6cb077beaf2")
 	)
 	(segment
@@ -64628,7 +64628,7 @@
 		(end 128.162 69.69)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/GDR")
+		(net "/Display/GDR")
 		(uuid "9430f70e-c2e4-4cac-b811-066a4f8209ef")
 	)
 	(segment
@@ -64636,7 +64636,7 @@
 		(end 127.981559 70.005)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/GDR")
+		(net "/Display/GDR")
 		(uuid "a144124a-c930-41b9-bf4f-2dc921fad5b0")
 	)
 	(segment
@@ -64644,7 +64644,7 @@
 		(end 138.912 67.34)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/GDR")
+		(net "/Display/GDR")
 		(uuid "b4fd5677-25b9-4956-8945-661c2492cbbd")
 	)
 	(segment
@@ -64652,7 +64652,7 @@
 		(end 127.431559 69.455)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/GDR")
+		(net "/Display/GDR")
 		(uuid "bb3d854e-0c06-4238-8b24-6a4827e42a2e")
 	)
 	(segment
@@ -64660,7 +64660,7 @@
 		(end 126.421559 69.262502)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/GDR")
+		(net "/Display/GDR")
 		(uuid "d3e5183f-ad92-432d-be6a-26a581c42db1")
 	)
 	(segment
@@ -64668,7 +64668,7 @@
 		(end 138.912 67.04)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/GDR")
+		(net "/Display/GDR")
 		(uuid "fc7c960c-c36c-4785-adaf-8d10d97c04eb")
 	)
 	(via
@@ -64677,7 +64677,7 @@
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
-		(net "/GDR")
+		(net "/Display/GDR")
 		(uuid "464840a7-36e9-4c71-9944-63ca3da880c8")
 	)
 	(via
@@ -64686,7 +64686,7 @@
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
-		(net "/GDR")
+		(net "/Display/GDR")
 		(uuid "898c2477-9247-4f60-8178-1887bfe88777")
 	)
 	(via
@@ -64695,7 +64695,7 @@
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
-		(net "/GDR")
+		(net "/Display/GDR")
 		(uuid "c34fc111-7844-4117-97c5-4c4e20473717")
 	)
 	(segment
@@ -64703,7 +64703,7 @@
 		(end 126.62 69.82)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/GDR")
+		(net "/Display/GDR")
 		(uuid "337d8aee-f91d-4d78-97b3-a5459dba4f8a")
 	)
 	(segment
@@ -64711,7 +64711,7 @@
 		(end 126.052341 69.630782)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/GDR")
+		(net "/Display/GDR")
 		(uuid "8968a46e-3f45-4271-b47b-360214a69c55")
 	)
 	(segment
@@ -64719,7 +64719,7 @@
 		(end 126.430782 69.630782)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/GDR")
+		(net "/Display/GDR")
 		(uuid "99ac3ba0-06ab-475a-baaf-46199f072f49")
 	)
 	(segment
@@ -64727,7 +64727,7 @@
 		(end 128.762 68.59)
 		(width 0.2)
 		(layer "In3.Cu")
-		(net "/GDR")
+		(net "/Display/GDR")
 		(uuid "4b7c7dc1-ad51-4994-9bf8-67ec2cab649b")
 	)
 	(segment
@@ -64735,7 +64735,7 @@
 		(end 130.312 67.04)
 		(width 0.2)
 		(layer "In3.Cu")
-		(net "/GDR")
+		(net "/Display/GDR")
 		(uuid "85fcaabf-0bb1-427a-ac7d-e6f4ec735af4")
 	)
 	(segment
@@ -64743,7 +64743,7 @@
 		(end 139.3 68.99)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/RESE")
+		(net "/Display/RESE")
 		(uuid "119c19f5-5b5a-4090-bcdf-1c98717cbf9e")
 	)
 	(segment
@@ -64751,7 +64751,7 @@
 		(end 139.3 68.701559)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/RESE")
+		(net "/Display/RESE")
 		(uuid "1994d951-e8c8-4c95-be2f-5f6ca8686d31")
 	)
 	(segment
@@ -64759,7 +64759,7 @@
 		(end 138.762 69.69)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/RESE")
+		(net "/Display/RESE")
 		(uuid "1d7b0d2d-669e-4e53-a1c8-99c00e5f5276")
 	)
 	(segment
@@ -64767,7 +64767,7 @@
 		(end 138.312 70.39)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/RESE")
+		(net "/Display/RESE")
 		(uuid "8c4fa5e2-0034-4a22-bbd5-a2bd98941442")
 	)
 	(segment
@@ -64775,7 +64775,7 @@
 		(end 138.312 70.14)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/RESE")
+		(net "/Display/RESE")
 		(uuid "f6beff1d-983d-42e7-b1d2-d61ee9214140")
 	)
 	(segment
@@ -64783,7 +64783,7 @@
 		(end 140.141559 67.86)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/RESE")
+		(net "/Display/RESE")
 		(uuid "f9f218bd-45af-4991-8895-24b3b74848d8")
 	)
 	(via
@@ -64792,7 +64792,7 @@
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
-		(net "/RESE")
+		(net "/Display/RESE")
 		(uuid "72628f4b-f2a5-4890-b6f6-9dfe5ff28308")
 	)
 	(via
@@ -64801,7 +64801,7 @@
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
-		(net "/RESE")
+		(net "/Display/RESE")
 		(uuid "caf59cb5-b795-421e-a747-a6b1ac0b45ed")
 	)
 	(segment
@@ -64809,7 +64809,7 @@
 		(end 127.12 67.721559)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/RESE")
+		(net "/Display/RESE")
 		(uuid "3438ea2e-fa08-402f-806b-bb384f82afdf")
 	)
 	(segment
@@ -64817,7 +64817,7 @@
 		(end 127.12 67.58)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/RESE")
+		(net "/Display/RESE")
 		(uuid "54b78071-cc49-4dd1-8be6-859d6bc9a745")
 	)
 	(segment
@@ -64825,7 +64825,7 @@
 		(end 126.201559 68.64)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/RESE")
+		(net "/Display/RESE")
 		(uuid "866ea13d-f383-48f3-90d0-76edddf9337c")
 	)
 	(segment
@@ -64833,7 +64833,7 @@
 		(end 126.212 68.64)
 		(width 0.2)
 		(layer "In3.Cu")
-		(net "/RESE")
+		(net "/Display/RESE")
 		(uuid "151fb691-a0c3-43a5-bfe3-710a54a02875")
 	)
 	(segment
@@ -64841,7 +64841,7 @@
 		(end 137.462 69.54)
 		(width 0.2)
 		(layer "In3.Cu")
-		(net "/RESE")
+		(net "/Display/RESE")
 		(uuid "2fbd9d4f-fda0-4741-a932-3a79771e0ab8")
 	)
 	(segment
@@ -64849,7 +64849,7 @@
 		(end 126.031559 68.64)
 		(width 0.2)
 		(layer "In3.Cu")
-		(net "/RESE")
+		(net "/Display/RESE")
 		(uuid "cee23fe8-5c36-4bae-9cb9-03f8c0e8f439")
 	)
 	(segment
@@ -64857,7 +64857,7 @@
 		(end 127.112 69.54)
 		(width 0.2)
 		(layer "In3.Cu")
-		(net "/RESE")
+		(net "/Display/RESE")
 		(uuid "ddb637c2-f1de-4e53-a56d-0e87c23670bf")
 	)
 	(segment
@@ -65609,7 +65609,7 @@
 		(end 147.962 109.79)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_AIN1")
+		(net "/CO/CO_AIN1")
 		(uuid "0427ad6a-40cd-41fe-8ceb-a9ef89050579")
 	)
 	(segment
@@ -65617,7 +65617,7 @@
 		(end 147.012 107.74)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_AIN1")
+		(net "/CO/CO_AIN1")
 		(uuid "149896a3-0f5c-4191-883b-5b75f84b6421")
 	)
 	(segment
@@ -65625,7 +65625,7 @@
 		(end 147.512 107.24)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_AIN1")
+		(net "/CO/CO_AIN1")
 		(uuid "28c693a9-afb9-4d2d-bb41-9b4a7f42dc86")
 	)
 	(segment
@@ -65633,7 +65633,7 @@
 		(end 149.79 109.19)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_AIN1")
+		(net "/CO/CO_AIN1")
 		(uuid "37f60c60-f850-4cab-ae21-e1d5545a1c2c")
 	)
 	(segment
@@ -65641,7 +65641,7 @@
 		(end 147.562 109.79)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_AIN1")
+		(net "/CO/CO_AIN1")
 		(uuid "6688790f-59ad-4a99-a1ee-928109dbf053")
 	)
 	(segment
@@ -65649,7 +65649,7 @@
 		(end 146.795 108.055)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_AIN1")
+		(net "/CO/CO_AIN1")
 		(uuid "6e08173a-f54b-4c49-afe9-03128665d056")
 	)
 	(segment
@@ -65657,7 +65657,7 @@
 		(end 148.162 109.99)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_AIN1")
+		(net "/CO/CO_AIN1")
 		(uuid "718ae7d5-71f5-48e0-bc43-784497cb1f3f")
 	)
 	(segment
@@ -65665,7 +65665,7 @@
 		(end 150.27 109.99)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_AIN1")
+		(net "/CO/CO_AIN1")
 		(uuid "92e34a31-0a3a-486b-8591-54281e3e2cb5")
 	)
 	(segment
@@ -65673,7 +65673,7 @@
 		(end 149.725 109.255)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_AIN1")
+		(net "/CO/CO_AIN1")
 		(uuid "9bcd7a7e-78cd-4960-b690-954ca9b84821")
 	)
 	(segment
@@ -65681,7 +65681,7 @@
 		(end 147.262 108.64)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_AIN1")
+		(net "/CO/CO_AIN1")
 		(uuid "abbe34bc-5dc2-4565-984a-cebaf463f27a")
 	)
 	(segment
@@ -65689,7 +65689,7 @@
 		(end 146.795 108.055)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_AIN1")
+		(net "/CO/CO_AIN1")
 		(uuid "b8b352b3-2e6f-4642-ac05-9a2a8240f900")
 	)
 	(segment
@@ -65697,7 +65697,7 @@
 		(end 147.262 109.49)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_AIN1")
+		(net "/CO/CO_AIN1")
 		(uuid "bd64acdf-c5ca-417b-a9b8-56d446a0188f")
 	)
 	(segment
@@ -65705,7 +65705,7 @@
 		(end 147.512 107.19)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_AIN1")
+		(net "/CO/CO_AIN1")
 		(uuid "be4972f8-f0ed-4a12-a2d4-32c21e009ba8")
 	)
 	(segment
@@ -65713,7 +65713,7 @@
 		(end 146.962 108.34)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_AIN1")
+		(net "/CO/CO_AIN1")
 		(uuid "cd54a5f4-62c4-4ff2-8c91-63364e5eefdb")
 	)
 	(segment
@@ -65721,7 +65721,7 @@
 		(end 147.747 106.955)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_AIN1")
+		(net "/CO/CO_AIN1")
 		(uuid "cff17739-9c14-4329-be40-93a8d6ec8fd7")
 	)
 	(segment
@@ -65729,7 +65729,7 @@
 		(end 147.785 106.955)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_AIN1")
+		(net "/CO/CO_AIN1")
 		(uuid "e5e5635e-7fdb-4a75-a398-56cb62fdd726")
 	)
 	(via
@@ -65738,7 +65738,7 @@
 		(drill 0.15)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
-		(net "/CO_AIN1")
+		(net "/CO/CO_AIN1")
 		(uuid "73e33e2d-462b-4380-b26d-614196adb55a")
 	)
 	(via
@@ -65747,7 +65747,7 @@
 		(drill 0.15)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
-		(net "/CO_AIN1")
+		(net "/CO/CO_AIN1")
 		(uuid "a7ee80b8-02f7-499a-910a-aaa3c5658284")
 	)
 	(segment
@@ -65755,7 +65755,7 @@
 		(end 150.712 109.548)
 		(width 0.15)
 		(layer "B.Cu")
-		(net "/CO_AIN1")
+		(net "/CO/CO_AIN1")
 		(uuid "8786808d-3484-4336-9c37-6cc069409a43")
 	)
 	(segment
@@ -65763,7 +65763,7 @@
 		(end 150.712 109.19)
 		(width 0.15)
 		(layer "B.Cu")
-		(net "/CO_AIN1")
+		(net "/CO/CO_AIN1")
 		(uuid "95dc0a86-680a-4261-ae15-f00ca992cbbf")
 	)
 	(segment
@@ -66688,7 +66688,7 @@
 		(end 137.101559 67.301559)
 		(width 0.25)
 		(layer "F.Cu")
-		(net "/PREVGL")
+		(net "/Display/PREVGL")
 		(uuid "2da13f46-690e-4fe1-90ba-2ea0c027fe70")
 	)
 	(segment
@@ -66696,7 +66696,7 @@
 		(end 137.47 67.67)
 		(width 0.25)
 		(layer "F.Cu")
-		(net "/PREVGL")
+		(net "/Display/PREVGL")
 		(uuid "300ca817-9aab-4fbd-bb25-90e0ab09c937")
 	)
 	(segment
@@ -66704,7 +66704,7 @@
 		(end 137.762 67.84)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/PREVGL")
+		(net "/Display/PREVGL")
 		(uuid "9d02c2a3-f7b4-4ea1-b473-bcae160b23e7")
 	)
 	(segment
@@ -66712,7 +66712,7 @@
 		(end 138.012 67.94)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/PREVGL")
+		(net "/Display/PREVGL")
 		(uuid "b16ae36f-f38b-4663-ac9e-e8e4873eb0e3")
 	)
 	(segment
@@ -66720,7 +66720,7 @@
 		(end 137.862 67.94)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/PREVGL")
+		(net "/Display/PREVGL")
 		(uuid "c759ac78-fb2b-4fc4-a849-2ce07e198280")
 	)
 	(segment
@@ -66728,7 +66728,7 @@
 		(end 137.47 67.67)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/PREVGL")
+		(net "/Display/PREVGL")
 		(uuid "e51b3d9a-f2fa-4e55-b7c3-9b16b4893290")
 	)
 	(via
@@ -66737,7 +66737,7 @@
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
-		(net "/PREVGL")
+		(net "/Display/PREVGL")
 		(uuid "cdeb76c7-42c5-4383-8205-36365724ba27")
 	)
 	(segment
@@ -66745,7 +66745,7 @@
 		(end 137.12 67.58)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/PREVGL")
+		(net "/Display/PREVGL")
 		(uuid "54961944-2783-488f-860c-652e274c9f81")
 	)
 	(segment
@@ -66753,7 +66753,7 @@
 		(end 137.48 67.94)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/PREVGL")
+		(net "/Display/PREVGL")
 		(uuid "96347159-eaad-4dd6-83f2-9577017ac416")
 	)
 	(segment
@@ -67183,7 +67183,7 @@
 		(end 146.765 106.955)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_VOUT")
+		(net "/CO/CO_VOUT")
 		(uuid "25ebbb6e-1032-4ad3-a69f-04bc4f51019c")
 	)
 	(segment
@@ -67191,7 +67191,7 @@
 		(end 145.612 99.64)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_VOUT")
+		(net "/CO/CO_VOUT")
 		(uuid "704422d0-05b4-4f70-a33a-96cc299550d3")
 	)
 	(segment
@@ -67199,7 +67199,7 @@
 		(end 145.451992 100.000008)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_VOUT")
+		(net "/CO/CO_VOUT")
 		(uuid "7460bbb1-79e4-45fb-b5d4-7d7de9ffe227")
 	)
 	(segment
@@ -67207,7 +67207,7 @@
 		(end 145.612 99.84)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_VOUT")
+		(net "/CO/CO_VOUT")
 		(uuid "80ee6547-bed3-4780-9cf1-fc070665bf14")
 	)
 	(segment
@@ -67215,7 +67215,7 @@
 		(end 147.112 106.59)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_VOUT")
+		(net "/CO/CO_VOUT")
 		(uuid "8869194b-a86c-4eeb-8c9b-7608213c62f2")
 	)
 	(segment
@@ -67223,7 +67223,7 @@
 		(end 147.212 106.59)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_VOUT")
+		(net "/CO/CO_VOUT")
 		(uuid "ac7de6a9-7bf4-4fa4-b0bc-a39f45989516")
 	)
 	(segment
@@ -67231,7 +67231,7 @@
 		(end 147.012 106.69)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_VOUT")
+		(net "/CO/CO_VOUT")
 		(uuid "b36b4327-28be-4258-b42b-3df22945a8f3")
 	)
 	(segment
@@ -67239,7 +67239,7 @@
 		(end 145.289559 100.000008)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_VOUT")
+		(net "/CO/CO_VOUT")
 		(uuid "c195121e-5359-4003-ba21-66c43878e223")
 	)
 	(via
@@ -67248,7 +67248,7 @@
 		(drill 0.15)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
-		(net "/CO_VOUT")
+		(net "/CO/CO_VOUT")
 		(uuid "09168bca-bd93-4eac-b073-cc78c7ff7f16")
 	)
 	(via
@@ -67257,7 +67257,7 @@
 		(drill 0.15)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
-		(net "/CO_VOUT")
+		(net "/CO/CO_VOUT")
 		(uuid "5064b621-2b85-4e5d-a246-c0889beb9413")
 	)
 	(segment
@@ -67265,7 +67265,7 @@
 		(end 143.662 103.04)
 		(width 0.15)
 		(layer "In2.Cu")
-		(net "/CO_VOUT")
+		(net "/CO/CO_VOUT")
 		(uuid "06016275-c420-40ec-ac38-5d28179062c2")
 	)
 	(segment
@@ -67273,7 +67273,7 @@
 		(end 145.662 99.39)
 		(width 0.15)
 		(layer "In2.Cu")
-		(net "/CO_VOUT")
+		(net "/CO/CO_VOUT")
 		(uuid "194cdbe1-d39a-4ed3-b162-0a2a5c9a8615")
 	)
 	(segment
@@ -67281,7 +67281,7 @@
 		(end 143.662 99.64)
 		(width 0.15)
 		(layer "In2.Cu")
-		(net "/CO_VOUT")
+		(net "/CO/CO_VOUT")
 		(uuid "672a07cc-ceed-410e-ae0f-298118790a8a")
 	)
 	(segment
@@ -67289,7 +67289,7 @@
 		(end 144.962 98.69)
 		(width 0.15)
 		(layer "In2.Cu")
-		(net "/CO_VOUT")
+		(net "/CO/CO_VOUT")
 		(uuid "6b69a26b-eef9-4021-9047-370342014ca9")
 	)
 	(segment
@@ -67297,7 +67297,7 @@
 		(end 144.612 98.69)
 		(width 0.15)
 		(layer "In2.Cu")
-		(net "/CO_VOUT")
+		(net "/CO/CO_VOUT")
 		(uuid "c21fa7ee-09e8-4166-be3b-2fc33eb4db0a")
 	)
 	(segment
@@ -67305,7 +67305,7 @@
 		(end 145.662 99.59)
 		(width 0.15)
 		(layer "In2.Cu")
-		(net "/CO_VOUT")
+		(net "/CO/CO_VOUT")
 		(uuid "db30b647-7b67-4afd-b0e8-586b9ca77406")
 	)
 	(segment
@@ -67614,7 +67614,7 @@
 		(end 154.172 67.89)
 		(width 0.5)
 		(layer "F.Cu")
-		(net "/GNSS_T")
+		(net "/GNSS/GNSS_T")
 		(uuid "650026ae-3055-48ab-9edf-814792f5fe9c")
 	)
 	(segment
@@ -67622,7 +67622,7 @@
 		(end 153.63 67.89)
 		(width 0.25)
 		(layer "F.Cu")
-		(net "/GNSS_T")
+		(net "/GNSS/GNSS_T")
 		(uuid "90672234-d18c-4c43-a8d6-5ad82eba71dc")
 	)
 	(segment
@@ -67630,7 +67630,7 @@
 		(end 152.85 67.64)
 		(width 0.25)
 		(layer "F.Cu")
-		(net "/GNSS_T")
+		(net "/GNSS/GNSS_T")
 		(uuid "d2d874a1-7ee4-4916-a2a4-ca58cf008b18")
 	)
 	(segment
@@ -67638,7 +67638,7 @@
 		(end 153.38 67.64)
 		(width 0.25)
 		(layer "F.Cu")
-		(net "/GNSS_T")
+		(net "/GNSS/GNSS_T")
 		(uuid "e0926141-2946-48ce-ab2c-1368829f8784")
 	)
 	(segment
@@ -67646,7 +67646,7 @@
 		(end 152.448 69.002)
 		(width 0.25)
 		(layer "F.Cu")
-		(net "/GNSS_RF")
+		(net "/GNSS/GNSS_RF")
 		(uuid "21d4e0c1-483c-4789-a2c8-0e09a73d79db")
 	)
 	(segment
@@ -67654,7 +67654,7 @@
 		(end 151.202 69.002)
 		(width 0.25)
 		(layer "F.Cu")
-		(net "/GNSS_RF")
+		(net "/GNSS/GNSS_RF")
 		(uuid "b5145f41-9cad-407b-a655-9b06be249e93")
 	)
 	(segment
@@ -68738,7 +68738,7 @@
 		(end 136.47 66.161559)
 		(width 0.25)
 		(layer "F.Cu")
-		(net "/PREVGH")
+		(net "/Display/PREVGH")
 		(uuid "11fd4e02-fa31-46ae-9fc5-169d5adb14f5")
 	)
 	(segment
@@ -68746,7 +68746,7 @@
 		(end 137.548007 65.239999)
 		(width 0.25)
 		(layer "F.Cu")
-		(net "/PREVGH")
+		(net "/Display/PREVGH")
 		(uuid "c5a8b7d2-4db2-4a21-a567-8943bacf3c08")
 	)
 	(segment
@@ -68754,7 +68754,7 @@
 		(end 137.391559 65.239999)
 		(width 0.25)
 		(layer "F.Cu")
-		(net "/PREVGH")
+		(net "/Display/PREVGH")
 		(uuid "f70ef3f5-b64e-4094-a84a-fd5e7afdc331")
 	)
 	(via
@@ -68763,7 +68763,7 @@
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
-		(net "/PREVGH")
+		(net "/Display/PREVGH")
 		(uuid "645d980c-446b-4fdf-886a-11b19976c56b")
 	)
 	(segment
@@ -68771,7 +68771,7 @@
 		(end 136.12 67.58)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/PREVGH")
+		(net "/Display/PREVGH")
 		(uuid "276d145a-8015-470c-b8a5-45580d2eb32c")
 	)
 	(segment
@@ -68779,7 +68779,7 @@
 		(end 136.12 67.132)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/PREVGH")
+		(net "/Display/PREVGH")
 		(uuid "607ae945-f123-4fd7-acfd-153fd5d270c5")
 	)
 	(segment
@@ -68787,7 +68787,7 @@
 		(end 136.312 66.94)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/PREVGH")
+		(net "/Display/PREVGH")
 		(uuid "f5980167-b3d4-4327-99f1-8ed2e4ed5185")
 	)
 	(segment
@@ -68795,7 +68795,7 @@
 		(end 137.501559 70.63)
 		(width 0.25)
 		(layer "F.Cu")
-		(net "/VCOM")
+		(net "/Display/VCOM")
 		(uuid "28f332ad-d328-4154-93fe-d7b11edbae05")
 	)
 	(segment
@@ -68803,7 +68803,7 @@
 		(end 137.47 70.63)
 		(width 0.25)
 		(layer "F.Cu")
-		(net "/VCOM")
+		(net "/Display/VCOM")
 		(uuid "4ede495f-1f0f-4a94-949e-6abbc63896c0")
 	)
 	(via
@@ -68812,7 +68812,7 @@
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
-		(net "/VCOM")
+		(net "/Display/VCOM")
 		(uuid "3fbf87a6-27a7-4d0c-b281-ca42fe353621")
 	)
 	(segment
@@ -68820,7 +68820,7 @@
 		(end 137.812 70.84)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/VCOM")
+		(net "/Display/VCOM")
 		(uuid "12fb4300-b2d7-4444-b64e-8d8b8a804cfb")
 	)
 	(segment
@@ -68828,7 +68828,7 @@
 		(end 137.812 70.012)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/VCOM")
+		(net "/Display/VCOM")
 		(uuid "4441d7f7-7474-4988-a84a-ec0e647a59c6")
 	)
 	(segment
@@ -68836,7 +68836,7 @@
 		(end 137.62 69.82)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/VCOM")
+		(net "/Display/VCOM")
 		(uuid "785a6eac-4762-41ec-9b7c-995093fc2a85")
 	)
 	(segment
@@ -68844,7 +68844,7 @@
 		(end 138.521559 71.549559)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/VCOM")
+		(net "/Display/VCOM")
 		(uuid "dd39d561-5073-4edf-a917-cfdf9d1b26cc")
 	)
 	(segment
@@ -68958,7 +68958,7 @@
 		(end 150.489384 99.29)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_S")
+		(net "/CO/CO_S")
 		(uuid "1c84d8df-d44e-4369-aa57-5fc9e76860b7")
 	)
 	(segment
@@ -68966,7 +68966,7 @@
 		(end 146.509559 98.400008)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_S")
+		(net "/CO/CO_S")
 		(uuid "5ebd9927-1d3d-40b1-91d7-e006bd1e1ad3")
 	)
 	(segment
@@ -68974,7 +68974,7 @@
 		(end 146.762 98.59)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_S")
+		(net "/CO/CO_S")
 		(uuid "72d957fd-4262-4b11-8bf0-38cb861147f2")
 	)
 	(segment
@@ -68982,7 +68982,7 @@
 		(end 150.60086 99.401476)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_S")
+		(net "/CO/CO_S")
 		(uuid "76066ee2-e207-4736-951a-31e97d8f19da")
 	)
 	(segment
@@ -68990,7 +68990,7 @@
 		(end 149.412 98.59)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_S")
+		(net "/CO/CO_S")
 		(uuid "be58c892-682d-4a71-9253-546af0cf8c73")
 	)
 	(segment
@@ -68998,7 +68998,7 @@
 		(end 150.112 99.29)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_S")
+		(net "/CO/CO_S")
 		(uuid "d69fbf41-41be-4961-afdd-3da2de06f251")
 	)
 	(segment
@@ -72800,7 +72800,7 @@
 		(end 138.142 114.58)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/PM_SDA")
+		(net "/Sensors/PM_SDA")
 		(uuid "2bf663d4-29ee-47bf-9955-ceabcc9b9ce3")
 	)
 	(segment
@@ -72808,7 +72808,7 @@
 		(end 138.57 114.58)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/PM_SDA")
+		(net "/Sensors/PM_SDA")
 		(uuid "3ab556c4-b03b-444e-849d-4c1836edf2f3")
 	)
 	(segment
@@ -72816,7 +72816,7 @@
 		(end 139.692 113.458)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/PM_SDA")
+		(net "/Sensors/PM_SDA")
 		(uuid "c1137b3f-3aa5-4a52-846d-28fad690e545")
 	)
 	(segment
@@ -72824,7 +72824,7 @@
 		(end 138.692 113.98)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/PM_SCL")
+		(net "/Sensors/PM_SCL")
 		(uuid "87e35236-96fa-4dce-9699-ca569e341e2b")
 	)
 	(segment
@@ -72832,7 +72832,7 @@
 		(end 138.492 114.18)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/PM_SCL")
+		(net "/Sensors/PM_SCL")
 		(uuid "b8e829b4-07be-4ebf-954c-69073045dd1a")
 	)
 	(segment
@@ -72840,7 +72840,7 @@
 		(end 138.142 114.18)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/PM_SCL")
+		(net "/Sensors/PM_SCL")
 		(uuid "de0e8c8b-ae48-4c92-b4d8-0a9240c417a9")
 	)
 	(segment
@@ -73013,7 +73013,7 @@
 		(drill 0.15)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
-		(net "/CO_RE")
+		(net "/CO/CO_RE")
 		(uuid "2fb8cc81-0ba7-43d2-be35-9cd3c6e229c2")
 	)
 	(segment
@@ -73021,7 +73021,7 @@
 		(end 150.1 97.36)
 		(width 0.15)
 		(layer "In2.Cu")
-		(net "/CO_RE")
+		(net "/CO/CO_RE")
 		(uuid "162a57b8-ed48-41a8-b10d-fdbc12630b37")
 	)
 	(segment
@@ -73029,7 +73029,7 @@
 		(end 146.3 102.5)
 		(width 0.15)
 		(layer "In2.Cu")
-		(net "/CO_RE")
+		(net "/CO/CO_RE")
 		(uuid "665d9d40-f61a-46ce-8e7c-3f9e2ce73bdf")
 	)
 	(segment
@@ -73037,7 +73037,7 @@
 		(end 150.6 96.86)
 		(width 0.15)
 		(layer "In2.Cu")
-		(net "/CO_RE")
+		(net "/CO/CO_RE")
 		(uuid "98b41bbd-3446-46a5-9c14-6227ac94abc1")
 	)
 	(segment
@@ -73045,7 +73045,7 @@
 		(end 150.1 98.7)
 		(width 0.15)
 		(layer "In2.Cu")
-		(net "/CO_RE")
+		(net "/CO/CO_RE")
 		(uuid "f31af461-5946-4d37-83eb-b805ac4ec0b9")
 	)
 	(segment
@@ -73053,7 +73053,7 @@
 		(end 145.29 103.2)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_CE")
+		(net "/CO/CO_CE")
 		(uuid "3230a66e-9e74-40e9-b6d1-2f9ae81c22f3")
 	)
 	(segment
@@ -73061,7 +73061,7 @@
 		(end 145.69 103.6)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_CE")
+		(net "/CO/CO_CE")
 		(uuid "55293304-2e22-49d8-9a87-37718a159cfa")
 	)
 	(segment
@@ -73069,7 +73069,7 @@
 		(end 146.2 103.6)
 		(width 0.15)
 		(layer "F.Cu")
-		(net "/CO_CE")
+		(net "/CO/CO_CE")
 		(uuid "908fb607-5327-4574-9134-daedffe56993")
 	)
 	(via
@@ -73078,7 +73078,7 @@
 		(drill 0.15)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
-		(net "/CO_CE")
+		(net "/CO/CO_CE")
 		(uuid "919624ad-5e34-4893-a2c5-03837cabd323")
 	)
 	(segment
@@ -73086,7 +73086,7 @@
 		(end 148.94 103.6)
 		(width 0.15)
 		(layer "In2.Cu")
-		(net "/CO_CE")
+		(net "/CO/CO_CE")
 		(uuid "52760d56-87ba-4185-bd74-fbde5a864204")
 	)
 	(segment
@@ -73094,7 +73094,7 @@
 		(end 150.6 101.94)
 		(width 0.15)
 		(layer "In2.Cu")
-		(net "/CO_CE")
+		(net "/CO/CO_CE")
 		(uuid "841a6fbf-adae-4e0d-af48-ef7361d799bb")
 	)
 	(segment
@@ -73290,7 +73290,7 @@
 		(end 143.7 61.22)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_3_B")
+		(net "/LEDs/LED_3_B")
 		(uuid "014c4525-20a5-4061-9c53-5ac412959a15")
 	)
 	(segment
@@ -73298,7 +73298,7 @@
 		(end 148.682 62.25)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_3_B")
+		(net "/LEDs/LED_3_B")
 		(uuid "2ecde275-28b1-4ad9-9bd8-49a67c04aff9")
 	)
 	(segment
@@ -73306,7 +73306,7 @@
 		(end 148.882 62.45)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_3_B")
+		(net "/LEDs/LED_3_B")
 		(uuid "67875234-3753-44ef-b074-7a608ae0e437")
 	)
 	(segment
@@ -73314,7 +73314,7 @@
 		(end 144.32 62.25)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_3_B")
+		(net "/LEDs/LED_3_B")
 		(uuid "8da7b36f-fb35-48b7-a4dc-86092d7d4bf9")
 	)
 	(segment
@@ -73322,7 +73322,7 @@
 		(end 143.7 61.63)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_3_B")
+		(net "/LEDs/LED_3_B")
 		(uuid "df047784-f535-4cab-b470-44a985c1a611")
 	)
 	(segment
@@ -73330,7 +73330,7 @@
 		(end 144.5 61.83)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_3_G")
+		(net "/LEDs/LED_3_G")
 		(uuid "12fda8eb-be9b-47ed-a575-160713d7247a")
 	)
 	(segment
@@ -73338,7 +73338,7 @@
 		(end 149.282 62.23)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_3_G")
+		(net "/LEDs/LED_3_G")
 		(uuid "1ff04cfb-fa9b-492b-9d5f-f9071b75de7a")
 	)
 	(segment
@@ -73346,7 +73346,7 @@
 		(end 144.7 62.03)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_3_G")
+		(net "/LEDs/LED_3_G")
 		(uuid "6a9cbc5e-10f7-4747-b362-778336dce6ce")
 	)
 	(segment
@@ -73354,7 +73354,7 @@
 		(end 143.7 60.62)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_3_G")
+		(net "/LEDs/LED_3_G")
 		(uuid "91e87022-9e29-431a-afe5-385fc6e07bc5")
 	)
 	(segment
@@ -73362,7 +73362,7 @@
 		(end 149.082 62.03)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_3_G")
+		(net "/LEDs/LED_3_G")
 		(uuid "ad1afd97-7082-49f1-849f-13c0007ea8f8")
 	)
 	(segment
@@ -73370,7 +73370,7 @@
 		(end 144.5 60.82)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_3_G")
+		(net "/LEDs/LED_3_G")
 		(uuid "caf8dd3f-eb3a-493d-a98a-a969e1783e4d")
 	)
 	(segment
@@ -73378,7 +73378,7 @@
 		(end 144.3 60.62)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_3_G")
+		(net "/LEDs/LED_3_G")
 		(uuid "cbf032d7-510a-487b-a33e-4aa880776fae")
 	)
 	(segment
@@ -73386,7 +73386,7 @@
 		(end 149.482 60.62)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_3_R")
+		(net "/LEDs/LED_3_R")
 		(uuid "203d92ee-46a6-4dee-8c94-0db9bab6a2b4")
 	)
 	(segment
@@ -73394,7 +73394,7 @@
 		(end 145.3 60.62)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_3_R")
+		(net "/LEDs/LED_3_R")
 		(uuid "26016021-3f69-40c2-b72e-e97f817a39b2")
 	)
 	(segment
@@ -73402,7 +73402,7 @@
 		(end 149.682 60.82)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_3_R")
+		(net "/LEDs/LED_3_R")
 		(uuid "f9c43c22-a394-47cc-91b2-3e46e7e7f12f")
 	)
 	(segment
@@ -73541,7 +73541,7 @@
 		(drill 0.15)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
-		(net "/LED_1_B")
+		(net "/LEDs/LED_1_B")
 		(uuid "2ee14bee-de2d-4507-8f24-4cbf2f09c71e")
 	)
 	(via
@@ -73550,7 +73550,7 @@
 		(drill 0.15)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
-		(net "/LED_1_B")
+		(net "/LEDs/LED_1_B")
 		(uuid "74a30651-d97b-4a79-bae4-c466352618a0")
 	)
 	(segment
@@ -73558,7 +73558,7 @@
 		(end 119.4 68.45)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_1_B")
+		(net "/LEDs/LED_1_B")
 		(uuid "028bbbec-8a03-450c-8c78-2d6de57cd714")
 	)
 	(segment
@@ -73566,7 +73566,7 @@
 		(end 106.47 71.6)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_1_B")
+		(net "/LEDs/LED_1_B")
 		(uuid "141e9143-966c-4739-8aae-da01fc4bca5b")
 	)
 	(segment
@@ -73574,7 +73574,7 @@
 		(end 119.2 68.65)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_1_B")
+		(net "/LEDs/LED_1_B")
 		(uuid "1883883d-43bb-4473-9ac7-45ef79191e65")
 	)
 	(segment
@@ -73582,7 +73582,7 @@
 		(end 107 71.6)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_1_B")
+		(net "/LEDs/LED_1_B")
 		(uuid "2278ac7c-c881-4f1c-b627-4d039d9b5078")
 	)
 	(segment
@@ -73590,7 +73590,7 @@
 		(end 106.27 71.4)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_1_B")
+		(net "/LEDs/LED_1_B")
 		(uuid "939b12c0-5a46-4692-8719-6fca72cb4168")
 	)
 	(segment
@@ -73598,7 +73598,7 @@
 		(end 106.47 68.65)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_1_B")
+		(net "/LEDs/LED_1_B")
 		(uuid "a9338296-b6e5-4baa-a1ab-2c8a46ebcb2b")
 	)
 	(segment
@@ -73606,7 +73606,7 @@
 		(end 106.27 68.85)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_1_B")
+		(net "/LEDs/LED_1_B")
 		(uuid "e61b902b-5020-401d-8ee1-f75501ff1045")
 	)
 	(segment
@@ -73614,7 +73614,7 @@
 		(end 146.482 62.75)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_1_B")
+		(net "/LEDs/LED_1_B")
 		(uuid "fa042464-fa9b-4f8c-adf3-0758845c1271")
 	)
 	(segment
@@ -73622,7 +73622,7 @@
 		(end 142.72 62.47)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_1_B")
+		(net "/LEDs/LED_1_B")
 		(uuid "4244715f-f8d2-4ff3-895d-0555f9c3d485")
 	)
 	(segment
@@ -73630,7 +73630,7 @@
 		(end 136.794 67.42)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_1_B")
+		(net "/LEDs/LED_1_B")
 		(uuid "707a3e36-6a15-4597-b9a7-16c928ec5fb9")
 	)
 	(segment
@@ -73638,7 +73638,7 @@
 		(end 119.4 67.42)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_1_B")
+		(net "/LEDs/LED_1_B")
 		(uuid "7d143c4b-0f4c-426b-b6d5-ab48cb726b57")
 	)
 	(segment
@@ -73646,7 +73646,7 @@
 		(end 138.91 65.304)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_1_B")
+		(net "/LEDs/LED_1_B")
 		(uuid "802ab40d-1103-4c74-8822-1e736e33eb86")
 	)
 	(segment
@@ -73654,7 +73654,7 @@
 		(end 138.91 62.67)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_1_B")
+		(net "/LEDs/LED_1_B")
 		(uuid "a906c00e-e707-4c43-a3a2-5ddd1b84506e")
 	)
 	(segment
@@ -73662,7 +73662,7 @@
 		(end 143 62.75)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_1_B")
+		(net "/LEDs/LED_1_B")
 		(uuid "cb9aaf16-836e-4f88-bd1b-9d79ab417c39")
 	)
 	(segment
@@ -73670,7 +73670,7 @@
 		(end 139.11 62.47)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_1_B")
+		(net "/LEDs/LED_1_B")
 		(uuid "f48f1418-4716-46b2-a28c-a3bdcda8e84d")
 	)
 	(via
@@ -73679,7 +73679,7 @@
 		(drill 0.15)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
-		(net "/LED_1_G")
+		(net "/LEDs/LED_1_G")
 		(uuid "07195aaf-57c8-48c8-98a8-7300ed595b61")
 	)
 	(via
@@ -73688,7 +73688,7 @@
 		(drill 0.15)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
-		(net "/LED_1_G")
+		(net "/LEDs/LED_1_G")
 		(uuid "0728212f-b5b9-472a-aba2-b2d3b1b86bfb")
 	)
 	(segment
@@ -73696,7 +73696,7 @@
 		(end 106.05 68.4)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_1_G")
+		(net "/LEDs/LED_1_G")
 		(uuid "04182b7a-9664-42f4-b5d5-b7af235114ca")
 	)
 	(segment
@@ -73704,7 +73704,7 @@
 		(end 107 72.2)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_1_G")
+		(net "/LEDs/LED_1_G")
 		(uuid "3e5f98b7-8d51-4f4b-8f66-c3b0e44eb1ea")
 	)
 	(segment
@@ -73712,7 +73712,7 @@
 		(end 106.05 72)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_1_G")
+		(net "/LEDs/LED_1_G")
 		(uuid "6ca29fd6-55ac-49b0-82ff-c71ae07c4ec5")
 	)
 	(segment
@@ -73720,7 +73720,7 @@
 		(end 106.25 72.2)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_1_G")
+		(net "/LEDs/LED_1_G")
 		(uuid "8baeff52-23d5-48f3-b91a-55616e3c0447")
 	)
 	(segment
@@ -73728,7 +73728,7 @@
 		(end 146.882 62.6)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_1_G")
+		(net "/LEDs/LED_1_G")
 		(uuid "c6019533-3d8d-4a5d-b29e-5c4b687892da")
 	)
 	(segment
@@ -73736,7 +73736,7 @@
 		(end 106.25 68.2)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_1_G")
+		(net "/LEDs/LED_1_G")
 		(uuid "cc426db6-517f-410c-92cf-9f6ca2179642")
 	)
 	(segment
@@ -73744,7 +73744,7 @@
 		(end 118.56 68.2)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_1_G")
+		(net "/LEDs/LED_1_G")
 		(uuid "fbe6fb46-e270-47c3-b94f-4838671b5d92")
 	)
 	(segment
@@ -73752,7 +73752,7 @@
 		(end 139.33 62.69)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_1_G")
+		(net "/LEDs/LED_1_G")
 		(uuid "00a36a4c-1ba7-4d09-b0e9-0e8ff73f59ee")
 	)
 	(segment
@@ -73760,7 +73760,7 @@
 		(end 142.59 62.69)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_1_G")
+		(net "/LEDs/LED_1_G")
 		(uuid "0cdec7f6-fd46-4fb9-b2cb-a4c741ac9f03")
 	)
 	(segment
@@ -73768,7 +73768,7 @@
 		(end 120.2 67.64)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_1_G")
+		(net "/LEDs/LED_1_G")
 		(uuid "109904a8-cc66-4198-b03e-d5eeebf12733")
 	)
 	(segment
@@ -73776,7 +73776,7 @@
 		(end 136.885 67.64)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_1_G")
+		(net "/LEDs/LED_1_G")
 		(uuid "13d071d2-9117-4cf2-8d63-ee1e695b0a7c")
 	)
 	(segment
@@ -73784,7 +73784,7 @@
 		(end 146.732 63.1)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_1_G")
+		(net "/LEDs/LED_1_G")
 		(uuid "1743c2d9-c750-451b-9e6f-1061e1421443")
 	)
 	(segment
@@ -73792,7 +73792,7 @@
 		(end 139.13 62.89)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_1_G")
+		(net "/LEDs/LED_1_G")
 		(uuid "4de5bd2e-fdd9-4513-92b6-06a2bfb22f03")
 	)
 	(segment
@@ -73800,7 +73800,7 @@
 		(end 143 63.1)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_1_G")
+		(net "/LEDs/LED_1_G")
 		(uuid "7881632b-df0e-401d-b21b-6db0ba7262c9")
 	)
 	(segment
@@ -73808,7 +73808,7 @@
 		(end 118.9 67.86)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_1_G")
+		(net "/LEDs/LED_1_G")
 		(uuid "8024b06c-9bca-44e9-90f2-67267c607f85")
 	)
 	(segment
@@ -73816,7 +73816,7 @@
 		(end 146.882 62.95)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_1_G")
+		(net "/LEDs/LED_1_G")
 		(uuid "9f24fcdc-74d1-4ee3-bd45-a03be2815604")
 	)
 	(segment
@@ -73824,7 +73824,7 @@
 		(end 139.13 65.395)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_1_G")
+		(net "/LEDs/LED_1_G")
 		(uuid "b6d7e826-6f72-4542-a9b1-d8f868020951")
 	)
 	(segment
@@ -73832,7 +73832,7 @@
 		(end 119.98 67.86)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_1_G")
+		(net "/LEDs/LED_1_G")
 		(uuid "cca6d688-8214-4331-b9f9-02a48b92fc96")
 	)
 	(via
@@ -73841,7 +73841,7 @@
 		(drill 0.15)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
-		(net "/LED_1_R")
+		(net "/LEDs/LED_1_R")
 		(uuid "5dafd277-66d8-4554-9afa-0eb07601fb38")
 	)
 	(via
@@ -73850,7 +73850,7 @@
 		(drill 0.15)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
-		(net "/LED_1_R")
+		(net "/LEDs/LED_1_R")
 		(uuid "fc2b50cf-6b74-4732-a888-1c10d2052792")
 	)
 	(segment
@@ -73858,7 +73858,7 @@
 		(end 105.4 72.2)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_1_R")
+		(net "/LEDs/LED_1_R")
 		(uuid "3974cd79-985d-40eb-9b22-61f81eb36756")
 	)
 	(segment
@@ -73866,7 +73866,7 @@
 		(end 147.282 62.75)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_1_R")
+		(net "/LEDs/LED_1_R")
 		(uuid "551f1502-eb4e-4149-9110-be607672edf3")
 	)
 	(segment
@@ -73874,7 +73874,7 @@
 		(end 104.72 72.2)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_1_R")
+		(net "/LEDs/LED_1_R")
 		(uuid "7b194f28-27d0-46d7-8ca3-a380736c1a45")
 	)
 	(segment
@@ -73882,7 +73882,7 @@
 		(end 104.6 67.95)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_1_R")
+		(net "/LEDs/LED_1_R")
 		(uuid "86718c1a-8251-4b39-bed3-3571f99f2732")
 	)
 	(segment
@@ -73890,7 +73890,7 @@
 		(end 104.6 72.08)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_1_R")
+		(net "/LEDs/LED_1_R")
 		(uuid "98523871-366e-4c43-8630-9b44641326bd")
 	)
 	(segment
@@ -73898,7 +73898,7 @@
 		(end 104.8 67.75)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_1_R")
+		(net "/LEDs/LED_1_R")
 		(uuid "9a521432-7261-40b6-8482-7a11c3cf3040")
 	)
 	(segment
@@ -73906,7 +73906,7 @@
 		(end 118.02 67.75)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_1_R")
+		(net "/LEDs/LED_1_R")
 		(uuid "a54653ca-4833-4ca2-950b-3e15c272908a")
 	)
 	(segment
@@ -73914,7 +73914,7 @@
 		(end 138.69 62.45)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_1_R")
+		(net "/LEDs/LED_1_R")
 		(uuid "116da01f-f2ef-485d-8c10-14bdaf5fecf7")
 	)
 	(segment
@@ -73922,7 +73922,7 @@
 		(end 147.282 62.45)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_1_R")
+		(net "/LEDs/LED_1_R")
 		(uuid "123bd4eb-5c20-48b2-941c-df9f6623a81c")
 	)
 	(segment
@@ -73930,7 +73930,7 @@
 		(end 138.69 65.213)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_1_R")
+		(net "/LEDs/LED_1_R")
 		(uuid "13cdfaa5-6c10-4b6a-9b8d-fb3162f504c2")
 	)
 	(segment
@@ -73938,7 +73938,7 @@
 		(end 120.07 67.07)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_1_R")
+		(net "/LEDs/LED_1_R")
 		(uuid "8053e1a3-aea5-489c-88c1-8c113528e1c5")
 	)
 	(segment
@@ -73946,7 +73946,7 @@
 		(end 147.082 62.25)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_1_R")
+		(net "/LEDs/LED_1_R")
 		(uuid "99acade6-713c-49d8-a500-63bc1715a8dc")
 	)
 	(segment
@@ -73954,7 +73954,7 @@
 		(end 118.7 67.07)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_1_R")
+		(net "/LEDs/LED_1_R")
 		(uuid "bf832cbf-e92e-4c11-9b4a-e3efc8b097d2")
 	)
 	(segment
@@ -73962,7 +73962,7 @@
 		(end 120.2 67.2)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_1_R")
+		(net "/LEDs/LED_1_R")
 		(uuid "c0a27771-707a-47c9-b5f6-40897131814d")
 	)
 	(segment
@@ -73970,7 +73970,7 @@
 		(end 138.89 62.25)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_1_R")
+		(net "/LEDs/LED_1_R")
 		(uuid "d134570b-1728-4b16-b03e-28962e9976a4")
 	)
 	(segment
@@ -73978,7 +73978,7 @@
 		(end 136.703 67.2)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_1_R")
+		(net "/LEDs/LED_1_R")
 		(uuid "ead3039e-b16f-4818-9b94-8a325efdd913")
 	)
 	(via
@@ -73987,7 +73987,7 @@
 		(drill 0.15)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
-		(net "/LED_4_B")
+		(net "/LEDs/LED_4_B")
 		(uuid "8ec26aa1-d9d8-4037-bfca-5f382b31f3a4")
 	)
 	(via
@@ -73996,7 +73996,7 @@
 		(drill 0.15)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
-		(net "/LED_4_B")
+		(net "/LEDs/LED_4_B")
 		(uuid "e1fd88ac-37f3-4fd2-b1e5-5d001f82ad79")
 	)
 	(segment
@@ -74004,7 +74004,7 @@
 		(end 153.15 64.83)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_4_B")
+		(net "/LEDs/LED_4_B")
 		(uuid "2c92f465-cb59-4800-981a-b9ab88a6fe29")
 	)
 	(segment
@@ -74012,7 +74012,7 @@
 		(end 152.75 69)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_4_B")
+		(net "/LEDs/LED_4_B")
 		(uuid "046e6018-83ea-4a7e-8134-8820c53bb2b8")
 	)
 	(segment
@@ -74020,7 +74020,7 @@
 		(end 159.95 71.09)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_4_B")
+		(net "/LEDs/LED_4_B")
 		(uuid "068afb4f-9e47-48f7-82d6-dd9cbe7fccb8")
 	)
 	(segment
@@ -74028,7 +74028,7 @@
 		(end 159.95 71.4)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_4_B")
+		(net "/LEDs/LED_4_B")
 		(uuid "2f428475-2b56-4134-9ded-1fe500a148ba")
 	)
 	(segment
@@ -74036,7 +74036,7 @@
 		(end 153.15 65.75)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_4_B")
+		(net "/LEDs/LED_4_B")
 		(uuid "399e31d9-1976-4f4a-81c2-38d618cb33ba")
 	)
 	(segment
@@ -74044,7 +74044,7 @@
 		(end 159.75 70.89)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_4_B")
+		(net "/LEDs/LED_4_B")
 		(uuid "5d0ff1b3-0c70-477a-a12b-a17d8312bd69")
 	)
 	(segment
@@ -74052,7 +74052,7 @@
 		(end 159.75 71.6)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_4_B")
+		(net "/LEDs/LED_4_B")
 		(uuid "a6116b9d-975f-4885-8917-f9578431be1a")
 	)
 	(segment
@@ -74060,7 +74060,7 @@
 		(end 155.813 69)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_4_B")
+		(net "/LEDs/LED_4_B")
 		(uuid "c0df3d5f-9b57-49dc-8913-872b24af95aa")
 	)
 	(segment
@@ -74068,7 +74068,7 @@
 		(end 159.6 71.6)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_4_B")
+		(net "/LEDs/LED_4_B")
 		(uuid "c96fcb9d-cea3-4951-9700-857010f73150")
 	)
 	(segment
@@ -74076,7 +74076,7 @@
 		(end 157.703 70.89)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_4_B")
+		(net "/LEDs/LED_4_B")
 		(uuid "c983fda5-d021-42cb-9dc7-6fd293955870")
 	)
 	(segment
@@ -74084,7 +74084,7 @@
 		(end 152.45 68.7)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_4_B")
+		(net "/LEDs/LED_4_B")
 		(uuid "eadb610d-c1c3-4a6f-9c8c-bcb70a8352c3")
 	)
 	(segment
@@ -74092,7 +74092,7 @@
 		(end 152.45 66.45)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_4_B")
+		(net "/LEDs/LED_4_B")
 		(uuid "ffbbc193-c4fb-4c37-b13c-92cbb326a683")
 	)
 	(via
@@ -74101,7 +74101,7 @@
 		(drill 0.15)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
-		(net "/LED_4_G")
+		(net "/LEDs/LED_4_G")
 		(uuid "37604b3c-097f-48b5-93a9-55599a9b1edc")
 	)
 	(via
@@ -74110,7 +74110,7 @@
 		(drill 0.15)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
-		(net "/LED_4_G")
+		(net "/LEDs/LED_4_G")
 		(uuid "be202f18-7d91-4205-b06a-0038454e8f24")
 	)
 	(segment
@@ -74118,7 +74118,7 @@
 		(end 152.81 65.23)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_4_G")
+		(net "/LEDs/LED_4_G")
 		(uuid "b8d9d60c-2236-4c6a-b66a-3e3fb2bc544f")
 	)
 	(segment
@@ -74126,7 +74126,7 @@
 		(end 159.4 72.2)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_4_G")
+		(net "/LEDs/LED_4_G")
 		(uuid "06177acb-a782-4644-b301-bc7871af9cb5")
 	)
 	(segment
@@ -74134,7 +74134,7 @@
 		(end 152.22 68.93)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_4_G")
+		(net "/LEDs/LED_4_G")
 		(uuid "138f17ef-1f97-4865-a6be-1de5eca2ab95")
 	)
 	(segment
@@ -74142,7 +74142,7 @@
 		(end 159.08 71.11)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_4_G")
+		(net "/LEDs/LED_4_G")
 		(uuid "415d1d64-331d-4b11-a48b-256635f81e77")
 	)
 	(segment
@@ -74150,7 +74150,7 @@
 		(end 159.2 72)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_4_G")
+		(net "/LEDs/LED_4_G")
 		(uuid "6596d6a6-015d-4ba6-8f8a-150b23ab7b83")
 	)
 	(segment
@@ -74158,7 +74158,7 @@
 		(end 152.22 66.36)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_4_G")
+		(net "/LEDs/LED_4_G")
 		(uuid "90778b73-f03b-4e2c-9e15-c3af50f7607d")
 	)
 	(segment
@@ -74166,7 +74166,7 @@
 		(end 155.731 69.23)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_4_G")
+		(net "/LEDs/LED_4_G")
 		(uuid "bb6e9962-1c5e-4650-8732-520afaf8b9c4")
 	)
 	(segment
@@ -74174,7 +74174,7 @@
 		(end 152.81 65.77)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_4_G")
+		(net "/LEDs/LED_4_G")
 		(uuid "bcb24bff-7800-43c4-8d86-3eb0fc01d1f9")
 	)
 	(segment
@@ -74182,7 +74182,7 @@
 		(end 152.52 69.23)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_4_G")
+		(net "/LEDs/LED_4_G")
 		(uuid "e6589c78-b5eb-4ea4-a7ac-76653ad93a1c")
 	)
 	(segment
@@ -74190,7 +74190,7 @@
 		(end 157.611 71.11)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_4_G")
+		(net "/LEDs/LED_4_G")
 		(uuid "ec0f3dc7-e6d1-4538-a2cb-b3031df93aea")
 	)
 	(segment
@@ -74198,7 +74198,7 @@
 		(end 159.2 71.23)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_4_G")
+		(net "/LEDs/LED_4_G")
 		(uuid "ed7ae57a-28d3-4fc3-9d78-9858da31dc4c")
 	)
 	(segment
@@ -74206,7 +74206,7 @@
 		(end 159.6 72.2)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_4_G")
+		(net "/LEDs/LED_4_G")
 		(uuid "f0bd1618-43e1-4d9e-9921-945e8b24821f")
 	)
 	(via
@@ -74215,7 +74215,7 @@
 		(drill 0.15)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
-		(net "/LED_4_R")
+		(net "/LEDs/LED_4_R")
 		(uuid "1394d206-083c-4553-b2eb-98ee1f5d97eb")
 	)
 	(via
@@ -74224,7 +74224,7 @@
 		(drill 0.15)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
-		(net "/LED_4_R")
+		(net "/LEDs/LED_4_R")
 		(uuid "d2d2e3f9-28d4-41f6-bac3-7268f1e431af")
 	)
 	(segment
@@ -74232,7 +74232,7 @@
 		(end 158 72.2)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_4_R")
+		(net "/LEDs/LED_4_R")
 		(uuid "543aecc4-be36-4f7f-8299-c9a40b6b52a5")
 	)
 	(segment
@@ -74240,7 +74240,7 @@
 		(end 157.55 72.2)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_4_R")
+		(net "/LEDs/LED_4_R")
 		(uuid "a1a9e1c3-b361-4fc3-bea1-93c694464255")
 	)
 	(segment
@@ -74248,7 +74248,7 @@
 		(end 152.47 65.63)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_4_R")
+		(net "/LEDs/LED_4_R")
 		(uuid "bd5460b1-8d9a-4c04-a44e-b6d4c593fa42")
 	)
 	(segment
@@ -74256,7 +74256,7 @@
 		(end 152.29 69.46)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_4_R")
+		(net "/LEDs/LED_4_R")
 		(uuid "2c73f629-84bf-46b2-af3a-487aa55c0f6c")
 	)
 	(segment
@@ -74264,7 +74264,7 @@
 		(end 151.99 69.16)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_4_R")
+		(net "/LEDs/LED_4_R")
 		(uuid "4d43ea40-7c1a-456c-9b94-68073a3c5320")
 	)
 	(segment
@@ -74272,7 +74272,7 @@
 		(end 157.3 71.111)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_4_R")
+		(net "/LEDs/LED_4_R")
 		(uuid "84c19d68-b662-464b-b9ce-a0716d6e865c")
 	)
 	(segment
@@ -74280,7 +74280,7 @@
 		(end 155.649 69.46)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_4_R")
+		(net "/LEDs/LED_4_R")
 		(uuid "8bfdd825-01da-49de-b64e-810e5dee1965")
 	)
 	(segment
@@ -74288,7 +74288,7 @@
 		(end 157.3 71.95)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_4_R")
+		(net "/LEDs/LED_4_R")
 		(uuid "cc837a4b-3b77-47c9-822c-d248208bcc74")
 	)
 	(segment
@@ -74296,7 +74296,7 @@
 		(end 151.99 66.11)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_4_R")
+		(net "/LEDs/LED_4_R")
 		(uuid "e51e3303-42f1-48cd-92cc-a18c22caf8c8")
 	)
 	(via
@@ -74305,7 +74305,7 @@
 		(drill 0.15)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
-		(net "/LED_2_B")
+		(net "/LEDs/LED_2_B")
 		(uuid "bbd86c30-29f8-4bf4-8aa6-07282272c924")
 	)
 	(via
@@ -74314,7 +74314,7 @@
 		(drill 0.15)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
-		(net "/LED_2_B")
+		(net "/LEDs/LED_2_B")
 		(uuid "d209adc7-3611-47c4-9b09-a8dccc74034a")
 	)
 	(segment
@@ -74322,7 +74322,7 @@
 		(end 147.682 62.6)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_2_B")
+		(net "/LEDs/LED_2_B")
 		(uuid "17f7d065-e69b-4af4-a034-5929ee8526bf")
 	)
 	(segment
@@ -74330,7 +74330,7 @@
 		(end 120.7 60.62)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_2_B")
+		(net "/LEDs/LED_2_B")
 		(uuid "1f4be88a-a58a-48e0-9b79-da0e3706a481")
 	)
 	(segment
@@ -74338,7 +74338,7 @@
 		(end 120.85 60.77)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_2_B")
+		(net "/LEDs/LED_2_B")
 		(uuid "a575d228-b571-4272-a51e-e86ac4d7d6a5")
 	)
 	(segment
@@ -74346,7 +74346,7 @@
 		(end 120.2 60.62)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_2_B")
+		(net "/LEDs/LED_2_B")
 		(uuid "feb20867-e1bc-47bd-83c8-5b047e05fbb2")
 	)
 	(segment
@@ -74354,7 +74354,7 @@
 		(end 138.47 62.23)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_2_B")
+		(net "/LEDs/LED_2_B")
 		(uuid "0e98a325-604f-4d5d-8550-4b2118c7eefc")
 	)
 	(segment
@@ -74362,7 +74362,7 @@
 		(end 138.47 65.122)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_2_B")
+		(net "/LEDs/LED_2_B")
 		(uuid "123fe86b-2fed-466f-92f6-ae1a1ab4e9ea")
 	)
 	(segment
@@ -74370,7 +74370,7 @@
 		(end 120.85 62.45)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_2_B")
+		(net "/LEDs/LED_2_B")
 		(uuid "1a4566a8-e348-41d2-ae04-b50f67a9ce76")
 	)
 	(segment
@@ -74378,7 +74378,7 @@
 		(end 121.05 62.65)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_2_B")
+		(net "/LEDs/LED_2_B")
 		(uuid "48399cb4-af35-41a4-a1f5-a7653dde1e56")
 	)
 	(segment
@@ -74386,7 +74386,7 @@
 		(end 121.05 66.78)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_2_B")
+		(net "/LEDs/LED_2_B")
 		(uuid "6f90d8eb-89be-4081-a245-b46aa28d7097")
 	)
 	(segment
@@ -74394,7 +74394,7 @@
 		(end 147.482 62.03)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_2_B")
+		(net "/LEDs/LED_2_B")
 		(uuid "857c44a7-eaf6-4134-be7f-2e19489e55ce")
 	)
 	(segment
@@ -74402,7 +74402,7 @@
 		(end 147.682 62.23)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_2_B")
+		(net "/LEDs/LED_2_B")
 		(uuid "8cc2d607-0f12-4370-bbb1-ba194dfbe1a9")
 	)
 	(segment
@@ -74410,7 +74410,7 @@
 		(end 138.67 62.03)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_2_B")
+		(net "/LEDs/LED_2_B")
 		(uuid "9d1ba074-9b3c-4e51-9bba-38888323f740")
 	)
 	(segment
@@ -74418,7 +74418,7 @@
 		(end 121.25 66.98)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_2_B")
+		(net "/LEDs/LED_2_B")
 		(uuid "a90013e5-7bc9-49fa-bba4-274bea37dc94")
 	)
 	(segment
@@ -74426,7 +74426,7 @@
 		(end 136.612 66.98)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_2_B")
+		(net "/LEDs/LED_2_B")
 		(uuid "b4b7d3c2-ec9c-4302-85b3-d63c29bb9050")
 	)
 	(via
@@ -74435,7 +74435,7 @@
 		(drill 0.15)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
-		(net "/LED_2_G")
+		(net "/LEDs/LED_2_G")
 		(uuid "8b46b334-f25c-4b2d-91bd-2c8b837036de")
 	)
 	(via
@@ -74444,7 +74444,7 @@
 		(drill 0.15)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
-		(net "/LED_2_G")
+		(net "/LEDs/LED_2_G")
 		(uuid "b119cbea-4c4b-4a81-92a0-65f922d6e553")
 	)
 	(segment
@@ -74452,7 +74452,7 @@
 		(end 148.082 62.75)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_2_G")
+		(net "/LEDs/LED_2_G")
 		(uuid "08cf5339-95b2-43fd-9bbc-0af576fd95be")
 	)
 	(segment
@@ -74460,7 +74460,7 @@
 		(end 120.2 61.22)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_2_G")
+		(net "/LEDs/LED_2_G")
 		(uuid "63f0394d-c48e-41f5-9ceb-8b035a9a42d7")
 	)
 	(segment
@@ -74468,7 +74468,7 @@
 		(end 138.45 61.81)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_2_G")
+		(net "/LEDs/LED_2_G")
 		(uuid "1ed5011a-366c-4750-a62d-7dbc5fca4887")
 	)
 	(segment
@@ -74476,7 +74476,7 @@
 		(end 136.521 66.76)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_2_G")
+		(net "/LEDs/LED_2_G")
 		(uuid "2467ac36-6bdc-4b15-9d37-e2ae2a07ae40")
 	)
 	(segment
@@ -74484,7 +74484,7 @@
 		(end 121.07 62.1)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_2_G")
+		(net "/LEDs/LED_2_G")
 		(uuid "2fb76272-8b82-47ae-b975-3aa0eab72f67")
 	)
 	(segment
@@ -74492,7 +74492,7 @@
 		(end 121.27 62.3)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_2_G")
+		(net "/LEDs/LED_2_G")
 		(uuid "3d69ad0d-09bd-4172-ad4f-8d0326ab0eba")
 	)
 	(segment
@@ -74500,7 +74500,7 @@
 		(end 138.25 65.031)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_2_G")
+		(net "/LEDs/LED_2_G")
 		(uuid "42acc55b-c3d3-4362-bd90-0429c3cbe6d1")
 	)
 	(segment
@@ -74508,7 +74508,7 @@
 		(end 147.882 61.81)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_2_G")
+		(net "/LEDs/LED_2_G")
 		(uuid "4735bf78-cbbb-4cbc-badc-615e25f1ce49")
 	)
 	(segment
@@ -74516,7 +74516,7 @@
 		(end 148.082 62.01)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_2_G")
+		(net "/LEDs/LED_2_G")
 		(uuid "4d45918c-337d-498b-9978-14a9334c23cf")
 	)
 	(segment
@@ -74524,7 +74524,7 @@
 		(end 138.25 62.01)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_2_G")
+		(net "/LEDs/LED_2_G")
 		(uuid "9b6a3969-cedf-415a-8d5e-723b206c0736")
 	)
 	(segment
@@ -74532,7 +74532,7 @@
 		(end 121.27 66.56)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_2_G")
+		(net "/LEDs/LED_2_G")
 		(uuid "9e7fb649-d0d7-4a06-92f7-723a8bf663ec")
 	)
 	(segment
@@ -74540,7 +74540,7 @@
 		(end 120.2 62.1)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_2_G")
+		(net "/LEDs/LED_2_G")
 		(uuid "a572e372-1759-46d6-a29e-167d787b8ea2")
 	)
 	(segment
@@ -74548,7 +74548,7 @@
 		(end 121.47 66.76)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_2_G")
+		(net "/LEDs/LED_2_G")
 		(uuid "fcb4d9f8-dfe6-46cb-8e90-5e8f24e4026a")
 	)
 	(via
@@ -74557,7 +74557,7 @@
 		(drill 0.15)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
-		(net "/LED_2_R")
+		(net "/LEDs/LED_2_R")
 		(uuid "0d66efe1-0777-424a-8547-44155081278e")
 	)
 	(via
@@ -74566,7 +74566,7 @@
 		(drill 0.15)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
-		(net "/LED_2_R")
+		(net "/LEDs/LED_2_R")
 		(uuid "dff37dba-2bfd-4b66-9450-8acb652c93ca")
 	)
 	(segment
@@ -74574,7 +74574,7 @@
 		(end 118.6 61.22)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_2_R")
+		(net "/LEDs/LED_2_R")
 		(uuid "7d25421d-d335-435a-b8e1-86f4ce4ab553")
 	)
 	(segment
@@ -74582,7 +74582,7 @@
 		(end 148.482 62.6)
 		(width 0.12)
 		(layer "B.Cu")
-		(net "/LED_2_R")
+		(net "/LEDs/LED_2_R")
 		(uuid "d74c1200-34fa-4e88-a4b4-04401ad3404b")
 	)
 	(segment
@@ -74590,7 +74590,7 @@
 		(end 148.482 61.79)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_2_R")
+		(net "/LEDs/LED_2_R")
 		(uuid "0d148281-12b1-43ac-8c09-bf9aec13ee4c")
 	)
 	(segment
@@ -74598,7 +74598,7 @@
 		(end 121.49 61.95)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_2_R")
+		(net "/LEDs/LED_2_R")
 		(uuid "278dc255-d481-406a-9db4-a176df6d340f")
 	)
 	(segment
@@ -74606,7 +74606,7 @@
 		(end 121.49 66.34)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_2_R")
+		(net "/LEDs/LED_2_R")
 		(uuid "2d1c4efd-c6db-444b-96d2-dd2ff039e4a2")
 	)
 	(segment
@@ -74614,7 +74614,7 @@
 		(end 118.6 61.75)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_2_R")
+		(net "/LEDs/LED_2_R")
 		(uuid "5fdaccbc-edab-41d6-be5e-24bc53daeafb")
 	)
 	(segment
@@ -74622,7 +74622,7 @@
 		(end 148.282 61.59)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_2_R")
+		(net "/LEDs/LED_2_R")
 		(uuid "60f683c0-0ba7-4893-88b4-1b494777023f")
 	)
 	(segment
@@ -74630,7 +74630,7 @@
 		(end 121.69 66.54)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_2_R")
+		(net "/LEDs/LED_2_R")
 		(uuid "aac9eb71-4734-42f7-b607-3e42f98d035d")
 	)
 	(segment
@@ -74638,7 +74638,7 @@
 		(end 138.03 61.79)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_2_R")
+		(net "/LEDs/LED_2_R")
 		(uuid "ba1635a1-2e8b-4c72-a1f5-d7f45c2c590e")
 	)
 	(segment
@@ -74646,7 +74646,7 @@
 		(end 121.29 61.75)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_2_R")
+		(net "/LEDs/LED_2_R")
 		(uuid "e2096d49-d3c9-43c8-ac09-c86d7015216e")
 	)
 	(segment
@@ -74654,7 +74654,7 @@
 		(end 136.43 66.54)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_2_R")
+		(net "/LEDs/LED_2_R")
 		(uuid "f2cd9864-c1df-4282-8a5d-14ff10ea3ca7")
 	)
 	(segment
@@ -74662,7 +74662,7 @@
 		(end 138.23 61.59)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_2_R")
+		(net "/LEDs/LED_2_R")
 		(uuid "f4e789ea-dfc1-4122-b429-d4a9e166c6bb")
 	)
 	(segment
@@ -74670,7 +74670,7 @@
 		(end 138.03 64.94)
 		(width 0.12)
 		(layer "In2.Cu")
-		(net "/LED_2_R")
+		(net "/LEDs/LED_2_R")
 		(uuid "faa76114-5832-4fc6-afaa-79ae41cd38c3")
 	)
 	(segment

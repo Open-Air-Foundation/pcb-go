@@ -15,7 +15,7 @@ For v1 as well, with the three versions next to each other, see `VERSIONS.md`.
 
 In short: v3 keeps the outline, the mounting holes and every connector, switch and sensor where v2 has them; the four screw holes at the bottom corners are drilled smaller. It changes which ESP32 pin does what (ten pins), wires the interrupt lines so touch, motion and the charger can wake the chip from deep sleep, adds a 32.768 kHz crystal for the sleep clock, raises the rail from 3.11 V to 3.31 V, makes a 2 A charge possible, adds protection against a reversed cell and a fuse at the cell, moves the four LEDs under the battery holder, gives the GNSS antenna the matching network of its manual, and adds an unfitted read-out circuit for a CO sensor. It puts the sensors behind a load switch, with a solder jumper per part to try out which can go there, and for that the board has six layers instead of four. All copper was redrawn.
 
-The full record, with the reason and the source for every number, is `design/requirements.md` (rows R-V3-01 to R-V3-43 and R-V3-47 to R-V3-59). IDs in the tables below point there.
+The full record, with the reason and the source for every number, is `design/requirements.md` (rows R-V3-01 to R-V3-43 and R-V3-47 to R-V3-61). IDs in the tables below point there.
 
 ## 1. Firmware: pin map
 
@@ -267,7 +267,7 @@ Open `PCB/airgradient-go-main/airgradient-go-main.kicad_pro` in KiCad 10. What e
 
 | File | What it is | v2 | v3 |
 |---|---|---|---|
-| `PCB/airgradient-go-main/airgradient-go-main.kicad_sch` | schematic, one sheet | yes | yes |
+| `PCB/airgradient-go-main/airgradient-go-main.kicad_sch` | schematic. v2: one A2 sheet. v3: the main sheet (A2, eleven frames named by function) with five sub-sheets beside it, `display`, `gnss`, `leds`, `sensors`, `co` `.kicad_sch` (R-V3-60, R-V3-61). A net that lives inside a sub-sheet carries its name, `/LEDs/LED_1_R`; the 52 names that changed are in `design/airgradient-go-main/eco/net_renames_2026-11-27.csv` | yes | yes |
 | `PCB/airgradient-go-main/airgradient-go-main.kicad_pcb` | board, 4 layers | yes | yes |
 | `PCB/airgradient-go-main/BOM.csv` | schematic BOM | yes | yes |
 | `PCB/airgradient-go-main/production/` | gerbers, drill, assembly BOM, positions | `Airgradient-GO_2.1*` (and the 2.0 prototype set) | `Airgradient-GO_3.0*` |

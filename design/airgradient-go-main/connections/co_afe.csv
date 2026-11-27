@@ -1,13 +1,13 @@
 # CO sensor AFE, intent 2026-11-10 (R-V3-17), AIN1 filter and AIN3 zero divider 2026-11-11 (R-V3-24), own 3.0 V rail 2026-11-11 (R-V3-26), on U9's VDD_BAK 2.8 V since 2026-11-24 (R-V3-49). U11 ES1-CO-100-01 -> U22 LMP91002 potentiostat/TIA -> U23 ADS1115 (0x49).
 ref,pin,pin_name,net,note
-U11,1,R,CO_RE,reference electrode
-U11,2,S,CO_S,sensing (working) electrode
-U11,3,C,CO_CE,counter electrode
-U22,14,CE,CO_CE,
-U22,13,RE,CO_RE,
+U11,1,R,/CO/CO_RE,reference electrode
+U11,2,S,/CO/CO_S,sensing (working) electrode
+U11,3,C,/CO/CO_CE,counter electrode
+U22,14,CE,/CO/CO_CE,
+U22,13,RE,/CO/CO_RE,
 U22,12,WE,CO_WE,through R69
 R69,1,,CO_WE,100R external load
-R69,2,,CO_S,10R internal + 100R = 110R
+R69,2,,/CO/CO_S,10R internal + 100R = 110R
 U22,11,VREF,VDD_BAK,reference input tied to VDD (no room for an RC at the pin)
 U22,6,VDD,VDD_BAK,
 C76,1,,VDD_BAK,1uF at U22 VDD
@@ -15,7 +15,7 @@ C76,2,,GND,
 U22,1,DGND,GND,
 U22,7,AGND,GND,
 U22,15,DAP,GND,
-U22,8,VOUT,CO_VOUT,
+U22,8,VOUT,/CO/CO_VOUT,
 U22,10,C1,CO_C1,TIA filter
 U22,9,C2,CO_C2,TIA filter
 C77,1,,CO_C1,
@@ -29,18 +29,18 @@ C79,1,,VDD_BAK,U23 decoupling
 C79,2,,GND,
 U23,3,GND,GND,
 U23,4,AIN0,VDD_BAK,rail read-back
-R71,1,,CO_VOUT,1K series: filter with C80 (159 Hz)
-R71,2,,CO_AIN1,
-C80,1,,CO_AIN1,1uF
+R71,1,,/CO/CO_VOUT,1K series: filter with C80 (159 Hz)
+R71,2,,/CO/CO_AIN1,
+C80,1,,/CO/CO_AIN1,1uF
 C80,2,,GND,
-U23,5,AIN1,CO_AIN1,
+U23,5,AIN1,/CO/CO_AIN1,
 U23,6,AIN2,GND,unused
-U23,7,AIN3,CO_ZERO,0.2 x VDD like the zero inside U22: read AIN1 - AIN3 in one conversion
+U23,7,AIN3,/CO/CO_ZERO,0.2 x VDD like the zero inside U22: read AIN1 - AIN3 in one conversion
 R72,1,,VDD_BAK,120K
-R72,2,,CO_ZERO,
-R73,1,,CO_ZERO,30K
+R72,2,,/CO/CO_ZERO,
+R73,1,,/CO/CO_ZERO,30K
 R73,2,,GND,
-C81,1,,CO_ZERO,47nF: 24k x 47n = 1.1 ms like R71 x C80
+C81,1,,/CO/CO_ZERO,47nF: 24k x 47n = 1.1 ms like R71 x C80
 C81,2,,GND,
 U23,10,SCL,SCL,
 U23,9,SDA,SDA,

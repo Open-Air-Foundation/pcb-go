@@ -1,0 +1,38 @@
+{
+ "paper": "A2",
+ "margin": 5.08,
+ "gap_x": 7.62,
+ "gap_y": 10.16,
+ "title_size": 2.54,
+ "page": {"h": [
+  {"v": [
+    {"title": "USB-C INPUT", "rows": [["USB1", ["D8", "D7"]]]},
+    {"title": "BATTERY, GAUGE AND PROTECTION", "rows": [["BT1"], ["note:Cell fuse"], ["Q6", "note:Reverse battery"]]},
+    {"title": "+5 V SWITCH", "rows": [["Q1", "TP2"]]},
+    {"title": "ALWAYS-ON 2.8 V", "rows": [["U9"]]}
+  ]},
+  {"v": [
+    {"title": "CHARGER", "rows": [["U5"], ["L1", "R4", "SW1"], ["note:Charger input"]]},
+    {"title": "POWER PATH AND 3.3 V", "rows": [["U8"], ["C25", "note:R35, R46 DNP"]]},
+    {"title": "LOAD SWITCH AND RAIL JUMPERS", "rows": [["note:R76 100K"], ["U25", "JP1"], ["note:C90: bypass", "note:JP1-8"]]}
+  ]},
+  {"v": [
+    {"h": [
+      {"title": "MCU", "rows": [
+        ["U4", ["SW2", "Q7", "note:Q7, R78"]],
+        [{"stack": ["R74", "R75", "note:R74/R75", "R67"], "gap": 3.81},
+         {"stack": ["R63", "R64", "R65", "R66", "note:R63, R64"], "gap": 3.81},
+         ["Y1", "note:Y1 FC-135R"]],
+        [{"row": ["R26", "R30", "R33", "R37", "R38", "R61", "R62"], "gap": 5.08}]
+      ]},
+      {"title": "SUB-SHEETS", "rows": [["sheet:Display"], ["sheet:LEDs"], ["sheet:GNSS"], ["sheet:Sensors"], ["sheet:CO"]]}
+    ]},
+    {"title": "IO EXPANDER AND INTERRUPT LINES", "rows": [["U17", "note:CHG_INT"]]},
+    {"title": "WATCHDOG AND BUZZER", "rows": [["U7", ["U6", "note:D6 (R-V3-44)"]]]},
+    {"h": [
+      {"title": "MEMORY MODULE", "rows": [[{"row": ["U26", {"stack": ["note:Memory module U26", {"row": ["R3", "C71", "C42"], "gap": 5.08}, {"row": ["R54", "R58"], "gap": 5.08}], "gap": 5.08}], "gap": 5.08}]]},
+      {"space": [107.95, 35.56]}
+    ]}
+  ]}
+ ]}
+}

@@ -2,9 +2,9 @@
 ref,pin,pin_name,net,note
 AE1,1,A,Net-(AE1-A),feed pad
 L4,1,,Net-(AE1-A),Series 1 of the manual, inside the clear area
-L4,2,,GNSS_T,
-L5,1,,GNSS_T,Shunt 1, at the edge of the ground
+L4,2,,/GNSS/GNSS_T,
+L5,1,,/GNSS/GNSS_T,Shunt 1, at the edge of the ground
 L5,2,,GND,
-C86,1,,GNSS_T,Series 2
-C86,2,,GNSS_RF,
-U18,11,RF_IN,GNSS_RF,TAU1113 datasheet V1.4 p11
+C86,1,,/GNSS/GNSS_T,Series 2
+C86,2,,/GNSS/GNSS_RF,
+U18,11,RF_IN,/GNSS/GNSS_RF,TAU1113 datasheet V1.4 p11

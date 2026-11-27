@@ -714,6 +714,34 @@ together: board 1f50d3f4 (from 46ea37c5). Copper kept or moved from the board be
    - Not done: production/ is still the `Airgradient-GO_3.0` set of the first layout (the next set takes the name
      3.1); the schematic's company field reads "Arigradient".
    Board 80d83495, schematic a085c627 (copies `_rev31_597a1559.kicad_pcb`, `_rev31_de6d385b.kicad_sch`).
+68. Schematic page arranged again (R-V3-60; Tanapat: "จัดหน้า schematic ใหม่ทั้งหมดให้ดูง่าย อนุญาติให้ย้ายของเดิมได้";
+   `eco/sch_eco_2026-11-27_page_layout.py`). One A1 sheet, 16 frames by function; 73 islands and 18 notes moved, each
+   island as one piece; 32 labels turned round, 23 parts' Reference/Value placed again. The board is not touched.
+   - Netlist the same (225 nets, 782 pins, 214 parts); ERC 243 -> 243, same count per type; DRC 112 -> 112, parity 0;
+     sch_lint warnings 120 -> 26.
+   Board 80d83495, schematic af58543f (copy `_page_a085c627.kicad_sch`).
+69. Five blocks in sub-sheets, the main sheet on A2 again (R-V3-61; Tanapat: "แยกเป็น hierarchacal sheet ได้ไหม";
+   `eco/sch_eco_2026-11-27_hierarchy.py`). The board file changes by text only: the 73 footprints of the five sheets
+   get the path, sheet name and sheet file of their symbols; the 52 nets that live inside one of those sheets take
+   its name (`/LED_1_R` -> `/LEDs/LED_1_R`; list `eco/net_renames_2026-11-27.csv`), 391 places. No copper moves.
+   - First every frame was made a sheet (root d8af4693, board 7105ff80, 73 nets renamed) and installed. Tanapat:
+     "ไม่เอาไม่ใช่ทุกอันแต่เป็นบาง part ที่ไม่จำเป็นต้องอยู่ใน sheet หลักเท่านั้น". Put back from the copies, then asked which:
+     Display, GNSS, LED driver and LEDs, Sensors and connectors, CO sensor AFE.
+   - Tried on the way and dropped: every named net through the root (47 "label not connected" errors on the root);
+     hierarchical labels in place of the local ones (drawn in line with the wire, they ran into their neighbours).
+     Taken: labels as they were, a port column at the left of each sub-sheet.
+   - Main sheet: eleven frames and a frame SUB-SHEETS on A2 (the page needs 566.4 x 393.7 mm, all there is); the
+     memory module's frame ends left of the title block.
+   - Nets the same pin for pin (225 / 782). Board against the new netlist: 790 pads, 0 wrong; 214 footprint links, 0
+     wrong; no track or zone on a net the netlist does not have.
+   - ERC 243 -> 243, same count per type. DRC 112 -> 112, the same items with the names mapped back; unconnected 0,
+     parity 0. net_diff 276 pins, 0 errors, 0 warnings after three tables took the new names.
+   - **From here on 52 nets have new names**: a tool of this folder that names a net of the display, GNSS, LED,
+     sensor or CO blocks must use `/Display/...`, `/GNSS/...`, `/LEDs/LED_n_c`, `/Sensors/...`, `/CO/...`. The nets of
+     the main sheet (battery, charger, MCU) keep their names. The scripts of steps 1 to 68 are records of the board
+     as it was named then.
+   Board 9d0fb60a, schematic root 1039b1a5 and five sheet files (copies `_hier_80d83495.kicad_pcb`,
+   `_hier_af58543f.kicad_sch`).
 Checks after steps 1 to 4: DRC 114 -> 113 (the C38/U26 courtyard item went with re-layout C), parity 0, every net of these blocks one piece but:
 the BMS sense taps (R5, R6, R9, C5, C10, C73, R12), Pack+ to U9/C35 (GNSS backup) and U24/C84 (CO LDO), the unfitted joins
 (R35, R46, C23) and the +3.3V distribution (the plane comes later).

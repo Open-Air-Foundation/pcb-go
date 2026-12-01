@@ -1,8 +1,8 @@
 # New layout of GO main 3.0: intake (branch `v3-fixed-parts`, 2026-11-20)
 
 Why a new layout: Tanapat, 2026-11-20, after the electrical check of the whole board and Xin's review in
-AGFW-878: the board of `v3-reroute` (7a187ca) is the v2 placement with ten ECOs on top. He had the board
-stripped to the parts the enclosure fixes (aaef590) and asked for a new layout of everything else.
+AGFW-878: the board of `v3-reroute` (b8e23c4) is the v2 placement with ten ECOs on top. He had the board
+stripped to the parts the enclosure fixes (c283c07) and asked for a new layout of everything else.
 
 ## 1. Outline
 The outline of v2/v3, unchanged (63.00 x 88.39 mm with the cell cut-out and the sensor tab). Answer: Tanapat
@@ -522,7 +522,7 @@ together: board 1f50d3f4 (from 46ea37c5). Copper kept or moved from the board be
    - DC solver: +3.3V 6.7 -> 7.8 mV at 0.81 A.
    Board 99b87086 (copy `_led2_bc01adfa.kicad_pcb`).
 50. GPS step (`relayout_2026-11-26_gps.py`, routes in `tools/gps/gps_plan.py`): the GNSS feed of R-V3-31/R-V3-34 drawn
-   again as 7a187ca had it; the parts had not moved.
+   again as b8e23c4 had it; the parts had not moved.
    - AE1.1 to L4 to L5 is 0.5 mm; L5 to C86 to U18 pin 11 is 0.25 mm. A 45-degree piece inside AE1.1 takes the end to
      the pad's centre (RT-10).
    - Ground vias stand at (153.55, 68.45), (153.50, 66.25) and (152.40, 70.50) (U18 pin 10). The old vias at
@@ -531,9 +531,9 @@ together: board 1f50d3f4 (from 46ea37c5). Copper kept or moved from the board be
    - DRC 113 -> 113, unconnected 30 -> 26. angles, bends and pad audit 0. AE1: the feed (GNSS_T 1.34 mm) and VDD_SW
      (In3) as before.
    Board 00c6bbd5 (copy `_gps_99b87086.kicad_pcb`).
-51. PM bus (`relayout_2026-11-26_pm_bus.py`, `tools/pm_bus/pm_plan.py`): PM_SDA/PM_SCL, U15 to CN1, F.Cu 0.2 mm as 7a187ca had
+51. PM bus (`relayout_2026-11-26_pm_bus.py`, `tools/pm_bus/pm_plan.py`): PM_SDA/PM_SCL, U15 to CN1, F.Cu 0.2 mm as b8e23c4 had
    them. DRC 113 -> 113, unconnected 26 -> 24; every other check as before. Board 1fc7e41d (copy `_pm_00c6bbd5.kicad_pcb`).
-52. C75-C82 middle node (`relayout_2026-11-26_c75.py`): one 0.3 mm F.Cu track as 7a187ca had it. Unconnected 24 -> 23. Board a72d975e.
+52. C75-C82 middle node (`relayout_2026-11-26_c75.py`): one 0.3 mm F.Cu track as b8e23c4 had it. Unconnected 24 -> 23. Board a72d975e.
 53. CO read-out block, part 1 (`relayout_2026-11-26_co_part1.py`; every part is DNP). 21 of 23 links joined.
    - Tools: `tools/co/co_pre.py` (hand), the router (`Reports/.../co-2026-11-26/route_batch_e.sh`, In2 at cost 1.0),
      then `tools/co/co_fix.py` (hand).

@@ -1,6 +1,6 @@
 """Placement plan of the new layout (branch v3-fixed-parts, Tanapat 2026-11-20).
 
-Start: where each part stood on v3-reroute at 7a187ca (placement_v3_reroute.json). A block that keeps its
+Start: where each part stood on v3-reroute at b8e23c4 (placement_v3_reroute.json). A block that keeps its
 area keeps those places. A block that moves is moved as a whole, so the distances inside it (capacitor to
 pin, loop areas) stay what the earlier checks passed:
 

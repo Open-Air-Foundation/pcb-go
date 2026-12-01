@@ -1,7 +1,7 @@
 """The GNSS feed as a hand.py plan (2026-11-26, GPS step; Tanapat: "ลากที่ละส่วน ... ต่อไปทำ GPS").
 usage: python3 gps_plan.py OUT.json        then KPY ../hand/hand.py check|apply BOARD OUT.json
 
-The feed of R-V3-31 and R-V3-34 as the board had it before the copper was cleared (7a187ca); the parts have not moved.
+The feed of R-V3-31 and R-V3-34 as the board had it before the copper was cleared (b8e23c4); the parts have not moved.
 - AE1.1 to L4.1 and L4.2 to L5.1 (the T node): 0.5 mm on F.Cu at y 67.89, 0.25 mm north of AE1.1's centre line.
   RT-10 (2026-11-26) wants the end at the pad's centre, so a 45-degree piece inside AE1.1 takes it there; the feed
   outside the pad is unchanged.

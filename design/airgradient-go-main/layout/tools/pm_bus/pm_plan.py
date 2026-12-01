@@ -1,6 +1,6 @@
 """PM bus (U15 pins 4/5 to CN1 pins 2/3) as a hand.py plan (2026-11-26; Tanapat: "ทำจนครบทั้งหมด").
 usage: python3 pm_plan.py OUT.json        then KPY ../hand/hand.py check|apply BOARD OUT.json
-F.Cu, 0.2 mm as 7a187ca had it, every bend 45 degrees. PM_SCL drops from CN1.3 and turns into U15.5 through a 45-degree
+F.Cu, 0.2 mm as b8e23c4 had it, every bend 45 degrees. PM_SCL drops from CN1.3 and turns into U15.5 through a 45-degree
 cut. PM_SDA drops from CN1.2 and runs on the parallel diagonal x + y = 253.15, 0.14 mm from that cut, into U15.4.
 """
 import json, sys

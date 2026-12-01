@@ -9,7 +9,7 @@ U18), where R-V3-31 states four and R-V3-34 six. gnd_via_spots.py lists what the
   (B.Cu, y 69.74) was 0.06 mm too near, so it steps 0.16 mm north for 1.5 mm (the blocker, moved the least). Pin 10 is
   U18's ground pin beside RF_IN: its two vias so far stand 1.2 and 1.3 mm from the pad's centre.
 - (161.30, 71.06), the stitching via of R-V3-31 south of the clear area: back where it was.
-Not possible: U18 pin 12's centre (U20 pin 24 is under it on B.Cu); the east ends of U18 pins 10 and 12, where 7a187ca
+Not possible: U18 pin 12's centre (U20 pin 24 is under it on B.Cu); the east ends of U18 pins 10 and 12, where b8e23c4
 had two (they touch the pad: rule 7; the gap to C86 is 0.44 mm, 0.01 mm short for the smallest via); (153.46, 69.75),
 where MOSI and ePaper BUSY (In3) pass and MCU_TX leaves MOSI no way round; and anything east of x 154.30, where no
 layer has ground. That makes five within 1 mm, and seven within 1.2 mm.

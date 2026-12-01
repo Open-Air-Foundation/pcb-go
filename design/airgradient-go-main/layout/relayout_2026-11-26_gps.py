@@ -2,7 +2,7 @@
 usage: <KiCad python> relayout_2026-11-26_gps.py BOARD.kicad_pcb (project files beside it; after
 relayout_2026-11-26_led_part2.py). The routes are layout/tools/gps/gps_plan.py, drawn by layout/tools/hand/hand.py.
 
-The GNSS feed of R-V3-31 and R-V3-34, as the board had it before the copper was cleared (7a187ca); the parts have not
+The GNSS feed of R-V3-31 and R-V3-34, as the board had it before the copper was cleared (b8e23c4); the parts have not
 moved.
 - 0.5 mm from AE1.1 through L4 to L5 (the T node), at y 67.89; a 45-degree piece inside AE1.1 takes the end to the
   pad's centre (RT-10).

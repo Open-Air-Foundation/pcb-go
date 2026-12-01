@@ -3,7 +3,7 @@ the band that opens, and VDD_SW's link through the BT1/AE1 neck drawn to where t
 Tanapat, to the proposal that came with the S11 measurement of a 3.0 board: "ที่ตามที่แนะนำ" (read as "do as
 recommended").
 usage: <KiCad python> relayout_2026-11-27_gnss_setback.py BOARD.kicad_pcb (project files beside it; the board of commit
-fb935fd, after relayout_2026-11-27_usb_uncoupled.py and the net names of eco/sch_eco_2026-11-27_hierarchy.py).
+b116c67, after relayout_2026-11-27_usb_uncoupled.py and the net names of eco/sch_eco_2026-11-27_hierarchy.py).
 Made with layout/tools/ae1/plane_setback.py, layout/tools/ae1/vdd_sw_link.py and
 layout/tools/planes/gnd_stitch.py --fence gnss-antenna; this file replays their result.
 - Rule area gnss-antenna-setback on In2 and In3: gnss-antenna's outline grown by 1.0 mm, pours not allowed. +3.3V

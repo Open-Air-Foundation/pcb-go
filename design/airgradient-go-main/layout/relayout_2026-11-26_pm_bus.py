@@ -1,6 +1,6 @@
 """Re-layout C, 2026-11-26: PM bus (Tanapat: "ทำจนครบทั้งหมด"). usage: <KiCad python> relayout_2026-11-26_pm_bus.py
 BOARD.kicad_pcb (project files beside it; after relayout_2026-11-26_gps.py). Routes: layout/tools/pm_bus/pm_plan.py.
-PM_SDA and PM_SCL from U15 pins 4/5 to CN1 pins 2/3, F.Cu 0.2 mm as 7a187ca had them, with 45-degree bends only.
+PM_SDA and PM_SCL from U15 pins 4/5 to CN1 pins 2/3, F.Cu 0.2 mm as b8e23c4 had them, with 45-degree bends only.
 Checks:
 - DRC 172 -> 172, the same items (scratch copies); unconnected 26 -> 24.
 - angles.py 0, bend check 0, pad audit 0.

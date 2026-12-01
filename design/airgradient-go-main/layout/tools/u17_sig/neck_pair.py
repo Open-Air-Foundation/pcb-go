@@ -1,5 +1,5 @@
-"""MCU_RX and MCU_TX through the neck north of BT1's screw, as the earlier board 7a187ca had them (git show
-7a187ca:PCB/airgradient-go-main/airgradient-go-main.kicad_pcb): F.Cu, 0.195 mm wide, MCU_RX the inner lane at y 69.535,
+"""MCU_RX and MCU_TX through the neck north of BT1's screw, as the earlier board b8e23c4 had them (git show
+b8e23c4:PCB/airgradient-go-main/airgradient-go-main.kicad_pcb): F.Cu, 0.195 mm wide, MCU_RX the inner lane at y 69.535,
 MCU_TX the outer at y 69.830, between the GNSS feed's 1 mm (R-V3-31) and the screw hole's 0.2 mm. The router joins
 their ends (153.70, 71.38) / (154.00, 71.50) on the west and (157.29, 72.02) / (157.00, 72.14) on the east.
 Measured: 1.30 mm to the feed's way, 1.37 mm to C86.2, 2.21 mm to AE1.1, 0.41 mm to the hole. usage: KPY neck_pair.py BOARD [GROUP]"""

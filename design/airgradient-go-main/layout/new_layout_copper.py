@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Copper of the new layout, step 1: what v3-reroute had and still fits (branch v3-fixed-parts, 2026-11-20).
 
-plan.py keeps 167 of 232 parts where v3-reroute (7a187ca) had them and moves two blocks as a whole. Their
+plan.py keeps 167 of 232 parts where v3-reroute (b8e23c4) had them and moves two blocks as a whole. Their
 copper comes with them, so the clusters that were brought up on v2 and v3 (charger, USB, NAND, display
 booster, GNSS feed, the lanes through the rails and the neck) are the same copper as before:
 

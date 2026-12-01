@@ -1,6 +1,6 @@
 """Re-layout C, 2026-11-26: C75-C82 middle node (Tanapat: "ทำจนครบทั้งหมด"). usage: <KiCad python>
 relayout_2026-11-26_c75.py BOARD.kicad_pcb (project files beside it; after relayout_2026-11-26_pm_bus.py).
-One 0.3 mm F.Cu track between C75.2 and C82.1, as 7a187ca had it (layout/tools/c75/c75_plan.py).
+One 0.3 mm F.Cu track between C75.2 and C82.1, as b8e23c4 had it (layout/tools/c75/c75_plan.py).
 Checks: DRC 172 -> 172 the same items (scratch copies), unconnected 24 -> 23, every other check as before.
 """
 import json

@@ -2,7 +2,7 @@
 """Copper zones and rule areas of the new layout (branch v3-fixed-parts, 2026-11-20).
 
 The six layers keep the roles of R-V3-41: F.Cu / In1 GND / In2 power / In3 switched rail / In4 GND / B.Cu.
-Every zone of v3-reroute (7a187ca) is drawn again with the outline it had, except:
+Every zone of v3-reroute (b8e23c4) is drawn again with the outline it had, except:
 
   moved with its block   a zone that lay inside a block of parts that moved as a whole (new_layout_copper.py
                          finds the blocks) goes with them: the DC/DC converter's three F.Cu zones, the

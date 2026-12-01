@@ -1,6 +1,6 @@
 {
  "block": "buses-levels",
- "board": "GO main 3.1, branch v3-fixed-parts, commit 35a7ebf, board sha1 8c3e6696",
+ "board": "GO main 3.1, branch v3-fixed-parts: first run on commit 35a7ebf (board sha1 8c3e6696); re-run 2026-12-01 on the working tree, board sha1 842d8600, root schematic abdac7e8 (GNSS-only load switch)",
  "values": {
   "R26": "4.7K 1%",
   "R30": "4.7K 1%",
@@ -80,11 +80,11 @@
   "C_rail_SW": "13.4u",
   "C_CHG_INT_hi": "13.83p",
   "C_EN_SW_hi": "12.82p",
-  "C_EXP_INT_hi": "6.481p",
+  "C_EXP_INT_hi": "6.572p",
   "C_EXP_RST_hi": "4.489p",
   "C_INT_hi": "8.082p",
-  "C_MCU_RX_hi": "12.25p",
-  "C_MCU_TX_hi": "11.21p",
+  "C_MCU_RX_hi": "12.41p",
+  "C_MCU_TX_hi": "11.71p",
   "C_U0RXD_hi": "7.015p",
   "C_U0TXD_hi": "7.016p",
   "C_cu_SCL_hi": "43.43p",
@@ -111,7 +111,38 @@
   "Cb_SCL_hi": "180.8p",
   "Cb_SDA_lo": "100p",
   "Cb_SCL_lo": "100.1p",
-  "T_half_SCL": "5u"
+  "T_half_SCL": "5u",
+  "C_D9A_hi": "1.306p",
+  "C_D9A_lo": "0.796p",
+  "C_GNSS_TXD_hi": "1.7p",
+  "C_GNSS_TXD_lo": "1.206p",
+  "C_MCU_TX_lo": "9.266p",
+  "C_S12_EN_hi": "10.34p",
+  "C_S12_EN_lo": "8.13p",
+  "Cm_D9A_BOOST": "0.0109p",
+  "Cm_MCU_TX_MCU_RX": "0.5602p",
+  "Cm_S12_EN_EXP_INT": "0.007199p",
+  "Cm_S12_EN_MOSI": "0.0206p",
+  "Cm_S12_EN_U0TXD": "0.05085p",
+  "R79": "51K 1%",
+  "R80": "51K 1%",
+  "R44": "100K 1%",
+  "Vf_D9": "0.325 39%",
+  "Vf_D9_typ": 0.29,
+  "Vf_D9_hi": 0.45,
+  "Cj_D9_lo": "2p",
+  "Cj_D9_hi": "6p",
+  "I_d9_lk_on": "1u",
+  "RPU_esp": "45K 30%",
+  "VOH_drop_u27": 0.1,
+  "R_u27": 100,
+  "Ioff_u27": "0.5u",
+  "tpd_u27": "5n",
+  "V_S12": "3.31 2%",
+  "I_en_s12": "1u",
+  "Cpin_U17_P_lo": "7.5p",
+  "Cpin_gnss_lo": "5p",
+  "V_boost": 22
  },
  "value_sources": {
   "R26, R30": "netlist and IN/bom.csv: 4.7K C25900 (UNI-ROYAL 0402WGF4701TCE, F = 1 %), R-V3-51",
@@ -156,7 +187,21 @@
   "R_bq_int": "BQ25628 INT 0.3 V at 5 mA = 60 ohm (p15)",
   "R_tca_int": "TCA6408A INT 0.4 V at 3 mA = 133 ohm (p7)",
   "C_rail_SW": "VDD_SW decoupling: C89, C90 0.1 uF, C46 1 uF, C44 1 uF, C39 0.1 uF, C52, C57 0.1 uF, C50 1 uF, C65 10 uF, C40 1 uF (netlist): 14.5 uF nominal, 13.4 uF with DC bias at 2 V assumed",
-  "T_half_SCL": "assumed: 100 kHz (R-V3-51) with equal halves, the ESP32 counting its high period from its own release of SCL (no clock synchronisation); the ESP32-C5 technical reference manual is not in documents/"
+  "T_half_SCL": "assumed: 100 kHz (R-V3-51) with equal halves, the ESP32 counting its high period from its own release of SCL (no clock synchronisation); the ESP32-C5 technical reference manual is not in documents/",
+  "R79, R80": "snapshot netlist and schematic fields (2026-12-01): 51K RC0402FR-0751KL, C107229 (F = 1 %); R79 Net-(D9-A) to VDD_GPS, R80 VDD_SW to GND",
+  "R44": "snapshot netlist: 100K C60491 (0402WGF1003TCE, 1 %), /S12_EN to VDD_S12",
+  "Vf_D9, Vf_D9_typ, Vf_D9_hi": "ASSUMED, no RB751V40 datasheet in documents/ or design/parts/: Vf of D9 at the ~50 uA R79 passes. 0.29 V at 25 C (a 0.37 V-at-1 mA small Schottky, the figure this part number is sold on, less 26 mV x ln 20), 0.45 V cold (+2 mV/K to -40 C, rounded up); calc range 0.20-0.45 V",
+  "Cj_D9_lo, Cj_D9_hi": "ASSUMED (no datasheet): D9 junction capacitance 2 pF (typical small-signal Schottky at 1 V) to 6 pF (zero bias, margin)",
+  "I_d9_lk_on": "ASSUMED: D9 leakage while the GNSS is on and U0TXD is high, reverse bias at most V_3V3 - V_GPS (<= 0.13 V at opposite 2 % corners): 1 uA",
+  "RPU_esp": "ESP32-C5-MINI-1 v1.4 Table 6-3 p32: internal weak pull-up 45 kOhm typ, no min/max: +-30 % assumed; on U0RXD after reset (chip datasheet v1.5 Table 2-1 p20, IE, WPU: a chip-only figure)",
+  "VOH_drop_u27, R_u27, Ioff_u27, tpd_u27": "ASSUMED, no SN74AUP1G34 datasheet in documents/ or design/parts/: AUP-family CMOS output VOH >= VCC - 0.1 V at <= 20 uA, output resistance 100 ohm (about 0.4 V at 4 mA), Ioff 0.5 uA with VCC = 0, tpd 5 ns at 3.3 V",
+  "V_S12": "VDD_S12 = +3.3V through JP4 (pad 1 +3.3V bridged to pad 2, board 842d8600): 3.31 V +-2 % as V_*",
+  "I_en_s12": "ASSUMED: S12 EN input leakage, not given in PSP15871 Rev 4: 1 uA",
+  "Cpin_U17_P_lo": "TCA6408A SCPS192E 6.5 p7: P-port Cio 7.5 pF typ",
+  "Cpin_gnss_lo": "TAU1113 gives no pin capacitance: 5 pF assumed at the low end (10 pF high, Cpin_gnss_hi)",
+  "V_boost": "ePaper boost switch node Net-(Q5-D) (L3, Q5, D5): swings to about VGH + diode; SSD1680 Rev 0.14 DC characteristics p41 VGH 20.5 V max; 22 V assumed",
+  "C_S12_EN_*, C_D9A_*, C_GNSS_TXD_*, C_MCU_TX_lo": "bus_geom.py on board 842d8600 (copper + vias + pad metal), lo/hi as the other nets",
+  "Cm_*": "xtalk_fd.py on board 842d8600: 2-D FD solve of each routed neighbour pair, er 4.6, times the parallel run (nbr list in the script); Cm_D9A_BOOST is an envelope (3 mm x 2)"
  },
  "assertions": [
   {
@@ -296,37 +341,41 @@
   },
   {
    "id": "BUS-16",
-   "claim": "VDD_SW off: bus idle high, unpowered parts not started",
+   "claim": "[superseded 2026-12-01] VDD_SW off: bus idle high, unpowered parts not started",
    "kind": "sim",
    "bench": "i2c_vddsw_off.cir",
    "meas": "vhi_nostart",
    "min": 2.64,
    "unit": "V",
-   "source": "LIS2DH12 Rev 6 Table 6 p12 (VIH 0.8 Vdd_IO = 2.65 V at 3.31 V); TCA6408A p5 0.7 VCCI"
+   "source": "LIS2DH12 Rev 6 Table 6 p12 (VIH 0.8 Vdd_IO = 2.65 V at 3.31 V); TCA6408A p5 0.7 VCCI",
+   "superseded": "2026-12-01: the bench models the switched I2C parts' ESD diodes into an off VDD_SW; since the jumper turn (board 842d8600) no I2C part is on VDD_SW: see BUS-98"
   },
   {
    "id": "BUS-17",
-   "claim": "VDD_SW off: bus idle high once the GNSS starts",
+   "claim": "[superseded 2026-12-01] VDD_SW off: bus idle high once the GNSS starts",
    "kind": "sim",
    "bench": "i2c_vddsw_off.cir",
    "meas": "vhi_gnss",
    "min": 2.64,
    "unit": "V",
-   "source": "LIS2DH12 Rev 6 Table 6 p12 (VIH 0.8 Vdd_IO); TAU1113 Tuya p6 (operates from 2.0 V, 16 mA)"
+   "source": "LIS2DH12 Rev 6 Table 6 p12 (VIH 0.8 Vdd_IO); TAU1113 Tuya p6 (operates from 2.0 V, 16 mA)",
+   "superseded": "2026-12-01: as BUS-16: with no I2C part on VDD_SW the bus is not back-fed and the GNSS cannot start from it through the bus: see BUS-98",
+   "severity": "warn"
   },
   {
    "id": "BUS-18",
-   "claim": "VDD_SW off: SDA rise to 0.7 VDD, parts not started",
+   "claim": "[superseded 2026-12-01] VDD_SW off: SDA rise to 0.7 VDD, parts not started",
    "kind": "sim",
    "bench": "i2c_vddsw_off.cir",
    "meas": "tr_off",
    "max": "1000n",
    "unit": "s",
-   "source": "NXP UM10204 rev 6 Table 10 (t_r <= 1000 ns, Standard-mode, the bus speed R-V3-51 sets)"
+   "source": "NXP UM10204 rev 6 Table 10 (t_r <= 1000 ns, Standard-mode, the bus speed R-V3-51 sets)",
+   "superseded": "2026-12-01: as BUS-16: see BUS-98 (the bus rise is BUS-03/04 whatever VDD_SW does)"
   },
   {
    "id": "BUS-19",
-   "claim": "SHT4x pin under VDD + 0.3 V with VDD_SW on",
+   "claim": "SHT4x pin under VDD + 0.3 V; VDD_SHT on +3.3V (JP2, board 842d8600)",
    "kind": "calc",
    "expr": "V_3V3/(V_SHT_on+0.3)",
    "max": 1,
@@ -334,27 +383,31 @@
   },
   {
    "id": "BUS-20",
-   "claim": "SHT4x pin under VDD + 0.3 V with VDD_SW off",
+   "claim": "[superseded 2026-12-01] SHT4x pin under VDD + 0.3 V with VDD_SW off",
    "kind": "calc",
    "expr": "V_3V3/(V_SHT_off+0.3)",
    "max": 1,
-   "source": "SHT4x datasheet v7.3 Table 6 p10 (any pin VSS - 0.3 ... VDD + 0.3 V); requirements.md Load switch ECO Open 'I2C with VDD_SW off'"
+   "source": "SHT4x datasheet v7.3 Table 6 p10 (any pin VSS - 0.3 ... VDD + 0.3 V); requirements.md Load switch ECO Open 'I2C with VDD_SW off'",
+   "superseded": "2026-12-01: U12 SHT4x is on +3.3V (JP2 pad 1 bridged), never unpowered while the pull-ups are up; BUS-19 holds: see BUS-98",
+   "severity": "warn"
   },
   {
    "id": "BUS-21",
-   "claim": "S12 SDA/SCL injection current with VBB off",
+   "claim": "[superseded 2026-12-01] S12 SDA/SCL injection current with VBB off",
    "kind": "calc",
    "expr": "V_3V3/R26",
    "max": "15m",
    "unit": "A",
-   "source": "Senseair S12 PSP15871 Rev 4 4.4 p6 (input current +-15 mA); 4.1 p5 lists VBB + 0.3 V as the operating range"
+   "source": "Senseair S12 PSP15871 Rev 4 4.4 p6 (input current +-15 mA); 4.1 p5 lists VBB + 0.3 V as the operating range",
+   "superseded": "2026-12-01: U16 S12 VBB is +3.3V (JP4): VBB is off only together with the pull-ups: see BUS-98"
   },
   {
    "id": "BUS-22",
-   "claim": "SGP41 SDA/SCL limit while unpowered",
+   "claim": "[superseded 2026-12-01] SGP41 SDA/SCL limit while unpowered",
    "kind": "review",
-   "done": "",
-   "source": "Sensirion SGP41 datasheet v1.0 Table 5 p7 lists supply ratings only: no pin rating to judge against"
+   "done": "Claude 2026-12-01, snapshot netlist: JP1 pad 1 (+3.3V) bridged to pad 2 (VDD_SGP); U10 is powered whenever R26/R30 are: the unpowered case does not arise as built. Closed as not applicable (superseded, BUS-98).",
+   "source": "Sensirion SGP41 datasheet v1.0 Table 5 p7 lists supply ratings only: no pin rating to judge against",
+   "superseded": "2026-12-01: U10 SGP41 is on +3.3V (JP1): it is not unpowered while the bus is pulled up; closed as not applicable: see BUS-98"
   },
   {
    "id": "BUS-23",
@@ -409,35 +462,39 @@
   },
   {
    "id": "BUS-29",
-   "claim": "UART ESP32 TXD high over TAU1113 VIH",
+   "claim": "[superseded 2026-12-01] UART ESP32 TXD high over TAU1113 VIH",
    "kind": "calc",
    "expr": "(0.8*V_3V3 - I_iz_gnss*R74)/(0.67*V_GPS)",
    "min": 1,
-   "source": "ESP32-C5-MINI-1 v1.4 Table 6-3 p32 (VOH 0.8 VDD); TAU1113 Table 7 printed p16 (VIH 0.67 VDD)"
+   "source": "ESP32-C5-MINI-1 v1.4 Table 6-3 p32 (VOH 0.8 VDD); TAU1113 Table 7 printed p16 (VIH 0.67 VDD)",
+   "superseded": "2026-12-01: U0TXD now reaches RXD1 through R74 and D9; the high level is R79's: see BUS-76"
   },
   {
    "id": "BUS-30",
-   "claim": "UART ESP32 TXD low under TAU1113 VIL",
+   "claim": "[superseded 2026-12-01] UART ESP32 TXD low under TAU1113 VIL",
    "kind": "calc",
    "expr": "(0.1*V_3V3 + I_iz_gnss*R74)/(0.27*V_GPS)",
    "max": 1,
-   "source": "ESP32 v1.4 p32 (VOL 0.1 VDD); TAU1113 Table 7 printed p16 (VIL 0.27 VDD)"
+   "source": "ESP32 v1.4 p32 (VOL 0.1 VDD); TAU1113 Table 7 printed p16 (VIL 0.27 VDD)",
+   "superseded": "2026-12-01: the low level now includes D9's Vf: see BUS-75"
   },
   {
    "id": "BUS-31",
-   "claim": "UART TAU1113 TXD high over ESP32 VIH",
+   "claim": "[superseded 2026-12-01] UART TAU1113 TXD high over ESP32 VIH",
    "kind": "calc",
    "expr": "(VOH_gnss - IIH_esp*R75)/(0.75*V_3V3)",
    "min": 1,
-   "source": "TAU1113 Table 7 printed p17 (VOH 2.64 V at 5.3 mA, VDD 3.3 V); ESP32 v1.4 p32 (VIH 0.75 VDD)"
+   "source": "TAU1113 Table 7 printed p17 (VOH 2.64 V at 5.3 mA, VDD 3.3 V); ESP32 v1.4 p32 (VIH 0.75 VDD)",
+   "superseded": "2026-12-01: U18 TXD1 now drives U27 (BUS-82); U27 drives U0RXD: see BUS-83"
   },
   {
    "id": "BUS-32",
-   "claim": "UART TAU1113 TXD low under ESP32 VIL",
+   "claim": "[superseded 2026-12-01] UART TAU1113 TXD low under ESP32 VIL",
    "kind": "calc",
    "expr": "(VOL_gnss + IIH_esp*R75)/(0.25*V_3V3)",
    "max": 1,
-   "source": "TAU1113 Table 7 printed p17 (VOL 0.4 V at 3.9 mA); ESP32 v1.4 p32 (VIL 0.25 VDD)"
+   "source": "TAU1113 Table 7 printed p17 (VOL 0.4 V at 3.9 mA); ESP32 v1.4 p32 (VIL 0.25 VDD)",
+   "superseded": "2026-12-01: as BUS-31: see BUS-82, BUS-84"
   },
   {
    "id": "BUS-33",
@@ -445,34 +502,38 @@
    "kind": "calc",
    "expr": "V_3V3/3.6",
    "max": 1,
-   "source": "TAU1113 Table 5 printed p14 (digital I/O input -0.5 ... 3.6 V, not tied to VDD)"
+   "source": "TAU1113 Table 5 printed p14 (digital I/O input -0.5 ... 3.6 V, not tied to VDD)",
+   "note": "still valid 2026-12-01: RXD1's high is now R79's (VDD_GPS, never above +3.3V); D9 keeps U0TXD from raising RXD1 above VDD_GPS, so V_3V3/3.6 still bounds it"
   },
   {
    "id": "BUS-34",
-   "claim": "UART edge at U18 RXD1 through R74, 10-90 %",
+   "claim": "[superseded 2026-12-01] UART edge at U18 RXD1 through R74, 10-90 %",
    "kind": "sim",
    "bench": "uart_rc.cir",
    "meas": "tr_gnss_rx",
    "max": "543n",
    "unit": "s",
-   "source": "assumed criterion: one 16x oversampling period at 115200 baud (8.68 us / 16); neither the module nor the TAU1113 document gives an edge limit; TAU1113 default 9600 baud (Tuya printed p23)"
+   "source": "assumed criterion: one 16x oversampling period at 115200 baud (8.68 us / 16); neither the module nor the TAU1113 document gives an edge limit; TAU1113 default 9600 baud (Tuya printed p23)",
+   "superseded": "2026-12-01: uart_rc.cir models the old direct path; the new TX edge is BUS-77/78/79 (uart_gnss_d9_u27.cir)"
   },
   {
    "id": "BUS-35",
-   "claim": "UART edge at U4 RXD0 through R75, 10-90 %",
+   "claim": "[superseded 2026-12-01] UART edge at U4 RXD0 through R75, 10-90 %",
    "kind": "sim",
    "bench": "uart_rc.cir",
    "meas": "tr_esp_rx",
    "max": "543n",
    "unit": "s",
-   "source": "assumed criterion: one 16x oversampling period at 115200 baud; no document gives an edge limit"
+   "source": "assumed criterion: one 16x oversampling period at 115200 baud; no document gives an edge limit",
+   "superseded": "2026-12-01: uart_rc.cir models the old direct path; the new RX edge is BUS-85"
   },
   {
    "id": "BUS-36",
-   "claim": "R75 contention current and the GNSS output rating",
+   "claim": "[superseded 2026-12-01] R75 contention current and the GNSS output rating",
    "kind": "review",
    "source": "R-V3-25; TAU1113 Table 7 printed p17 (output characterised at 5.3 mA high, 3.9 mA low; no output current rating)",
-   "done": "Claude 2026-11-30, netlist IN/sch.net: a UART tool driving U0RXD against U18 TXD1 sees V/R75 = 3.31 V / 499 = 6.6 mA, above the 3.9-5.3 mA the TAU1113 is characterised at; the document gives no absolute output current, so it is not a rating breach. In normal use both ends are CMOS inputs (1 uA). Back-feed through R74 with VDD_SW off: agent load-switch."
+   "done": "Claude 2026-11-30, netlist IN/sch.net: a UART tool driving U0RXD against U18 TXD1 sees V/R75 = 3.31 V / 499 = 6.6 mA, above the 3.9-5.3 mA the TAU1113 is characterised at; the document gives no absolute output current, so it is not a rating breach. In normal use both ends are CMOS inputs (1 uA). Back-feed through R74 with VDD_SW off: agent load-switch.",
+   "superseded": "2026-12-01: R75 now meets U27's output; a UART tool on U0RXD still drives 6.6 mA; U27's output rating is part of BUS-82"
   },
   {
    "id": "BUS-37",
@@ -729,19 +790,21 @@
   },
   {
    "id": "BUS-69",
-   "claim": "Always-connected current in deep sleep, VDD_SW on",
+   "claim": "[superseded 2026-12-01] Always-connected current in deep sleep, VDD_SW on",
    "kind": "calc",
    "expr": "V_ACC/R_sa0_pu + V_3V3/(R76+R77)",
    "unit": "A",
-   "source": "no standby budget in requirements.md or SPEC-SHEET.md (section 6: battery life not specified); paths in summary.md"
+   "source": "no standby budget in requirements.md or SPEC-SHEET.md (section 6: battery life not specified); paths in summary.md",
+   "superseded": "2026-12-01: R80 (65 uA while VDD_SW is on) is new: see BUS-99"
   },
   {
    "id": "BUS-70",
-   "claim": "Always-connected current in deep sleep, VDD_SW off",
+   "claim": "[superseded 2026-12-01] Always-connected current in deep sleep, VDD_SW off",
    "kind": "calc",
    "expr": "V_ACC/R_sa0_pu + V_3V3/R33",
    "unit": "A",
-   "source": "no standby budget in requirements.md or SPEC-SHEET.md; paths in summary.md"
+   "source": "no standby budget in requirements.md or SPEC-SHEET.md; paths in summary.md",
+   "superseded": "2026-12-01: U27's Ioff path is new: see BUS-100"
   },
   {
    "id": "BUS-71",
@@ -752,10 +815,10 @@
   },
   {
    "id": "BUS-72",
-   "claim": "Digital nets on U9's 2.8 V rail (VDD_BAK)",
+   "claim": "Digital nets on U9's rail (VDD_BAK; U9 is the 3.3 V TPS7A0233P since 2026-12-01)",
    "kind": "review",
    "source": "netlist IN/sch.net; design/parts/ADS1115IDGSR/part.md (digital pins -0.3 ... 5.5 V, independent of VDD, p4)",
-   "done": "Claude 2026-11-30, netlist: VDD_BAK feeds U18 V_BCKP (a supply pin) and the not-fitted CO block only. No fitted digital net runs between the 2.8 V rail and another rail. If U22/U23 are fitted they sit on the +3.3V-pulled SDA/SCL: the ADS1115's pins are rated to 5.5 V regardless of VDD; design/parts/LMP91002SDX/part.md gives no SDA/SCL rating."
+   "done": "Claude 2026-11-30, netlist: VDD_BAK feeds U18 V_BCKP (a supply pin) and the not-fitted CO block only. No fitted digital net runs between the 2.8 V rail and another rail. If U22/U23 are fitted they sit on the +3.3V-pulled SDA/SCL: the ADS1115's pins are rated to 5.5 V regardless of VDD; design/parts/LMP91002SDX/part.md gives no SDA/SCL rating. Re-read 2026-12-01 (snapshot netlist): unchanged, VDD_BAK still feeds U18 pin 6 (V_BCKP) and the not-fitted CO block only; at 3.3 V the ADS1115 note still holds."
   },
   {
    "id": "BUS-73",
@@ -774,6 +837,214 @@
    "min": "4u",
    "unit": "s",
    "source": "LIS2DH12 Rev 6 Table 8 p14 (tw(SCLH) >= 4.0 us, Standard-mode, measured at 0.2 and 0.8 Vdd_IO)"
+  },
+  {
+   "id": "BUS-75",
+   "kind": "calc",
+   "max": 1,
+   "claim": "UART TX, GNSS on: RXD1 low through D9 (ESP32 VOL + I x (Rdrv + R74) + D9 Vf) under TAU1113 VIL; Vf assumed 0.20-0.45 V",
+   "expr": "(0.1*V_3V3 + (V_GPS - 0.1*V_3V3 - Vf_D9)/(R79 + R74 + R_esp_drv)*(R74 + R_esp_drv) + Vf_D9 + I_iz_gnss*R74)/(0.27*V_GPS)",
+   "source": "TAU1113 (Tuya 2025-02-24) Table 7 printed p16 (VIL 0.27 VDD); ESP32-C5-MINI-1 v1.4 Table 6-3 p32-33 (VOL 0.1 VDD at a high-impedance load, note 2); D9 Vf ASSUMED (no RB751V40 datasheet on file, value_sources)"
+  },
+  {
+   "id": "BUS-76",
+   "kind": "calc",
+   "min": 1,
+   "claim": "UART TX, GNSS on: RXD1 high (R79 to VDD_GPS; U0TXD high or high-Z) over TAU1113 VIH, with RXD1 and D9 leakage",
+   "expr": "(V_GPS - (I_iz_gnss + I_d9_lk_on)*R79)/(0.67*V_GPS)",
+   "source": "TAU1113 Table 7 printed p16 (VIH 0.67 VDD, IIZ +-1 uA); D9 leakage at <= 0.13 V reverse ASSUMED 1 uA"
+  },
+  {
+   "id": "BUS-77",
+   "kind": "sim",
+   "bench": "uart_gnss_d9_u27.cir",
+   "meas": "tdr_rxd1",
+   "max": "2.17u",
+   "unit": "s",
+   "claim": "UART TX 115200: rising edge at RXD1 (R79 51K into the node; cold Vf, Cj grounded) reaches TAU1113 VIH within 1/4 bit",
+   "source": "criterion ASSUMED, reasoned in summary.md: a 16x receiver samples at 7/16-9/16 of a bit, so a rising edge late by 1/4 bit leaves 3/16 bit (2 % clock error over 9.5 bits); 115200 baud, 8.68 us (GO firmware); TAU1113 Table 7 printed p16 (VIH 0.67 VDD)"
+  },
+  {
+   "id": "BUS-78",
+   "kind": "sim",
+   "bench": "uart_gnss_d9_u27.cir",
+   "meas": "tdr_rxd1",
+   "max": "26.0u",
+   "unit": "s",
+   "claim": "UART TX 9600 (the TAU1113's rate after power-up): the same rising edge within 1/4 bit (104 us)",
+   "source": "TAU1113 Table 10 printed p23 (UART input 9600 baud, autobauding disabled); criterion as BUS-77"
+  },
+  {
+   "id": "BUS-79",
+   "kind": "sim",
+   "bench": "uart_gnss_d9_u27.cir",
+   "meas": "tdf_rxd1",
+   "max": "2.17u",
+   "unit": "s",
+   "claim": "UART TX 115200: falling edge at RXD1 (ESP32 through R74 and D9) reaches TAU1113 VIL within 1/4 bit",
+   "source": "TAU1113 Table 7 printed p16 (VIL 0.27 VDD); criterion as BUS-77"
+  },
+  {
+   "id": "BUS-80",
+   "kind": "review",
+   "done": "",
+   "claim": "GNSS off (VDD_GPS about 0 V): D9 reverse leakage (U0TXD high) and U27 Ioff keep RXD1 and VDD_GPS under 0.3 V",
+   "source": "TAU1113 5.2.2 printed p21 (VDD, AVDD_BAK if off, and IO below 0.3 V before the next power-on); RB751V40 IR vs temperature not on file. Bound: RXD1 < 0.3 V needs IR <= 2.7 uA, VDD_GPS < 0.3 V needs IR <= 5.4 uA (R79, R80 51K; U27 Ioff 0.5 uA assumed; U18's own off-state load ignored); 0 uA if GO firmware holds U0TXD low or high-Z while the GNSS is off"
+  },
+  {
+   "id": "BUS-81",
+   "kind": "review",
+   "done": "",
+   "claim": "RB751V40 (D9) figures used by BUS-75/77/79/80/96/97: Vf at 50 uA from -40 to 85 C, Cj at 0-3.3 V, IR at 3.3 V vs temperature",
+   "source": "no RB751V40 datasheet in documents/ or design/parts/ (change list of 2026-12-01 (summary.md, re-run section) item 3); assumed values in value_sources"
+  },
+  {
+   "id": "BUS-82",
+   "kind": "review",
+   "done": "",
+   "claim": "SN74AUP1G34 (U27) figures used by BUS-83 to 87: VIH/VIL against U18 TXD1, VOH/VOL, Ioff with VCC 0, tpd, output current in R75 contention",
+   "source": "no SN74AUP1G34 datasheet in documents/ or design/parts/; U18 side: TAU1113 Table 7 printed p16-17 (VOH 2.64 V at 5.3 mA, VOL 0.4 V at 3.9 mA, VDD 3.3 V); a UART tool on U0RXD drives 3.31 V / 499 = 6.6 mA into U27"
+  },
+  {
+   "id": "BUS-83",
+   "kind": "calc",
+   "min": 1,
+   "claim": "UART RX, GNSS on: U27 high at U0RXD over ESP32 VIH (U27 VOH >= VCC - 0.1 V at <= 20 uA, assumed)",
+   "expr": "(V_GPS - VOH_drop_u27 - IIH_esp*R75)/(0.75*V_3V3)",
+   "source": "ESP32-C5-MINI-1 v1.4 Table 6-3 p32 (VIH 0.75 VDD, IIH 50 nA); U27 VOH ASSUMED (BUS-82)"
+  },
+  {
+   "id": "BUS-84",
+   "kind": "calc",
+   "max": 1,
+   "claim": "UART RX, GNSS on: U27 low at U0RXD under ESP32 VIL, against the U0RXD pull-up (U27 as 100 ohm, assumed)",
+   "expr": "(V_3V3*(R75 + R_u27)/(RPU_esp + R75 + R_u27))/(0.25*V_3V3)",
+   "source": "ESP32-C5-MINI-1 v1.4 Table 6-3 p32 (VIL 0.25 VDD, RPU 45 kOhm typ); ESP32-C5 chip datasheet v1.5 Table 2-1 p20 (U0RXD IE, WPU after reset: chip-only); U27 output ASSUMED (BUS-82)"
+  },
+  {
+   "id": "BUS-85",
+   "kind": "sim",
+   "bench": "uart_gnss_d9_u27.cir",
+   "meas": "tdr_u0rx",
+   "max": "2.17u",
+   "unit": "s",
+   "claim": "UART RX 115200: U18 TXD1 edge to U0RXD crossing ESP32 VIH, through U27 (tpd 5 ns assumed) and R75, within 1/4 bit",
+   "source": "ESP32 v1.4 Table 6-3 p32 (VIH 0.75 VDD); criterion as BUS-77; U27 tpd and drive ASSUMED (BUS-82)"
+  },
+  {
+   "id": "BUS-86",
+   "kind": "calc",
+   "min": 1,
+   "claim": "GNSS off: U0RXD idles high through the ESP32 pull-up against U27's Ioff (0.5 uA assumed): no false start bit",
+   "expr": "(V_3V3 - Ioff_u27*(RPU_esp + R75))/(0.75*V_3V3)",
+   "source": "ESP32 v1.4 Table 6-3 p32 (VIH 0.75 VDD, RPU 45 kOhm typ); chip datasheet v1.5 Table 2-1 p20 (WPU on U0RXD after reset); U27 Ioff ASSUMED (BUS-82)"
+  },
+  {
+   "id": "BUS-87",
+   "kind": "review",
+   "done": "",
+   "claim": "U27 while VDD_GPS ramps and before U18 drives TXD1: output state, and its input with no pull on GNSS_TXD",
+   "source": "no SN74AUP1G34 datasheet on file; TAU1113 gives no TXD1 state during its start-up; bench: scope U0RXD at each GNSS power-on; GO firmware discards UART bytes until the first valid sentence"
+  },
+  {
+   "id": "BUS-88",
+   "kind": "calc",
+   "min": 1,
+   "claim": "S12_EN high through R44 while U17 P7 is an input (after power-up or EXP_RST) over S12 VIH 0.7 VBB",
+   "expr": "(V_S12 - (IIH_tca_p + I_en_s12)*R44)/(0.7*V_S12)",
+   "source": "Senseair S12 PSP15871 Rev 4 4.3 p6 (VIH 70 % VBB); TCA6408A SCPS192E 6.5 p7 (P-port IIH 1 uA); S12 EN leakage not given (1 uA assumed)"
+  },
+  {
+   "id": "BUS-89",
+   "kind": "calc",
+   "max": 1,
+   "claim": "S12_EN low with U17 P7 driven low (R44 sends 33 uA into P7) under S12 VIL 0.3 VBB",
+   "expr": "(V_S12/(R44 + R_P_ol)*R_P_ol)/(0.3*V_S12)",
+   "source": "PSP15871 Rev 4 4.3 p6 (VIL 30 % VBB); TCA6408A p7 (VOL 0.25 V at 8 mA, VCCP 3 V, read as 31 ohm)"
+  },
+  {
+   "id": "BUS-90",
+   "kind": "calc",
+   "min": 1,
+   "claim": "S12_EN high with U17 P7 driven high over S12 VIH 0.7 VBB (VCCP and VBB both +3.3V, independent corners)",
+   "expr": "(V_EXP - I_en_s12*R_P_oh)/(0.7*V_S12)",
+   "source": "PSP15871 Rev 4 4.3 p6 (VIH 70 % VBB); TCA6408A p7 (VOH 2.6 V at -8 mA, VCCP 3 V, read as 50 ohm)"
+  },
+  {
+   "id": "BUS-91",
+   "kind": "calc",
+   "max": 1,
+   "claim": "S12_EN high with P7 driven high stays within the S12's EN range (VBB + 0.3 V)",
+   "expr": "V_EXP/(V_S12 + 0.3)",
+   "source": "PSP15871 Rev 4 4.1 p5 (EN -0.3 ... VBB + 0.3 V); JP4 (VDD_S12) and JP7 (VDD_EXP) both bridged to +3.3V on board 842d8600"
+  },
+  {
+   "id": "BUS-92",
+   "kind": "review",
+   "claim": "S12 runs at power-up and after an expander reset: P7 is an input and R44 holds EN high",
+   "source": "TCA6408A SCPS192E 8.4.1 p21, Table 8-6 and 8-8 p26, 8.3.1 p20; PSP15871 Rev 4 4.5 p7 (PORT 30 ms after EN high); snapshot netlist",
+   "done": "Claude 2026-12-01, snapshot sch.net and board 842d8600: R44 100K from /S12_EN (U16.5, U17.10) to VDD_S12; JP4 and JP7 pad 1 (+3.3V) bridged to pad 2. TCA6408A power-on reset and RESET low return every register to default (8.4.1 p21); Configuration default 1111 1111 = all inputs (Table 8-8 p26); an input is high-impedance with no internal pull (8.3.1 p20). So EN = VDD_S12 through R44 from power-up and after every EXP_RST pulse: the S12 runs by default and answers 30 ms after EN goes high (PORT, 4.5 p7). Output Port default 1111 1111 (Table 8-6 p26): making P7 an output before writing it drives EN high, no low glitch. R44 x (8-21 pF) = 0.8-2 us lag behind VBB at power-up."
+  },
+  {
+   "id": "BUS-93",
+   "kind": "review",
+   "done": "",
+   "claim": "Minimum EN low time that resets the S12, and the wait after EN goes high",
+   "source": "PSP15871 Rev 4 gives no minimum EN low pulse; 4.1 note 1 p5 recommends a reset through the 'PDN pin' rather than POR (EN is the only such pin); nearest figure PSINT 10 ms (VBB below 0.2 V for a POR restart, p5); PORT 30 ms after EN high (4.5 p7). Ask Senseair"
+  },
+  {
+   "id": "BUS-94",
+   "kind": "review",
+   "done": "",
+   "claim": "GO firmware pulls S12_EN low only when no S12 EEPROM write is in progress (EEPA on IO9, or nRDY)",
+   "source": "PSP15871 Rev 4 4.1 note 5 p5 and 4.5 p7 (do not power off during an EEPROM write; 180 ms max); PCN16844 (EEPA shows a write in progress, for 'sensor power-down events'); whether EN low counts as power-off is not stated; EEPA level and polarity open (BUS-65)"
+  },
+  {
+   "id": "BUS-95",
+   "kind": "calc",
+   "max": 1,
+   "claim": "S12_EN held only by R44 (P7 an input): spike coupled from U0TXD, ePaper MOSI and EXP_INT edges, against the margin above S12 VIH",
+   "expr": "V_3V3*(Cm_S12_EN_U0TXD + Cm_S12_EN_MOSI + Cm_S12_EN_EXP_INT)/(C_S12_EN_lo + Cpin_U17_P_lo + Cpin_dflt_lo)/((V_S12 - (IIH_tca_p + I_en_s12)*R44) - 0.7*V_S12)",
+   "source": "PSP15871 Rev 4 4.3 p6 (VIH 70 % VBB); Cm from xtalk_fd.py (board 842d8600, routed neighbours); all three aggressors switching together by 3.3 V; victim C at its low end; the 2 us hold time constant is far longer than the ns edges"
+  },
+  {
+   "id": "BUS-96",
+   "kind": "calc",
+   "max": 1,
+   "claim": "RXD1 node held only by R79 (U0TXD high): spike coupled from the ePaper boost switch node Net-(Q5-D) (22 V), against the margin above TAU1113 VIH",
+   "expr": "V_boost*Cm_D9A_BOOST/(C_D9A_lo + Cpin_gnss_lo + Cj_D9_lo)/((V_GPS - (I_iz_gnss + I_d9_lk_on)*R79) - 0.67*V_GPS)",
+   "source": "TAU1113 Table 7 printed p16 (VIH 0.67 VDD); SSD1680 Rev 0.14 p41 (VGH 20.5 V max; 22 V assumed at the switch node); Cm from xtalk_fd.py (envelope 3 mm x 2); R-V3-58 (L3 moved away from the UART pads)"
+  },
+  {
+   "id": "BUS-97",
+   "kind": "calc",
+   "max": 1,
+   "claim": "RXD1 node: MCU_RX edges (now from U27) couple into MCU_TX and through D9's Cj into the node; lumped bound against the margin above VIH",
+   "expr": "V_GPS*Cm_MCU_TX_MCU_RX/(C_MCU_TX_lo + Cm_MCU_TX_MCU_RX)*Cj_D9_hi/(Cj_D9_hi + C_D9A_lo + Cpin_gnss_lo)/((V_GPS - (I_iz_gnss + I_d9_lk_on)*R79) - 0.67*V_GPS)",
+   "source": "TAU1113 Table 7 printed p16 (VIH 0.67 VDD); Cm from xtalk_fd.py (MCU_TX and MCU_RX side by side over about 41 mm); the hold of MCU_TX by R74 and the ESP32 driver, which shortens the spike, is left out"
+  },
+  {
+   "id": "BUS-98",
+   "kind": "review",
+   "claim": "VDD_SW off as built (842d8600): no I2C part on VDD_SW, so the bus idles high (BUS-15) and no I2C pin is back-fed",
+   "source": "snapshot netlist and board 842d8600 (JP1-JP8 SolderJumper-3_Bridged12); decision on review R-01, option 'GPS only' (change list of 2026-12-01 (summary.md, re-run section) item 1)",
+   "done": "Claude 2026-12-01, snapshot sch.net: VDD_SW = U25 VOUT, C89, C90, R80, JP5 pad 1 (bridged to pad 2, VDD_GPS) and pad 3 (the open side) of JP1-JP4 and JP6-JP8. JP1 VDD_SGP, JP2 VDD_SHT, JP3 VDD_SPL, JP4 VDD_S12, JP6 VDD_CN3, JP7 VDD_EXP, JP8 VDD_ACC each have pad 1 on +3.3V bridged to pad 2 (footprint SolderJumper-3_P0.9mm_Bridged12 on the board). VDD_GPS feeds U18 VCC, U27 VCC, R79, C65, C91: no I2C pin. Switching U25 off leaves every I2C part powered; the bus idles at BUS-15's level (2.91 V or more). The SDA/SCL copper is identical to board 8c3e6696 (ladders regenerated byte for byte). Back-feed into VDD_SW remains only through the UART: BUS-80, BUS-86."
+  },
+  {
+   "id": "BUS-99",
+   "kind": "calc",
+   "unit": "A",
+   "claim": "Always-connected current in deep sleep, GNSS on (VDD_SW on), as built: SA0 + U25 R76/R77 + R80",
+   "expr": "V_ACC/R_sa0_pu + V_3V3/(R76+R77) + V_3V3/R80",
+   "source": "no standby budget in requirements.md or SPEC-SHEET.md; R80 51K VDD_SW to GND (change list of 2026-12-01 (summary.md, re-run section) item 5); paths in summary.md"
+  },
+  {
+   "id": "BUS-100",
+   "kind": "calc",
+   "unit": "A",
+   "claim": "Always-connected current in deep sleep, GNSS off (VDD_SW off), as built: SA0 + R33 + U27 Ioff",
+   "expr": "V_ACC/R_sa0_pu + V_3V3/R33 + Ioff_u27",
+   "source": "no standby budget in requirements.md or SPEC-SHEET.md; U27 Ioff assumed (BUS-82); D9 leakage adds if U0TXD stays high (BUS-80)"
   }
  ]
 }

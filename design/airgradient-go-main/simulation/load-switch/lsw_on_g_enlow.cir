@@ -1,0 +1,15 @@
+* VDD_SW turn-on as lsw_on_g.cir, with EN_SW at its lowest high level: U17 P6 input leakage 1 uA max
+* (TCA6408A SCPS192E p7) plus 0.1 uA assumed for U25 ON/OFF, through R33 1M: EN_SW settles near 2.2 V.
+.include load-switch.values.inc
+.include tps27081a.lib
+.param C90_use={C90} C65_use={C65_gps} C91_use={C91_u27} Cgint_use={C_gnss_int} I_gnss_run={I_gnss}
+.include lsw_rail.inc
+.include lsw_switch_g.inc
+.include lsw_gps_loads.inc
+Ileak_worst en 0 {IIH_P6+I_onoff_lk}
+Vp6 p6ctl 0 PWL(0 1 1m 1 1.001m 0)
+.ic v(sw)=0 v(fa)=0 v(far)=0 v(gps)=0
+.tran 1u 15m 0 2u
+.meas tran ven_hi_g FIND v(en) AT=14.9m
+.meas tran t_rise_g_enlow TRIG v(sw) VAL=0.3308 RISE=1 TARG v(sw) VAL=2.9772 RISE=1
+.end

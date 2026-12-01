@@ -13,6 +13,84 @@ Every electrical simulation of the main board in one place: the checks that were
   - then an independent reviewer went through all eight ([`review/summary.md`](review/summary.md));
   - the datasheet lines behind the reviewer's main corrections were opened once more and confirmed.
 
+
+## Decided 2026-12-01, board 25e1d57f
+
+**Status:** all three decisions are built, in the schematic and on the board. Backup below main is down to 1.5 mV at the worst load case (it was up to 0.66 V). Nothing stops the design.
+
+Board sha1 `25e1d57f`, root schematic sha1 `7d8801c6` (working tree of `v3-fixed-parts`, not committed).
+
+**What changed**
+1. **GNSS backup supply (option b):** U9, C35 and C29 are removed and VDD_BAK is merged into +3.3V. U18 V_BCKP keeps C64 at the pin; the not-fitted CO read-out moves to +3.3V too. The old VDD_BAK copper is now +3.3V as it stands, so nothing was re-routed, and the In2 +3.3V plane gains 26 mm² where the old cut-outs were.
+2. **R80 51K → 10K** (C327797, as R77), same land.
+3. **R33 to GND, 100K** (C60491, as R76): the GNSS stays off until firmware drives U17 P6 high. Not 1M: the TCA6408A P-port leaks up to 1 µA (SCPS192E p7), which would hold EN_SW at 1 V, above the TPS27081A's 0.2 V VIL at 85 °C (SLVSBE9E p5); 100K holds it at 0.1 V. On the board, R33 pad 2 runs to the GND via beside R25; R37 (not fitted) gets its own +3.3V via.
+
+**What it means for the unit**
+- With the GNSS running, backup no longer sits below main: the DC solver on this board gives +1.7 mV (U25 typical) to +2.6 mV (maximum) with the GNSS at 21 mA and every other +3.3V load at its peak.
+- If the GNSS draws less than 9.9 mA at that same moment, backup can trail main by up to 1.5 mV, because the plane under U18 drops more than at U25. Open for acceptance (REV-39); Tuya's own Fig. 8 runs the backup a whole diode drop below VDD.
+- At cell insertion the backup comes with +3.3V and the GNSS main supply only after firmware switches it on, so the 0.40 ms order problem (R-17) is gone.
+- VDD_GPS sits at 0.20 V at most while off, at U25's maximum leakage (R-15 closed); off time before re-power ≥ 1 s (R-16).
+- No reverse current into U9 any more (R-24, PDN-31): there is no U9.
+- The price: ship mode turns +3.3V off, so the GNSS loses its backup and cold-starts after wake (known when option b was chosen). The ~15 µA backup current now comes from +3.3V through the DC/DC instead of Pack+.
+
+**Checked**
+- ERC 243 → 237: only U9's and TP7's items and the "V_BCKP not driven" error went; nothing new.
+- DRC 112 → 112, the same items; unconnected 0; parity 0; netlist equals pads.
+- Every plane still one piece; 45° angle, pad-entry and bend checks give the same results as before.
+- New rows in [`review/review.json`](review/review.json): REV-38 PASS (+1.7 mV), REV-40 PASS (0.20 V ≤ 0.3 V), REV-41 PASS (0.10 V ≤ 0.2 V), REV-42 WARN (why not 1M: 1 V), REV-43 PASS (power-up order), REV-39 open. Full output: [`review/assert_check_2026-12-01b.txt`](review/assert_check_2026-12-01b.txt).
+
+**Set in GO firmware** (replaces the matching items of the next section)
+- **U17 pin map on 3.1:** P6 = EN_SW (high = GNSS on), P7 = S12_EN. GO firmware today (`9d546d93`, `board_config.h`) still has the 3.0 map, P6 = SD_CS and P7 = CO_MENB, both driven high: on a 3.1 board the GNSS would stay on for good.
+- The GNSS is off at every power-on and after every U17 reset: firmware sets P6 to output high when it wants the GNSS.
+- GNSS off: power-down command, 500 ms, EN_SW low, kept low ≥ 1 s before switching on again.
+- U0TXD, baud rate and S12 rules as in the next section.
+
+**Measure on the first boards**
+- V_BCKP against VDD_GPS at U18 with TX, LEDs and buzzer running together (REV-39).
+- VDD_GPS while off on a warm board, and the time to fall below 0.3 V.
+- The Pack+/VDD_BAK cell-pull measurement (PDN-31) is no longer needed.
+
+**Documents:** done: rows R-V3-63 to R-V3-68 in `design/requirements.md`, `CHANGES-v3.md`, `VERSIONS.md`, `SPEC-SHEET.md`, `README.md`, `documents/README.md` and the connection tables (net_diff 291 pins, 0 errors); `BOM.csv` and the production set made again, now `Airgradient-GO_3.1`. The area summaries still describe board 842d8600. The files before this change are in `Reports/GO-v3-new-layout-2026-11-21/decisions-2026-12-01/before/` (outside the repo).
+
+## Re-run 2026-12-01 on board 842d8600 (GNSS-only load switch)
+
+**Status:** the new design closes the first run's big problem (R-01). Nothing stops the design; three items are left to decide before fab (all three decided and built: see "Decided 2026-12-01" above).
+
+The design changed after the first run, answering review R-01: only the GNSS stays behind U25 (JP1–JP4 and JP6 turned so the sensors run from +3.3V), U9 is now the 3.3 V TPS7A0233P, D9 with R79 and U27 with C91 keep the UART from feeding an unpowered GNSS, R80 51K discharges VDD_SW, and U17 P7 drives S12 EN. Board sha1 `842d8600`, root schematic sha1 `abdac7e8` (working tree of `v3-fixed-parts`, not committed). One agent per affected area re-ran its checks on a snapshot of that design, then an independent reviewer went through all of it ([`review/summary.md`](review/summary.md), first section). Each area's summary opens with its re-run section. usb-input and analog-discretes were not re-run: the netlist difference touches neither, apart from the not-fitted CO read-out's supply (review R-21). The sections below this one are the first run, kept as they were.
+
+**Bottom line of the re-run (after its review)**
+- **Closed:** review R-01. No I2C part is on VDD_SW; with the rail off, +3.3V supplies 7.3 µA more (was 1.84 mA) and the rail sits near 0.2 V (was 1.45–2.72 V); the LP core reaches U17 with the GNSS off. Bus finding F2 (buses-levels) is closed too.
+- **Decide, three items** (decided: 1 option b, 2 10K, 3 R33 to GND as 100K):
+  1. GNSS backup supply at or above its main supply (R-02, now review R-14). The 3.3 V U9 brings the typical unit to 6 mV below main; over tolerances −216 to +157 mV with a full cell, and −0.40 to −0.66 V at the gauge's 2.80 V UV cut. Tuya's own minimal design (PDF p27, Fig. 8) feeds the backup one diode drop below VDD, and the module has no diode between the two, so nothing flows back. Accept on that and ask Allystar, or feed AVDD_BAK from +3.3V ahead of U25 with U9 removed.
+  2. R80 51K → 10K (review R-15). With U25's only datasheet maximum leakage, 20 µA, 51K leaves VDD_GPS at 1.02 V while off and 10K at 0.20 V, against the TAU1113's 0.3 V before re-power. 10K costs 0.33 mA while the GNSS runs.
+  3. R33 to GND, so the GNSS stays off until firmware enables it, or keep R33 and power-cycle the GNSS once after each power-on reset (review R-17: at cell insertion the main supply can come up 0.40 ms before the backup).
+- **Set in GO firmware:** GNSS off sequence: power-down command, 500 ms, EN_SW low, kept low ≥ 4 s with R80 51K (≥ 1 s with 10K); U0TXD an input with pull-down (or output low) whenever the GNSS is off, also in sleep; keep U0RXD's pull-up; re-send the UART settings after every GNSS power-on (it starts at 9600 baud) and discard the first bytes; GNSS UART at 230400 baud or below; S12 reset through P7 only outside an EEPROM write, EN low ≥ 10 ms (assumed), 30 ms before I²C, P7's output bit set to 1 before it becomes an output; rewrite P6/P7 after any EXP_RST.
+- **Measure on the first boards:** VDD_GPS and RXD1 with the GNSS off on a warm board (≥ 60 °C) and the time to fall below 0.3 V; RXD1's low level on a cold board; VDD_BAK and +3.3V at cell insertion; Pack+ and VDD_BAK while pulling the cell under load (reverse current into U9, PDN-31, already true with the old U9); whether the S12 holds the I²C bus while EN is low.
+- **Add to `documents/`:** the RB751V40 (D9) and SN74AUP1G34 (U27) datasheets; several new rows rest on assumed figures for them.
+- **Fine:** U25 switch-on and switch-off, VDD_GPS at 200 mA, +3.3V at U4, the S12 supply on +3.3V, UART levels and edges through D9/R79 and U27, S12_EN levels and crosstalk, the new copper's return paths, 13.9 mm from the GNSS antenna's clear area. The auto-sweep is unchanged: 50 subcircuits, 47 pass, 2 warnings (the antenna match, not applying), 0 fail.
+- **Not yet done for this change:** requirements.md rows (R-V3-54 still calls P7 unused), CHANGES-v3, BOM.csv and production files. (Done 2026-12-01 with the decisions: see "Decided 2026-12-01".)
+
+![Re-run 2026-12-01, board 842d8600. Top left: switch-on with only the GNSS behind U25 (EN_SW released at 1 ms; U25 current ×20). Top right: +3.3V at U4 during switch-on, change in mV. Bottom: VDD_GPS and U18 RXD1 after switch-off, while tracking (left) and after the power-down command with worst-case capacitors (right); red dotted line = Tuya's 0.3 V limit (PDF p23), dash-dot line = the 4 s firmware off time.](load-switch/lsw_gps_waves.png)
+
+*Re-run 2026-12-01, board 842d8600. Top left: switch-on with only the GNSS behind U25 (EN_SW released at 1 ms; U25 current ×20). Top right: +3.3V at U4 during switch-on, change in mV. Bottom: VDD_GPS and U18 RXD1 after switch-off, while tracking (left) and after the power-down command with worst-case capacitors (right); red dotted line = Tuya's 0.3 V limit (PDF p23), dash-dot line = the 4 s firmware off time.*
+
+![Re-run 2026-12-01. Left: GNSS supply order at cell insertion (backup VDD_BAK must pass 0.8 × 1.8 V before the main supply passes 0.8 × 2.0 V, TAU1113 Fig. 4). Right: VDD_GPS fall after EN_SW goes low (log scale) against 0.3 V. The review corrected two things drawn here: U9's slowest start is 1.98 V/ms (the orange 'slowest' curve uses 2.45 V/ms), so the slow corner is −0.40 ms, not −0.26 ms; and the firmware off time is ≥ 4 s with R80 51K, not the 2.5 s marked.](boot-clocks/gnss_rerun1201.png)
+
+*Re-run 2026-12-01. Left: GNSS supply order at cell insertion (backup VDD_BAK must pass 0.8 × 1.8 V before the main supply passes 0.8 × 2.0 V, TAU1113 Fig. 4). Right: VDD_GPS fall after EN_SW goes low (log scale) against 0.3 V. The review corrected two things drawn here: U9's slowest start is 1.98 V/ms (the orange 'slowest' curve uses 2.45 V/ms), so the slow corner is −0.40 ms, not −0.26 ms; and the firmware off time is ≥ 4 s with R80 51K, not the 2.5 s marked.*
+
+| Folder | Rows after the re-run (printed by assert_check) | In force | Main new item |
+|---|---|---|---|
+| [`load-switch/`](load-switch/summary.md) | 64 + value check: 57 PASS (35 of them superseded rows), 2 FAIL, 6 GAP | 29: 21 PASS, 2 FAIL, 6 GAP (35 superseded rows left out) | R-01 closed; backup vs main (LSW-61/62); R80 51K vs 10K |
+| [`buses-levels/`](buses-levels/summary.md) | 100: 77 PASS, 6 FAIL, 2 WARN, 15 GAP | 85: 66 PASS, 4 FAIL, 15 GAP (15 superseded rows left out; BUS-73/74 GAP, as the first review decided) | New UART and S12_EN rows pass; D9/U27 figures assumed |
+| [`pdn-3v3/`](pdn-3v3/summary.md) | 33: 28 PASS, 3 FAIL, 2 GAP | 31: 27 PASS, 2 FAIL, 2 GAP (PDN-04 superseded, PDN-07 withdrawn by the first review) | PDN-28 backup vs main; PDN-31 reverse current into U9 |
+| [`battery/`](battery/summary.md) | 45: 35 PASS, 9 FAIL, 1 GAP | 45: 35 PASS, 9 FAIL, 1 GAP (none superseded) | BAT-81: cell below which backup < main |
+| [`boot-clocks/`](boot-clocks/summary.md) | 46: 38 PASS, 2 FAIL, 1 WARN, 5 GAP | 44: 36 PASS, 2 FAIL, 1 WARN, 5 GAP (BOOT-25/28 superseded) | GNSS power-up order at cell insertion; S12 reset rules |
+| [`si-fast/`](si-fast/summary.md) | 57: 47 PASS, 10 FAIL | 55: 47 PASS, 8 FAIL (SIF-19/21 withdrawn by the first review) | New routes pass; SIF-57 via distance (a low-confidence rule) |
+| [`auto-sweep/`](auto-sweep/summary.md) | 50 subcircuits: 47 pass, 2 warn, 1 skip | the same (nothing superseded) | unchanged |
+| [`review/`](review/summary.md) | 36 rows: 18 PASS, 6 FAIL, 12 GAP | 34: 17 PASS, 5 FAIL, 12 GAP (REV-01/12 describe the first board) | R-14 to R-27 |
+
+"In force" = the rows that describe this board: the printed total without the rows this change replaced (superseded) and without the rows the first review withdrew; rows the first review turned into "GAP until measured" count as GAP. The printed totals handle those rows in three different ways (review R-20).
+
 ## Bottom line (after the review)
 
 - **Decide before fab, one item:** the switched rail VDD_SW cannot really be switched off. Either isolate the I2C bus from the switched parts, or GO firmware never switches the rail off ([§1](#1-decide-before-fab-the-switched-rail-cannot-be-switched-off-review-r-01), review R-01).

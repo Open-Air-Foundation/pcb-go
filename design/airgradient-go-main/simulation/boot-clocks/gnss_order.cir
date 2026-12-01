@@ -1,0 +1,47 @@
+* GNSS supplies at power-up (cell put in): backup VDD_BAK (U9 TPS7A0233P, IN = EN = Pack+) against
+* main VDD_GPS (U8 TPS63802 -> +3.3V -> U25 -> JP5 -> VDD_GPS). Re-run 2026-12-01, board 842d8600.
+*
+* Limit: TAU1113 datasheet (Tuya 2025-02-24) Figure 4, printed p20: the backup supply reaches
+* 0.8 x AVDD_BAK(min) = 0.8 x 1.8 V at least 0 ms before the main supply reaches 0.8 x VDD(min) = 0.8 x 2.0 V
+* (Table 8 printed p17). order_* = t(VDD_GPS = 1.6 V) - t(VDD_BAK = 1.44 V) must be >= 0.
+*
+* Time zero: Pack+ steps up and U8's input with it (BQ25628 BATFET and U19 conduct at once; U8 EN tied to VIN).
+* Models (the least that answers the question):
+*  U9: after a delay T_d_ldo the output ramps at a constant slope S_ldo to VDD_BAK. SBVS277C Figure 6-50
+*      (VEN = VIN, 1.8 V out) and Figure 6-54 (5.0 V out) p16 both show about 75 us of delay and then about
+*      4.3 V/ms; tSTR p7 (to 90 %) is 750 us typ / 1200 us max for 1.5-3.0 V and 1200 / 1600 us for 3.0-5.0 V.
+*      Slow corner: the slope that meets tSTR max at 3.0 V (2.7 V in 1.1 ms = 2.45 V/ms) after 100 us.
+*      C29 + C64 (2 uF) charge at that slope with 9 mA, far under the 240 mA current limit: soft start sets the ramp.
+*  U8 and +3.3V: as boot_en_ramp.cir (Tdelay 321 us typ, the only figure SLVSEU9D p6 gives; then a current ramp).
+*      Fast corner: C_3v3_min with S_ss_max.
+*  U25: VDD_GPS is taken equal to +3.3V from the start: at power-up C89 holds U25's gate at VOUT and the slew
+*      control does nothing (load-switch N6, VDD_SW follows +3.3V within 0.37 ms). This is the earliest VDD_GPS can
+*      rise; C65 (10 uF) and the GNSS load on +3.3V would only delay it.
+.include boot-clocks.values.inc
+
+* ---- U9, nominal and slow corner
+Bbak bak 0 V = min(VDD_BAK, max(0, S_ldo*(time-T_d_ldo)))
+Rbak bak 0 1meg
+Bbaks baks 0 V = min(VDD_BAK, max(0, S_ldo_min*(time-T_d_ldo_max)))
+Rbaks baks 0 1meg
+
+* ---- U8 and the +3.3V rail (= VDD_GPS), nominal and fast corner
+Bconv 0 vdd I = min(S_ss*max(time-T_del,0), max((V_set-V(vdd))/1m, -5))
+C3v3 vdd 0 {C_3v3} ic=0
+Rsl vdd 0 {R_sleep}
+Bconvf 0 vddf I = min(S_ss_max*max(time-T_del,0), max((V_set-V(vddf))/1m, -5))
+C3v3f vddf 0 {C_3v3_min} ic=0
+Rslf vddf 0 {R_sleep}
+
+.tran 1u 3m 0 1u uic
+
+.meas tran t_bak_nom WHEN v(bak)='0.8*AVDD_BAK_min' RISE=1
+.meas tran t_bak_slow WHEN v(baks)='0.8*AVDD_BAK_min' RISE=1
+.meas tran t_gps_nom WHEN v(vdd)='0.8*VDD_GPS_min' RISE=1
+.meas tran t_gps_fast WHEN v(vddf)='0.8*VDD_GPS_min' RISE=1
+.meas tran order_nom PARAM='t_gps_nom-t_bak_nom'
+.meas tran order_corner PARAM='t_gps_fast-t_bak_slow'
+* VDD_BAK at 90 % (tSTR), for the text
+.meas tran t_bak90_nom WHEN v(bak)='0.9*VDD_BAK' RISE=1
+.meas tran t_bak90_slow WHEN v(baks)='0.9*VDD_BAK' RISE=1
+.end

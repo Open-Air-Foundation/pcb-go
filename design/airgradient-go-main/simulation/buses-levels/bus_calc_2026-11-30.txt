@@ -1,0 +1,42 @@
+GO main 3.1, slow buses: values written into buses-levels.json: C_CHG_INT_hi, C_EN_SW_hi, C_EXP_INT_hi, C_EXP_RST_hi, C_INT_hi, C_MCU_RX_hi, C_MCU_TX_hi, C_U0RXD_hi, C_U0TXD_hi, C_cu_SCL_hi, C_cu_SCL_lo, C_cu_SDA_hi, C_cu_SDA_lo, C_pad_SCL_hi, C_pad_SCL_lo, C_pad_SDA_hi, C_pad_SDA_lo, C_pm_SCL_hi, C_pm_SCL_lo, C_pm_SDA_hi, C_pm_SDA_lo, C_touch_cu_SCL_hi, C_touch_cu_SCL_lo, C_touch_cu_SDA_hi, C_touch_cu_SDA_lo, C_via_SCL_hi, C_via_SCL_lo, C_via_SDA_hi, C_via_SDA_lo, Cb_*
+
+Bus capacitance per line (lo = er 4.16, no neighbour, typ pins, U15 off; hi = er 4.6, +10 % coupling, max pins, SPS30 switched in)
+  SCL lo: copper+vias+pads 41.1p, pins 49.7p, touch board+cable 9.3p, SPS30 path 0.0p -> Cb 100.1p
+  SCL hi: copper+vias+pads 53.9p, pins 94.4p, touch board+cable 18.0p, SPS30 path 14.6p -> Cb 180.8p
+  SDA lo: copper+vias+pads 39.7p, pins 50.7p, touch board+cable 9.6p, SPS30 path 0.0p -> Cb 100.0p
+  SDA hi: copper+vias+pads 51.7p, pins 95.4p, touch board+cable 18.9p, SPS30 path 14.7p -> Cb 180.7p
+  routed: SDA 264.9 mm 21 vias, SCL 274.8 mm 24 vias; touch board SDA 52.0 mm, SCL 50.9 mm
+
+Rise time 0.8473 Rp Cb (UM10204 Table 10; 30-70 %), Rp 4.7K 1% +-1 %:
+  SCL: 394 to 727 ns   (Sm 1000 ns; BQ27742 and CAP1203 300 ns at any clock)
+  SDA: 394 to 727 ns   (Sm 1000 ns; BQ27742 and CAP1203 300 ns at any clock)
+
+Pull-up window at Cb 180.8p, VDD 3.376 V:
+  Rp max for Sm 1000 ns: 6.53 kOhm; for 300 ns (BQ27742 p11, CAP1203 p8): 1.96 kOhm
+  Rp min UM10204 7.1 (0.4 V at 3 mA): 0.99 kOhm
+  Rp min for the BQ27742's VOL point (0.4 V at 1 mA, SLUSBV9D p7): 2.98 kOhm
+  Rp min so the BQ27742 (as 400 Ohm) stays under the LP5036 VIL 0.40 V (SLVSEH1B p8; BQ25628 0.42 V): 2.98 kOhm
+  Cb at which 300 ns and the gauge's 0.4 V at 1 mA both hold: 119 pF
+   Rp 4.7k: t_r(hi) 720 ns, gauge low 0.265 V (LP5036 VIL 0.40), line low current 0.72 mA
+   Rp 3.3k: t_r(hi) 506 ns, gauge low 0.365 V (LP5036 VIL 0.40), line low current 1.02 mA
+   Rp 2.7k: t_r(hi) 414 ns, gauge low 0.436 V (LP5036 VIL 0.40), line low current 1.25 mA
+   Rp 2.2k: t_r(hi) 337 ns, gauge low 0.519 V (LP5036 VIL 0.40), line low current 1.53 mA
+   Rp 1.8k: t_r(hi) 276 ns, gauge low 0.614 V (LP5036 VIL 0.40), line low current 1.88 mA
+
+SCL high time at 100 kHz with equal 5 us halves (assumed), worst-case bus (tau 858 ns):
+  measured at 0.7 VDD (UM10204, S12, TCA6408A): 3.97 us; at 0.8 Vdd_IO (LIS2DH12 Table 8): 3.62 us; limit 4.0 us
+  at 90 kHz: 4.52 us / 4.17 us
+  at 80 kHz: 5.22 us / 4.87 us
+
+Idle-high with every fitted pin's datasheet leakage on one line: 69.4 uA -> 2.914 V at VDD 3.244 V (LIS2DH12 VIH 0.8 VDD_IO = 2.595 V)
+
+Always-connected paths in sleep (no standby budget in requirements.md or SPEC-SHEET.md):
+  LIS2DH12 SA0 tied to GND against its internal pull-up (Rev 6 Table 3 p9), until CTRL_REG0 = 0x90         143.3 uA
+  U25 R76 + R77 through Q2 while VDD_SW is on (TPS27081A p1 Figure: R1 to VIN, R2 to GND via Q2)           30.1 uA
+  R33 while EN_SW is driven low (VDD_SW off)                                                               3.3 uA
+  I2C pull-ups on an idle bus: datasheet maximum leakage, both lines                                       138.9 uA
+  I2C pull-ups on an idle bus: typical (nA leakage)                                                        0.0 uA
+  S12 COMSEL tied to GND against its internal pull-up (PSP15871 p3): value not given                       unknown
+  sum, VDD_SW on: 173 uA (SA0 143); VDD_SW off: 147 uA (SA0 143); plus up to 139 uA of datasheet-maximum bus leakage
+  with the SA0 pull-up disconnected by firmware: VDD_SW on 30.1 uA, off 3.3 uA
+  lines that cost 33 uA (100K) or 0.70 mA (4.7K) only while held low: EXP_INT, CHG_INT, INT, EN_PM1, ePaper CS/DC, QON_3V3, EXP_RST, SDA, SCL

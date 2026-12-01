@@ -4,6 +4,15 @@ The automatic part of ee-review stage 2 and 3: kicad-happy 1.3.0 finds RC/LC fil
 
 Design: branch `v3-fixed-parts`, commit `35a7ebf`, board sha1 `8c3e6696`, root schematic sha1 `1039b1a5`.
 
+## Re-run 2026-12-01 on board 842d8600 (GNSS-only load switch)
+
+Run again on the working tree with the GNSS-only load switch (board sha1 `842d8600`, root schematic sha1 `abdac7e8`; D9, R79, R80, U27, C91 added, U9 3.3 V, S12_EN to U17 P7). `sim-sch-mc.json` and `sim-routed.json` are now that run.
+
+- **Same result:** 50 subcircuits, 47 pass, 2 warnings, 0 fail, 1 skipped, in both runs (Monte Carlo and routed parasitics), as on 8c3e6696.
+- **What changed:** the VDD_GPS decoupling bank is now C65 + C91 (C91 is U27's 0.1 uF) and passes; the gauge's sense filter is matched as C10 with R6/R9 instead of C5 with R6/R9, the same circuit read in another order, and passes.
+- **Still not applying:** the two warnings are the GNSS antenna match (L4, L5, C86), as before.
+- The new UART parts (D9 with R79, U27) and R80 are not subcircuits this sweep knows. They are covered by the load-switch and buses-levels areas.
+
 ## Bottom line
 
 - **Decide or set:** nothing. The sweep found no problem that the eight areas do not already carry.
@@ -30,7 +39,7 @@ The tool does not know what a circuit is for. It reads every resistor next to a 
 | R36/C34 | pass | IO28 strap pull-up; C34 is not fitted | boot-clocks BOOT-08 |
 | R27/C31, R28/C32 | pass (7.2 MHz) | USB series resistors with C31/C32 1 nF, both not fitted. Fitted at 1 nF they would stop USB | si-fast F7, usb-input F14 |
 | R5/C7, R12/C7, R5/C10, R12/C73, R6/C5, R9/C5, R6/C9, R9/C13, R13/C16, R68/C73 | pass | The gauge's sense, supply and pack filters per TI's layout (BQ27742, SLUSBV9D 8.2.3) | battery (BAT-01 to 04: C5/C10 cause the re-insertion overshoot, battery finding F1) |
-| R71/C80, R72/R73 | pass | CO read-out, not fitted. The tool takes the R72/R73 divider at 3.3 V (0.66 V) with 5 % parts; it sits on VDD_BAK 2.8 V (0.56 V) with 1 % parts | analog-discretes ANA-CO-*, N6 |
+| R71/C80, R72/R73 | pass | CO read-out, not fitted. The tool takes the R72/R73 divider at 3.3 V (0.66 V) with 5 % parts; it sits on VDD_BAK with 1 % parts, 2.8 V (0.56 V) on 8c3e6696 and 3.3 V (0.66 V) since U9 became TPS7A0233P | analog-discretes ANA-CO-*, N6 |
 | R18/R19 divider | pass (2.81 V) | The charger's TS network; the tool leaves out the NTC | usb-input USB-23 to 27 |
 | R22/R24 divider and feedback | pass (VFB 0.499 V) | U8's output set point | pdn-3v3 PDN-01, PDN-02 |
 | Y1 crystal | pass (CL 7.1 pF) | With a generic 3 pF stray and ±10 % capacitors. The field solve of the routed copper gives 6.11 pF | boot-clocks BOOT-13 to 17, BOOT-30 |

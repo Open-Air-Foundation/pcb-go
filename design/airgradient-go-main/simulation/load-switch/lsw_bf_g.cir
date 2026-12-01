@@ -1,0 +1,23 @@
+* VDD_GPS with the rail off for good (steady state), board 842d8600: where the switched rail settles, the level on
+* U18 RXD1, and the extra +3.3V current. U25 off (EN_SW held low by U17 P6 against R33). U0TXD high (awake; also
+* the worst case in deep sleep), U0RXD pull-up on. No rail capacitors: the answer is the DC level.
+* Every source that can feed the off rail is supplied through Vbf, so i(Vbf) is the extra current from +3.3V.
+.include load-switch.values.inc
+.include tps27081a.lib
+.param R_txh={R_tx_drv} R_txl=1e12 I_gnss_run={I_gnss} C65_use=1p C91_use=1p Cgint_use=1p
+V33 p33 0 {V33_src}
+Vbf p33 u33 0
+XU25 u33 sw en r1c1 r2pin TPS27081A KP1={KP1_u25} IOFF={I_u25_off_hot}
+R76 u33 r1c1 {R76}
+R77 r2pin 0 {R77}
+R33 u33 en {R33_pu}
+Rp6 en 0 25
+.include lsw_gps_loads.inc
+.include lsw_gps_lines.inc
+.tran 1u 2m 0 1u uic
+.meas tran v_gps_floor FIND v(gps) AT=1.9m
+.meas tran v_sw_floor FIND v(sw) AT=1.9m
+.meas tran v_rxd1_floor FIND v(rxd1) AT=1.9m
+.meas tran v_mcurx_floor FIND v(mcurx) AT=1.9m
+.meas tran ibf_g FIND i(Vbf) AT=1.9m
+.end

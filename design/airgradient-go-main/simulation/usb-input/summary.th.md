@@ -191,3 +191,13 @@ kicad-cli sch export netlist --format kicadxml PCB/airgradient-go-main/airgradie
 ```
 
 *เขียนโดย agent `usb-input` แล้ว orchestrator บันทึกลงไฟล์นี้ เพราะในระบบนี้ subagent เขียนไฟล์ `.md` ไม่ได้*
+
+## รูป (รอบแรก บอร์ด 8c3e6696)
+
+![เสียบ VBUS ขณะมีไฟ: overshoot ที่ขาเข้า charger](hotplug.png)
+
+*เสียบ VBUS ขณะมีไฟ: overshoot ที่ขาเข้า charger*
+
+![การเปิด PMID → Q1 → SPS30 ทั้งตอนใช้ boost จากแบตและตอนเสียบ USB](pmid_switchon.png)
+
+*การเปิด PMID → Q1 → SPS30 ทั้งตอนใช้ boost จากแบตและตอนเสียบ USB*

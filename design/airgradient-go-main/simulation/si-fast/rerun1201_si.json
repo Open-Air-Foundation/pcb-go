@@ -1,0 +1,227 @@
+{
+ "s12en": {
+  "stat": {
+   "mm": 64.28589658306008,
+   "lay_F": 4.001364977315863,
+   "gnd": 44.92616495592818,
+   "other": 0.0,
+   "none": 0.0,
+   "via": 19.359731627131893,
+   "lay_B": 46.61615498733685,
+   "lay_3": 13.66837661840737,
+   "second_3_+3.3V": 12.840051531874554,
+   "second_3_none": 0.8283250865328156
+  },
+  "runs": [],
+  "vias": [
+   {
+    "net": "/S12_EN",
+    "at": [
+     121.0,
+     101.3
+    ],
+    "nearest_gnd": 2.54,
+    "within1": 0,
+    "within5": 6
+   },
+   {
+    "net": "/S12_EN",
+    "at": [
+     133.55,
+     104.0
+    ],
+    "nearest_gnd": 3.815,
+    "within1": 0,
+    "within5": 4
+   },
+   {
+    "net": "/S12_EN",
+    "at": [
+     110.6,
+     101.15
+    ],
+    "nearest_gnd": 3.459,
+    "within1": 0,
+    "within5": 6
+   },
+   {
+    "net": "/S12_EN",
+    "at": [
+     162.112,
+     110.59
+    ],
+    "nearest_gnd": 1.569,
+    "within1": 0,
+    "within5": 7
+   }
+  ],
+  "off_gnd_max": 0.0,
+  "via_gnd_max": 3.815
+ },
+ "u18": {
+  "stat": {
+   "mm": 27.61302841947212,
+   "lay_F": 11.319094513539339,
+   "gnd": 19.325075763592977,
+   "other": 0.0,
+   "none": 0.0,
+   "via": 8.287952655879142,
+   "lay_B": 14.271933905932793,
+   "lay_3": 2.0219999999999914,
+   "second_3_+3.3V": 1.2394352490421359,
+   "second_3_none": 0.7825647509578553
+  },
+  "runs": [],
+  "vias": [
+   {
+    "net": "/GNSS/GNSS_TXD",
+    "at": [
+     140.35,
+     59.85
+    ],
+    "nearest_gnd": 0.711,
+    "within1": 1,
+    "within5": 2
+   },
+   {
+    "net": "/MCU_RX",
+    "at": [
+     143.6,
+     60.1
+    ],
+    "nearest_gnd": 2.707,
+    "within1": 0,
+    "within5": 2
+   },
+   {
+    "net": "/MCU_TX",
+    "at": [
+     143.4,
+     63.55
+    ],
+    "nearest_gnd": 0.653,
+    "within1": 1,
+    "within5": 6
+   },
+   {
+    "net": "Net-(D9-A)",
+    "at": [
+     140.32,
+     64.1
+    ],
+    "nearest_gnd": 0.82,
+    "within1": 1,
+    "within5": 4
+   },
+   {
+    "net": "VDD_GPS",
+    "at": [
+     142.7494,
+     64.29
+    ],
+    "nearest_gnd": 1.462,
+    "within1": 0,
+    "within5": 6
+   }
+  ],
+  "off_gnd_max": 0.0,
+  "via_gnd_max": 2.707,
+  "pad1_gnd_via": {
+   "new": [
+    140.9,
+    60.3
+   ],
+   "dist_new": 1.169,
+   "old": [
+    140.262,
+    61.04
+   ],
+   "dist_old": 1.267
+  },
+  "gnd_under_module": {
+   "F": 0.0,
+   "1": 0.9184,
+   "4": 0.919,
+   "B": 0.0
+  },
+  "gnd_under_module_old": {
+   "F": 0.0,
+   "1": 0.9291,
+   "4": 0.9295,
+   "B": 0.0
+  },
+  "u27_loop": {
+   "pads": [
+    {
+     "pad": [
+      "C91",
+      "2"
+     ],
+     "via": [
+      139.75,
+      63.51
+     ],
+     "centre": 1.519,
+     "edge_to_via_edge": 0.913
+    },
+    {
+     "pad": [
+      "U27",
+      "3"
+     ],
+     "via": [
+      140.9,
+      60.3
+     ],
+     "centre": 1.46,
+     "edge_to_via_edge": 1.075
+    }
+   ],
+   "L_per_mm_nH": 0.289,
+   "vcc_track_mm": 1.96,
+   "gnd_track_mm": 3.17,
+   "via_to_via_mm": 3.41,
+   "L_tracks_nH": 1.48
+  },
+  "ae1": {
+   "min_to_ae1_box_mm": 13.89,
+   "min_to_keepout_mm": 10.18
+  }
+ },
+ "uart_routes": {
+  "/MCU_TX": {
+   "common_mm": 66.36,
+   "removed_mm": 4.6,
+   "added_mm": 6.77
+  },
+  "/MCU_RX": {
+   "common_mm": 73.23,
+   "removed_mm": 3.39,
+   "added_mm": 2.91
+  }
+ },
+ "xt": {
+  "S12_EN<-/ePaper MOSI": {
+   "Lc": 2.65,
+   "gap_min": 0.315
+  },
+  "S12_EN<-/U0TXD": {
+   "Lc": 8.35,
+   "gap_min": 0.285
+  },
+  "S12_EN<-/EXP_INT": {
+   "Lc": 1.69,
+   "gap_min": 0.335
+  },
+  "MCU_TX<-MCU_RX": {
+   "Lc": 42.97,
+   "gap_min": 0.1,
+   "L_victim": 72.66
+  },
+  "MCU_RX<-MCU_TX": {
+   "Lc": 44.3,
+   "gap_min": 0.1,
+   "L_victim": 75.88
+  }
+ }
+}

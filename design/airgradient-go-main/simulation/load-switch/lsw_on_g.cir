@@ -1,0 +1,26 @@
+* VDD_SW / VDD_GPS turn-on, board 842d8600 as built: only the GNSS (U18 via JP5, with U27 and C65, C91) and R80.
+* U17 P6 holds EN_SW low, then becomes an input at 1 ms and R33 pulls EN_SW up (U17 P6 leakage 0 here).
+* +3.3V from the U8 model (lsw_rail.inc) at its nominal 3.308 V; U4 draws I_u4_base. Nominal capacitors (no
+* DC-bias loss), so the inrush is an upper bound.
+.include load-switch.values.inc
+.include tps27081a.lib
+.param C90_use={C90} C65_use={C65_gps} C91_use={C91_u27} Cgint_use={C_gnss_int} I_gnss_run={I_gnss}
+.include lsw_rail.inc
+.include lsw_switch_g.inc
+.include lsw_gps_loads.inc
+Vp6 p6ctl 0 PWL(0 1 1m 1 1.001m 0)
+Bd dsw 0 V = ddt(v(sw))
+Bpq pq 0 V = (v(vin25i)-v(sw))*i(Vsense25)
+.ic v(sw)=0 v(fa)=0 v(far)=0 v(gps)=0
+.tran 1u 12m 0 2u
+.meas tran t_rise_g TRIG v(sw) VAL=0.3308 RISE=1 TARG v(sw) VAL=2.9772 RISE=1
+.meas tran t_gps_on WHEN v(gps)=2.0 RISE=1
+.meas tran dvdt_g MAX v(dsw) FROM=1m TO=12m
+.meas tran ipk_g MAX i(Vsense25) FROM=1m TO=12m
+.meas tran vu4_pre_g FIND v(u4) AT=0.99m
+.meas tran vu4_min_g MIN v(u4) FROM=1m TO=12m
+.meas tran dip_g PARAM='vu4_pre_g-vu4_min_g'
+.meas tran vu4_low_g PARAM='V33_low-(V33_src-vu4_min_g)'
+.meas tran pq_pk_g MAX v(pq) FROM=1m TO=12m
+.meas tran vgps_end FIND v(gps) AT=11.9m
+.end

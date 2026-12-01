@@ -4,6 +4,69 @@
 
 แบบที่ใช้: branch `v3-fixed-parts`, commit `35a7ebf`, sha1 ของบอร์ด `8c3e6696`, schematic หลัก `1039b1a5` (snapshot วันที่ 2026-11-30)
 
+
+## Re-run 2026-12-01 บนบอร์ด 842d8600 (load switch จ่ายแค่ GNSS)
+
+**สถานะ:** บัส I²C ไม่เดือดร้อนตอนปิด VDD_SW อีกแล้ว (F2 ปิด) แถว UART กับ S12_EN ใหม่ผ่านหมด แต่หลายแถวยังใช้ค่าสมมติของ D9 กับ U27 **review แก้:** ตอน GNSS ปิด U0TXD ต้องเป็น input มี pull-down หรือ output low ห้ามปล่อยเป็น high-Z ลอย ๆ (R-18) และถ้านับแบบ review รอบแรก FAIL ที่ยังอยู่มี 4 แถว (BUS-05/06/09/10) ไม่ใช่ 6
+
+sha1 บอร์ด `842d8600`, schematic หลัก `abdac7e8` (working tree ของ `v3-fixed-parts`)
+- **สิ่งที่เปลี่ยน:** หมุน JP1–JP4, JP6 ให้ sensor กับ CN3 ใช้ +3.3V; เพิ่ม D9, R79 ในสาย TX และ U27, C91 ในสาย RX; R80 ใช้ discharge VDD_SW; U17 P7 ขับ S12_EN; U9 เปลี่ยนเป็น TPS7A0233P 3.3 V
+- **จำนวนแถว:** 74 → 100 ตามที่ assert_check.py พิมพ์: PASS 77, FAIL 6, WARN 2, GAP 15 ถ้าไม่นับแถวที่ถูกแทนแล้ว: PASS 66, FAIL 6, GAP 13 FAIL 6 แถวเป็นแถวเดิมทั้งหมด คือ BUS-05/06/09/10 (F1) และ BUS-73/74 (F4 ซึ่ง review ให้เป็น GAP)
+- **ไฟล์ใหม่:** bench `uart_gnss_d9_u27.cir`, ตัวคำนวณ coupling `xtalk_fd.py` → `xtalk_fd.txt`, รายการเส้นข้างเคียง `nbr.py` → `nbr.txt` ผลรอบแรกเก็บไว้ใน `assert_check_2026-11-30.txt` และ `bus_calc_2026-11-30.txt`
+
+- **ต้องตัดสิน:** ไม่มีเรื่องใหม่ การหมุน jumper ตอบ review R-01 ในส่วนของบัสแล้ว เพราะไม่มีชิ้นส่วน I2C อยู่บน VDD_SW อีก **F2 ปิดแล้ว** (BUS-17, BUS-20 ถูกแทน; BUS-98 PASS)
+- **GO firmware:**
+  - ตอน GNSS ปิด ให้ U0TXD เป็น input มี pull-down หรือ output low (F5, BUS-80; review R-18 ห้าม high-Z ลอย ๆ)
+  - ตอน GNSS เปิด ให้ U0TXD idle เป็น high รวมถึงตอน sleep (N11)
+  - reset S12 ผ่าน P7: รอให้ EEPA หรือ nRDY บอกว่าไม่มีการเขียน EEPROM ก่อน แล้วดึง EN ลงอย่างน้อย 10 ms (ค่าสมมติ) ปล่อยขึ้นแล้วรอ 30 ms ก่อนคุยกับ S12 เวลาเขียนขาอื่นของ U17 ต้องคง bit 7 ของ Output Port เป็น 1 (F6, BUS-93/94)
+  - ทิ้ง byte จาก UART ของ GNSS ทุกครั้งหลังเปิด GNSS (N13)
+  - ใช้ UART ของ GNSS ไม่เกิน 230400 baud (N10)
+- **วัดบนบอร์ดแรก:** ระดับ low ที่ RXD1 ตอนบอร์ดเย็นและ GNSS เปิด (BUS-75); U0RXD ตอนเปิด GNSS (BUS-87); RXD1 กับ VDD_GPS ตอน GNSS ปิด U0TXD เป็น high และบอร์ดอุ่น (BUS-80)
+- **ใส่ datasheet เพิ่มใน `documents/`:** RB751V40 และ SN74AUP1G34 แถวใหม่ของ UART ใช้ค่าสมมติของสองตัวนี้ (BUS-81/82)
+- **ไม่มีปัญหา:**
+  - I2C: ทองแดง ขา Cb rise time และระดับเท่ารอบแรกทุกค่า F1 กับ F4 ยังเป็นเหมือนเดิม
+  - ระดับ UART: RXD1 high ได้ 3.14 V ส่วน VIH คือ 2.17 V; U0RXD high ได้ 3.14 V ส่วน VIH คือ 2.53 V U27 ทำให้ N1 เดิมหมดไป
+  - ขอบสัญญาณ: TX ขึ้นใน 0.84 µs จากที่ยอมได้ 2.17 µs; RX ใช้ 14 ns
+  - S12_EN: ระดับผ่านทุกข้อ และ S12 เปิดอยู่เป็นค่าเริ่มต้น
+  - coupling บน node อิมพีแดนซ์สูงไม่เกิน 3 % ของขอบที่มี
+
+| ID | คำถาม | ผล เทียบค่าที่ต้องได้ (แหล่ง) | สถานะ |
+|---|---|---|---|
+| BUS-16/17/18/20/21/22 | I2C ตอน VDD_SW ปิด | ไม่มีชิ้นส่วน I2C บน VDD_SW แล้ว (BUS-98) | ถูกแทน (17, 20 เป็น WARN; 22 ปิด) |
+| BUS-29–32, 34–36 | UART แบบต่อตรง | แทนด้วย BUS-75 ถึง 87 | ถูกแทน |
+| BUS-69/70 | กระแสตอน sleep | แทนด้วย BUS-99/100 | ถูกแทน |
+| BUS-75 | RXD1 low ผ่าน D9 ตอน GNSS เปิด | ค่ากลาง 0.68 V แย่สุด 0.82 V ต้องไม่เกิน VIL 0.88 V (TAU1113 Table 7 หน้าพิมพ์ 16) คิด VOL ของ ESP32 เต็ม 0.1 VDD และ Vf ของ D9 สมมติ 0.20–0.45 V ส่วน bench ได้ 0.33 V ที่อุณหภูมิปกติ และ 0.48 V ตอนเย็น | PASS (ขอบบาง N9) |
+| BUS-76 | RXD1 high ผ่าน R79 | ≥ 3.14 V ต้อง ≥ VIH 2.17 V | PASS |
+| BUS-77/78/79 | ขอบ TX ที่ RXD1 | ขาขึ้น 0.84 µs (ค่ากลาง 0.48 µs) ต้องไม่เกิน 2.17 µs คือ 1/4 bit ที่ 115200 และไม่เกิน 26 µs ที่ 9600 ซึ่ง GNSS ใช้ตอนเพิ่งเปิด (Table 10 หน้าพิมพ์ 23) ขาลง 33 ns | PASS |
+| BUS-80 | GNSS ปิด: RXD1 และ VDD_GPS ต่ำกว่า 0.3 V (§5.2.2 หน้าพิมพ์ 21) | ต้องให้ IR ของ D9 ไม่เกิน 2.7 µA (RXD1) และ 5.4 µA (VDD_GPS) เมื่อ U0TXD เป็น high ไม่มีตัวเลข IR ในไฟล์ ถ้า U0TXD เป็น low หรือ high-Z กระแสจาก D9 เป็น 0 µA | GAP |
+| BUS-81/82 | ค่าของ RB751V40 และ SN74AUP1G34 | ไม่มี datasheet ใน `documents/` TXD1 ให้ 2.64 V / 0.4 V เทียบ VIH 2.0 V / VIL 0.9 V ที่สมมติ ถ้าต่อ UART tool ที่ U0RXD จะมีกระแส 6.6 mA เข้า U27 | GAP |
+| BUS-83/84 | U27 ขับ U0RXD | high ≥ 3.14 V ต้อง ≥ 2.53 V; low ≤ 64 mV ต้อง ≤ 0.83 V (ESP32-C5-MINI-1 v1.4 Table 6-3 หน้า 32) | PASS |
+| BUS-85 | delay ของ RX ผ่าน U27 และ R75 | ขาขึ้น 14 ns ขาลง 15 ns จาก 2.17 µs (0.16 % ของ bit) | PASS |
+| BUS-86 | GNSS ปิด: U0RXD ยังเป็น high | ≥ 3.21 V ต้อง ≥ 2.43 V ไม่เกิด start bit หลอก | PASS |
+| BUS-87 | U27 ตอน VDD_GPS กำลังขึ้น | ตอบไม่ได้ถ้าไม่มี datasheet | GAP |
+| BUS-88–91 | ระดับของ S12_EN | ผ่าน R44 ได้ ≥ 3.04 V ต้อง ≥ 2.27 V; P7 ขับ low ได้ 1 mV ต้อง ≤ 0.97 V; P7 ขับ high ได้ 3.24 V ต้อง ≥ 2.36 V; ไม่เกิน VBB + 0.3 V (PSP15871 Rev 4 หน้า 5, 6) | PASS |
+| BUS-92 | S12 ทำงานตอนเปิดเครื่องและหลัง EXP_RST | หลัง reset ขาของ U17 เป็น input (SCPS192E Table 8-8 หน้า 26) R44 จึงดึง EN ขึ้น และ Output Port มีค่าเริ่มต้นเป็น 1 | PASS |
+| BUS-93 | EN ต้องเป็น low นานเท่าไร S12 จึง reset | PSP15871 ไม่ได้บอก ค่าที่ใกล้สุดคือ PSINT 10 ms (หน้า 5) และต้องรอ 30 ms หลัง EN ขึ้น (หน้า 7) | GAP |
+| BUS-94 | ห้ามดึง EN ลงระหว่างเขียน EEPROM | เป็นกฎของ GO firmware (PSP15871 หน้า 5, 7; PCN16844) | GAP |
+| BUS-95 | spike บน S12_EN ตอนมีแค่ R44 ยึดไว้ | 13 mV ส่วนขอบที่มีคือ 0.77 V ตัวรบกวนคือ U0TXD, ePaper MOSI และ EXP_INT ช่วงที่อยู่บน In3 มี plane กันไว้ | PASS |
+| BUS-96 | node RXD1 ข้าง switch node ของ boost ePaper (22 V) | 31 mV ส่วนขอบที่มีคือ 0.97 V | PASS |
+| BUS-97 | ขอบของ MCU_RX ผ่าน MCU_TX และ Cj ของ D9 ไปที่ RXD1 | 96 mV ส่วนขอบที่มีคือ 0.97 V | PASS |
+| BUS-98 | VDD_SW ปิดตามบอร์ดจริง | ไม่มีขา I2C บน VDD_SW บัสยังอยู่ที่ ≥ 2.91 V | PASS |
+| BUS-99/100 | กระแส sleep ตอน GNSS เปิด / ปิด | 238 µA / 147 µA ยังไม่มีงบให้เทียบ | GAP |
+
+| ID | แถว | หลักฐาน | ผลต่อบอร์ด | ระดับ | ทางแก้ |
+|---|---|---|---|---|---|
+| F2 | BUS-17/20 → 98 | ชิ้นส่วน I2C ทุกตัวอยู่บน +3.3V แล้ว | บัสใช้ได้ตอน GNSS ปิด | ปิดแล้ว | — |
+| F5 | BUS-80/81 | IR ของ D9 ต้องไม่เกิน 2.7 µA แต่ Schottky ตัวเล็กตอนร้อนรั่วระดับ µA (สมมติ) | บอร์ดอุ่นแล้ว GNSS อาจ reset ไม่สะอาดตอนเปิดใหม่ เพราะไม่ได้ต่อ PRRSTX | fix (firmware) | U0TXD เป็น low หรือ high-Z ตอน GNSS ปิด |
+| F6 | BUS-93/94 | ไม่มีค่า EN low ใน datasheet; การเขียน EEPROM ใช้ถึง 180 ms | pulse สั้นไปก็ไม่ reset; ถ้าตรงกับตอนเขียน EEPROM ค่าที่ตั้งไว้ใน S12 อาจเสีย | fix (firmware) | เช็ก EEPA ก่อน, low ≥ 10 ms, รอ 30 ms, คง bit 7 = 1 และถาม Senseair |
+| N9 | BUS-75 | 0.82 V เทียบ 0.88 V เหลือขอบ 7 % | ขอบขึ้นกับ Vf ตอนเย็นที่สมมติไว้ | note | ยืนยัน Vf แล้ว scope ตอนเย็น |
+| N10 | BUS-77 | ขาขึ้น 0.84 µs เท่ากับ 39 % ของ bit ที่ 460800 baud | ถ้าเร่ง baud จะอ่าน bit ผิด | note | ไม่เกิน 230400 baud |
+| N11 | D9, R79 | U0TXD เป็น low ตอน GNSS เปิดกินไฟ 59 µA (ถ้ามี pull-down กิน 31 µA) | กระแส standby เพิ่ม | note | ให้ U0TXD เป็น high |
+| N12 | R44 | ดึง EN ลงแล้วเสีย 33 µA ส่วน S12 กินเฉลี่ย 34 µA | ดึง EN ลงเพื่อประหยัดไฟไม่คุ้ม | note | ใช้ EN แค่ reset |
+| N13 | BUS-87 | output ของ U27 ไม่แน่นอนตอนไฟกำลังขึ้น | ได้ byte เสียทุกครั้งที่เปิด GNSS | note | firmware ทิ้ง byte เหล่านั้น |
+| N14 | BUS-99 | R80 กิน 65 µA ตลอดที่ VDD_SW เปิด | sleep รวม 238 µA (เดิม 173 µA) | note | ปิด GNSS ตอน sleep |
+| N15 | requirements | ยังไม่มีแถว R-V3 ของการเปลี่ยนรอบนี้ และ R-V3-54 ยังเขียนว่า P7 ไม่ได้ใช้ | ตามกฎของ CLAUDE.md งานนี้ยังไม่ครบ | note | เพิ่มแถว |
+
 ## สรุป (หลัง review)
 
 - **ต้องตัดสิน:** จะปิด VDD_SW หรือไม่ ถ้าปิด บัส I2C จะอยู่ต่ำกว่าระดับที่ชิ้นส่วนอ่านเป็น high และ sensor บนรางนี้จะทำงานด้วยกระแสที่เข้ามาทางขาของตัวเอง ก่อนสั่งผลิตต้องเลือกระหว่างแยกชิ้นส่วนบนรางนี้ออกจากบัส (TMUX121 ตัวที่สอง) หรือให้ GO firmware ไม่ปิด VDD_SW เลย ข้อนี้คือ "stop" ข้อเดียวของบอร์ดตาม review (ข้อ F2; BUS-17, BUS-20; review R-01)
@@ -236,3 +299,9 @@ python3 vddsw_off_sweep.py                    # after assert_check (it reads bus
 ```
 
 ไฟล์: `buses-levels.json` (assertion, ค่า, `value_sources`), `buses-levels.values.inc` (`assert_check.py` เป็นตัวเขียน), bench `i2c_scl_ladder.cir`, `i2c_sda_ladder.cir`, `i2c_vddsw_off.cir`, `int_chg_pulse.cir`, `uart_rc.cir`, ladder `ladder_{scl,sda}_{lo,hi}.inc`, สคริปต์ `xsec_fd.py`, `bus_geom.py`, `touch_geom.py`, `bus_calc.py`, `vddsw_off_sweep.py`, `dump.py` (คัดลอกมาจากงาน power-path ของ 2026-11-24), ผลลัพธ์ `xsec.json`, `bus_geom.json`, `touch_geom.json`, `bus_calc.txt`, `vddsw_off_sweep.txt`, `vddsw_off_sweep.png`, `assert_check.txt`
+
+## รูป (รอบแรก บอร์ด 8c3e6696)
+
+![บัส I²C กับ VDD_SW ตอนรางปิด (รอบรันซ้ำแทนแล้ว: ไม่มีชิ้นส่วน I²C บน VDD_SW อีก)](vddsw_off_sweep.png)
+
+*บัส I²C กับ VDD_SW ตอนรางปิด (รอบรันซ้ำแทนแล้ว: ไม่มีชิ้นส่วน I²C บน VDD_SW อีก)*

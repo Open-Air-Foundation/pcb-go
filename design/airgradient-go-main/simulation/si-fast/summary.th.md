@@ -4,6 +4,46 @@
 
 บอร์ดหลัก AirGradient GO 3.1, branch `v3-fixed-parts`, commit `35a7ebf`, sha1 ของบอร์ด `8c3e6696`, หกชั้น JLC06081H-2116 หัวข้อนี้ครอบคลุม SPI (SCLK, MOSI, MISO, chip select ทั้งสองเส้น, D/C ของ ePaper) ไปที่ FPC1 และไปที่โมดูลหน่วยความจำ U26, USB D+/D-, crosstalk และ return path ผลจาก `assert_check.py`: **44 assertion, 35 PASS, 9 FAIL, 0 GAP, 0 PENDING**
 
+
+## Re-run 2026-12-01 บนบอร์ด 842d8600 (load switch จ่ายแค่ GNSS)
+
+**สถานะ:** เส้นใหม่ผ่านทั้งหมด ไม่มีอะไรต้องตัดสิน **review แก้:** SIF-57 ใช้กฎ 0.5 mm จากแหล่งที่ความมั่นใจต่ำ จึงไม่ควรนับเป็น FAIL (R-19)
+
+sha1 บอร์ด `842d8600`, sha1 schematic หลัก `abdac7e8` แถว 44 → 57: PASS 47, FAIL 10, GAP 0 หลัง review รอบก่อน FAIL ที่ยังอยู่มี 8 แถว คือ F1 (6 แถว), F3 (1 แถว) และ SIF-57 ที่เพิ่มใหม่ ไฟล์ใหม่ `rerun1201_si.py`, `rerun1201_fill.py` และ bench `xt_*.cir` สี่ไฟล์
+
+- **ต้องตัดสิน:** ไม่มี
+- **firmware:** ไม่มีอะไรใหม่ F1 (IO15, IO26 ที่ 10 mA) กับ F6 (IO23, IO25 ที่ 20 mA) ยังต้องทำเหมือนเดิม
+- **วัด (ไม่บังคับ):** C/N0 ของ GNSS ตอนส่ง NMEA ต่อเนื่องที่ 115200 baud เทียบกับตอน UART เงียบ [SIF-55] ไม่คาดว่าจะต่างกัน
+- **ไม่มีปัญหา:**
+  - crosstalk เข้า S12_EN 51 mV (ขอบ 793 mV) ตอน R44 ดึงไว้ และ 31 mV (ขอบ 992 mV) ตอน P7 ดึงลง
+  - crosstalk เข้า TX ที่ D9 117 mV (ขอบ 1.09 V) และเข้า U0RXD 14 mV (ขอบ 0.83 V)
+  - via และ track ใหม่ใต้ U18 ไม่ออกนอก GND plane และมี GND via ห่างไม่เกิน 2.71 mm
+  - ทองแดงใหม่ห่าง AE1 13.9 mm
+- **แถวเดิมที่ยังใช้ได้:** SIF-01 ถึง 44 ใช้ได้ทั้งหมด รัน refplane.py และ xtalk.py บนบอร์ดใหม่ได้ตัวเลขเดิมทุกตัว ทองแดง SPI และ USB ไม่เปลี่ยน MCU_TX/MCU_RX เปลี่ยนเฉพาะปลายที่ U18 ส่วนเส้นยาว 66.4 mm และ 73.2 mm เหมือนเดิม
+
+| ID | คำถาม | ผล เทียบค่าที่ต้องได้ (แหล่ง) | สถานะ |
+|---|---|---|---|
+| SIF-45 | S12_EN ออกนอก GND plane | 0 mm ต้อง 0 mm (HS-20) | PASS |
+| SIF-46 | via ของ S12_EN มี GND via ใกล้ ๆ | 3.82 mm ต้อง ≤ 5.08 mm (HS-21) | PASS |
+| SIF-47 | crosstalk ตอน R44 ดึง EN ไว้ (U0TXD 40 mV, MOSI 8 mV, EXP_INT 3 mV) | 0.065 เท่า ต้อง ≤ 1 (PSP15871 หน้า 6) | PASS |
+| SIF-48 | crosstalk ตอน P7 ดึง EN ลง | 0.031 เท่า | PASS |
+| SIF-49 | ขอบสัญญาณของ U27 บน MCU_RX เข้า MCU_TX ที่ D9 | 117 mV / 1.09 V = 0.107 เท่า (Tuya Table 7 หน้า 16) | PASS |
+| SIF-50 | U0TXD เข้า MCU_RX ที่ U0RXD | 0.016 เท่า (MINI-1 Table 6-3) | PASS |
+| SIF-51 | via ใหม่ใต้ U18 มี GND via ใกล้ ๆ | 2.71 mm ต้อง ≤ 5.08 mm | PASS |
+| SIF-52 | track ใหม่ใต้ U18 ออกนอก GND | 0 mm | PASS |
+| SIF-53 | GND via ของ pad 1 ที่ย้ายไป | 1.17 mm (เดิม 1.27 mm) | PASS |
+| SIF-54 | GND ใต้โมดูล | F.Cu ไม่มี GND pour ทั้งบอร์ดเดิมและบอร์ดใหม่, In1 ลดจาก 92.9 % เหลือ 91.8 % | PASS (ไม่ใช่ของใหม่) |
+| SIF-55 | ขอบสัญญาณของ U27 กับย่าน GNSS | สูงกว่า kT ไม่เกิน 18 dB และมี GND plane สองชั้นกั้น | PASS |
+| SIF-56 | พื้นที่ว่าง 2.0 mm รอบ AE1 | 13.9 mm (R-V3-31) | PASS |
+| SIF-57 | GND via ข้าง pad GND ของ U27 และ C91 | 1.08 mm ต้อง ≤ 0.5 mm (GEN-02 แหล่งอ้างอิงความมั่นใจต่ำ) | FAIL |
+
+| ID | แถว | หลักฐาน | ผลต่อบอร์ด | ระดับ | ทางแก้ |
+|---|---|---|---|---|---|
+| F10 | SIF-57 | via ห่าง 1.08 mm และ 0.91 mm | ไฟของ U27 กระเพื่อมราว 70 mV ทุกขอบสัญญาณ ไม่มีผลกับ logic ที่ 115200 baud | note | เพิ่ม GND via ข้าง pad ตอนแก้ layout ครั้งหน้า |
+| F11 | SIF-49 | 95–248 mV เทียบ 1.09 V | ไม่มีผล แต่ตัวเลขนี้พึ่งค่าสมมติของ U27 | note | หา datasheet ของ SN74AUP1G34 |
+
+เห็นระหว่างทาง (ทองแดงเดิม ยังไม่ได้ตรวจ): TAU1113 §8.3 ขอให้สาย VDD กว้างกว่า 0.5 mm แต่สาย VDD_GPS เข้าขา 8 กว้าง 0.3 mm
+
 ## สรุป (หลัง review)
 - **ต้องตัดสิน:** ไม่มีอะไรที่ต้องแก้บอร์ด ทำหรือไม่ทำก็ได้ และแก้แค่ข้อความใน schematic: ให้ C31/C32 (ตัวเก็บประจุบนสาย USB ที่ไม่ได้ประกอบ) มีค่าไม่กี่ pF หรือ mark เป็น do-not-fit เพราะถ้าประกอบด้วยค่า 1 nF ตามที่เขียนใน schematic USB จะ enumerate ไม่ผ่าน (ข้อ F7)
 - **ตั้งใน GO firmware หรือ data flash ของ gauge:** มีแค่ GO firmware (ESP32) ตั้ง GPIO drive strength ของ ESP32 ที่ IO15 (CS ของ ePaper) และ IO26 (D/C ของ ePaper) เป็น 10 mA (GPIO_DRIVE_CAP_1) เพื่อให้ overshoot ที่จออยู่ใน rating ของ SSD1680 โดยไม่เสียอะไร (ข้อ F1) ส่วน IO23 (SCLK ที่ ePaper กับ NAND ใช้ร่วมกัน) และ IO25 (MOSI ที่ใช้ร่วมกัน) ให้คงไว้ที่ค่า default 20 mA เพราะที่ 10 mA edge ของ clock ของ NAND จะช้าลงเป็น 5.64 ns เกิน 5 ns ของ W25N (SIF-25, ข้อ F6) ส่วน IO7 (/CS ของ NAND) ไม่ต้องตั้งอะไร (ข้อ F2 ถอนแล้ว) data flash ของ gauge: ไม่มี
@@ -190,3 +230,17 @@ python3 emi.py paths.json si-fast.json .
 ต้องมี numpy, scipy, matplotlib และ ngspice 47 bench ของหน่วยความจำรันบนสำเนาของ `design/airgradient-go-memory/{assertions,blocks}` เพราะ assert_check.py เขียนทับไฟล์ `.values.inc` ที่อยู่ข้างไฟล์ assertion
 
 *เขียนโดย agent `si-fast` แล้ว orchestrator บันทึกลงไฟล์นี้ เพราะในระบบนี้ subagent เขียนไฟล์ `.md` ไม่ได้*
+
+## รูป (รอบแรก บอร์ด 8c3e6696)
+
+![ขอบสัญญาณที่ขา SSD1680 ของจอ: ทองแดง 3.1 รวม flex ที่สมมติ (30 mm, 100 Ω) และ input 5 pF](reflect.png)
+
+*ขอบสัญญาณที่ขา SSD1680 ของจอ: ทองแดง 3.1 รวม flex ที่สมมติ (30 mm, 100 Ω) และ input 5 pF*
+
+![GND บนชั้นอ้างอิงใต้เส้นเร็วและเส้นจอ ช่วงที่ไม่มี GND ใต้เป็นสีแดง](refplane_map.png)
+
+*GND บนชั้นอ้างอิงใต้เส้นเร็วและเส้นจอ ช่วงที่ไม่มี GND ใต้เป็นสีแดง*
+
+![ประมาณการแผ่คลื่นจาก loop บนบอร์ด (สูตร differential-mode ของ Ott ±10–20 dB ไม่รวม common mode ของ flex และสาย)](emi.png)
+
+*ประมาณการแผ่คลื่นจาก loop บนบอร์ด (สูตร differential-mode ของ Ott ±10–20 dB ไม่รวม common mode ของ flex และสาย)*

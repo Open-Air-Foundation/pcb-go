@@ -1,0 +1,23 @@
+* VDD_GPS switch-off by the datasheet's sequence (Tuya p23, 5.2.2): power-down command, 500 ms, then U25 off.
+* The receiver is then in its power-down state; its VDD current there is not given, so it is taken as zero
+* (the slowest fall: R80 51K alone discharges the rail). Worst-case capacitors: C65 +20 % (M), C90 and C91 +10 % (K),
+* the module's own capacitance C_gnss_int (assumed). Leakages as lsw_off_g.cir. U0TXD high, U0RXD pull-up on.
+.include load-switch.values.inc
+.include tps27081a.lib
+.param C90_use={C_100n_max} C65_use={C65_max} C91_use={C_100n_max} Cgint_use={C_gnss_int} I_gnss_run=1e-12
+.param R_txh={R_tx_drv} R_txl=1e12
+.include lsw_rail.inc
+.include lsw_switch_g.inc
+.include lsw_gps_loads.inc
+Vbf u4 u33 0
+.include lsw_gps_lines.inc
+Vp6 p6ctl 0 PWL(0 1 1m 1 1.001m 0 20m 0 20.001m 1)
+.ic v(sw)=0 v(fa)=0 v(far)=0 v(gps)=0
+.tran 20u 6 0 2m
+.meas tran v_rxd1_at_off_pd FIND v(rxd1) AT=19.9m
+.meas tran t_0v3_pd TRIG v(en) VAL=1.0 FALL=1 TARG v(gps) VAL=0.3 FALL=1
+.meas tran t_rxd1_0v3_pd TRIG v(en) VAL=1.0 FALL=1 TARG v(rxd1) VAL=0.3 FALL=1
+.meas tran v_gps_toff_pd FIND v(gps) AT={20m+t_off_fw}
+.meas tran v_rxd1_toff_pd FIND v(rxd1) AT={20m+t_off_fw}
+.meas tran v_gps_6s_pd FIND v(gps) AT=5.99
+.end

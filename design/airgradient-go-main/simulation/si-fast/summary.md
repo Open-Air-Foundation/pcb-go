@@ -2,6 +2,48 @@
 
 AirGradient GO main 3.1, branch `v3-fixed-parts`, commit `35a7ebf`, board sha1 `8c3e6696`, six layers JLC06081H-2116. Area: SPI (SCLK, MOSI, MISO, both chip selects, ePaper D/C) to FPC1 and to the memory module U26; USB D+/D-; crosstalk; return paths. Result from `assert_check.py`: **44 assertions, 35 PASS, 9 FAIL, 0 GAP, 0 PENDING.**
 
+
+## Re-run 2026-12-01 on board 842d8600 (GNSS-only load switch)
+
+**Status:** every new route passes; nothing to decide. **Corrected by the review:** SIF-57's 0.5 mm rule comes from a low-confidence source and should not count as a FAIL (R-19).
+
+Board sha1 `842d8600`, root schematic sha1 `abdac7e8`. Rows 44 → 57: 47 PASS, 10 FAIL, 0 GAP (new rows SIF-45 to SIF-57). After the earlier review 8 FAIL rows stand: F1 (6 rows), F3 (1 row) and the new SIF-57 note. New files: `rerun1201_si.py` (measures the new copper and writes the four crosstalk benches) with `rerun1201_si.txt` and `rerun1201_si.json`; `rerun1201_fill.py` (copies the numbers into `si-fast.json`); benches `xt_s12en_weak.cir`, `xt_s12en_drv.cir`, `xt_uart_tx.cir`, `xt_uart_rx.cir`. `refplane.py` and `xtalk.py` were re-run on the new board dump.
+
+- **Decide:** nothing.
+- **GO firmware:** nothing new. F1 (IO15 and IO26 at 10 mA) and F6 (IO23 and IO25 at 20 mA) still apply.
+- **Measure (optional):** GNSS C/N0 with NMEA streaming at 115200 baud against UART idle (SIF-55). No difference is expected.
+- **Fine:**
+  - S12_EN return path, and crosstalk onto it: 51 mV against a 793 mV margin while R44 holds it, 31 mV against 992 mV while P7 drives it low.
+  - TX↔RX crosstalk with U27 driving: 117 mV at D9's cathode against 1.09 V, and 14 mV at U0RXD against 0.83 V.
+  - The new vias and stubs under U18: nearest GND via ≤ 2.71 mm, no run off the GND plane; U18 pad 1 is now 1.17 mm from its GND via (was 1.27 mm).
+  - The changed copper is ≥ 13.9 mm from AE1, outside its 2.0 mm clear area.
+- **Old rows:** SIF-01 to SIF-44 stand. `refplane.py` and `xtalk.py` give identical numbers on the new board: SIF-34 to 37 (0 tracks, 0 mm, 4.16 mm, 1.93 mm), SIF-32/33 (260 mV, 16 mV). Two small differences: ePaper MOSI now crosses 0.7 mm more of via antipad (the S12_EN via at (121.0, 101.3) is 0.49 mm away), and xtalk lists a new 6 mV entry, ePaper MOSI onto S12_EN. The SPI and USB copper is unchanged. MCU_TX and MCU_RX keep 66.4 mm and 73.2 mm of identical segments; only their U18 ends changed (MCU_TX 4.6 → 6.8 mm, MCU_RX 3.4 → 2.9 mm). The old entries ePaper MOSI → MCU_TX (23 mV) and → MCU_RX (6 mV) still stand; MCU_RX is now held harder by U27. TX↔RX coupling was never computed before; it is now SIF-49/50.
+
+| ID | Claim | Result vs limit (source) | Status |
+|---|---|---|---|
+| SIF-45 | S12_EN run off its GND plane (64.3 mm long, 0.15 mm wide: B 46.6 mm, In3 13.7 mm, F 4.0 mm) | 0 mm vs 0 mm (HS-20) | PASS |
+| SIF-46 | S12_EN vias: GND via nearby | 3.82 mm vs ≤ 5.08 mm (HS-21) | PASS |
+| SIF-47 | Crosstalk onto S12_EN while R44 holds it (U0TXD 40 mV + ePaper MOSI 8 mV + EXP_INT 3 mV) | 51 mV / 793 mV = 0.065 ≤ 1 (PSP15871 §4.3 p6, VIH 0.7 VBB) | PASS |
+| SIF-48 | Same while P7 drives EN low | 31 mV / 992 mV = 0.031 ≤ 1 (VIL 0.3 VBB) | PASS |
+| SIF-49 | U27 edge on MCU_RX onto MCU_TX, seen at D9's cathode (43 of 72.7 mm side by side, 0.10 mm gap) | 117 mV / 1.09 V = 0.107 ≤ 1 (Tuya Table 7 p16, VIH 0.67 VDD); 95–248 mV over the U27 edge/drive sweep | PASS |
+| SIF-50 | U0TXD (through R74) onto MCU_RX, seen at U0RXD | 14 mV / 0.83 V = 0.016 ≤ 1 (MINI-1 Table 6-3 p32) | PASS |
+| SIF-51 | New vias under U18: GND via nearby | 2.71 mm (MCU_RX via) vs ≤ 5.08 mm | PASS |
+| SIF-52 | New stubs under U18 (27.6 mm): run off the GND plane | 0 mm vs 0 mm | PASS |
+| SIF-53 | U18 pad 1 GND via moved | 1.25 mm of 0.3 mm track (was 1.35 mm); the via is shared with U27 pad 3 | PASS |
+| SIF-54 | Ground under the module | No GND pour on F.Cu under the module, in the old board and the new; In1 GND 92.9 → 91.8 %, In4 93.0 → 91.9 % (Tuya §8.3 note 4 p26) | PASS (not new) |
+| SIF-55 | U27 edges against the GNSS band | Noise on MCU_RX at 1575 MHz −170 dBm/Hz (1 ns edge) to −156 dBm/Hz (instant step), at most 18 dB above kT; In1 and In4 GND lie between it and the RF copper, also at the crossing under the RF feed | PASS |
+| SIF-56 | AE1 2.0 mm clear area | 13.9 mm vs ≥ 2.0 mm (R-V3-31) | PASS |
+| SIF-57 | GND via beside the U27 and C91 ground pads | 1.08 mm vs ≤ 0.5 mm (GEN-02, low-confidence source) | FAIL |
+
+| ID | Row | Evidence | What it does to the board | Severity | Fix |
+|---|---|---|---|---|---|
+| F10 | SIF-57 | U27 pad 3 to via (140.9, 60.3): 1.08 mm; C91 pad 2: 0.91 mm; loop ≈ 1.5 nH of track plus 3.4 mm through the planes | Estimated ~70 mV bounce on U27's supply per edge; no logic effect at 115200 baud | note | A GND via beside each pad at the next layout touch |
+| F11 | SIF-49 | 117 mV (95–248 mV) against 1.09 V | None; the result rests on assumed U27 data | note | Add the SN74AUP1G34 datasheet |
+
+Assumed: U27 output resistance 70 Ω and edge 1 ns (swept 0.5–3 ns, 40–70 Ω); D9 Cj 2 pF. S12_EN aggressors modelled over their coupled stretch only and summed; BAT+_RS (20 mm at 0.125 mm), VDD_BAK and BAT− are quiet nets (BAT+_RS ripple estimated about 1.5 mV, not simulated). Seen in passing, old copper, not checked: TAU1113 §8.3 asks for VDD routing wider than 0.5 mm, the VDD_GPS feed to pin 8 is 0.3 mm; MCU_TX/MCU_RX run about 2 mm from AE1's body on B.Cu along the edge of the antenna's no-pour area (RF-05 asks for UART "as far as possible", with no sourced number).
+
+Re-run: `$KPY dump_board.py <board> board.json`; `python3 rerun1201_si.py board.json . [old_board.json] && python3 rerun1201_fill.py si-fast.json rerun1201_si.json && python3 ~/.claude/skills/ee-review/scripts/assert_check.py si-fast.json --blocks ../../blocks --timeout 600 > assert_check.txt`.
+
 ## Bottom line (after the review)
 - **Decide:** nothing that changes the board. Optional, schematic text only: give C31/C32 (USB line capacitors, not fitted) a value of a few pF or mark them do-not-fit, because fitted at the 1 nF the sheet gives them, USB fails to enumerate (finding F7).
 - **Set in GO firmware or gauge data flash:** GO firmware (ESP32) only. Set the ESP32 GPIO drive strength of IO15 (ePaper CS) and IO26 (ePaper D/C) to 10 mA (GPIO_DRIVE_CAP_1), so their overshoot at the display stays inside the SSD1680's rating; it costs nothing (finding F1). Keep IO23 (SCLK, shared by the ePaper and the NAND) and IO25 (MOSI, shared) at the default 20 mA: at 10 mA the NAND clock edge slows to 5.64 ns, past the W25N's 5 ns (SIF-25, finding F6). IO7 (NAND /CS) needs no setting (finding F2 withdrawn). Gauge data flash: nothing.
@@ -188,3 +230,17 @@ python3 emi.py paths.json si-fast.json .
 Requirements: numpy, scipy, matplotlib and ngspice 47. The memory benches were run on a copy of `design/airgradient-go-memory/{assertions,blocks}`, because assert_check.py rewrites the `.values.inc` file beside the assertion file.
 
 *Written by the `si-fast` agent; saved to this file by the orchestrator, because subagents cannot write `.md` files in this setup.*
+
+## Figures (first run, board 8c3e6696)
+
+![Edges at the SSD1680 display pins: 3.1 copper plus an assumed flex (30 mm, 100 Ω) and 5 pF input.](reflect.png)
+
+*Edges at the SSD1680 display pins: 3.1 copper plus an assumed flex (30 mm, 100 Ω) and 5 pF input.*
+
+![GND fill on the reference layer under the fast and display nets; runs off GND in red.](refplane_map.png)
+
+*GND fill on the reference layer under the fast and display nets; runs off GND in red.*
+
+![Board-loop emission estimate (Ott differential-mode formula, ±10–20 dB; flex and cable common mode not included).](emi.png)
+
+*Board-loop emission estimate (Ott differential-mode formula, ±10–20 dB; flex and cable common mode not included).*

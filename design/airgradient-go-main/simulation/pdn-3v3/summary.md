@@ -2,6 +2,41 @@
 
 Design: branch `v3-fixed-parts`, commit `35a7ebf`, board sha1 `8c3e6696`, from the shared snapshot `IN/`. A fresh `dump.py --fill` of a copy of `IN/project` gives zone fills identical to `IN/board.json` on every zone and layer. Jumpers: JP1–JP8 are `SolderJumper-3_P0.9mm_Bridged12` (pads 1-2 joined). JP1–JP6 put SGP41, SHT4x, SPL07, S12, TAU1113 VCC and CN3 on VDD_SW behind U25; JP7 and JP8 put U17 and U14 on +3.3V. That is the configuration simulated. Not-fitted parts (CO read-out, C42, C71, C25, R35, R46, …) are in no model. Tally: 23 PASS, 1 FAIL, 2 GAP, 0 PENDING.
 
+
+## Re-run 2026-12-01 on board 842d8600 (GNSS-only load switch)
+
+**Status:** the +3.3V rail still passes everything. Two new items: the GNSS backup supply below its main supply (PDN-28), and reverse current into U9 when the cell is pulled (PDN-31, already true with the old U9). **Corrected by the review:** PDN-28's typical gap is −6 mV, and the review rates it a decision, not a fix (R-14).
+
+Board sha1 `842d8600`, root schematic sha1 `abdac7e8` (working tree; D9, R79, R80, U27, C91 added, U9 TPS7A0233P, sensors on +3.3V). Rows 26 → 33: 28 PASS, 3 FAIL, 2 GAP; with PDN-07 still withdrawn by the review, 2 FAILs stand (PDN-28, PDN-31, both new). New bench `pdn_tx_gps.cir` with `pdn_tx_gps_sweep.py` → `pdn_tx_gps_sweep.txt`. The DC power path comes from the solver run on the new board (every +3.3V row equal to the old board; VDD_SW U25 → JP5 61.0 → 61.4 mΩ).
+
+- **Decide:** the 3.3 V U9 does not settle review R-02 [PDN-28, battery BAT-81]. VDD_BAK is 5–28 mV below VDD_GPS on a nominal unit even with a full cell, and −216…+157 mV over tolerances. Below a cell of about 3.20 V U9 is in dropout and every unit is below. Options in finding F2.
+- **Firmware:** nothing new; an optional mitigation is in F2.
+- **Measure:** only if U9 stays: scope Pack+ and VDD_BAK while pulling the cell during a TX burst [F3, PDN-31].
+- **Fine:**
+  - The S12 now runs from +3.3V and gains 3 mV (3.114 V); U4 holds 3.112 V during the burst.
+  - U9's output, 3.25–3.35 V, is inside the GNSS backup range; VDD_GPS, 3.20–3.46 V, is inside the GNSS main range.
+  - The +3.3V budget is unchanged. R80 adds 0.065 mA, 0.007 % of the 929 mA budget.
+- **Stand unchanged:** PDN-01, 02, 06, 08–12, 14, 21, 24–26 (same U8, L2, capacitors and total load); PDN-13 (the same ~96 µF, only where it sits changed); PDN-15 (VDD_BAK has the same members); PDN-16 (U9 is in dropout at the cut-off with either part; 310 mV at 200 mA also bounds the 3.3 V part up to 125 °C, SBVS277C p6); PDN-18 (15 µA is the datasheet's figure at AVDD_BAK 3.3 V); PDN-19, 20 (C29, C35 unchanged). Re-run on the new topology, all standing: PDN-03 3.113 → 3.112 V; PDN-05 1.694 → 1.692 V; PDN-07 1.085 → 1.089 (still withdrawn, R-07); PDN-17 2.057 V; PDN-22 2.394 → 2.401 A; PDN-23 1.957 → 1.956 V. The change alone moves U4 by −0.2 mV; the rest is the capacitor count (pdn_tx.cir had counted C50 twice). PDN-04 is superseded by PDN-32.
+
+| ID | Claim | Result vs limit (source) | Status |
+|---|---|---|---|
+| PDN-27 | U9 TPS7A0233P output while regulating | 3.300 V [3.246…3.355] vs 1.8–3.63 V (TAU1113 Table 8 PDF p19; SBVS277C p6 ±1.5 %, line 5 mV) | PASS |
+| PDN-28 | VDD_BAK ≥ VDD_GPS, cell high | −27.8 mV (−4.8 mV with IFB 5 nA typ) [−215.6…+156.7 mV] vs ≥ 0 V (TAU1113 PDF p22 §5.1); 54–73 % of units below at a full cell (uniform tolerances assumed) | FAIL |
+| PDN-29 | VDD_GPS at U18 (+3.3V − U25 − 61.4 − 46.2 mΩ) | 3.328 V [3.198…3.461] vs 2.0–3.63 V (TAU1113 Table 8) | PASS |
+| PDN-30 | U9 P-version discharge when Pack+ goes away | signed (finding N6) | PASS |
+| PDN-31 | Reverse current from C29 + C64 into U9 when Pack+ is cut at the 1.28 A system peak | 64 mA [42.7…96] vs ≤ 10 mA, 5 % of 200 mA (SBVS277C §7.3.2 p19) | FAIL |
+| PDN-32 | S12 VBB in the burst, now on +3.3V via JP4 | 3.114 V vs ≥ 3.05 V (PSP15871 p5) | PASS |
+| PDN-33 | U4 in the burst, new topology | 3.112 V vs ≥ 3.0 V (MINI-1 T6-2 p32) | PASS |
+
+| ID | Row | Evidence | What it does to the board | Severity | Fix |
+|---|---|---|---|---|---|
+| F2 | PDN-28, BAT-81 | Gap −216…+157 mV at a full cell; every unit below once the cell reads under 3.20 V; at 2.90 V the gap is −0.30…−0.56 V (with the 2.8 V part it was −0.36…−0.70 V everywhere) | The datasheet does not say. R-02's question stands: possibly lost backup data and slow fixes | fix (decide) | (1) Ask Allystar. (2) Feed AVDD_BAK from +3.3V ahead of U25 (ECO, U9 out): ≥ VDD_GPS by construction, +2…+4 mV while the GNSS runs, 3.21–3.46 V; backup survives GNSS off-periods but not ship mode, and F3 goes away. (3) Tie it to VDD_GPS (the datasheet note): backup lost at every U25 off. (4) Firmware: GNSS off below a 3.50 V gauge reading; covers the dropout part only. A higher LDO does not work: the DQN family stops at 3.3 V, 3.6 V + 1.5 % = 3.654 V > 3.63 V, and any LDO from Pack+ drops out anyway |
+| F3 | PDN-31 | 10 mA is reached already at 0.2 A system current; 53 µs and 3.4 µC per event at 1.28 A | Each cell pull (or U3 cut) under load pushes 4–10 × TI's guidance back through U9; TI: "can cause damage". A damaged U9 would show as a dead or leaky VDD_BAK. Same with the TPS7A0228 | fix (low priority) | Measure first. C64 → 0.1 µF gives ≈ 35 mA (C29 alone still meets PDN-19). A Schottky from VDD_BAK to Pack+ also works (no datasheet on file). Gone with F2 option 2 |
+| N6 | PDN-30 | EN = IN = Pack+, so the 60 Ω pull-down acts only below UVLO (1.0–1.41 V); above that VDD_BAK follows Pack+ through U9 | The backup is lost whenever Pack+ goes away, as before; the discharge (≈ 0.1 ms) helps the TAU1113 need for < 0.3 V before re-power (PDF p23). SBVS277C contradicts itself on non-P discharge (§7.3.2 vs Table 9-1 p29) | note | — |
+| N2, N5 | PDN-32; PDN-18 | S12 margin now 64 mV; U9 draw from Pack+ 15.2 µA = 0.133 Ah a year, 5.1 % of 2600 mAh | as before | note | — |
+
+Assumed: R from U8 to JP4 on the +3.3V plane 20 mΩ (a 5–50 mΩ sweep moves the S12 result 0.9 mV); average cell current with the GNSS on 0–0.3 A; uniform tolerances, IFB 5 nA or uniform 0–100 nA; bias factors k_10u 0.6, k_22u_in 0.65, k_1u 0.85. The datasheets do not give: TPS7A02 load regulation below 1 mA; line regulation between VOUT + VDO and VOUT + 0.5 V; whether the 60 Ω pull-down works with VIN near 0 V; the GNSS backup current below 3.3 V or while VDD is on; the effect of breaking the backup ≥ main rule. U27 and R79 on VDD_GPS ignored (no datasheets; ≤ 0.3 % of 21 mA).
+
 ## Bottom line (after the review)
 
 - **Decide:** nothing in this area.
@@ -154,3 +189,37 @@ sh run.sh work/proj/airgradient-go-main.kicad_pcb    # or: sh run.sh --json IN/b
 `run.sh` runs: dump.py --fill → pp_run → pdn_extract → pp_plot → pp_heat → parts_budget → pdn_fit → assert_check → pdn_sweep. Large files go to `$WORK` (default `./work`); keep `work/` out of git. For the review rows: `kicad-cli sch export netlist` and `kicad-cli sch export bom` (fields Reference, Value, Footprint, DNP, LCSC).
 
 *Written by the `pdn-3v3` agent; saved to this file by the orchestrator, because subagents cannot write `.md` files in this setup.*
+
+## Figures (first run, board 8c3e6696)
+
+![+3.3V during a Wi-Fi TX burst with the S12 and the buzzer at their peaks.](pdn_tx.png)
+
+*+3.3V during a Wi-Fi TX burst with the S12 and the buzzer at their peaks.*
+
+![DC current density, each power net at its largest design current.](power-heat-overview.png)
+
+*DC current density, each power net at its largest design current.*
+
+![Copper heating estimated from the DC current density.](power-heat-thermal.png)
+
+*Copper heating estimated from the DC current density.*
+
+![Charger U5 next to USB1 (numbers: amps in a via).](zoom-charger.png)
+
+*Charger U5 next to USB1 (numbers: amps in a via).*
+
+![BMS: R8, Q3, U3.](zoom-bms.png)
+
+*BMS: R8, Q3, U3.*
+
+![Cell minus path: F2, Q6, NT1.](zoom-cell-minus.png)
+
+*Cell minus path: F2, Q6, NT1.*
+
+![ORing and DC/DC: U19, R32, U8, L2.](zoom-dcdc.png)
+
+*ORing and DC/DC: U19, R32, U8, L2.*
+
+![+3.3V into U25, VDD_SW to JP4, VDD_S12 to U16 (on this board JP4 still took VDD_SW).](zoom-switched.png)
+
+*+3.3V into U25, VDD_SW to JP4, VDD_S12 to U16 (on this board JP4 still took VDD_SW).*

@@ -1,0 +1,30 @@
+* VDD_SW / VDD_GPS switch-off while the GNSS is tracking (no power-down command first), board 842d8600.
+* EN_SW released at 1 ms (rail on), driven low by U17 P6 at 20 ms. The receiver draws I_gnss until VDD_GPS falls
+* below V_gnss_off (assumed), then R80 51K and the leakages decide. U0TXD high (awake), U0RXD pull-up on.
+* Capacitors at nominal. Leakages: U25 off-state I_u25_off_hot, D9 reverse I_d9_r, U27 Ioff I_u27_off (assumed).
+.include load-switch.values.inc
+.include tps27081a.lib
+.param C90_use={C90} C65_use={C65_gps} C91_use={C91_u27} Cgint_use={C_gnss_int} I_gnss_run={I_gnss}
+.param R_txh={R_tx_drv} R_txl=1e12
+.include lsw_rail.inc
+.include lsw_switch_g.inc
+.include lsw_gps_loads.inc
+Vbf u4 u33 0
+.include lsw_gps_lines.inc
+Vp6 p6ctl 0 PWL(0 1 1m 1 1.001m 0 20m 0 20.001m 1)
+Bneg dneg 0 V = v(sw)-v(r2pin)
+Bpq pq 0 V = (v(vin25i)-v(sw))*i(Vsense25)
+.ic v(sw)=0 v(fa)=0 v(far)=0 v(gps)=0
+.tran 20u 6 0 2m
+.meas tran vneg_off_g MIN v(dneg) FROM=20m TO=6
+.meas tran vneg_mag_g PARAM='-vneg_off_g'
+.meas tran pq_pk_off_g MAX v(pq) FROM=20m TO=6
+.meas tran t_sw_hold TRIG v(en) VAL=1.0 FALL=1 TARG v(sw) VAL=2.9772 FALL=1
+.meas tran t_gps_stop TRIG v(en) VAL=1.0 FALL=1 TARG v(gps) VAL={V_gnss_off} FALL=1
+.meas tran v_rxd1_at_off_trk FIND v(rxd1) AT=19.9m
+.meas tran t_0v3_trk TRIG v(en) VAL=1.0 FALL=1 TARG v(gps) VAL=0.3 FALL=1
+.meas tran t_rxd1_0v3_trk TRIG v(en) VAL=1.0 FALL=1 TARG v(rxd1) VAL=0.3 FALL=1
+.meas tran v_gps_toff_trk FIND v(gps) AT={20m+t_off_fw}
+.meas tran v_rxd1_toff_trk FIND v(rxd1) AT={20m+t_off_fw}
+.meas tran v_gps_6s_trk FIND v(gps) AT=5.99
+.end

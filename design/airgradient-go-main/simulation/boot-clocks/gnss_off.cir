@@ -1,0 +1,43 @@
+* GNSS re-power: how long VDD_GPS takes to fall below 0.3 V after GO firmware pulls EN_SW (U17 P6) low.
+* Re-run 2026-12-01, board 842d8600.
+*
+* Limit: TAU1113 datasheet (Tuya 2025-02-24) section 5.2.2, printed p21: before the next power-on, VDD (and the IO)
+* must be below 0.3 V. v_toff_slow = VDD_GPS at the proposed firmware off time T_off_fw, slow corner, <= 0.3 V.
+*
+* Models:
+*  U25 (TPS27081A): stays on for its turn-off delay, then opens. SLVSBE9E Eq. 4 p11: toff > 2 x R1 x C1
+*      (R76, C89 = 20 ms; load-switch simulated 19.7 ms). Ron 0.1 ohm, Roff 1e12.
+*  VDD_SW + VDD_GPS (JP5 1-2): C65 10 uF/25V X5R 0603 (+-20 %), C90, C91, C89 0.1 uF each, and the module's own
+*      VDD capacitance (not documented; C_u18_int assumed). C89 sits from VDD_SW to R76 (to +3.3V): for a
+*      decay of hundreds of ms it acts as capacitance to AC ground.
+*  Discharge: R80 51K only. The module's own current is left out (slow bound): after the power-down command of
+*      section 5.2.2 step 1 it draws little from VDD, and below its operating range nothing is documented.
+*  Slow corner: C65 at +20 % (DC bias only lowers it), C_u18_int_max, R80 +1 %, start from VDD_hi (3.41 V),
+*      and U25's off-state leakage into VDD_SW (SLVSBE9E 6.5 p5: 2 uA typ at 85 C, VIN 5 V) as a current source.
+*  Not in the bench (GAP, BOOT-37): D9 reverse leakage from MCU_TX and U27 Ioff; no datasheet for either.
+.include boot-clocks.values.inc
+
+.model SWU25 SW(Ron=0.1 Roff=1e12 Vt=0.5 Vh=0.1)
+Vctl c 0 PWL(0 1 {2*R76*C89} 1 {2*R76*C89+1u} 0)
+
+* ---- nominal
+Vin vin 0 {VDD}
+S1 vin gps c 0 SWU25
+Cg gps 0 {C65+C90+C91+C89+C_u18_int} ic={VDD}
+R80 gps 0 {R80}
+
+* ---- slow corner
+Vins vins 0 {VDD_hi}
+S2 vins gpss c 0 SWU25
+Cgs gpss 0 {C65_max+1.1*(C90+C91+C89)+C_u18_int_max} ic={VDD_hi}
+R80s gpss 0 {1.01*R80}
+Ilks vins gpss {I_lk_u25}
+
+.tran 1m 4 0 1m uic
+
+.meas tran t03_nom WHEN v(gps)=0.3 FALL=1
+.meas tran t03_slow WHEN v(gpss)=0.3 FALL=1
+.meas tran v_toff_slow FIND v(gpss) AT={T_off_fw}
+.meas tran v_toff_nom FIND v(gps) AT={T_off_fw}
+.meas tran v_end_slow FIND v(gpss) AT=4
+.end

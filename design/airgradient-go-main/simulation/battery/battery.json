@@ -1,6 +1,6 @@
 {
  "block": "battery",
- "board": "airgradient-go-main 3.1, 35a7ebf, board 8c3e6696",
+ "board": "airgradient-go-main 3.1, 35a7ebf, board 8c3e6696; rows BAT-81 to BAT-83 added 2026-12-01 on board 842d8600 (working tree of v3-fixed-parts, root schematic abdac7e8)",
  "values": {
   "R8": "5mR 1%/1W",
   "R68": "10K",
@@ -94,7 +94,19 @@
   "t_on": "1u",
   "t_por": "50u",
   "t_dsg": "100u",
-  "t_stop": "400u"
+  "t_stop": "400u",
+  "V33_out": "3.335 3.84%",
+  "I_GPS": "18.5mA 13.52%",
+  "R_U25_r": "58.5mR 45.3%",
+  "R_sw_u25_jp5": 0.0614,
+  "R_JP": 0.001,
+  "R_gps_jp5_u18": 0.0462,
+  "dV33_plane": "2.4mV 100%",
+  "V9": "3.3 1.5%",
+  "k9_line": "1 0.1515%",
+  "R_DO9_33": 1.35,
+  "I_BAK": "15uA",
+  "I_cell_avg": "0.15 100%"
  },
  "value_sources": {
   "R8": "netlist sch.net (35a7ebf)",
@@ -189,7 +201,19 @@
   "t_on": "bench timing (compressed, see insert_cell.cir)",
   "t_por": "bench timing (compressed, see insert_cell.cir)",
   "t_dsg": "bench timing (compressed, see insert_cell.cir)",
-  "t_stop": "bench timing (compressed, see insert_cell.cir)"
+  "t_stop": "bench timing (compressed, see insert_cell.cir)",
+  "V33_out": "pdn-3v3.json PDN-01: +3.3V 3.207 to 3.463 V over VFB, R22, R24, IFB and regulation (TPS63802 SLVSEU9D p6, p7)",
+  "I_GPS": "TAU1113 datasheet (Tuya 2025-02-24) Table 9 PDF p21: 16 to 21 mA at 3.3 V",
+  "R_U25_r": "TPS27081A SLVSBE9E p1: 32 mOhm typ at VGS -4.5 V; p5: 85 mOhm max at VGS -2.5 V",
+  "R_sw_u25_jp5": "DC solver on 842d8600 (Reports/GO-v3-new-layout-2026-11-21/pcb-eco-2026-12-01/checks/new.txt): VDD_SW U25 to JP5",
+  "R_JP": "as pdn-3v3.json: a jumper's copper strip, rounded up",
+  "R_gps_jp5_u18": "same file: VDD_GPS JP5 to U18",
+  "dV33_plane": "same file: +3.3V U8 to every load 4.8 mV at 0.81 A; 0 at light load",
+  "V9": "U9 TPS7A0233PDQNR (bom.csv of 842d8600); TPS7A02 SBVS277C p6 accuracy over temperature +-1.5 %",
+  "k9_line": "SBVS277C p6: line regulation 5 mV max",
+  "R_DO9_33": "SBVS277C p6: VDO 270 mV max at 200 mA (3.3 V <= VOUT <= 5.0 V, -40 to 85 C); Eq 1 p19",
+  "I_BAK": "TAU1113 Table 9 PDF p21: AVDD_BAK standby 15 uA at 3.3 V",
+  "I_cell_avg": "ASSUMED average cell current with the GNSS on: 0 to 0.3 A (ESP32 active, SPS30 running); not a peak, because C29 + C64 hold VDD_BAK through a burst"
  },
  "assertions": [
   {
@@ -620,6 +644,35 @@
    "source": "R-V3-20; SLUSBV9D 8.2.3.12 p33, 8.2.3.1 p31",
    "kind": "review",
    "done": "battery agent 2026-11-30, netlist sch.net 35a7ebf: capacitors from a cell-side net (BAT+, BAT+_RS, BT1-, CELL-) toward GND or BAT-: C75 + C82 in series (R-V3-20); C73 + C72 in series across Q3 (to Pack+, SLUSBV9D 8.2.3.12 p33); C9 and C13 each behind 10R (R6, R9): one shorted puts 10 ohm across the cell, 0.43 A and 1.8 W in an 0402 resistor that then opens, TI's intent (8.2.3.1 p31) - F2 does not trip at 0.43 A; C5, C10, C7 sit between BAT+ and SRN/SRP (no ground); C16, C26, C27 are not on the cell; C22, C35 are behind Q3 (a short there trips SCD, BAT-30). No single shorted capacitor shorts the cell: R-V3-20 holds"
+  },
+  {
+   "id": "BAT-81",
+   "check": "9",
+   "claim": "Cell voltage (gauge reading) below which VDD_BAK (U9 3.3 V in dropout, following Pack+) falls under VDD_GPS, against the gauge's UV cut",
+   "source": "Re-run 2026-12-01, board 842d8600. Rule: TAU1113 datasheet (Tuya 2025-02-24) PDF p22 §5.1 (separately supplied AVDD_BAK >= main voltage; review R-02). The rule holds over the cell's operating window only if this voltage is at or below the gauge's UV Prot Threshold, 2.80 V default (BQ27742 SLUUAX0C Table 5-3 p60). U9: SBVS277C p6, Eq 1 p19. VDD_GPS: pdn-3v3 PDN-29. Drops: this file's chain (R8, Q3, copper). u9_window.py",
+   "kind": "calc",
+   "expr": "(V33_out-dV33_plane-I_GPS*(R_U25_r+R_sw_u25_jp5+R_JP+R_gps_jp5_u18))+I_BAK*R_DO9_33+I_cell_avg*(R8+RQ_max_2V5+R_batp_cu+R_rs_cu+R_pack_cu+R_gnd_cu)",
+   "max": 2.8,
+   "unit": "V"
+  },
+  {
+   "id": "BAT-82",
+   "check": "9",
+   "claim": "VDD_BAK at the gauge's UV cut (2.80 V), U9 in dropout, at the average system current, inside the GNSS backup range",
+   "source": "BQ27742 SLUUAX0C Table 5-3 p60 (UV Prot Threshold 2800 mV default); TAU1113 datasheet (Tuya 2025-02-24) Table 8 PDF p19 (AVDD_BAK 1.8 to 3.63 V); SBVS277C p6",
+   "kind": "calc",
+   "expr": "UV_FW-I_cell_avg*(R8+RQ_max_2V5+R_batp_cu+R_rs_cu+R_pack_cu+R_gnd_cu)-I_BAK*R_DO9_33",
+   "min": 1.8,
+   "max": 3.63,
+   "unit": "V"
+  },
+  {
+   "id": "BAT-83",
+   "check": "9",
+   "claim": "U9 (TPS7A0233P) at a low cell: in dropout from a cell of about 3.25-3.37 V down; its draw on Pack+ does not rise there",
+   "source": "TPS7A02 SBVS277C §7.3.3 p19 (low IQ in dropout), p6 (IGND 60 nA max at IOUT 0, -40 to 85 C; IGND/IOUT 1 % typ for 5 uA to 1 mA; IGND(DO) 25 nA typ at 25 C); TAU1113 Table 9 PDF p21 (15 uA at AVDD_BAK 3.3 V)",
+   "kind": "review",
+   "done": "battery agent (Claude), 2026-12-01, datasheet review on sch.net and bom.csv of 842d8600, no measurement: U9 IN and EN on Pack+ (pins 4 and 3), OUT on VDD_BAK (C29, C64, U18 pin 6). With the 3.3 V part U9 leaves regulation when Pack+ falls under 3.246-3.355 V, i.e. a gauge reading of 3.25-3.37 V at 0 to 0.3 A (u9_window.txt section 2), instead of under 2.8 V with the TPS7A0228. In dropout its quiescent current stays low (§7.3.3 p19; IGND(DO) 25 nA typ, p6; no maximum given in dropout), so what U9 takes from Pack+ is the GNSS backup current plus about 1 % of it: about 15.2 uA at a full cell and no more at a low one (the backup current is specified at 3.3 V only; at a lower VDD_BAK it is not given). P_bat_sys (3.77 W) and I_sys_bat (1.28 A) therefore do not change: BAT-40 to BAT-44 stand. Ship mode leaves Pack+ live (upstream of the BATFET), so this 15 uA keeps flowing until U3 opens DSG, as before"
   }
  ]
 }

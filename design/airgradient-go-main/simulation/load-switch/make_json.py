@@ -76,7 +76,37 @@ v("N_esd", 1.0, "assumed")
 v("RS_esd", 10, "assumed")
 v("R_tx_drv", 33, "assumed: U4 pad at the default 20 mA drive (chip v1.5 p20 note 3; IOH 40 mA at 2.64 V for drive 3, module Table 6-3)")
 v("V_gnss_off", 1.7, "assumed: TAU1113 stop voltage not given (swept 1.5..1.95)")
-v("V_bak", "2.8 1.5%", "U9 TPS7A0228: 2.8 V +-1.5 % (SBVS277C p1, R-V3-49)")
+v("V_bak", "2.8 1.5%", "U9 TPS7A0228: 2.8 V +-1.5 % (SBVS277C p1, R-V3-49); before 2026-12-01, used only by superseded LSW-39")
+
+# ---- 2026-12-01: board 842d8600, root schematic abdac7e8 (snapshot sch.net, sch.xml, bom.csv, parasitics.json) ----
+# Only the GNSS stays behind U25 (JP5 bridged 1-2 to VDD_SW; JP1-JP4, JP6-JP8 pad 1 on +3.3V); R80 discharge;
+# D9/R79 on the TX line, U27 on the RX line; U9 now TPS7A0233P (3.3 V). Values above stay for the superseded rows.
+v("R80_dis", "51K 1%", "R80 RC0402FR-0751KL (C107229, sch.xml), VDD_SW to GND (CHANGES-2026-12-01 item 5)")
+v("R79_pu", "51K 1%", "R79 RC0402FR-0751KL (C107229, sch.xml), Net-(D9-A) to VDD_GPS (item 3)")
+v("C65_gps", 1e-5, "C65 CL10A106MA8NRNC 10 uF 20 % 25 V X5R 0603 (C96446, sch.xml), nominal: no DC-bias loss, the upper bound for inrush")
+v("C65_max", 1.2e-5, "C65 at +20 % (M), no DC-bias loss: the slowest discharge")
+v("C91_u27", 1e-7, "C91 CL05A104KA5NNNC 0.1 uF 10 % (C100072, sch.xml), at U27 VCC on VDD_GPS")
+v("C_100n_max", 1.1e-7, "C90 and C91 at +10 % (K)")
+v("R_path_sw_g", 0.0914, "board 842d8600: all VDD_SW trace (82.3 mOhm) and via (9.2 mOhm) resistance, parasitics.json; an upper bound (sum of every segment)")
+v("R_gps_path", 0.0351, "board 842d8600: all VDD_GPS trace (32.5 mOhm) and via (2.6 mOhm) resistance, parasitics.json; an upper bound")
+v("I_gnss_lo", 0.016, "TAU1113 Tuya 2025-02-24 PDF p21 Table 9: 16 mA typ at VDD 3.3 V (GPS/QZSS), the lowest running current listed")
+v("I_gnss_icc", 0.2, "TAU1113 Tuya PDF p19 Table 8: ICCmax 200 mA, maximum operating current at VDD")
+v("R_leak_gps", 1e6, "assumed: the TAU1113 below its operating range, VDD to GND (not given; swept 100k..open in gps_off_sweep.py)")
+v("I_u25_off_hot", 2e-6, "TPS27081A SLVSBE9E p5: VIN pin total leakage 2 uA typ at VIN 5 V, TJ 85 C, RR1 10 kOhm, taken whole into VOUT: an upper estimate for VIN 3.46 V and Ta 60 C (no maximum given at 5 V; LSW-38)")
+v("I_d9_r", 1e-6, "assumed: D9 RB751V40T1G reverse leakage at VR 3.3 V up to 60 C; no RB751V40 datasheet in documents/ (LSW-48 states how much is allowed)")
+v("IS_d9", 5e-8, "assumed: D9 forward drop 0.26 V at 1 mA (small Schottky); no datasheet; does not enter the off-state results")
+v("I_u27_off", 1e-6, "assumed: U27 SN74AUP1G34DCKR Ioff at its output, VCC 0 V and 3.3 V on Y; no datasheet in documents/ (LSW-49)")
+v("I_bak_vdd", 0, "TAU1113 Tuya PDF p27: 'There is no diode between AVDD_BAK and VDD inside the module'; no current from AVDD_BAK into VDD is given (swept to 15 uA, the whole backup current of p21, in gps_off_sweep.py)")
+v("t_off_fw", 4.0, "proposed: GO firmware keeps EN_SW low at least this long before switching the GNSS on again (LSW-43, LSW-44, LSW-64: 2.31 s and 2.71 s at the stated leakages, up to 3.71 s in gps_off_sweep.txt); not yet in firmware")
+v("V_bak3", "3.3 1.5%", "U9 TPS7A0233PDQNR (C2860046): 3.3 V, accuracy over temperature +-1.5 % for VOUT >= 1.5 V (SBVS277C p6)")
+v("IFB_u8", "50nA 100%", "TPS63802 SLVSEU9D p6: IFB 100 nA max; as pdn-3v3 PDN-01 (0 to 100 nA)")
+v("k_reg_u8", "1 0.4%", "TPS63802 SLVSEU9D p7: line 0.3 % + load 0.1 %; as pdn-3v3 PDN-01")
+v("Rq1_typ", 0.044, "TPS27081A SLVSBE9E p5: RQ1(on) 44 mOhm typ at VGS -3 V (VGS here 3.0 V, Eq. 1 p10)")
+v("I_gnss_drop", 0.016, "the lowest VDD current while the GNSS runs (Tuya p21, 16 mA): the smallest drop through U25, the bad way for LSW-61 and LSW-62")
+v("R_DO9", 1.35, "TPS7A02 SBVS277C p6: VDO 270 mV max at IOUT 200 mA, 3.3 V <= VOUT <= 5.0 V, TJ -40 to 85 C; RDS(on) = VDO / IRATED (Eq. 1 p19)")
+v("I_bak", 15e-6, "TAU1113 Tuya PDF p21 Table 9: standby 15 uA on AVDD_BAK at 3.3 V")
+v("V_UVP", "2.438 1.2305%", "U3 BQ27742-G1 hardware under-voltage cut, Prot OV Config 0x07 (default): 2.438 V, as battery/ and pdn-3v3/ (V_UVP); the lowest Pack+ at which +3.3V can still be on")
+v("P_0402", 0.0625, "assumed: 0402 thick-film chip resistor rating 1/16 W at 70 C; the Yageo RC0402 datasheet is not in documents/")
 
 A = []
 def a(**k): A.append(k)
@@ -175,8 +205,148 @@ a(id="LSW-41", claim="Peak dissipation in U25's PFET during the switch-on ramp, 
   max="0.857", unit="W", source=f"{DS} p3: PD 1190 mW at TA 25 C with TJ 150 C and RthetaJA 105 C/W, i.e. (150 - 60)/105 = 0.857 W at Ta_max 60 C")
 a(id="LSW-42", claim="Peak dissipation in U25's PFET during switch-off at the heater load, case a", kind="sim", bench="lsw_off_a.cir", meas="pq_pk_off",
   max="0.857", unit="W", source=f"{DS} p3: PD 1190 mW at TA 25 C, TJ 150 C, RthetaJA 105 C/W: 0.857 W at Ta_max 60 C; p12 note (saturation region heats the switch)")
+
+# ---- 2026-12-01: rows that no longer apply are kept, marked superseded (kind 'review', so the checker shows the
+# reason instead of re-running a bench for a circuit that is no longer built). Their last result on board
+# 8c3e6696 is read from assert_check_2026-11-30.txt.
+HERE = os.path.dirname(os.path.abspath(__file__))
+LAST = {}
+for ln in open(os.path.join(HERE, "assert_check_2026-11-30.txt")):
+    # fixed columns of assert_check.py: status 2-9, id 10-20, kind 21-27, claim 28-74, measured 75-111, limit 112-134
+    if ln[10:14] == "LSW-":
+        measured, limit = ln[75:111].strip(), ln[112:134].strip()
+        if ln[21:27].strip() == "review":
+            measured, limit = ("review open, nothing recorded" if ln[2:9].strip() == "GAP" else "review signed"), ""
+        LAST[ln[10:20].strip()] = (ln[2:9].strip(), measured + (f" against {limit}" if limit else ""))
+SENS = ("since 2026-12-01 (board 842d8600) JP1-JP4 and JP6 have pad 1 (the bridged side) on +3.3V: the SGP41, SHT4x, "
+        "SPL07, S12 and CN3 pin 5 no longer sit on VDD_SW; only the GNSS (JP5) does")
+CASEB = "case b (all eight jumpers on VDD_SW) is not built (review R-11); since 2026-12-01 only JP5 has pad 1 on VDD_SW"
+SUPERSEDED = {
+    "LSW-02": SENS + "; the rise with the new load is LSW-53 (GAP until measured, review R-09)",
+    "LSW-03": SENS + "; replaced by LSW-53",
+    "LSW-04": SENS + "; the SHT4x slew limit no longer applies, and no part now on VDD_SW gives one (TAU1113: none; U27: no datasheet)",
+    "LSW-05": SENS + "; the S12 supply no longer ramps with VDD_SW",
+    "LSW-06": SENS + "; replaced by LSW-51 (GNSS-only load)",
+    "LSW-07": CASEB + "; replaced by LSW-51",
+    "LSW-08": SENS + "; replaced by LSW-52",
+    "LSW-09": CASEB + "; replaced by LSW-52",
+    "LSW-10": SENS + "; at board power-up VDD_GPS still follows +3.3V (finding N6)",
+    "LSW-12": SENS + "; replaced by LSW-57 (GNSS at its 200 mA maximum)",
+    "LSW-13": CASEB + "; replaced by LSW-57",
+    "LSW-14": SENS + "; the GNSS supply at the lowest +3.3V is LSW-58",
+    "LSW-15": SENS + " (the SHT4x heater was the turn-off load); replaced by LSW-55",
+    "LSW-19": CASEB,
+    "LSW-20": SENS + "; no I2C pull-up reaches VDD_SW now; replaced by LSW-44 and LSW-45 (VDD_GPS < 0.3 V)",
+    "LSW-21": SENS + "; replaced by LSW-44 and LSW-45",
+    "LSW-22": SENS + " (the SHT4x pins and supply are both on +3.3V)",
+    "LSW-23": SENS + " (also withdrawn by review R-08: VBB + 0.3 V is a recommended condition)",
+    "LSW-24": SENS + " (the SGP41 pins and supply are both on +3.3V)",
+    "LSW-25": SENS + " (the SPL07 pins and supply are both on +3.3V)",
+    "LSW-26": "since 2026-12-01 RXD1 sits behind D9 with R79 to VDD_GPS, and TXD1 drives U27 (Ioff); replaced by LSW-46",
+    "LSW-27": "since 2026-12-01 U0TXD reaches U18 RXD1 only through D9, reverse-biased when U0TXD is high; replaced by LSW-46 and LSW-48",
+    "LSW-28": SENS + " (EEPA, S12 pin 6, no longer meets an unpowered part)",
+    "LSW-29": SENS + "; replaced by LSW-47",
+    "LSW-30": SENS + "; replaced by LSW-47 (U0TXD high is also the worst case in deep sleep)",
+    "LSW-31": SENS + "; replaced by LSW-45",
+    "LSW-32": SENS + " (no I2C part on VDD_SW: the bus is not loaded by an off rail)",
+    "LSW-33": SENS + " (no I2C part on VDD_SW)",
+    "LSW-34": CASEB,
+    "LSW-35": CASEB,
+    "LSW-36": CASEB,
+    "LSW-37": CASEB,
+    "LSW-39": "since 2026-12-01 U9 is TPS7A0233P (3.3 V); replaced by LSW-61 (normal cell) and LSW-62 (low cell)",
+    "LSW-41": CASEB + "; replaced by LSW-54",
+    "LSW-42": SENS + " (the SHT4x heater was the load); replaced by LSW-56",
+}
+for r in A:
+    if r["id"] in SUPERSEDED:
+        st, val = LAST.get(r["id"], ("?", "?"))
+        r["was_kind"] = r["kind"]
+        r["kind"] = "review"
+        r["superseded"] = "2026-12-01"
+        r["last_result"] = f"{val} ({st}) on board 8c3e6696, 2026-11-30"
+        r["claim"] = "SUPERSEDED: " + r["claim"]
+        r["done"] = f"SUPERSEDED 2026-12-01, not evaluated: {SUPERSEDED[r['id']]}. Last result: {r['last_result']}."
+    if r["id"] == "LSW-11":
+        r["min"] = "2.5"
+        r["source"] = (f"{DS} p5: RQ1(on) 50 typ / 85 mOhm max at VGS -2.5 V, the row that covers VGS 2.5-3.0 V; Eq. 1 p10; "
+                       "TPS63802 p6 VFB +-1 %, p7. Limit replaced 2026-12-01 as review R-08 asked (it was 3.0 V, the test condition of "
+                       "the -3 V row: FAIL 2.995 V); same check as review REV-02")
+    if r["id"] == "LSW-18":
+        r["done"] += (" 2026-12-01 (board 842d8600): unchanged; only the GNSS is behind U25 now, so after a U4 reset a GNSS "
+                      "switched off stays off until firmware writes P6.")
+    if r["id"] == "LSW-40":
+        r["source"] += ("; 2026-12-01: user decision, PRRSTX stays not connected and the load switch power-cycles the GNSS "
+                        "(Tuya p22 5.4: power-up executes a reset). At cell insertion both supplies still rise together "
+                        "without PRRSTX: GO firmware can power-cycle the GNSS once after first boot (LSW-43 timing)")
+
+# ---- 2026-12-01: new rows, board 842d8600 ----
+TAU = "TAU1113 Tuya 2025-02-24"
+P33 = "(VFB*(1+R22_fb/R24_fb)+IFB_u8*R22_fb)*k_reg_u8"   # +3.3V set point, as pdn-3v3 PDN-01
+a(id="LSW-43", claim="VDD_GPS below 0.3 V t_off_fw after EN_SW low, datasheet sequence (power-down command first), worst-case capacitors",
+  kind="sim", bench="lsw_off_g_pd.cir", meas="v_gps_toff_pd", max="0.3", unit="V",
+  source=f"{TAU} PDF p23 (printed 21) 5.2.2: VDD, AVDD_BAK (if powered off) and IO power below 0.3 V before the next power-on; t_off_fw is the proposed firmware off time")
+a(id="LSW-64", claim="U18 RXD1 below 0.3 V t_off_fw after EN_SW low, datasheet sequence, worst-case capacitors (D9 leakage into R79)",
+  kind="sim", bench="lsw_off_g_pd.cir", meas="v_rxd1_toff_pd", max="0.3", unit="V",
+  source=f"{TAU} PDF p23 5.2.2: IO power below 0.3 V before the next power-on; D9 leakage assumed (I_d9_r)")
+a(id="LSW-44", claim="VDD_GPS below 0.3 V t_off_fw after EN_SW low, switched off while tracking (21 mA until it stops)",
+  kind="sim", bench="lsw_off_g.cir", meas="v_gps_toff_trk", max="0.3", unit="V",
+  source=f"{TAU} PDF p23 5.2.2 (0.3 V); TAU1113 p8 21 mA; stop voltage assumed (V_gnss_off)")
+a(id="LSW-45", claim="VDD_GPS settles below 0.3 V with the rail off (U25, D9, U27 leakage; U0TXD high; U0RXD pull-up on)",
+  kind="sim", bench="lsw_bf_g.cir", meas="v_gps_floor", max="0.3", unit="V",
+  source=f"{TAU} PDF p23 5.2.2: VDD below 0.3 V; leakages: TPS27081A p5 (U25), assumed for D9 and U27 (no datasheets)")
+a(id="LSW-46", claim="U18 RXD1 (pin 3) below 0.3 V with the rail off, U0TXD high (D9 reverse leakage into R79)",
+  kind="sim", bench="lsw_bf_g.cir", meas="v_rxd1_floor", max="0.3", unit="V",
+  source=f"{TAU} PDF p23 5.2.2: IO power below 0.3 V; PDF p25: with the main power off, cut the serial port or make it high impedance with a pull-down")
+a(id="LSW-47", claim="Extra +3.3V current with the rail off, against the GNSS current that switching off saves",
+  kind="sim", bench="lsw_bf_g.cir", meas="ibf_g", max="16m", unit="A",
+  source=f"{TAU} PDF p21 Table 9: 16 mA typ, the lowest VDD running current; extra = U25 leakage + R33 + D9 reverse + U27 Ioff")
+a(id="LSW-48", claim="D9 RB751V40 reverse leakage at VR 3.46 V up to Ta 60 C is at most 1.7 uA (3.3 uA if nothing else leaks): keeps LSW-45/46 under 0.3 V",
+  kind="review", source="no RB751V40T1G datasheet in documents/ (CHANGES-2026-12-01 item 3); both limits are bisections in gps_off_sweep.txt (the other leakages at their stated values, or zero)",
+  done="")
+a(id="LSW-49", claim="U27 SN74AUP1G34 Ioff at Y (VCC 0 V, Y 3.3 V) is at most 2.5 uA (7.4 uA if nothing else leaks): keeps LSW-45/46 under 0.3 V",
+  kind="review", source="no SN74AUP1G34 datasheet in documents/ (CHANGES-2026-12-01 item 4); both limits are bisections in gps_off_sweep.txt",
+  done="")
+a(id="LSW-50", claim="VDD_BAK (U18 AVDD_BAK, always on from U9) cannot hold up VDD_GPS through the module with the rail off",
+  kind="review", source=f"{TAU} PDF p27 8.1 note: 'There is no diode between AVDD_BAK and VDD inside the module'; PDF p22 5.1: with VDD off, RTC and BBR run from AVDD_BAK; PDF p17 Table 6: PRRSTX/PRTRG are in the AVDD_BAK domain (both not connected)",
+  done="load-switch sim agent 2026-12-01: the datasheet states no internal diode between AVDD_BAK and VDD and describes no other path, so VDD_BAK does not feed VDD_GPS by design. Any leakage from AVDD_BAK to VDD is not given: with R80 51K, a leak from AVDD_BAK into VDD must stay under 6.1 uA if nothing else leaks, or 1.3 uA with the other leakages at their stated values, for VDD_GPS and RXD1 to fall below 0.3 V (gps_off_sweep.txt; 15 uA, the whole backup current, would hold VDD_GPS at 0.90 V). Measure VDD_GPS with the rail off on the first board.")
+a(id="LSW-51", claim="Peak U25 current at switch-on, GNSS-only load", kind="sim", bench="lsw_on_g.cir", meas="ipk_g",
+  max="3", unit="A", source=f"{DS} p3: IQ1(on) 3 A continuous at TJ 105 C")
+a(id="LSW-52", claim="+3.3V at U4 during switch-on from the low static corner, GNSS-only load", kind="sim", bench="lsw_on_g.cir", meas="vu4_low_g",
+  min="3.0", unit="V", source="ESP32-C5-MINI-1 v1.4 Table 6-2 p32: VDD33 3.0 V min")
+a(id="LSW-53", claim="VDD_SW rise 10-90 % against R-V3-39, GNSS-only load (simulated 1.12 ms at EN_SW 3.31 V, 1.70 ms at 2.2 V)",
+  kind="review", source="R-V3-39: tRISE 1.8 ms +-20 % (SLVSBE9E Eq. 3 p11); benches lsw_on_g.cir (t_rise_g), lsw_on_g_enlow.cir; the U25 model is outside its fit at R2 = 10k (review R-09), so the row waits for a measurement",
+  done="")
+a(id="LSW-54", claim="Peak dissipation in U25's PFET during the switch-on ramp, GNSS-only load", kind="sim", bench="lsw_on_g.cir", meas="pq_pk_g",
+  max="0.857", unit="W", source=f"{DS} p3: PD 1190 mW at TA 25 C, TJ 150 C, RthetaJA 105 C/W: (150 - 60)/105 = 0.857 W at Ta_max 60 C")
+a(id="LSW-55", claim="No negative spike on VDD_SW at turn-off with the GNSS load: -(VOUT - R2) at its most negative", kind="sim", bench="lsw_off_g.cir", meas="vneg_mag_g",
+  max="0.1", unit="V", source=f"{DS} p3: VOUT with reference to pin R2, -0.1 V min")
+a(id="LSW-56", claim="Peak dissipation in U25's PFET during switch-off with the GNSS tracking", kind="sim", bench="lsw_off_g.cir", meas="pq_pk_off_g",
+  max="0.857", unit="W", source=f"{DS} p3, p4: 0.857 W at Ta_max 60 C; p12 note (saturation region heats the switch)")
+a(id="LSW-57", claim="U25 junction temperature with the GNSS at its maximum operating current (200 mA)", kind="calc",
+  expr="Ta_max + I_gnss_icc**2*Rq1_max*RthJA_u25", max="105", unit="C",
+  source=f"{DS} p4: TJ 105 C max recommended, RthetaJA 105 C/W; p5 RQ1(on) 85 mOhm max at -2.5 V; {TAU} PDF p19 Table 8 ICCmax 200 mA")
+a(id="LSW-58", claim="GNSS supply VDD_GPS at the lowest +3.3V with the GNSS at 200 mA", kind="calc",
+  expr=f"{P33} - I_gnss_icc*(Rq1_max+R_path_sw_g+R_gps_path)", min="2.0", unit="V",
+  source=f"{TAU} PDF p19 Table 8: VDD 2.0 V min, ICCmax 200 mA; +3.3V as pdn-3v3 PDN-01 (TPS63802 p6, p7); {DS} p5")
+a(id="LSW-59", claim="R80 draws 65 uA (62-69 uA over the corners) whenever the GNSS rail is on: against a standby budget",
+  kind="review", source="checks.md 'Every part' (always-connected paths against the standby requirement); no standby or battery-life requirement exists (review REV-17, SPEC-SHEET section 11)",
+  done="")
+a(id="LSW-60", claim="R80 dissipation at the highest +3.3V (R79 carries less: at most VDD_GPS minus D9's drop)", kind="calc",
+  expr=f"({P33})**2/R80_dis", max="62.5m", unit="W",
+  source="assumed rating: 0402 thick-film 1/16 W at 70 C (Yageo RC0402 datasheet not in documents/); +3.3V as PDN-01")
+a(id="LSW-61", claim="GNSS backup VDD_BAK (U9 3.3 V) at or above its main supply VDD_GPS, cell above U9's dropout", kind="calc",
+  expr=f"V_bak3 - ({P33} - I_gnss_drop*(Rq1_typ+R_path_sw_g+R_gps_path))", min="0", unit="V",
+  source=f"{TAU} PDF p22 (printed 20) 5.1: a separately supplied AVDD_BAK must be >= the main voltage; TPS7A02 SBVS277C p6 (+-1.5 %); +3.3V as PDN-01")
+a(id="LSW-62", claim="Same at the lowest cell while +3.3V is on (U9 in dropout: VDD_BAK = Pack+ less 15 uA x RDS(on))", kind="calc",
+  expr=f"min(V_bak3, V_UVP - I_bak*R_DO9) - ({P33} - I_gnss_drop*(Rq1_typ+R_path_sw_g+R_gps_path))", min="0", unit="V",
+  source=f"{TAU} PDF p22 5.1; TPS7A02 SBVS277C p6 (VDO 270 mV at 200 mA, VOUT 3.3-5.0 V), Eq. 1 p19; Pack+ at U3's hardware cut (V_UVP)")
+a(id="LSW-63", claim="VDD_BAK at its highest against the TAU1113 backup supply maximum", kind="calc",
+  expr="V_bak3", max="3.63", unit="V",
+  source=f"{TAU} PDF p16 Table 5 (AVDD_BAK -0.5 to 3.63 V absolute maximum) and PDF p19 Table 8 (3.63 V max); TPS7A02 SBVS277C p6")
+
 data = {"block": "load_switch",
-        "note": "Values with a REF-style name are checked against blocks/load_switch.json; the others are named with a suffix because they are drawn outside the block specs. 'sources' gives each value's origin.",
+        "note": "Values with a REF-style name are checked against blocks/load_switch.json; the others are named with a suffix because they are drawn outside the block specs. 'sources' gives each value's origin. 2026-12-01: design = board 842d8600, root schematic abdac7e8 (only the GNSS behind U25). Rows with a 'superseded' field no longer apply to that design: they keep their claim, limit, bench and 'last_result' (board 8c3e6696) for history, and are kind 'review' so the checker shows the reason instead of evaluating them; count them apart from the live rows.",
         "values": V, "sources": S, "assertions": A}
 json.dump(data, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "load-switch.json"), "w"), indent=1, ensure_ascii=False)
 print(len(V), "values,", len(A), "assertions")

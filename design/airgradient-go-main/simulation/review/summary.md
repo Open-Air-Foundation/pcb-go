@@ -47,6 +47,80 @@ Two problems no area raised to its real weight:
 
 ---
 
+
+## Decisions of 2026-12-01 built (board 25e1d57f)
+
+The user decided R-14 (option b: V_BCKP from +3.3V, U9 out), R-15 (R80 10K) and R-17 (R33 to GND). R33 went in as 100K, not 1M: REV-41/42. Rows added to `review.json`, output in [`assert_check_2026-12-01b.txt`](assert_check_2026-12-01b.txt) (42 rows: 24 PASS, 6 FAIL, 1 WARN, 11 GAP; the six FAILs are first-run or 842d8600 rows, labelled so):
+
+| Row | What | Result |
+|---|---|---|
+| REV-38 | V_BCKP − VDD_GPS, GNSS 21 mA, every +3.3V load at peak, U25 typical (DC solver on 25e1d57f: plane at U18 1.51 mV below U25's input) | +1.70 mV, PASS (≥ 0) |
+| REV-39 | The same with the GNSS below 9.9 mA | down to −1.51 mV; open for acceptance |
+| REV-40 | VDD_GPS off level, R80 10K, U25 20 µA max | 0.20 V, PASS (≤ 0.3 V) |
+| REV-41 | EN_SW low, R33 100K, U17 P-port 1 µA max | 0.10 V, PASS (≤ 0.2 V at 85 °C) |
+| REV-42 | The same with the old 1M | 1.0 V, WARN (why 100K) |
+| REV-43 | Power-up order: V_BCKP is +3.3V, VDD_GPS waits for firmware | PASS (REV-25's −0.40 ms does not arise) |
+
+REV-28 and REV-35 are closed by the decision (no U9). REV-23, REV-24 and REV-26 keep their 842d8600 results and say so in their claims.
+
+## Re-run review 2026-12-01 (board 842d8600)
+
+Design: working tree of `v3-fixed-parts`, board sha1 `842d8600`, root schematic `abdac7e8`. Change: only the GNSS behind U25 (JP1–JP4 and JP6 turned to +3.3V), U9 TPS7A0233P (3.3 V), D9 and R79 on the TX line, U27 on the RX line, R80 51K discharge, U17 P7 drives S12_EN. Reviewer: an agent that did none of the re-run. All results are simulated or calculated, not measured. New rows REV-23 to REV-37 in `review.json` (added by `rev_rerun1201_rows.py`), bench `rev_gnss_order.cir`, checker output `assert_check_2026-12-01.txt`. The orchestrator re-opened the three datasheet lines behind the main corrections (TPS63802 IFB 5 nA typ, 100 nA max, SLVSEU9D; TPS7A02 tSTR 1200 µs typ, 1600 µs max for 3.0 V < VOUT ≤ 5.0 V, SBVS277C p7; TPS27081A VIN-pin leakage 20 µA max at 85 °C, SLVSBE9E p5) and they read as stated.
+
+**Reproduced.** assert_check on copies of the areas gives the printed totals exactly: load-switch 65 rows (57 PASS, 2 FAIL, 6 GAP; the 65th is the checker's own value comparison), buses-levels 100 (77 PASS, 6 FAIL, 2 WARN, 15 GAP), pdn-3v3 33 (28/3/2), battery 45 (35/9/1), boot-clocks 46 (38 PASS, 2 FAIL, 1 WARN, 5 GAP), si-fast 57 (47/10/0). auto-sweep: 50 subcircuits, 47 pass, 2 warn, 1 skip. review.json now has 36 rows: 18 PASS, 6 FAIL, 12 GAP.
+
+**What stands.**
+- R-01 is closed. No I2C part is on VDD_SW (only JP5 pad 1 is). D9 blocks U0TXD's high level and U27 isolates the RX line. With the GNSS off, the LP core still reaches U17.
+- The cited pages say what the areas say: TAU1113 §5.1, §5.2.1, §5.2.2, Fig. 4, Tables 7, 8, 10, §8.3; TPS7A02 accuracy, dropout, §7.3.2, Table 9-1; TPS27081A RQ1 and ILOAD rows; PSP15871 EN levels and timing; TCA6408A defaults; ESP32-C5 Table 2-1 p20 and Table 7-1 p90 (U0TXD is high after reset in both).
+- LSW-11's new limit, the RQ1 row at VGS −2.5 V, is right.
+
+**What changes.**
+- Backup at or above main (R-02, now R-14). The typical unit is 6 mV below, not 28 or 31 mV: the TPS63802 IFB is 5 nA typical. With a full cell the range is −216 to +157 mV. At the gauge's 2.80 V UV cut it is −0.40 to −0.66 V; LSW-62's −0.89 V is at the 2.438 V UVP, which the default data flash never reaches. Tuya's own minimal design (PDF p27, Fig. 8) feeds AVDD_BAK from VDD through a diode, and the module has no diode between AVDD_BAK and VDD. No current flows back into U9; the open question is functional only. Rated decide, not fix.
+- R80 51K reaches 0.3 V only on typical leakage. U25's only maximum, 20 µA (SLVSBE9E p5), gives 1.02 V with 51K and 0.20 V with 10K. Fix: R80 to 10K (R-15).
+- GNSS off time: at least 4 s with 51K (load-switch's sweep contains boot-clocks' corner), not 2.5 s; at least 1 s with 10K (R-16).
+- BOOT-33's slow corner used the tSTR row of the 1.5–3.0 V output. With the 3.3 V row (1600 µs max) it is −0.40 ms, not −0.26 ms. Same firmware fix (R-17).
+- U0TXD while the GNSS is off: input with pull-down (Tuya PDF p25), or output low; not plain high-Z; held through sleep (R-18).
+- SIF-57's 0.5 mm via rule comes from a blog marked low confidence and should not FAIL (R-19).
+
+**Decide.**
+1. Accept the backup gap on Tuya p27 and Fig. 8 and ask Allystar, or feed AVDD_BAK from +3.3V ahead of U25 with U9 out (a 0R from VDD_BAK to +3.3V beside U9 would keep both options).
+2. R80 to 10K.
+3. R33 to GND (GNSS off until firmware enables it), or a firmware GNSS power cycle after every power-on reset.
+
+| ID | Row / area | Evidence (source page) | What it does to the board | Severity | Fix |
+|---|---|---|---|---|---|
+| R-14 | LSW-61/62, PDN-28, BAT-81, BOOT-31; REV-23, 24, 28 | Typical −6 mV (SLVSEU9D IFB 5 nA typ); full cell −216…+157 mV; at the 2.80 V UV cut −0.40…−0.66 V (SLUUAX0C T5-3 p60). Tuya p22 §5.1 asks ≥ 0; p27 §8.1 "no diode between AVDD_BAK and VDD inside the module… can be powered by VDD through an external diode"; Fig. 8 draws a diode from VDD plus a cell through 1K | Nothing flows back into U9. What is left is an undocumented functional effect (backup data, hot start); at full cell the gap is inside a diode drop, at the UV cut about one silicon diode drop | note (decide) | Accept on p27/Fig. 8 and ask Allystar; or AVDD_BAK on +3.3V ahead of U25 with U9 DNP |
+| R-15 | R80; LSW-38/43–46/64, BOOT-36/38; REV-26, 27 | U25 ILOAD max 20 µA (VIN 8 V, 85 °C, RR1 10 kΩ; SLVSBE9E p5): 1.02 V with 51K, 0.20 V with 10K, vs ≤ 0.3 V (Tuya p23 §5.2.2). BOOT-36 passes only on 2 µA typical at 5 V. R76 is 100 kΩ, outside the 10 kΩ test condition | A warm unit may never get below 0.3 V while off; the power cycle is the GNSS's only reset (PRRSTX not connected), so it can restart from residual voltage | fix | R80 → 10K 1 % 0402, same land: 0.3 V in about 0.4 s, 0.33 mA while the rail is on (2 % of 16 mA); firmware switches U25 off rather than leaving the GNSS in standby |
+| R-16 | BOOT-38 vs LSW-43/44/64 | boot-clocks 2.13 s at its slow corner (module ≤ 2.2 µF, no D9/U27 leakage); load-switch sweep up to 4.7 µF with leakage, worst 3.71 s | With 2.5 s off, a slow unit re-powers above 0.3 V | note (firmware) | ≥ 4 s with 51K, ≥ 1 s with 10K; the EXP_RST rule in BOOT-43 uses the same figure |
+| R-17 | BOOT-33; REV-25 | tSTR for 3.0–5.0 V is 1600 µs max (SBVS277C 6.6 p7), not 1200 µs; with 1.98 V/ms the bench gives −398 µs. BOOT-32's nominal 4.3 V/ms is right (Fig. 6-50/6-54 p16) | At some cell insertions the main supply comes up first and no reset follows | note (firmware) | GNSS power cycle after every power-on reset, or R33 to GND (TPS27081A p3 itself suggests a pull-down on ON/OFF when the driver is high-Z) |
+| R-18 | U0TXD with the GNSS off; BUS-80/F5 vs LSW F6; REV-29 | Tuya PDF p25: "input mode or high impedance state with a pull-down resistor" | Plain high-Z leaves MCU_TX floating; output high leaks through D9 (IR not on file) | fix (firmware) | Input with pull-down, or output low, whenever EN_SW is low; hold it through light and deep sleep |
+| R-19 | SIF-57; REV-33 | GEN-02's source is a JLCPCB blog marked low confidence | None at 115200 baud | note | Severity warn, or a review row |
+| R-20 | Tallies, all areas | Superseded rows are handled three different ways; PDN-07 and BUS-73/74 are still FAIL although the first review withdrew them | The printed TOTAL lines overstate PASS and FAIL; only load-switch and buses-levels give counts of rows in force | note (process) | Move superseded rows into the dated copies; set withdrawn rows to severity warn |
+| R-21 | analog-discretes not re-run; ANA-CO-01/04/08/10; REV-30, 31 | Values still say VDD_BAK 2.8 V; REV-30: 3.25–3.35 V is inside 2.7–3.6 V (PASS) | None on 3.1 (the CO read-out is not fitted). If fitted: U9 in dropout below a ~3.3 V cell, so Pack+ dips reach the CO reference (about 1.5 ppm peak, 0.01 ppm averaged); ANA-CO-10 0.34 → 0.40 ppm at 1 GΩ | note | Re-run the CO rows when the block is fitted (auto-sweep triage line corrected) |
+| R-22 | S12_EN; REV-32 | PSP15871 p3 says only "Low = Shutdown mode"; TDE15933 says nothing about EN; neither gives SDA/SCL in shutdown | If the S12 loads the bus while EN is low, U17 (which holds P7) cannot be reached; recovery only by EXP_RST through R44 | note (bench) | At bring-up: drive P7 low, then read U17 and one other part |
+| R-23 | EEPA; REV-37 | PCN16844 gives no polarity or timing | boot-clocks' "check that EEPA is low" may be inverted | note (firmware) | "No write in progress, polarity to confirm with Senseair"; nRDY as fallback (PSP15871 p5, p7) |
+| R-24 | PDN-31; REV-35 | 64 mA [43–96] vs 10 mA (SBVS277C §7.3.2 p19); also breaks VOUT ≤ VIN + 0.3 V (6.1 p4) for about 50 µs. Pre-existing with TPS7A0228 | About 11 µJ per cell pull (or protector cut) under load; TI: "can cause damage" | note (measure) | Scope Pack+ and VDD_BAK during a cell pull at bring-up; C64 DNP halves the charge |
+| R-25 | TAU1113 §8.3; REV-34 | Pin 8 fed by 2.08 mm of 0.3 mm and 1.05 mm of 0.25 mm track vs > 0.5 mm (PDF p28); same copper on 8c3e6696 | 0.1 mV DC at 21 mA; a little more supply inductance | note | Accept, or widen at the next layout touch |
+| R-26 | requirements (buses-levels N15) | No R-V3 row for D9/R79/R80/U27/C91, U9 at 3.3 V, or P7 → S12_EN; R-V3-54 still says P7 is unused | The change is not finished by CLAUDE.md rule 2 | note (process) | Add the rows |
+| R-27 | USB only, no cell; REV-36 | Not computed by any area | VDD_BAK follows the charger's BAT pin; behaviour unknown | note | Decide whether GO must run with no cell; if yes, scope it |
+
+**Verdicts on the contradictions.**
+
+| Topic | Numbers seen | Use | Why |
+|---|---|---|---|
+| Gap, nominal | boot −8, pdn −28 (−4.8 at typ IFB), lsw −31 mV | −6 mV (REV-23) | IFB is 5 nA typ; pdn and lsw carried 50 nA as nominal |
+| Gap, full-cell range | boot −157…+141, pdn −216…+157, lsw −210…+146 mV | pdn, −216…+157 mV | boot uses R-V3-13's 3.21–3.41 V, narrower than PDN-01's 3.207–3.463 V |
+| Gap, low cell | lsw −0.89 V at 2.438 V; pdn −0.30…−0.56 V at 2.9 V | −0.40…−0.66 V at the 2.80 V UV cut (REV-24); ship mode as pdn | 2.438 V cannot be reached on the default data flash |
+| Cell where the gap turns negative | boot 3.31 V, pdn 3.20 V, BAT-81 3.337 [3.198…3.476] V | BAT-81 | Uses the gauge reading and the drops |
+| GNSS off time | boot ≥ 2.5 s, lsw ≥ 4 s | ≥ 4 s (51K) / ≥ 1 s (10K) | load-switch's sweep contains boot-clocks' corner |
+| VDD_GPS off level | BOOT-36 0.10 V, LSW-45 0.19 V, LSW-38 GAP | GAP with 51K; PASS on the datasheet max only with 10K | Both 0.10 and 0.19 V rest on typical or assumed leakage |
+| U0TXD while off | lsw input + pull-down; bus low or high-Z | Input with pull-down, or output low; held in sleep | Tuya PDF p25 |
+| R80 | 51K as built, 10K offered | 10K | REV-26/27 |
+| U9 slow start | 2.45 V/ms | 1.98 V/ms | The 3.0–5.0 V tSTR row |
+| ESP32 U0TXD after reset | Table 2-1 p20 "IE, OE"; Table 7-1 p90 "WPU" | High either way | No board effect |
+
+**Not covered by any area:** S12 SDA/SCL while EN is low; EEPA polarity; a USB-only start with no cell; the CO read-out rows (not fitted) still at 2.8 V. Could not check (no datasheet on file): RB751V40 IR against temperature, Vf, Cj; SN74AUP1G34 Ioff, VIH/VIL and power-up behaviour; TPS27081A leakage at R1 = 100 kΩ, 3.3 V, 60 °C; the TAU1113's internal capacitance and its current after the power-down command (both decide the off time).
+
 ## 1. Findings, most severe first
 
 | ID | Area and assertion | Evidence | What it does to the board | Severity | Recommended action |

@@ -68,7 +68,34 @@
   "ESR_lim": "70K",
   "ESR_ref": "70K",
   "R25": "51K 1%",
-  "k_osc": "1 3.1%"
+  "k_osc": "1 3.1%",
+  "VDD_BAK": "3.3 1.5%",
+  "AVDD_BAK_min": 1.8,
+  "VDD_GPS_min": 2.0,
+  "T_d_ldo": "75u",
+  "T_d_ldo_max": "100u",
+  "S_ldo": 4300,
+  "S_ldo_min": 2450,
+  "R_on_u25": "85m",
+  "I_gps": "21m",
+  "t_prrstx_hold": 0,
+  "R80": "51K 1%",
+  "C65": "10uF/25V 20%",
+  "C65_max": "12u",
+  "C89": "0.1uF/25V 10%",
+  "C90": "0.1uF/25V 10%",
+  "C91": "0.1uF/25V 10%",
+  "C_u18_int": "1u",
+  "C_u18_int_max": "2.2u",
+  "I_lk_u25": "2u",
+  "VDD_hi": 3.41,
+  "T_off_fw": 2.5,
+  "R44": "100K 1%",
+  "IIH_P7": "1u",
+  "I_EN_S12": "1u",
+  "VIH_k_s12": 0.7,
+  "VIL_k_s12": 0.3,
+  "VOL_P7": 0.25
  },
  "value_sources": {
   "VDD": "+3.3V rail 3.21-3.41 V worst case (R-V3-13: 0.5 x (1 + 511/91) = 3.308 V; FB 1 %, R 1 %, line/load 0.4 %)",
@@ -136,7 +163,34 @@
   "ESR_lim": "module datasheet v1.4 Figure 9-1 p51 and ESP32-C5 Hardware Design Guidelines 2026-10-12 printed p9, PDF p12: ESR <= 70 kOhm",
   "ESR_ref": "the same 70 kOhm, Espressif's reference crystal",
   "R25": "netlist; 51K 0402 C107229, 1 % (the TPL5010 asks for 1 % or better, SNAS651A 8.5.1)",
-  "k_osc": "SNAS651A 7.5 p6: oscillator -0.5 % to +0.5 %, plus 400 ppm/C max over 25 -> -40 C (2.6 %): 3.1 %"
+  "k_osc": "SNAS651A 7.5 p6: oscillator -0.5 % to +0.5 %, plus 400 ppm/C max over 25 -> -40 C (2.6 %): 3.1 %",
+  "VDD_BAK": "U9 TPS7A0233PDQNR (BOM, board 842d8600): 3.3 V, accuracy over temperature +-1.5 % (SBVS277C 6.5 p6)",
+  "AVDD_BAK_min": "TAU1113 datasheet (Tuya 2025-02-24) Table 8 printed p17: AVDD_BAK 1.8-3.63 V",
+  "VDD_GPS_min": "TAU1113 Table 8 printed p17: VDD 2.0-3.63 V",
+  "T_d_ldo": "read off SBVS277C Figure 6-50 p16 (VEN = VIN): about 75 us from the VIN step to the start of the ramp",
+  "T_d_ldo_max": "ASSUMED: 75 us scaled by tSTR max/typ (1600/1200), rounded to 100 us",
+  "S_ldo": "read off SBVS277C Figures 6-50 and 6-54 p16: 1.8 V in about 415 us and 5.0 V in about 1150 us, both about 4.3 V/ms (constant slope)",
+  "S_ldo_min": "SBVS277C 6.6 p7 tSTR max 1200 us (1.5-3.0 V) at 3.0 V: 0.9 x 3.0 V in 1.2 ms less 0.1 ms = 2.45 V/ms (constant slope assumed, as the figures show)",
+  "R_on_u25": "SLVSBE9E p5 RQ1(on) 85 mOhm max at VGS -2.5 V (review R-08)",
+  "I_gps": "TAU1113 Table 9 printed p19: up to 21 mA tracking/acquisition (typ)",
+  "t_prrstx_hold": "netlist sch.net (842d8600): U18 pin 9 PRRSTX unconnected (user decision 2026-12-01: the load switch power-cycles the GNSS)",
+  "R80": "netlist; R80 51K 0402 RC0402FR-0751KL (LCSC C107229), 1 %",
+  "C65": "netlist; C65 10uF/25V 0603 Samsung CL10A106MA8NRNC (LCSC C96446), X5R, +-20 %",
+  "C65_max": "C65 at +20 %; DC bias only lowers an X5R part's capacitance, so this bounds the slow end",
+  "C89": "netlist; C89, C90, C91 0.1uF/25V 0402 CL05A104KA5NNNC (LCSC C100072), +-10 %",
+  "C90": "as C89",
+  "C91": "as C89",
+  "C_u18_int": "ASSUMED: TAU1113 internal VDD capacitance, not documented; 1 uF",
+  "C_u18_int_max": "ASSUMED: 2.2 uF for the slow corner",
+  "I_lk_u25": "SLVSBE9E 6.5 p5: VIN pin total leakage 2 uA typ at 85 C, VIN 5 V (no maximum at 5 V or below; 20 uA max at VIN 8 V)",
+  "VDD_hi": "+3.3V upper corner, 3.31 V + 3 % (R-V3-13)",
+  "T_off_fw": "PROPOSED firmware minimum off time of the GNSS (EN_SW low), checked by BOOT-38",
+  "R44": "netlist; R44 100K 0402 (LCSC C60491), 1 %; S12_EN pull-up to VDD_S12 (+3.3V through JP4 1-2)",
+  "IIH_P7": "TCA6408A SCPS192E 6.5 p7: P-port IIH 1 uA max",
+  "I_EN_S12": "ASSUMED: PSP15871 Rev 4 gives no EN input current; 1 uA",
+  "VIH_k_s12": "Senseair S12 PSP15871 Rev 4 section 4.3 p6: VIH 70 % VBB (EN)",
+  "VIL_k_s12": "PSP15871 Rev 4 section 4.3 p6: VIL 30 % VBB (EN)",
+  "VOL_P7": "SCPS192E 6.5 p7: P-port VOL 0.25 V max at IOL 8 mA, VCCP 3 V (P7 sinks only 33 uA here)"
  },
  "assertions": [
   {
@@ -358,7 +412,8 @@
    "kind": "review",
    "done": "boot-clocks agent 2026-11-30: SCPS192E Table 8-4 to 8-8 pp25-26: after POR (and after any EXP_RST pulse) all eight ports are inputs. P1 EN_PM1: R38 100K to +3.3V, TMUX121 ~EN high, SPS30 bus isolated (wanted). P2 ePaper RES: nothing pulls it, and the SSD1680 pin table lists no internal pull: the display reset line floats until firmware sets P2 (finding N-2). P3 CHG_INT: R62. P4 INT: from CN2 (touch board). P5 ACC_INT: LIS2DH12 INT1 push-pull. P6 EN_SW: R33 1M, VDD_SW on (BOOT-24). P0 and P7: no-connect flags, floating inputs inside U17; SCPS192E 6.5 p7 gives up to 80 uA extra supply current for one input at VCCP - 0.6 V (finding N-3)",
    "claim": "U17 port states from power-up until firmware writes U17",
-   "source": "SCPS192E 8.6.3 Tables 8-4 to 8-8 pp25-26, 6.5 p7; SSD1680 Rev 0.14 pin table; netlist"
+   "source": "SCPS192E 8.6.3 Tables 8-4 to 8-8 pp25-26, 6.5 p7; SSD1680 Rev 0.14 pin table; netlist",
+   "rerun_2026_12_01": "P7 is no longer a floating input: R44 holds it (S12_EN). See BOOT-44."
   },
   {
    "id": "BOOT-26",
@@ -368,7 +423,8 @@
    "min": 0,
    "unit": "s",
    "claim": "VDD_SW (S12, SGP41, SHT4x, SPL07, GNSS VCC, CN3) at 90 % before U4 leaves reset",
-   "source": "CHANGES-v3 section 2 ('Firmware that never touches U17's configuration runs with everything powered'); R-V3-52"
+   "source": "CHANGES-v3 section 2 ('Firmware that never touches U17's configuration runs with everything powered'); R-V3-52",
+   "rerun_2026_12_01": "Still holds: VDD_SW now feeds only the GNSS (C65, C90, C91, U27, R80); the S12, SGP41, SHT4x, SPL07 and CN3 run from +3.3V."
   },
   {
    "id": "BOOT-27",
@@ -382,7 +438,8 @@
    "kind": "review",
    "done": "boot-clocks agent 2026-11-30, from the netlist: inputs that see a voltage before their supply (summary.md section 3, table 'Back-powering'). (1) U10, U12, U13, U16 and CN3 on VDD_SW: SDA/SCL at +3.3V through R26/R30 4.7K for the ~2 ms before VDD_SW is up, at every power-up (<= 0.6 mA through 4.7K into each clamp); persistent whenever firmware turns VDD_SW off (known open point, CHANGES-v3 section 6). (2) U18 RXD from U0TXD through R74 when VDD_SW is off (known, CHANGES-v3 section 6); not at power-up, since VDD_SW is up 0.42 s before U4 drives U0TXD. (3) U3 SDA/SCL with no cell (USB only): open-drain pins rated 5.5 V regardless of supply (SLUSBV9D 6.1 p6): no stress. (4) U15 S side and CN1: +5V (SPS30) can be up before +3.3V in the USB case; TMUX121 has power-off isolation, I(POFF) <= 10 uA at 3.6 V (SCDS381). (5) U18 V_BCKP from VDD_BAK before VCC: intended. No other input on the board sees a supply that is not its own: U7, U17 (JP7 1-2), U14 (JP8 1-2), U20, U26, FPC1 and U4 share +3.3V",
    "claim": "Parts whose inputs see a voltage before their own supply is up",
-   "source": "netlist IN/sch.net; SLUSBV9D 6.1 p6; TMUX121 SCDS381 I(POFF); CHANGES-v3 section 6"
+   "source": "netlist IN/sch.net; SLUSBV9D 6.1 p6; TMUX121 SCDS381 I(POFF); CHANGES-v3 section 6",
+   "rerun_2026_12_01": "Items (1) and (2) are out of date: no I2C part is on VDD_SW any more, and D9/U27 block the UART paths. See BOOT-45."
   },
   {
    "id": "BOOT-29",
@@ -397,6 +454,139 @@
    "done": "",
    "claim": "Module-side capacitance on XTAL_32K_P/N (chip pin, the module's own route, part bodies) is not documented. With the assumed spreads (1.5-2.5, 0.3-0.8, 0-0.3 pF) the 25 C offset spans -22.4 to +18.3 ppm (xtal_numbers.txt), past the +-20 ppm of BOOT-13 at the high-load end; only a measurement settles it",
    "source": "module datasheet v1.4 Table 6-3 p32 (CIN 2 pF typ only); FC-135R p2; R-V3-36 and CHANGES-v3 section 6 (measure the 32 kHz frequency against the 48 MHz crystal on the first board)"
+  },
+  {
+   "id": "BOOT-31",
+   "kind": "calc",
+   "expr": "VDD_BAK-(VDD-I_gps*R_on_u25)",
+   "min": 0,
+   "unit": "V",
+   "claim": "GNSS backup supply at or above the main supply while the GNSS runs: VDD_BAK (U9 3.3 V +-1.5 %) - VDD_GPS (+3.3V less U25's drop)",
+   "source": "TAU1113 datasheet (Tuya 2025-02-24) section 5.1 printed p20 (PDF p22): 'If the AVDD_BAK needs to be supplied separately, please make sure the voltage is greater than or equal to the main voltage.' SBVS277C 6.5 p6 (+-1.5 %); R-V3-13 (+3.3V 3.21-3.41 V). Below Pack+ ~3.31 V U9 is in dropout and VDD_BAK follows the cell down while +3.3V stays regulated. Against it: the module's own minimal design (section 8.1 Figure 8, printed p25) feeds AVDD_BAK from VDD through a diode, i.e. a diode drop (about 0.3 V) below VDD while running."
+  },
+  {
+   "id": "BOOT-32",
+   "kind": "sim",
+   "bench": "gnss_order.cir",
+   "meas": "order_nom",
+   "min": 0,
+   "unit": "s",
+   "claim": "Cell put in, nominal: VDD_BAK reaches 1.44 V before VDD_GPS reaches 1.6 V",
+   "source": "TAU1113 Figure 4 printed p20 (backup at 0.8 x AVDD_BAK(min) >= 0 ms before main at 0.8 x VDD(min)); Table 8 p17. U9 slope read off SBVS277C Fig. 6-50/6-54 p16; VDD_GPS = +3.3V (earliest)."
+  },
+  {
+   "id": "BOOT-33",
+   "kind": "sim",
+   "bench": "gnss_order.cir",
+   "meas": "order_corner",
+   "min": 0,
+   "unit": "s",
+   "claim": "Cell put in, corner: slowest U9 start (tSTR max) against the fastest +3.3V ramp",
+   "source": "TAU1113 Figure 4 printed p20; SBVS277C 6.6 p7 tSTR max; boot_en_ramp.cir fast corner (35 uF, 9.6 kA/s). In Figure 8 (printed p25) AVDD_BAK comes from VDD through a diode and PRRSTX from a host IO: there the external reset after both supplies covers the order; on this board PRRSTX is open (BOOT-34), so the order is all there is."
+  },
+  {
+   "id": "BOOT-34",
+   "kind": "calc",
+   "expr": "t_prrstx_hold",
+   "min": "10m",
+   "unit": "s",
+   "severity": "warn",
+   "claim": "PRRSTX held low more than 10 ms after both GNSS supplies are up (initial power-on)",
+   "source": "TAU1113 section 5.2.1 and Figure 4 printed p20: 'external reset (PRRSTX) must be active and hold more than 10 ms after both backup supply and main supply reach the minimum operating voltage'. U18 pin 9 is not connected (user decision 2026-12-01): WARN, accepted; the module relies on its own power-on reset ('When the module powers up ... the module will execute an external reset', section 5.4 printed p21-22). Figure 8 (printed p25) draws PRRSTX as a host switch to GND, open in normal running, which implies an internal pull-up; the pull-up is not documented."
+  },
+  {
+   "id": "BOOT-35",
+   "kind": "review",
+   "claim": "Every GNSS switch-on after the first: backup before main, mode pins",
+   "done": "boot-clocks re-run 2026-12-01, from the netlist: VDD_BAK comes from U9 on Pack+ and is never switched, so at every U25 switch-on it has been up for seconds: Figure 4's order holds. PRTRG (pin 18) is not connected: section 5.4 printed p22 says a floating PRTRG at power-up or reset gives User Normal Mode (wanted). Note: with PRTRG and PRRSTX both open, the BootROM mode that section 5.4 says users 'MUST retain' for firmware recovery cannot be entered on the board (no test points either).",
+   "source": "TAU1113 sections 5.1, 5.4 printed p20-22; netlist sch.net 842d8600"
+  },
+  {
+   "id": "BOOT-36",
+   "kind": "calc",
+   "expr": "I_lk_u25*R80",
+   "max": 0.3,
+   "unit": "V",
+   "claim": "VDD_GPS off level with R80 51K against U25's off-state leakage (hot)",
+   "source": "TAU1113 section 5.2.2 printed p21: VDD below 0.3 V before the next power-on. SLVSBE9E 6.5 p5: 2 uA typ at 85 C, VIN 5 V; the only maximum (20 uA at VIN 8 V, 85 C) would give 1.0 V."
+  },
+  {
+   "id": "BOOT-37",
+   "kind": "review",
+   "done": "",
+   "claim": "VDD_GPS and RXD1 below 0.3 V while the GNSS is off, with D9's reverse leakage (MCU_TX idles high) and U27's Ioff feeding the off rail",
+   "source": "TAU1113 section 5.2.2 printed p21 (VDD and IO below 0.3 V). RXD1 stays under 0.3 V only if D9's IR at 3.3 V, hot, is under 0.3 V / (R79 + R80) = 2.9 uA, and the rail only if the sum of D9 IR, U27 Ioff and U25 leakage is under 0.3 V / R80 = 5.9 uA. No RB751V40 or SN74AUP1G34 datasheet in documents/: GAP until they are added or the off level is measured hot on the first board."
+  },
+  {
+   "id": "BOOT-38",
+   "kind": "sim",
+   "bench": "gnss_off.cir",
+   "meas": "v_toff_slow",
+   "max": 0.3,
+   "unit": "V",
+   "claim": "With a firmware off time of 2.5 s, VDD_GPS is below 0.3 V at switch-on again (slow corner)",
+   "source": "TAU1113 section 5.2.2 printed p21 (below 0.3 V before re-power; power off 500 ms after the power-down command). Slow corner: C65 +20 %, 2.2 uF inside the module (assumed), R80 +1 %, 2 uA U25 leakage, from 3.41 V, U25 turn-off 20 ms (SLVSBE9E Eq. 4), no module current."
+  },
+  {
+   "id": "BOOT-39",
+   "kind": "calc",
+   "expr": "(VDD-(IIH_P7+I_EN_S12)*R44)/(VIH_k_s12*VDD)",
+   "min": 1,
+   "unit": "",
+   "claim": "S12 EN reads high with U17 P7 an input (after power-on and after every EXP_RST): R44 100K against P7 and EN leakage",
+   "source": "PSP15871 Rev 4 section 4.3 p6 (VIH 70 % VBB); SCPS192E 6.5 p7 (IIH 1 uA); EN current not given (1 uA assumed). VBB = VDD_S12 = +3.3V (JP4 1-2), R44 to the same rail."
+  },
+  {
+   "id": "BOOT-40",
+   "kind": "calc",
+   "expr": "VOL_P7/(VIL_k_s12*VDD)",
+   "max": 1,
+   "unit": "",
+   "claim": "S12 EN reads low when U17 P7 drives it low (R44 sinks 33 uA)",
+   "source": "PSP15871 Rev 4 section 4.3 p6 (VIL 30 % VBB); SCPS192E 6.5 p7 VOL 0.25 V at 8 mA (a bound: here 33 uA)."
+  },
+  {
+   "id": "BOOT-41",
+   "kind": "review",
+   "done": "",
+   "claim": "Shortest EN low pulse that resets the S12",
+   "source": "PSP15871 Rev 4: pin table p3 (EN low = shutdown mode), section 4.1 p5 note 1 ('do not use Power-On Reset (POR) but instead use the PDN pin to do reset'). No minimum low time is given for EN; the only reset time given is PSINT >= 10 ms below SDV 0.2 V for a supply POR (p5). GAP until Senseair gives it; meanwhile GO firmware holds EN low >= 10 ms (assumption by analogy with PSINT)."
+  },
+  {
+   "id": "BOOT-42",
+   "kind": "review",
+   "claim": "S12 restart after EN goes high, and EN low only outside EEPROM writes",
+   "done": "boot-clocks re-run 2026-12-01: PSP15871 Rev 4 section 4.5 p7: ready for communication 30 ms after EN high (PORT, typ); a single measurement may start 128 ms after that (CCT, min); EEPROM writes take up to 180 ms and 'Do not power off the sensor during an EEPROM write operation' (p5 note 5, p7). PCN16844 (2026-10-07): pin 6 is now EEPA, high while a write is in progress; on the board it goes to U4 IO9 (/EEPA), so GO firmware can check EEPA low before it pulls EN low. The board allows all of this.",
+   "source": "PSP15871 Rev 4 pp5, 7; PCN16844 p1; netlist (/EEPA, /S12_EN)"
+  },
+  {
+   "id": "BOOT-43",
+   "kind": "review",
+   "claim": "What an EXP_RST pulse (IO27 low) now does to the S12 and the GNSS",
+   "done": "boot-clocks re-run 2026-12-01: RESET low for >= tW 4 ns (SCPS192E 6.7 p8) returns every register to its default within tRESET 600 ns: configuration 1111 1111 (all inputs), output 1111 1111 (SCPS192E Table 8-4 p25, Tables 8-6 and 8-8). P7 becomes an input, so R44 lifts S12_EN in about 2.3 x R44 x C (C ~ 6 pF of trace + 8.5 pF P7 + EN pin, about 4 us to 90 %): an S12 that firmware held in shutdown restarts (PORT 30 ms). P6 becomes an input, so R33 turns U25 on: a GNSS that firmware switched off powers up at once, also when VDD_GPS has not yet fallen below 0.3 V (BOOT-38: up to 2.2 s). Firmware: after an EXP_RST, rewrite P7 and P6 at once, and do not pulse EXP_RST within 2.5 s of switching the GNSS off. When firmware later makes P7 an output, the default output bit 7 = 1 drives EN high, so no reset glitch, as long as the output register is not written 0 first.",
+   "source": "SCPS192E 6.7 p8, Table 8-4 p25, Tables 8-6 and 8-8; PSP15871 Rev 4 p7; netlist"
+  },
+  {
+   "id": "BOOT-44",
+   "kind": "review",
+   "claim": "U17 port states from power-up until firmware writes U17, after the change",
+   "done": "boot-clocks re-run 2026-12-01: as BOOT-25, except P7: it is now /S12_EN, held near VCCP by R44 (3.31 V less at most 0.2 V of leakage drop), no longer a floating input; P0 is still unconnected and floats (up to 80 uA extra supply current, SCPS192E 6.5 p7 dICCP, N-3). VDD_EXP and VDD_S12 are both +3.3V (JP7, JP4 1-2).",
+   "source": "SCPS192E 6.5 p7, Tables 8-4 to 8-8 pp25-26; netlist 842d8600"
+  },
+  {
+   "id": "BOOT-45",
+   "kind": "review",
+   "claim": "Parts whose inputs see a voltage before or without their own supply, after the change",
+   "done": "boot-clocks re-run 2026-12-01, from the netlist: (1) The I2C parts U10, U12, U13, U16 and CN3 now sit on +3.3V with their pull-ups: no back-feeding of VDD_SW at power-up or with the GNSS off (replaces BOOT-28 item 1). (2) U0TXD to RXD1: D9 blocks it while VDD_GPS is off; what is left is D9's reverse leakage (BOOT-37, GAP). (3) TXD1 / MCU_RX: U27 (Ioff, on VDD_GPS) isolates U0RXD's pull-up from the off module (no datasheet: GAP in BOOT-37). (4) RXD1 rises with VDD_GPS through R79, so the input never exceeds the module's VDD (Table 5 p14: VImax 3.6 V; IO VIH referred to VDD, Table 7 p16). (5) U18 V_BCKP before VCC: intended (BOOT-35). U3, U15 as BOOT-28 items (3) and (4).",
+   "source": "netlist sch.net 842d8600; TAU1113 Tables 5 and 7 printed pp14-16, section 6 printed p23 ('cut off the serial port when the main power is shut off'); BOOT-28"
+  },
+  {
+   "id": "BOOT-46",
+   "kind": "review",
+   "claim": "S12 EN stays within -0.3 V to VBB + 0.3 V in every state",
+   "done": "boot-clocks re-run 2026-12-01: EN is driven only by U17 P7 (VCCP = VDD_EXP = +3.3V through JP7 1-2) and pulled up by R44 to VDD_S12 = +3.3V (JP4 1-2): the same rail as the S12's VBB, so EN never exceeds VBB, also during power-up and power-down. Before the change VDD_S12 was on VDD_SW while U17 stayed on +3.3V.",
+   "source": "PSP15871 Rev 4 section 4.1 p5 (EN -0.3 to VBB + 0.3 V); netlist 842d8600"
   }
- ]
+ ],
+ "rerun_2026_12_01": "Re-run on board 842d8600, root schematic abdac7e8 (branch v3-fixed-parts working tree): only the GNSS behind U25 (JP1-JP4, JP6 1-2 on +3.3V, JP5 on VDD_SW), U9 TPS7A0233P (3.3 V), D9/R79 on the TX line, U27 buffer on the RX line, R80 51K on VDD_SW, U17 P7 -> S12_EN with R44 100K, PRRSTX not connected. New rows BOOT-31 to BOOT-46. BOOT-01 to BOOT-30 keep their values: EN, straps, Y1, U7, U17 RESET, EN_SW and the +3.3V ramp are not touched by the change; BOOT-25 and BOOT-28 are superseded by BOOT-44 and BOOT-45 where they name the parts that moved."
 }

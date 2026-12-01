@@ -92,3 +92,15 @@
 .param t_por=4.9999999999999996e-05
 .param t_dsg=9.999999999999999e-05
 .param t_stop=0.00039999999999999996
+.param V33_out=3.335
+.param I_GPS=0.0185
+.param R_U25_r=0.0585
+.param R_sw_u25_jp5=0.0614
+.param R_JP=0.001
+.param R_gps_jp5_u18=0.0462
+.param dV33_plane=0.0024
+.param V9=3.3
+.param k9_line=1.0
+.param R_DO9_33=1.35
+.param I_BAK=1.4999999999999999e-05
+.param I_cell_avg=0.15

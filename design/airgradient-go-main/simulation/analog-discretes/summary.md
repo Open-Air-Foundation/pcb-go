@@ -285,3 +285,17 @@ python3 $S/assert_check.py analog-discretes.json --blocks ../../blocks > assert_
 Four copper figures are constants in `parts_budget.py` and the JSON: 0.178 W and 0.036 W of copper loss, 22 mΩ on the battery side, and 4.8 mV on +3.3V. They come from `pp_run.py` of the 2026-11-24 power-path check, which is not in this repository.
 
 *Written by the `analog-discretes` agent; saved to this file by the orchestrator, because subagents cannot write `.md` files in this setup.*
+
+## Figures (first run, board 8c3e6696)
+
+![Buzzer driver sweep.](buzzer_sweep.png)
+
+*Buzzer driver sweep.*
+
+![LED headroom against the supply.](led_headroom.png)
+
+*LED headroom against the supply.*
+
+![CO read-out AFE (not fitted).](afe_sim.png)
+
+*CO read-out AFE (not fitted).*

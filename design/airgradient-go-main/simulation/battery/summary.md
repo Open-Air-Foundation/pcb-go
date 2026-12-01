@@ -2,6 +2,30 @@
 
 Design: revision 3.1, branch `v3-fixed-parts`, commit `35a7ebf`, board sha1 `8c3e6696`, root schematic sha1 `1039b1a5`, read from a snapshot (`nets_battery.txt` lists the parts, nets, positions and BAT- track used).
 
+
+## Re-run 2026-12-01 on board 842d8600 (GNSS-only load switch)
+
+**Status:** nothing on the battery side changed and every earlier row stands. The one addition: below a cell of about 3.34 V the GNSS backup supply sits under its main supply (BAT-81); the decision is review R-14.
+
+Board sha1 `842d8600`, root schematic sha1 `abdac7e8`. Public rows 42 → 45 (33/8/1 → 35/9/1 PASS/FAIL/GAP); counted with the two internal rows as in this summary, 44 → 47, 33/10/1 → 35/11/1. New script `u9_window.py` → `u9_window.txt` (thresholds, a Monte Carlo of 2 × 20000 units, a reverse-current table); checker output in `assert_check.txt`.
+
+- **Decide:** the same R-02 point seen from the cell [BAT-81]. The decision sits in pdn-3v3 finding F2.
+- **Firmware:** nothing new. The option "GNSS off below a 3.50 V gauge reading" is in pdn-3v3 F2.
+- **Measure:** nothing new.
+- **Fine:** VDD_BAK stays inside the backup range down to the cut-off (2.79 V at the UV cut, 2.42 V at UVP) [BAT-82]. U9's draw at a low cell does not rise [BAT-83].
+- **Stand unchanged:** all earlier rows, BAT-01 to BAT-80, and the two internal rows. No battery-side part changed (bom.csv of 842d8600 matches battery.json value for value) and the solver's battery rows are equal. U9 takes from Pack+ only its 15 µA output current with either part, so P_bat_sys (3.77 W) and I_sys_bat (1.28 A) stay and BAT-40 to BAT-44 stand; R80 adds 0.2 mW. BAT-14 uses the same −0.3 V U9 IN rating (SBVS277C 6.1 p4).
+
+| ID | Claim | Result vs limit (source) | Status |
+|---|---|---|---|
+| BAT-81 | Cell (gauge reading) below which VDD_BAK < VDD_GPS, against the gauge UV cut | 3.337 V [3.198…3.476] vs ≤ 2.80 V (SLUUAX0C T5-3 p60; TAU1113 PDF p22) | FAIL |
+| BAT-82 | VDD_BAK at the 2.80 V UV cut (dropout, 0–0.3 A) | 2.793 V [2.785…2.800] vs 1.8–3.63 V (TAU1113 Table 8) | PASS |
+| BAT-83 | U9 at a low cell: dropout from 3.25–3.37 V, IQ low (SBVS277C §7.3.3 p19) | signed | PASS |
+
+| ID | Row | Evidence | What it does to the board | Severity | Fix |
+|---|---|---|---|---|---|
+| F12 | BAT-81 | Every unit breaks the rule from 3.20–3.21 V down to ship mode at 2.90 V: 0.30–0.31 V, 23–24 % of the 1.30 V span from full to ship mode; the nominal unit breaks it over the whole span. Cell spec A0 has no discharge curve, so the share of capacity is unknown | as pdn-3v3 F2 | fix (decide) | as pdn-3v3 F2 |
+| N12 | BAT-82, BAT-83 | 2.79 V at the UV cut; U9 draw unchanged | none | note | — |
+
 ## Bottom line (after the review)
 - **Decide:** whether a hardware over-voltage cut 25–55 mV above the cell's 4.25 V is acceptable [finding F2, BAT-20]. One protection item also needs a decision; it is kept in the internal report, not in this public repository (review R-03).
 - **Set in GO firmware or gauge data flash:** gauge Prot OV Config = 0x00 and OV Prot Threshold ≤ 4.25 V [finding F2, BAT-20/21]; keep the gauge's UV Prot Threshold at ≥ 2.80 V (the default), because 0x00 also lowers the hardware under-voltage cut to 2.340 V [finding F2]; set the gauge's Shutdown V [finding F3, BAT-23]; charger VBAT_OTG_MIN = 1 from GO firmware, only together with that UV threshold [finding F4, BAT-43/44]. The GO firmware already requests ship mode when the cell reads below 2.9 V (`go_power.h:427`), so in normal use the cell stops above both gauge cuts [findings F2 to F4].
@@ -186,3 +210,9 @@ Inputs, made from a copy of `PCB/airgradient-go-main/`:
 The benches read only battery.json.
 
 *Written by the `battery` agent; saved to this file by the orchestrator, because subagents cannot write `.md` files in this setup.*
+
+## Figures (first run, board 8c3e6696)
+
+![Cell insertion sweep: the system side while a cell is put in.](insert_sweep.png)
+
+*Cell insertion sweep: the system side while a cell is put in.*

@@ -29,7 +29,10 @@ PAD_C = {"lo": 0.05e-12, "hi": 0.15e-12}     # pad metal over the plane below (0
 
 NETS = ["/SDA", "/SCL", "/Sensors/PM_SDA", "/Sensors/PM_SCL", "/EXP_INT", "/CHG_INT", "/EXP_RST", "/EN_SW", "/EN_PM1",
         "/INT", "/ACC_INT", "/ePaper RES", "/U0TXD", "/U0RXD", "/MCU_TX", "/MCU_RX", "/EEPA", "/WD_RST", "/EN",
-        "/QON_3V3", "/QON"]
+        "/QON_3V3", "/QON",
+        # added 2026-12-01 (board 842d8600): the GNSS-only load switch, D9/U27 in the UART, S12_EN to U17 P7;
+        # Net-(Q5-D) and /ePaper MOSI only as aggressors for the coupling checks (xtalk_fd.py)
+        "/S12_EN", "/GNSS/GNSS_TXD", "Net-(D9-A)", "Net-(Q5-D)", "/ePaper MOSI"]
 LADDER_NETS = {"/SDA": "sda", "/SCL": "scl"}
 
 

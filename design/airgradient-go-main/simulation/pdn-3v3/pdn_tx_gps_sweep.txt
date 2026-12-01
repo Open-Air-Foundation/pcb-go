@@ -1,0 +1,14 @@
+case                                                                            U4 min S12 min U4 dip VIN min Iin pk  Pack+ Iout/cap
+(limits)                                                                        >=3.00  >=3.05     mV  >=1.30  <=2.5  >=1.8      <=1
+35a7ebf: pdn_tx.cir (sensors and S12 behind U25)                                3.1130  3.1107   92.3  1.6936  2.394 2.0571   1.0846
+842d8600 topology with pdn_tx.cir's capacitor count (isolates the change)       3.1128  3.1146   92.5  1.6927  2.397 2.0567   1.0874
+842d8600: pdn_tx_gps.cir, R_33_u8_jp4 20 mOhm (assumed), R_sens_caps 30 mOhm    3.1118  3.1136   93.5  1.6924  2.401 2.0566   1.0888
+842d8600: R_33_u8_jp4 5 mOhm                                                    3.1118  3.1139   93.5  1.6924  2.401 2.0566   1.0888
+842d8600: R_33_u8_jp4 50 mOhm                                                   3.1118  3.1130   93.5  1.6925  2.401 2.0566   1.0887
+842d8600: R_sens_caps 10 mOhm                                                   3.1117  3.1136   93.5  1.6924  2.401 2.0566   1.0889
+842d8600: R_sens_caps 100 mOhm                                                  3.1118  3.1137   93.4  1.6926  2.400 2.0567   1.0883
+842d8600: buzzer 0.132 A (R-V3-13's budget)                                     3.1278  3.1297   77.4  1.8269  1.942 2.1230   0.7506
+
+Row 2 against row 1 is the change alone: U4 -0.2 mV, S12 +3.9 mV (U25 and VDD_SW left its path). Row 3 against row 2
+is the capacitor count: pdn_tx.cir counted C50 both in Csw and at U16; on 842d8600 C46, C40, C39, C52, C57 sit on
++3.3V through their jumpers and VDD_SW / VDD_GPS hold C65 with C89, C90, C91. All shifts are under 1.3 mV or 0.5 %.

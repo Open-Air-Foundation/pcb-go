@@ -60,6 +60,11 @@ for net, tag in (("/EXP_INT", "EXP_INT"), ("/CHG_INT", "CHG_INT"), ("/EXP_RST", 
                  ("/MCU_TX", "MCU_TX"), ("/MCU_RX", "MCU_RX"), ("/U0RXD", "U0RXD"), ("/INT", "INT"), ("/EN_SW", "EN_SW")):
     g = geo[net]
     D["C_%s_hi" % tag] = (g["C_copper_hi_pF"] + g["C_vias_hi_pF"] + g["C_pads_hi_pF"]) * 1e-12
+# added 2026-12-01 (board 842d8600): both ends of the range, since a coupling check divides by the victim's C
+for net, tag in (("/S12_EN", "S12_EN"), ("Net-(D9-A)", "D9A"), ("/GNSS/GNSS_TXD", "GNSS_TXD"), ("/MCU_TX", "MCU_TX")):
+    g = geo[net]
+    for c in ("lo", "hi"):
+        D["C_%s_%s" % (tag, c)] = (g["C_copper_%s_pF" % c] + g["C_vias_%s_pF" % c] + g["C_pads_%s_pF" % c]) * 1e-12
 DERIVED = sorted(D)
 
 # sums the benches use (the calc rows add the same terms explicitly)

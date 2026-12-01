@@ -1,0 +1,63 @@
+## case a (as built: JP1-JP6 on VDD_SW, JP7-JP8 on +3.3V)
+parts on the switched rail: CN3, U10, U12, U13, U16, U18
+| part | pin | net | what else is on the net | feeds the off rail |
+|---|---|---|---|---|
+| CN3 | 3 3_3 | /SCL | always-on pin CN2.3 3_3; pull-up R30 4.7K to +3.3V; switched pin U10.6; switched pin U12.2; switched pin U13.2; always-on pin U14.1 SCL/SPC_1; always-on pin U15.1 D1_1; switched pin U16.4; always-on pin U17.12 SCL_12; always-on pin U20.42 SCL_42; always-on pin U3.E3 SCL_E3; always-on pin U4.7 IO3_7; always-on pin U5.13 SCL_13 | FEED |
+| CN3 | 4 4_4 | /SDA | always-on pin CN2.2 2_2; pull-up R26 4.7K to +3.3V; switched pin U10.3; switched pin U12.1; switched pin U13.4; always-on pin U14.4 SDA/SDI/SDO_4; always-on pin U15.2 D2_2; switched pin U16.3; always-on pin U17.13 SDA_13; always-on pin U20.41 SDA_41; always-on pin U3.C3 SDA_C3; always-on pin U4.6 IO2_6; always-on pin U5.12 SDA_12 | FEED |
+| U10 | 1 VDD_1 | Net-(U10-VDD) | R41 4.7R to switched VDD_SGP (no source) |  |
+| U10 | 3 SDA_3 | /SDA | always-on pin CN2.2 2_2; switched pin CN3.4; pull-up R26 4.7K to +3.3V; switched pin U12.1; switched pin U13.4; always-on pin U14.4 SDA/SDI/SDO_4; always-on pin U15.2 D2_2; switched pin U16.3; always-on pin U17.13 SDA_13; always-on pin U20.41 SDA_41; always-on pin U3.C3 SDA_C3; always-on pin U4.6 IO2_6; always-on pin U5.12 SDA_12 | FEED |
+| U10 | 6 SCL_6 | /SCL | always-on pin CN2.3 3_3; switched pin CN3.3; pull-up R30 4.7K to +3.3V; switched pin U12.2; switched pin U13.2; always-on pin U14.1 SCL/SPC_1; always-on pin U15.1 D1_1; switched pin U16.4; always-on pin U17.12 SCL_12; always-on pin U20.42 SCL_42; always-on pin U3.E3 SCL_E3; always-on pin U4.7 IO3_7; always-on pin U5.13 SCL_13 | FEED |
+| U12 | 1 SDA_1 | /SDA | always-on pin CN2.2 2_2; switched pin CN3.4; pull-up R26 4.7K to +3.3V; switched pin U10.3; switched pin U13.4; always-on pin U14.4 SDA/SDI/SDO_4; always-on pin U15.2 D2_2; switched pin U16.3; always-on pin U17.13 SDA_13; always-on pin U20.41 SDA_41; always-on pin U3.C3 SDA_C3; always-on pin U4.6 IO2_6; always-on pin U5.12 SDA_12 | FEED |
+| U12 | 2 SCL_2 | /SCL | always-on pin CN2.3 3_3; switched pin CN3.3; pull-up R30 4.7K to +3.3V; switched pin U10.6; switched pin U13.2; always-on pin U14.1 SCL/SPC_1; always-on pin U15.1 D1_1; switched pin U16.4; always-on pin U17.12 SCL_12; always-on pin U20.42 SCL_42; always-on pin U3.E3 SCL_E3; always-on pin U4.7 IO3_7; always-on pin U5.13 SCL_13 | FEED |
+| U13 | 2 SCL_2 | /SCL | always-on pin CN2.3 3_3; switched pin CN3.3; pull-up R30 4.7K to +3.3V; switched pin U10.6; switched pin U12.2; always-on pin U14.1 SCL/SPC_1; always-on pin U15.1 D1_1; switched pin U16.4; always-on pin U17.12 SCL_12; always-on pin U20.42 SCL_42; always-on pin U3.E3 SCL_E3; always-on pin U4.7 IO3_7; always-on pin U5.13 SCL_13 | FEED |
+| U13 | 4 SDA_4 | /SDA | always-on pin CN2.2 2_2; switched pin CN3.4; pull-up R26 4.7K to +3.3V; switched pin U10.3; switched pin U12.1; always-on pin U14.4 SDA/SDI/SDO_4; always-on pin U15.2 D2_2; switched pin U16.3; always-on pin U17.13 SDA_13; always-on pin U20.41 SDA_41; always-on pin U3.C3 SDA_C3; always-on pin U4.6 IO2_6; always-on pin U5.12 SDA_12 | FEED |
+| U16 | 3 Rx/SDA_3 | /SDA | always-on pin CN2.2 2_2; switched pin CN3.4; pull-up R26 4.7K to +3.3V; switched pin U10.3; switched pin U12.1; switched pin U13.4; always-on pin U14.4 SDA/SDI/SDO_4; always-on pin U15.2 D2_2; always-on pin U17.13 SDA_13; always-on pin U20.41 SDA_41; always-on pin U3.C3 SDA_C3; always-on pin U4.6 IO2_6; always-on pin U5.12 SDA_12 | FEED |
+| U16 | 4 Tx/SCL_4 | /SCL | always-on pin CN2.3 3_3; switched pin CN3.3; pull-up R30 4.7K to +3.3V; switched pin U10.6; switched pin U12.2; switched pin U13.2; always-on pin U14.1 SCL/SPC_1; always-on pin U15.1 D1_1; always-on pin U17.12 SCL_12; always-on pin U20.42 SCL_42; always-on pin U3.E3 SCL_E3; always-on pin U4.7 IO3_7; always-on pin U5.13 SCL_13 | FEED |
+| U16 | 5 EN_5 | Net-(U16-EN) | R44 100K to switched VDD_S12 (no source) |  |
+| U16 | 6 EEPA_6 | /EEPA | always-on pin U4.21 IO9_21 | FEED |
+| U18 | 11 RF_IN_11 | /GNSS/GNSS_RF | nothing else on the net |  |
+| U18 | 14 ANT_BIAS_14 | /GNSS/ANT_BIAS | nothing else on the net |  |
+| U18 | 2 TXD1_2 | /MCU_RX | series R75 499R from /U0RXD: U4.40 RXD0_40 | FEED |
+| U18 | 3 RXD1_3 | /MCU_TX | series R74 499R from /U0TXD: U4.39 TXD0_39 | FEED |
+| U18 | 6 | VDD_BAK | supply pin on an always-on rail |  |
+nets that can feed the off rail: 5: /EEPA, /MCU_RX, /MCU_TX, /SCL, /SDA
+
+## case b (all eight jumpers on VDD_SW)
+parts on the switched rail: CN3, U10, U12, U13, U14, U16, U17, U18
+| part | pin | net | what else is on the net | feeds the off rail |
+|---|---|---|---|---|
+| CN3 | 3 3_3 | /SCL | always-on pin CN2.3 3_3; pull-up R30 4.7K to +3.3V; switched pin U10.6; switched pin U12.2; switched pin U13.2; switched pin U14.1; always-on pin U15.1 D1_1; switched pin U16.4; switched pin U17.12; always-on pin U20.42 SCL_42; always-on pin U3.E3 SCL_E3; always-on pin U4.7 IO3_7; always-on pin U5.13 SCL_13 | FEED |
+| CN3 | 4 4_4 | /SDA | always-on pin CN2.2 2_2; pull-up R26 4.7K to +3.3V; switched pin U10.3; switched pin U12.1; switched pin U13.4; switched pin U14.4; always-on pin U15.2 D2_2; switched pin U16.3; switched pin U17.13; always-on pin U20.41 SDA_41; always-on pin U3.C3 SDA_C3; always-on pin U4.6 IO2_6; always-on pin U5.12 SDA_12 | FEED |
+| U10 | 1 VDD_1 | Net-(U10-VDD) | R41 4.7R to switched VDD_SGP (no source) |  |
+| U10 | 3 SDA_3 | /SDA | always-on pin CN2.2 2_2; switched pin CN3.4; pull-up R26 4.7K to +3.3V; switched pin U12.1; switched pin U13.4; switched pin U14.4; always-on pin U15.2 D2_2; switched pin U16.3; switched pin U17.13; always-on pin U20.41 SDA_41; always-on pin U3.C3 SDA_C3; always-on pin U4.6 IO2_6; always-on pin U5.12 SDA_12 | FEED |
+| U10 | 6 SCL_6 | /SCL | always-on pin CN2.3 3_3; switched pin CN3.3; pull-up R30 4.7K to +3.3V; switched pin U12.2; switched pin U13.2; switched pin U14.1; always-on pin U15.1 D1_1; switched pin U16.4; switched pin U17.12; always-on pin U20.42 SCL_42; always-on pin U3.E3 SCL_E3; always-on pin U4.7 IO3_7; always-on pin U5.13 SCL_13 | FEED |
+| U12 | 1 SDA_1 | /SDA | always-on pin CN2.2 2_2; switched pin CN3.4; pull-up R26 4.7K to +3.3V; switched pin U10.3; switched pin U13.4; switched pin U14.4; always-on pin U15.2 D2_2; switched pin U16.3; switched pin U17.13; always-on pin U20.41 SDA_41; always-on pin U3.C3 SDA_C3; always-on pin U4.6 IO2_6; always-on pin U5.12 SDA_12 | FEED |
+| U12 | 2 SCL_2 | /SCL | always-on pin CN2.3 3_3; switched pin CN3.3; pull-up R30 4.7K to +3.3V; switched pin U10.6; switched pin U13.2; switched pin U14.1; always-on pin U15.1 D1_1; switched pin U16.4; switched pin U17.12; always-on pin U20.42 SCL_42; always-on pin U3.E3 SCL_E3; always-on pin U4.7 IO3_7; always-on pin U5.13 SCL_13 | FEED |
+| U13 | 2 SCL_2 | /SCL | always-on pin CN2.3 3_3; switched pin CN3.3; pull-up R30 4.7K to +3.3V; switched pin U10.6; switched pin U12.2; switched pin U14.1; always-on pin U15.1 D1_1; switched pin U16.4; switched pin U17.12; always-on pin U20.42 SCL_42; always-on pin U3.E3 SCL_E3; always-on pin U4.7 IO3_7; always-on pin U5.13 SCL_13 | FEED |
+| U13 | 4 SDA_4 | /SDA | always-on pin CN2.2 2_2; switched pin CN3.4; pull-up R26 4.7K to +3.3V; switched pin U10.3; switched pin U12.1; switched pin U14.4; always-on pin U15.2 D2_2; switched pin U16.3; switched pin U17.13; always-on pin U20.41 SDA_41; always-on pin U3.C3 SDA_C3; always-on pin U4.6 IO2_6; always-on pin U5.12 SDA_12 | FEED |
+| U14 | 1 SCL/SPC_1 | /SCL | always-on pin CN2.3 3_3; switched pin CN3.3; pull-up R30 4.7K to +3.3V; switched pin U10.6; switched pin U12.2; switched pin U13.2; always-on pin U15.1 D1_1; switched pin U16.4; switched pin U17.12; always-on pin U20.42 SCL_42; always-on pin U3.E3 SCL_E3; always-on pin U4.7 IO3_7; always-on pin U5.13 SCL_13 | FEED |
+| U14 | 12 INT1_12 | /ACC_INT | switched pin U17.8 |  |
+| U14 | 2 CS_2 | Net-(U14-CS) | R59 100K to switched VDD_ACC (no source) |  |
+| U14 | 4 SDA/SDI/SDO_4 | /SDA | always-on pin CN2.2 2_2; switched pin CN3.4; pull-up R26 4.7K to +3.3V; switched pin U10.3; switched pin U12.1; switched pin U13.4; always-on pin U15.2 D2_2; switched pin U16.3; switched pin U17.13; always-on pin U20.41 SDA_41; always-on pin U3.C3 SDA_C3; always-on pin U4.6 IO2_6; always-on pin U5.12 SDA_12 | FEED |
+| U16 | 3 Rx/SDA_3 | /SDA | always-on pin CN2.2 2_2; switched pin CN3.4; pull-up R26 4.7K to +3.3V; switched pin U10.3; switched pin U12.1; switched pin U13.4; switched pin U14.4; always-on pin U15.2 D2_2; switched pin U17.13; always-on pin U20.41 SDA_41; always-on pin U3.C3 SDA_C3; always-on pin U4.6 IO2_6; always-on pin U5.12 SDA_12 | FEED |
+| U16 | 4 Tx/SCL_4 | /SCL | always-on pin CN2.3 3_3; switched pin CN3.3; pull-up R30 4.7K to +3.3V; switched pin U10.6; switched pin U12.2; switched pin U13.2; switched pin U14.1; always-on pin U15.1 D1_1; switched pin U17.12; always-on pin U20.42 SCL_42; always-on pin U3.E3 SCL_E3; always-on pin U4.7 IO3_7; always-on pin U5.13 SCL_13 | FEED |
+| U16 | 5 EN_5 | Net-(U16-EN) | R44 100K to switched VDD_S12 (no source) |  |
+| U16 | 6 EEPA_6 | /EEPA | always-on pin U4.21 IO9_21 | FEED |
+| U17 | 1 ~{RESET}_1 | /EXP_RST | R60 100K to switched VDD_EXP (no source); always-on pin U4.35 IO27_35 | FEED |
+| U17 | 11 ~{INT}_11 | /EXP_INT | pull-up R61 100K to +3.3V; always-on pin U4.10 IO6_10 | FEED |
+| U17 | 12 SCL_12 | /SCL | always-on pin CN2.3 3_3; switched pin CN3.3; pull-up R30 4.7K to +3.3V; switched pin U10.6; switched pin U12.2; switched pin U13.2; switched pin U14.1; always-on pin U15.1 D1_1; switched pin U16.4; always-on pin U20.42 SCL_42; always-on pin U3.E3 SCL_E3; always-on pin U4.7 IO3_7; always-on pin U5.13 SCL_13 | FEED |
+| U17 | 13 SDA_13 | /SDA | always-on pin CN2.2 2_2; switched pin CN3.4; pull-up R26 4.7K to +3.3V; switched pin U10.3; switched pin U12.1; switched pin U13.4; switched pin U14.4; always-on pin U15.2 D2_2; switched pin U16.3; always-on pin U20.41 SDA_41; always-on pin U3.C3 SDA_C3; always-on pin U4.6 IO2_6; always-on pin U5.12 SDA_12 | FEED |
+| U17 | 3 P1_3 | /EN_PM1 | pull-up R38 100K to +3.3V; always-on pin U15.8 ~{EN}_8 | FEED |
+| U17 | 4 P2_4 | /ePaper RES | always-on pin FPC1.10 10_10 | FEED |
+| U17 | 5 P3_5 | /CHG_INT | pull-up R62 100K to +3.3V; always-on pin U5.11 ~{INT}_11 | FEED |
+| U17 | 7 P4_7 | /INT | always-on pin CN2.4 4_4 | FEED |
+| U17 | 8 P5_8 | /ACC_INT | switched pin U14.12 |  |
+| U17 | 9 P6_9 | /EN_SW | pull-up R33 1M to +3.3V | FEED |
+| U18 | 11 RF_IN_11 | /GNSS/GNSS_RF | nothing else on the net |  |
+| U18 | 14 ANT_BIAS_14 | /GNSS/ANT_BIAS | nothing else on the net |  |
+| U18 | 2 TXD1_2 | /MCU_RX | series R75 499R from /U0RXD: U4.40 RXD0_40 | FEED |
+| U18 | 3 RXD1_3 | /MCU_TX | series R74 499R from /U0TXD: U4.39 TXD0_39 | FEED |
+| U18 | 6 | VDD_BAK | supply pin on an always-on rail |  |
+| R60 | - | VDD_EXP <- /EXP_RST | R60 100K joins the switched node to U4.35 IO27_35 | FEED |
+nets that can feed the off rail: 13: /CHG_INT, /EEPA, /EN_PM1, /EN_SW, /EXP_INT, /EXP_RST, /INT, /MCU_RX, /MCU_TX, /SCL, /SDA, /ePaper RES, VDD_EXP <- /EXP_RST
+

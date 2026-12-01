@@ -4,6 +4,62 @@ Design: GO main 3.1, branch `v3-fixed-parts`, commit `35a7ebf`, board sha1 `8c3e
 
 assert_check: 30 assertions, 27 PASS, 0 FAIL, 0 WARN, 3 GAP (review rows that need the first board), 0 PENDING. Findings: no stop, no fix, seven notes.
 
+
+## Re-run 2026-12-01 on board 842d8600 (GNSS-only load switch)
+
+**Status:** ESP32 start-up, the crystal and the watchdog are unchanged. New: the GNSS supply order at cell insertion, and the rules for resetting the S12 through P7. **Corrected by the review:** BOOT-33's slow corner is −0.40 ms, not −0.26 ms (R-17); with R80 51K the GNSS off time is ≥ 4 s, not 2.5 s (R-16); EEPA's polarity is still to be confirmed with Senseair (R-23).
+
+Board sha1 `842d8600`, root schematic sha1 `abdac7e8` (working tree of `v3-fixed-parts`). Rows 30 → 46: 38 PASS, 2 FAIL, 1 WARN, 5 GAP (new rows BOOT-31 to BOOT-46). New benches: `gnss_order.cir` (order of the two GNSS supplies at power-up), `gnss_off.cir` (how fast VDD_GPS falls at switch-off); plot `gnss_rerun1201.png` from `plot_gnss_rerun.py`.
+
+![Re-run 2026-12-01. Left: GNSS supply order at cell insertion (backup VDD_BAK must pass 0.8 × 1.8 V before the main supply passes 0.8 × 2.0 V, TAU1113 Fig. 4). Right: VDD_GPS fall after EN_SW goes low (log scale) against 0.3 V. The review corrected two things drawn here: U9's slowest start is 1.98 V/ms (the orange 'slowest' curve uses 2.45 V/ms), so the slow corner is −0.40 ms, not −0.26 ms; and the firmware off time is ≥ 4 s with R80 51K, not the 2.5 s marked.](gnss_rerun1201.png)
+
+*Re-run 2026-12-01. Left: GNSS supply order at cell insertion (backup VDD_BAK must pass 0.8 × 1.8 V before the main supply passes 0.8 × 2.0 V, TAU1113 Fig. 4). Right: VDD_GPS fall after EN_SW goes low (log scale) against 0.3 V. The review corrected two things drawn here: U9's slowest start is 1.98 V/ms (the orange 'slowest' curve uses 2.45 V/ms), so the slow corner is −0.40 ms, not −0.26 ms; and the firmware off time is ≥ 4 s with R80 51K, not the 2.5 s marked.*
+
+
+- **Decide:** the GNSS backup supply sits below its main supply (BOOT-31). VDD_BAK − VDD_GPS is −8 mV nominal and −157 to +141 mV over tolerances; when the cell falls below about 3.31 V, U9 drops out and VDD_BAK follows the cell down. Tuya §5.1 (printed p20) asks for backup ≥ main, but Tuya's own minimal design (§8.1 Fig. 8, printed p25) feeds AVDD_BAK from VDD through a diode, so about 0.3 V below VDD. Accept on that evidence, or wait for Allystar's answer (review R-02). pdn-3v3 PDN-28 and load-switch LSW-61 reach the same verdict with their own +3.3V models (−28 and −31 mV nominal).
+- **GO firmware (ESP32):**
+  - After a power-on reset: switch the GNSS off once (EN_SW low for ≥ 2.5 s), then on. This cures BOOT-33 (at one corner the main supply comes up 0.26 ms before the backup) and stands in for the PRRSTX reset (BOOT-34). The board-side alternative is R33 to GND instead of +3.3V, so VDD_SW, now feeding only the GNSS, stays off until firmware enables it.
+  - Switch-off: send the power-down command, wait ≥ 500 ms, pull EN_SW low, keep it low ≥ 2.5 s (BOOT-38); VDD_GPS reaches 0.3 V after 1.40 s nominal and 2.13 s at the slow corner. (load-switch, with a wider sweep of the module's own capacitance, asks for ≥ 4 s.)
+  - After every GNSS switch-on: re-send the UART settings; the module starts at 9600 baud unless they were saved (Tuya Table 10, printed p23).
+  - S12 reset: check that EEPA is low, then drive P7 low for ≥ 10 ms (assumed: Senseair gives none); release P7; wait 30 ms before I²C, and 128 ms more before a single measurement. Set P7's output bit to 1 (its default) before making P7 an output: writing 0 first resets the S12.
+  - EXP_RST: a pulse now releases S12 EN and switches the GNSS on. Rewrite P6 and P7 right after it, and never pulse it within 2.5 s of a GNSS switch-off (BOOT-43).
+- **Measure on the first boards:** with the GNSS off, at ≥ 60 °C and U0TXD idling high, VDD_GPS and RXD1 (U18 pin 3) must both stay ≤ 0.3 V (BOOT-37); the VDD_GPS fall time after EN_SW goes low (BOOT-38); VDD_BAK and +3.3V on a scope at cell insertion (BOOT-32/33).
+- **Fine:** S12 EN reads high at 3.11 V against a 2.32 V threshold and low at 0.25 V or less against 0.96 V, inside its allowed range in every state; the I²C back-feed into VDD_SW is gone; with the GNSS off, U25's leakage holds VDD_GPS at only 0.10 V; after the first power-up the backup supply is always up before the main supply; PRTRG left open puts the module in normal mode.
+- **Old rows:** BOOT-01 to BOOT-30 stand (EN/U7, the strapping pins, Y1, the watchdog, U17 RESET, EN_SW with R33, R76, R77, and U8 are untouched). About 4 µF of sensor capacitors moved onto +3.3V, which only slows the ramp, away from BOOT-06/07's 0.1 ms limit. BOOT-26 still holds. BOOT-25 and BOOT-28 are superseded by BOOT-44/45; the case in BOOT-10 where the bus is clamped with VDD_SW off no longer exists.
+
+| ID | Claim | Result vs limit (source) | Status |
+|---|---|---|---|
+| BOOT-31 | VDD_BAK ≥ VDD_GPS while running | −8.2 mV [−157 … +141 mV] vs ≥ 0 V (Tuya §5.1 p20; SBVS277C p6 ±1.5 %) | FAIL |
+| BOOT-32 | Cell in, nominal: VDD_BAK at 1.44 V before VDD_GPS at 1.6 V | +56 µs (0.410 ms vs 0.466 ms) vs ≥ 0 s (Tuya Fig. 4 p20, Table 8 p17) | PASS (thin) |
+| BOOT-33 | Same, U9 at its slowest (tSTR max), +3.3V at its fastest | −259 µs (0.688 ms vs 0.429 ms) vs ≥ 0 s | FAIL |
+| BOOT-34 | PRRSTX held > 10 ms after both supplies | 0 s, pin not connected, vs ≥ 10 ms (Tuya §5.2.1 p20) | WARN (user decision) |
+| BOOT-35 | Later switch-ons: backup first; PRTRG open | VDD_BAK is always on; open PRTRG gives normal mode (§5.4 p22) | PASS |
+| BOOT-36 | VDD_GPS off level from U25 leakage × R80 | 102 mV vs ≤ 300 mV (Tuya §5.2.2 p21; SLVSBE9E p5, 2 µA at 85 °C) | PASS |
+| BOOT-37 | Off level with D9 reverse leakage and U27 Ioff | needs D9 IR ≤ 2.9 µA (RXD1) and ≤ 5.9 µA in total (rail); no datasheets | GAP |
+| BOOT-38 | Firmware off time 2.5 s is enough, slow corner | 0.223 V at 2.5 s vs ≤ 0.3 V; reaches 0.3 V at 1.40 s nominal, 2.13 s slow | PASS |
+| BOOT-39 | S12 EN high with P7 as an input | 1.34 × (3.11 V vs VIH 0.7 VBB; PSP15871 §4.3 p6) | PASS |
+| BOOT-40 | S12 EN low with P7 driving low | 0.26 × (0.25 V bound vs VIL 0.3 VBB) | PASS |
+| BOOT-41 | Shortest EN low pulse that resets the S12 | not given in PSP15871 (p3, p5 note 1) | GAP |
+| BOOT-42 | S12 restart timing; EN low only outside EEPROM writes | PORT 30 ms, CCT 128 ms, write ≤ 180 ms (p7); EEPA goes to IO9 (PCN16844) | PASS |
+| BOOT-43 | What an EXP_RST pulse does now | P7 and P6 become inputs: EN rises in about 4 µs, the GNSS switches on | PASS (firmware rule) |
+| BOOT-44 | U17 pins after reset | P7 held by R44; P0 still floats (up to 80 µA, SCPS192E p7) | PASS |
+| BOOT-45 | Back-powering after the change | I²C parts now on +3.3V; D9 and U27 block the UART (leakage is BOOT-37) | PASS |
+| BOOT-46 | S12 EN within −0.3 V to VBB + 0.3 V | P7, R44 and the S12 all on +3.3V | PASS |
+
+| ID | Row | Evidence | What it does to the board | Severity | Fix |
+|---|---|---|---|---|---|
+| N-8 | BOOT-31 | −157 to +141 mV; once the cell is below 3.31 V, VDD_BAK equals the cell voltage | Not documented. Possibly lost backup data, so slower fixes. Fig. 8 runs about 0.3 V below main, which suggests that is tolerated | decide | Accept on Fig. 8, or ask Allystar (R-02) |
+| N-9 | BOOT-33 | −0.26 ms at the corner, +56 µs nominal | On some cell insertions the main supply comes first and no reset follows; the module may start with a bad backup domain until the next power cycle | fix (firmware) | Firmware GNSS cycle after a power-on reset, or R33 to GND |
+| N-10 | BOOT-34, 35 | PRRSTX and PRTRG not connected | The module relies on its own power-on reset; the BootROM recovery mode cannot be reached on the board | note (accepted) | Test pads on a later board |
+| N-11 | BOOT-37 | Datasheets for D9 and U27 missing | If D9 leaks more than 2.9 µA when hot, RXD1 sits above 0.3 V while the GNSS is off | note (GAP) | Add the datasheets; measure hot |
+| N-12 | BOOT-38, 43 | 0.3 V reached after 2.13 s at the slow corner | Switching on sooner, or an EXP_RST, re-powers the GNSS on residual voltage | note (firmware) | Off ≥ 2.5 s (load-switch: ≥ 4 s); EXP_RST rule |
+| N-13 | BOOT-41 | No EN pulse width given | A pulse that is too short may not reset the S12 | note (GAP) | ≥ 10 ms; ask Senseair |
+| N-3 (update) | BOOT-44 | P7 no longer floats | Only P0 adds up to 80 µA of sleep current | note | P0 as an output, low |
+
+Assumed or not checked: U27 output resistance 70 Ω and 1 ns edge (swept 0.5–3 ns, 40–70 Ω), Ioff GAP; D9 Cj 2 pF, reverse leakage GAP. U9 start-up delay 75 µs and slope 4.3 V/ms from SBVS277C Figures 6-50 and 6-54; the slow slope 2.45 V/ms after 100 µs derived from tSTR max at a constant slope; U8's Tdelay 321 µs is the only (typical) figure SLVSEU9D gives; VDD_GPS taken equal to +3.3V, the earliest it can rise. The USB-only start (no cell) was not computed: VDD_BAK then follows the charger's BAT pin; the firmware power cycle covers it. TAU1113 internal capacitance 1 µF nominal, 2.2 µF slow; module current during the fall left out; U25 leakage 2 µA (typical at 85 °C and 5 V; the only maximum, 20 µA at 8 V, would give 1.0 V). S12 EN leakage 1 µA and 5 pF assumed; 10 ms EN low only by analogy with PSINT. The TAU1113 datasheet's Figure 8 seems to break both §5.1 (backup ≥ main) and Figure 4 (backup first), which is why BOOT-31 is put to a decision.
+
+Re-run: `python3 ~/.claude/skills/ee-review/scripts/assert_check.py boot-clocks.json --blocks ../../blocks > assert_check.txt`; `python3 plot_gnss_rerun.py <workdir> --ngspice <ngspice>`.
+
 ## Bottom line (after the review)
 - **Decide:** nothing in this area. Keep U7 fitted and C33 at 500 pF: without U7 some power-ups could fail to boot (N-1).
 - **Set in GO firmware or gauge data flash:** GO firmware (ESP32) only; four of the seven notes are its to-dos, although the notes say "no fix" for the board:
@@ -222,3 +278,13 @@ python3 ~/.claude/skills/ee-review/scripts/assert_check.py $S/boot-clocks.json -
 Re-made from the snapshot, `xtal_geom.json` is identical to the one in the folder.
 
 *Written by the `boot-clocks` agent; saved to this file by the orchestrator, because subagents cannot write `.md` files in this setup.*
+
+## Figures (first run, board 8c3e6696)
+
+![ESP32 EN ramp at power-up.](boot_en_ramp.png)
+
+*ESP32 EN ramp at power-up.*
+
+![Field solve of the 32.768 kHz crystal's stray capacitance.](xtal_potential.png)
+
+*Field solve of the 32.768 kHz crystal's stray capacitance.*

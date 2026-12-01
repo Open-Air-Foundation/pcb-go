@@ -2,6 +2,73 @@
 
 Design: branch `v3-fixed-parts`, commit `35a7ebf`, board sha1 `8c3e6696`, root schematic `1039b1a5` (snapshot of 2026-11-30).
 
+
+## Re-run 2026-12-01 on board 842d8600 (GNSS-only load switch)
+
+**Status:** the I²C bus no longer suffers when VDD_SW is off (F2 closed). The new UART and S12_EN rows all pass, but several rest on assumed D9 and U27 figures. **Corrected by the review:** while the GNSS is off, U0TXD must be an input with pull-down or an output low, never plain high-Z (R-18); counted the first review's way, 4 FAIL rows stand (BUS-05/06/09/10), not 6.
+
+Board sha1 `842d8600`, root schematic `abdac7e8` (working tree of `v3-fixed-parts`).
+- **The change:** JP1–JP4, JP6 turned (the sensors and CN3 now run from +3.3V); D9 and R79 sit in the TX line, U27 and C91 in the RX line; R80 discharges VDD_SW; U17 P7 drives S12_EN; U9 is now the 3.3 V TPS7A0233P.
+- **Count:** rows 74 → 100. As printed by assert_check.py: 77 PASS, 6 FAIL, 2 WARN, 15 GAP. Rows in force (superseded rows left out): 66 PASS, 6 FAIL, 13 GAP. The 6 FAILs are the same rows as before: BUS-05/06/09/10 (F1) and BUS-73/74 (F4, GAP by the review's decision).
+- **New files:** bench `uart_gnss_d9_u27.cir`; coupling solve `xtalk_fd.py` → `xtalk_fd.txt`; neighbour list `nbr.py` → `nbr.txt`. The first run's outputs are kept as `assert_check_2026-11-30.txt` and `bus_calc_2026-11-30.txt`.
+
+- **Decide:** nothing new here. The jumper turn settles review R-01 for the bus: no I2C part is on VDD_SW any more. **F2 is closed** (BUS-17 and BUS-20 superseded, BUS-98 PASS).
+- **GO firmware:**
+  - With the GNSS off, make U0TXD an input with pull-down or an output low (F5, BUS-80; review R-18: not plain high-Z).
+  - With the GNSS on, U0TXD idles high, also in sleep (N11).
+  - S12 reset through P7: wait until EEPA/nRDY show no EEPROM write in progress, hold EN low for at least 10 ms (assumed), then wait 30 ms before talking to the S12. Keep bit 7 of U17's Output Port at 1 whenever other U17 pins are written (F6, BUS-93/94).
+  - Discard GNSS UART bytes after each GNSS power-on (N13).
+  - Keep the GNSS UART at 230400 baud or below (N10).
+- **Measure on the first boards:** RXD1 low level on a cold board with the GNSS on (BUS-75); U0RXD at GNSS power-on (BUS-87); RXD1 and VDD_GPS with the GNSS off and U0TXD high, on a warm board (BUS-80).
+- **Add to `documents/`:** the RB751V40 and SN74AUP1G34 datasheets. The new UART rows rest on assumed figures for both parts (BUS-81/82).
+- **Fine:**
+  - I2C: copper, pins, Cb, rise times and levels are identical to the first run (the SDA/SCL ladders came out byte for byte the same). F1 and F4 stand as written.
+  - UART levels: RXD1 high is 3.14 V against a VIH of 2.17 V; U0RXD high is 3.14 V against 2.53 V. U27 settles old note N1.
+  - Edges: TX rising edge 0.84 µs against a 2.17 µs limit; RX 14 ns.
+  - S12_EN: levels pass and the S12 is on by default.
+  - Coupling stays at 3 % or less of the margin on the high-impedance nodes.
+
+| ID | Claim | Result vs limit (source) | Status |
+|---|---|---|---|
+| BUS-16/17/18/20/21/22 | I2C with VDD_SW off; switched parts unpowered | No I2C part is on VDD_SW any more (BUS-98) | superseded (17, 20 now WARN; 22 closed) |
+| BUS-29–32, 34–36 | Direct UART path | Replaced by BUS-75 to 87 | superseded |
+| BUS-69/70 | Sleep sums | Replaced by BUS-99/100 | superseded |
+| BUS-75 | RXD1 low through D9, GNSS on | 0.68 V nominal, 0.82 V worst vs VIL 0.27 VDD = 0.88 V (TAU1113 Table 7 printed p16), with the full ESP32 VOL of 0.1 VDD and an assumed D9 Vf of 0.20–0.45 V. Bench: 0.33 V typical, 0.48 V cold | PASS (thin, N9) |
+| BUS-76 | RXD1 high through R79 | ≥ 3.14 V vs VIH 2.17 V (same table) | PASS |
+| BUS-77/78/79 | TX edge at RXD1: R79 51K into 1.3 pF copper + 10 pF pin + 6 pF Cj | Rise 0.84 µs (0.48 µs typical) vs 2.17 µs = 1/4 bit at 115200, and vs 26 µs at 9600 (the TAU1113 starts at 9600, Table 10 printed p23). Fall 33 ns | PASS |
+| BUS-80 | GNSS off: RXD1 and VDD_GPS stay under 0.3 V (TAU1113 §5.2.2 printed p21) | Needs D9 IR ≤ 2.7 µA (RXD1) and ≤ 5.4 µA (VDD_GPS) with U0TXD high; IR not on file. 0 µA from D9 if U0TXD is low or high-Z | GAP |
+| BUS-81/82 | RB751V40 and SN74AUP1G34 figures | No datasheet on file. U18 TXD1 2.64 V / 0.4 V vs an assumed AUP VIH 2.0 V / VIL 0.9 V; a UART tool on U0RXD would drive 6.6 mA into U27 | GAP |
+| BUS-83/84 | U27 drives U0RXD | High ≥ 3.14 V vs VIH 2.53 V; low ≤ 64 mV against the 45 kΩ pull-up vs VIL 0.83 V (ESP32-C5-MINI-1 v1.4 Table 6-3 p32) | PASS |
+| BUS-85 | RX delay through U27 and R75 | 14 ns rise, 15 ns fall vs 2.17 µs (0.16 % of a bit) | PASS |
+| BUS-86 | GNSS off: U0RXD idles high against U27 Ioff | ≥ 3.21 V vs VIH 2.43 V: no false start bit | PASS |
+| BUS-87 | U27 while VDD_GPS ramps; GNSS_TXD has no pull | Not settled without the datasheet | GAP |
+| BUS-88/89/90/91 | S12_EN levels | Through R44 ≥ 3.04 V vs VIH 2.27 V; P7 low 1 mV vs VIL 0.97 V; P7 high 3.24 V vs 2.36 V; peak ≤ 0.95 × (VBB + 0.3 V) (PSP15871 Rev 4 §4.3 p6, §4.1 p5) | PASS |
+| BUS-92 | S12 runs at power-up and after EXP_RST | U17 ports are inputs after reset (SCPS192E Table 8-8 p26), so R44 holds EN high; Output Port default is 1 | PASS |
+| BUS-93 | Minimum EN low pulse for a reset | Not in PSP15871. Nearest figures: PSINT 10 ms (p5); 30 ms after EN goes high (p7) | GAP |
+| BUS-94 | EN low only when no EEPROM write is running | GO firmware rule (PSP15871 p5 note 5, p7; PCN16844) | GAP |
+| BUS-95 | S12_EN held only by R44: coupled spike | 13 mV vs 0.77 V margin above VIH. Aggressors: U0TXD (8.4 mm at 0.46 mm), ePaper MOSI (9.9 mm), EXP_INT. The In3 part is shielded | PASS |
+| BUS-96 | RXD1 node vs the ePaper boost switch node Net-(Q5-D), 22 V, 0.55 mm away | 31 mV vs 0.97 V (envelope case) | PASS |
+| BUS-97 | MCU_RX edges → MCU_TX → through D9's Cj → RXD1 | 96 mV vs 0.97 V (Cm 0.56 pF over 41 mm) | PASS |
+| BUS-98 | VDD_SW off as built | No I2C pin on VDD_SW; the bus idles at 2.91 V or more (BUS-15) | PASS |
+| BUS-99/100 | Sleep current, GNSS on / off | 238 µA (143 µA SA0 + 30 µA R76/R77 + 65 µA R80) / 147 µA; no budget to judge against | GAP |
+
+| ID | Row | Evidence | What it does to the board | Severity | Fix |
+|---|---|---|---|---|---|
+| F2 | BUS-17/20 → BUS-98 | The jumper turn: every I2C part is on +3.3V | The bus works with the GNSS off; no sensor is fed through its pins | closed | — |
+| F5 | BUS-80/81 | With U0TXD high and the GNSS off, D9 leakage reaches RXD1/VDD_GPS; keeping them under 0.3 V needs IR ≤ 2.7 µA; small Schottky diodes leak µA when hot (assumed) | On a warm board the GNSS may not reset cleanly at re-power. PRRSTX is not connected, so the power cycle is its only reset | fix (GO firmware) | U0TXD low or high-Z while the GNSS is off. No hardware change |
+| F6 | BUS-93/94 | No EN low time is given; EEPROM writes take up to 180 ms and are not protected against power loss (PSP15871 p5, p7) | A reset pulse that is too short does nothing; one that lands during a write can corrupt the S12's EEPROM settings | fix (GO firmware) | Check EEPA/nRDY, hold EN low ≥ 10 ms (assumed), wait 30 ms, keep Output Port bit 7 = 1. Ask Senseair for the real figure |
+| N9 | BUS-75 | 0.82 V vs 0.88 V (7 % margin) at the cold Vf corner | None expected; the margin rests on D9's assumed cold Vf | note | Confirm Vf (BUS-81); scope RXD1 cold |
+| N10 | BUS-77 | Rise 0.84 µs = 39 % of a bit at 460800 baud | Misread bits if the GNSS UART is run faster | note | Stay at 230400 baud or below |
+| N11 | D9, R79 | U0TXD low with the GNSS on draws 59 µA; a 45 kΩ pull-down on it draws 31 µA | Higher standby current; RXD1 held in a break | note | U0TXD idle high, also in sleep |
+| N12 | R44 | 33 µA flows while EN is held low; the S12 averages 34 µA (PSP15871 p3) | Holding EN low saves no power | note | Use EN for resets only |
+| N13 | BUS-87 | U27's output is undefined while VDD_GPS ramps | A garbage byte or framing error at each GNSS power-on | note | Firmware discards the bytes |
+| N14 | BUS-99 | R80 draws 65 µA whenever VDD_SW is on | Standby sum 238 µA instead of 173 µA if the GNSS stays on in sleep | note | GNSS off in sleep, or accept |
+| N15 | requirements | No R-V3 row yet for D9/R79/R80/U27/C91, P7 → S12_EN or U9 3.3 V; R-V3-54 still says P7 is unused | The change is not finished by CLAUDE.md rule 2 | note | Add the rows |
+
+Old notes: N1 is settled by U27; N4 now concerns U27 (BUS-82); N8 is moot (the S12 is on +3.3V). Assumed figures: D9 Vf 0.29 V typical, 0.45 V cold at 50 µA (calc range 0.20–0.45 V), Cj 2–6 pF, leakage 1 µA at ≤ 0.13 V reverse, IR against temperature unknown; U27 VOH ≥ VCC − 0.1 V, output resistance 100 Ω, Ioff 0.5 µA, tpd 5 ns, VIH 2.0 V / VIL 0.9 V; ESP32 pull-up 45 kΩ ±30 % (U0RXD weak pull-up and U0TXD high-Z at reset: chip datasheet v1.5 Table 2-1 p20, chip only); TAU1113 pin capacitance 5–10 pF; S12 EN leakage 1 µA, 5 pF; ePaper boost node 22 V (SSD1680 VGH ≤ 20.5 V p41); the 1/4-bit criterion (a 16× receiver samples at 7/16 of a bit, about 2 % left for clock error over 9.5 bits). Rails that are one physical rail are taken at independent ±2 % corners (conservative). Not run: `vddsw_off_sweep.py` (its rows are superseded).
+
+Re-run, after the existing `dump.py` step: `python3 bus_geom.py BOARD.json xsec.json; python3 bus_calc.py > bus_calc.txt; python3 xtalk_fd.py > xtalk_fd.txt; python3 nbr.py BOARD.json /S12_EN 'Net-(D9-A)' /GNSS/GNSS_TXD /MCU_TX /MCU_RX > nbr.txt; python3 $S/assert_check.py buses-levels.json --blocks ../../blocks > assert_check.txt`.
+
 ## Bottom line (after the review)
 
 - **Decide:** whether VDD_SW is ever switched off. With it off, the I2C bus sits below the level the parts read as high, and the switched sensors run on current fed through their pins. Before fab: isolate the switched parts from the bus (a second TMUX121), or GO firmware never switches VDD_SW off. This is the review's one "stop" on the board (finding F2; BUS-17, BUS-20; review R-01).
@@ -260,3 +327,9 @@ benches `i2c_scl_ladder.cir`, `i2c_sda_ladder.cir`, `i2c_vddsw_off.cir`, `int_ch
 `ladder_{scl,sda}_{lo,hi}.inc`, scripts `xsec_fd.py`, `bus_geom.py`, `touch_geom.py`, `bus_calc.py`, `vddsw_off_sweep.py`,
 `dump.py` (copied from the power-path work of 2026-11-24), results `xsec.json`, `bus_geom.json`, `touch_geom.json`,
 `bus_calc.txt`, `vddsw_off_sweep.txt`, `vddsw_off_sweep.png`, `assert_check.txt`.
+
+## Figures (first run, board 8c3e6696)
+
+![I²C bus and VDD_SW with the rail off (superseded by the re-run: no I²C part is on VDD_SW any more).](vddsw_off_sweep.png)
+
+*I²C bus and VDD_SW with the rail off (superseded by the re-run: no I²C part is on VDD_SW any more).*

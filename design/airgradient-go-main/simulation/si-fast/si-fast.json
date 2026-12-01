@@ -49,7 +49,31 @@
   "M_USB_SKEW_PATH": 0.000421678,
   "M_USB_C_LINE": 9.57646e-12,
   "M_USB_SKEW_KICAD": 7.57e-05,
-  "M_USB_UNCOUPLED_KICAD": 0.0087598
+  "M_USB_UNCOUPLED_KICAD": 0.0087598,
+  "R_AG_MOSI": 49.5,
+  "T_AG_MOSI": "0.5n",
+  "R_AG_U0TXD": 16.5,
+  "T_AG_U0TXD": "0.5n",
+  "R_AG_EXPINT": 27,
+  "T_AG_EXPINT": "1n",
+  "C_RX": "5p",
+  "C_P7": "8.5p",
+  "IIH_P7": "1u",
+  "R44": "100K 1%",
+  "C_EN_S12": "5p",
+  "I_EN_S12": "1u",
+  "R_P7": 31,
+  "R_U27": 70,
+  "T_R_U27": "1n",
+  "R74": "499R",
+  "R75": "499R",
+  "CJ_D9": "2p",
+  "M_S12_OFF_GND": 0.0,
+  "M_S12_VIA_GND": 0.003815,
+  "M_U18_OFF_GND": 0.0,
+  "M_U18_VIA_GND": 0.002707,
+  "M_AE1_DIST": 0.01389,
+  "M_U27_GND_VIA": 0.001075
  },
  "notes": {
   "board": "GO main 3.1, branch v3-fixed-parts, commit 35a7ebf, board sha1 8c3e6696 (6 layers, JLC06081H-2116). Copper read from the board dump (dump_board.py) by extract.py; line constants from fd2d.py on the board file's stack-up.",
@@ -70,7 +94,22 @@
   "F_SCK_EPD": "R-V3-09 (design/requirements.md): 'SCLK (10 MHz NAND / 4 MHz ePaper, shared bus)'. The firmware is not in this repository.",
   "TCLQV": "W25N512GV Rev C p64: clock low to output valid 7 ns max, at CL 30 pF (p63).",
   "R_W25_F": "W25N512GV output resistance and edge: Rev C gives only VOH 2.4 V at 400 uA and VOL 0.4 V at 2.1 mA (p62), which bound nothing useful; assumed 25 ohm / 1 ns (fast, MISO overshoot) and 50 ohm / 2 ns (slow, read timing).",
-  "M_": "values named M_ are measured on the copper and written by fill_values.py from paths.json, refplane.json, usb.json and drc_probe.json; lengths in metres (the table prints them as mm)"
+  "M_": "values named M_ are measured on the copper and written by fill_values.py from paths.json, refplane.json, usb.json and drc_probe.json; lengths in metres (the table prints them as mm)",
+  "rerun_2026_12_01": "Re-run on board 842d8600 (root schematic abdac7e8, GNSS-only load switch, branch v3-fixed-parts working tree). New rows SIF-45 to SIF-57 cover the copper this change added: /S12_EN (U17 P7 to S12 EN, R44 100K), and the UART parts under U18 (D9, R79, U27, C91) with their stubs and vias. Geometry from rerun1201_si.py on the board dump; M_ values copied by rerun1201_fill.py. SIF-01 to SIF-44 stand: refplane.py and xtalk.py re-run on the new dump give the same numbers (only change: ePaper MOSI 0.7 mm more inside via antipads, and a new 6 mV entry ePaper MOSI onto S12_EN).",
+  "R_AG_MOSI": "ePaper MOSI as aggressor: ESP32 IO25 at 40 mA (16.5 ohm, module v1.4 Table 6-3 p32) + R65 33R, 0.5 ns edge assumed; as xtalk.py AGG.",
+  "R_AG_U0TXD": "U0TXD as aggressor: ESP32 U0TXD pad straight onto the net (R74 is at the far end), 40 mA case 16.5 ohm, 0.5 ns (assumed, as xtalk.py).",
+  "R_AG_EXPINT": "EXP_INT falling edge: U17 INT open drain, IOL 15 mA typ at VOL 0.4 V (SCPS192E 6.5 p7) gives about 27 ohm; edge 1 ns assumed. The rise is R61 100K and slow.",
+  "C_RX": "receiver load at the aggressor's far end, 5 pF assumed (as xtalk.py).",
+  "C_P7": "TCA6408A P-port Cio 8.5 pF max (SCPS192E 6.5 p7).",
+  "IIH_P7": "TCA6408A P-port IIH 1 uA max (SCPS192E 6.5 p7).",
+  "R44": "netlist; 100K 0402 MR04X1002FTL... LCSC C60491, 1 %.",
+  "C_EN_S12": "S12 EN pin capacitance: not in PSP15871 Rev 4; 5 pF assumed.",
+  "I_EN_S12": "S12 EN input leakage: not in PSP15871 Rev 4; 1 uA assumed.",
+  "R_P7": "U17 P7 driving low: VOL 0.25 V max at 8 mA, VCCP 3 V (SCPS192E 6.5 p7) = 31 ohm.",
+  "R_U27": "ASSUMED: SN74AUP1G34 output resistance. No datasheet in documents/; AUP family about +-4 mA at VCC 3.0-3.6 V, taken as 70 ohm.",
+  "T_R_U27": "ASSUMED: SN74AUP1G34 output edge 1 ns (fast bound for a 4 mA AUP output); swept 0.5-3 ns in the summary text.",
+  "R74": "netlist; R74 499R 0402 (U0TXD to MCU_TX), R75 499R (MCU_RX to U0RXD).",
+  "CJ_D9": "ASSUMED: RB751V40 junction capacitance 2 pF; no datasheet in documents/."
  },
  "assertions": [
   {
@@ -503,6 +542,121 @@
    "min": 0,
    "unit": "V",
    "source": "SSD1680 Rev 0.14 Table 11-1 p40. As SIF-43 on D/C; case f."
+  },
+  {
+   "id": "SIF-45",
+   "claim": "S12_EN: longest run off its GND reference (via antipads left out)",
+   "kind": "calc",
+   "expr": "M_S12_OFF_GND",
+   "max": "0m",
+   "unit": "m",
+   "source": "pcb-layout-rules HS-20 (TI SPRAAR7J s2.4): never route across a plane split. /S12_EN 64.3 mm (F 4.0, B 46.6, In3 13.7, width 0.15 mm); reference F->In1, B->In4, In3->In4 (In2 +3.3V 0.21 mm above for 12.8 of 13.7 mm). rerun1201_si.py on board 842d8600."
+  },
+  {
+   "id": "SIF-46",
+   "claim": "S12_EN layer changes: a GND via within 5.08 mm",
+   "kind": "calc",
+   "expr": "M_S12_VIA_GND",
+   "max": "5.08m",
+   "unit": "m",
+   "source": "pcb-layout-rules HS-21 (TI SPRAAR7J s2.4). Worst of the four S12_EN vias: (133.55, 104.0) In3/B, 3.82 mm; the others 1.57-3.46 mm."
+  },
+  {
+   "id": "SIF-47",
+   "claim": "Crosstalk onto S12_EN while U17 P7 is an input (EN held by R44 100K only), all aggressors at once",
+   "kind": "sim",
+   "bench": "xt_s12en_weak.cir",
+   "meas": "xt_s12_weak",
+   "max": 1,
+   "unit": "",
+   "source": "Senseair S12 PSP15871 Rev 4 section 4.3 p6: VIH 70 % VBB. Margin = EN high level (VDD less (IIH_P7 + I_EN_S12) x R44) - 0.7 VBB; ratio noise/margin. Aggressors on their coupled stretch (gap <= 0.6 mm): U0TXD B.Cu 8.35 mm at 0.285 mm, ePaper MOSI B.Cu 2.65 mm at 0.315 mm, EXP_INT 1.69 mm at 0.335 mm; driven at the 40 mA case, summed."
+  },
+  {
+   "id": "SIF-48",
+   "claim": "Crosstalk onto S12_EN while U17 P7 drives EN low (S12 reset), all aggressors at once",
+   "kind": "sim",
+   "bench": "xt_s12en_drv.cir",
+   "meas": "xt_s12_drv",
+   "max": 1,
+   "unit": "",
+   "source": "PSP15871 Rev 4 section 4.3 p6: VIL 30 % VBB. Margin = 0.3 VBB - EN low level; P7 VOL 0.25 V at 8 mA (SCPS192E p7, 31 ohm). Same aggressors as SIF-47."
+  },
+  {
+   "id": "SIF-49",
+   "claim": "U27 edge on MCU_RX coupled onto MCU_TX, seen at D9's cathode while TX idles high",
+   "kind": "sim",
+   "bench": "xt_uart_tx.cir",
+   "meas": "xt_uart_tx",
+   "max": 1,
+   "unit": "",
+   "source": "TAU1113 datasheet (Tuya 2025-02-24) Table 7 printed p16: VIH 0.67 VDD, so RXD1 may fall 0.33 VDD = 1.09 V. A dip at D9's cathode reaches RXD1 only through D9 forward, never larger. MCU_TX and MCU_RX run 43 of 72.7 mm side by side at 0.10-0.6 mm gap (F and B). U27 output 70 ohm / 1 ns (ASSUMED, no SN74AUP1G34 datasheet); D9 Cj 2 pF (ASSUMED)."
+  },
+  {
+   "id": "SIF-50",
+   "claim": "U0TXD edge (through R74) on MCU_TX coupled onto MCU_RX, seen at U0RXD while U27 holds RX high",
+   "kind": "sim",
+   "bench": "xt_uart_rx.cir",
+   "meas": "xt_uart_rx",
+   "max": 1,
+   "unit": "",
+   "source": "ESP32-C5-MINI-1 v1.4 Table 6-3 p32: VIH 0.75 VDD, margin 0.25 VDD. U0TXD at the 40 mA case behind R74 499R; victim held by U27 (70 ohm, ASSUMED) at the U18 end, R75 499R into U0RXD (2 pF) at the ESP end."
+  },
+  {
+   "id": "SIF-51",
+   "claim": "New vias near U18 (GNSS_TXD, MCU_RX, MCU_TX, D9-A, VDD_GPS): a GND via within 5.08 mm",
+   "kind": "calc",
+   "expr": "M_U18_VIA_GND",
+   "max": "5.08m",
+   "unit": "m",
+   "source": "pcb-layout-rules HS-21. Worst: MCU_RX (143.6, 60.1) B/F, 2.71 mm to the moved U18 pad 1 GND via (140.9, 60.3); the others 0.65-1.46 mm."
+  },
+  {
+   "id": "SIF-52",
+   "claim": "New stubs under U18 (B.Cu to D9, R79, U27, C91; F.Cu ends of MCU_TX, GNSS_TXD, D9-A): run off GND reference",
+   "kind": "calc",
+   "expr": "M_U18_OFF_GND",
+   "max": "0m",
+   "unit": "m",
+   "source": "pcb-layout-rules HS-20. 27.6 mm of copper in x 139.5-144.5, y 59-68 (F 11.3, B 14.3, In3 2.0): all over In1/In4 GND outside via antipads."
+  },
+  {
+   "id": "SIF-53",
+   "claim": "U18 pad 1 GND via moved to (140.9, 60.3): the module's ground return near the UART pins",
+   "kind": "review",
+   "done": "si-fast re-run 2026-12-01 from the board dump: pad 1 (141.50, 61.30) reaches the via by 1.25 mm of 0.3 mm F.Cu (was 1.35 mm of 0.3 mm to (140.262, 61.04)); centre distance 1.17 mm (was 1.27 mm). The same via now also takes U27 pad 3 (1.52 mm of 0.2 mm B.Cu). Pads 10 and 12 keep their own vias. No worse than before.",
+   "source": "TAU1113 datasheet printed p13 (GND pins 1, 10, 12: good GND connection to all of them, large ground plane); board 842d8600."
+  },
+  {
+   "id": "SIF-54",
+   "claim": "Ground under the GNSS module after the change",
+   "kind": "review",
+   "done": "si-fast re-run 2026-12-01: under the module body (9.7 x 10.1 mm, printed p24) F.Cu has no GND pour in either board (old 8c3e6696 and new): VDD_BAK, VDD_GPS, SDA, SCL and the UART ends run there. UART F.Cu under the body: about 7.4 mm before (two diagonals), 5.7 mm now (MCU_TX x 143.4, GNSS_TXD x 142.7). In1 GND covers 91.8 % of the body (92.9 % before), In4 91.9 % (93.0 %): the new vias' antipads. Not new; no worse in kind.",
+   "source": "TAU1113 datasheet section 8.3 note 4 printed p26: 'It is optimal to fill all the bottom of the module with ground plane' (a recommendation, no number)."
+  },
+  {
+   "id": "SIF-55",
+   "claim": "U27's fast edges on MCU_RX against the GNSS band (1575.42 MHz)",
+   "kind": "review",
+   "done": "si-fast re-run 2026-12-01: power spectral density on MCU_RX of 115200-baud NRZ (57,600 edges/s), 3.3 V steps, at 1575.42 MHz into 50 ohm: -170 dBm/Hz at a 1 ns edge, -168 at 0.5 ns, -156 as the step bound (edge -> 0): 18 dB above kT at most. Coupling paths: U27 and the stubs sit on B.Cu under U18, 9.3 mm from RF_IN (pad 11), with In1 and In4 GND between them and the F.Cu RF copper; MCU_RX/MCU_TX cross under the RF feed at x 154.0-154.35 (old route) with In1 and In4 GND present at the crossing (checked on the fills), just outside the gnss-antenna rule area. Two solid planes give far more than the 18 dB needed. Before the change the same route carried TXD1 straight from the module (VOH 2.64 V at 5.3 mA, Table 7 p17), an output of similar strength; the AUP buffer is not a stronger driver. No desense expected; the first board can confirm C/N0 with NMEA streaming against UART idle.",
+   "source": "thermal noise floor kT = -174 dBm/Hz at 290 K (physics); TAU1113 section 8.3 note 4 printed p26 (keep switching signals away); pcb-layout-rules RF-05 (UART away from the antenna: HDG s1.4.4, number unsourced)."
+  },
+  {
+   "id": "SIF-56",
+   "claim": "Changed copper keeps AE1's 2.0 mm clear area",
+   "kind": "calc",
+   "expr": "M_AE1_DIST",
+   "min": "2.0m",
+   "unit": "m",
+   "source": "R-V3-31 (2.0 mm clear area round AE1, all layers). Distance from U27, D9, R79, C91, their stubs and the new vias to AE1's courtyard box; 10.2 mm to the gnss-antenna rule area. The MCU_TX/MCU_RX long routes are unchanged (66.4 / 73.2 mm identical segments)."
+  },
+  {
+   "id": "SIF-57",
+   "claim": "U27 and C91 ground pads: GND via beside the pad",
+   "kind": "calc",
+   "expr": "M_U27_GND_VIA",
+   "max": "0.5m",
+   "unit": "m",
+   "source": "pcb-layout-rules GEN-02 (ground via in or immediately beside the decoupling cap's ground pad, <= 0.5 mm; JLCPCB decoupling blog, low confidence). Worst: U27 pad 3 to via (140.9, 60.3), 1.08 mm pad edge to via edge (C91 pad 2: 0.91 mm to (139.75, 63.51)). Loop: 2.0 mm VCC + 3.2 mm GND track at 0.29 nH/mm (1.5 nH) plus 3.4 mm between the two vias in the planes."
   }
  ]
 }

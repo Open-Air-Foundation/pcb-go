@@ -1,0 +1,37 @@
+## Rail off: steady state, and the time from EN_SW low until VDD_GPS and RXD1 are below 0.3 V
+Datasheet sequence = power-down command first, module current 0, C65 +20 %, C90/C91 +10 %. Tracking = switched off while drawing 21 mA, stops at V_gnss_off. 'never' = it settles above 0.3 V; 'below 0.3 V already' = the line was below 0.3 V while the rail was on.
+
+| variant | VDD_GPS settles at | RXD1 settles at | extra +3.3V current | datasheet sequence: VDD_GPS < 0.3 V | RXD1 < 0.3 V | tracking: VDD_GPS < 0.3 V | RXD1 < 0.3 V |
+|---|---|---|---|---|---|---|---|
+| nominal (U25 2 uA, D9 1 uA, U27 1 uA, AVDD_BAK 0, module 1 MOhm) | 189 mV | 239 mV | 7.3 uA | 2.31 s | 2.71 s | 1.60 s | 1.95 s |
+| U25 0.05 uA (p5 typ, 25 C, 5 V) | 97 mV | 149 mV | 5.3 uA | 1.91 s | 2.10 s | 1.28 s | 1.44 s |
+| U25 0.4 uA | 114 mV | 165 mV | 5.7 uA | 1.97 s | 2.18 s | 1.33 s | 1.51 s |
+| U25 5 uA (p5 typ at 8 V, 85 C) | 330 mV | 378 mV | 10.1 uA | never | never | never | never |
+| D9 0.1 uA | 149 mV | 157 mV | 6.4 uA | 2.13 s | 2.17 s | 1.46 s | 1.49 s |
+| D9 3 uA | 270 mV | 407 mV | 9.0 uA | 3.13 s | never | 2.29 s | never |
+| D9 10 uA | 497 mV | 874 mV | 13.3 uA | never | never | never | never |
+| U27 0.1 uA | 149 mV | 200 mV | 6.3 uA | 2.13 s | 2.40 s | 1.46 s | 1.69 s |
+| U27 3 uA | 271 mV | 320 mV | 8.8 uA | 3.14 s | never | 2.30 s | never |
+| AVDD_BAK -> VDD 1 uA | 236 mV | 285 mV | 7.1 uA | 2.68 s | 3.71 s | 1.91 s | 2.77 s |
+| AVDD_BAK -> VDD 15 uA (whole backup current, p21) | 896 mV | 935 mV | 6.8 uA | never | never | never | never |
+| module unpowered 100 kOhm | 133 mV | 184 mV | 7.2 uA | 1.44 s | 1.60 s | 0.99 s | 1.13 s |
+| module unpowered open | 198 mV | 248 mV | 7.1 uA | 2.48 s | 2.96 s | 1.73 s | 2.14 s |
+| module capacitance 0 | 189 mV | 239 mV | 7.3 uA | 1.96 s | 2.30 s | 1.33 s | 1.61 s |
+| module capacitance 4.7 uF | 189 mV | 239 mV | 7.3 uA | 2.70 s | 3.17 s | 1.92 s | 2.33 s |
+| GNSS stops at 1.5 V | 189 mV | 239 mV | 7.3 uA | 2.31 s | 2.71 s | 1.53 s | 1.87 s |
+| GNSS stops at 1.95 V | 189 mV | 239 mV | 7.1 uA | 2.31 s | 2.71 s | 1.69 s | 2.03 s |
+| all leakages at 25 C (U25 0.05, D9 0.1, U27 0.1 uA) | 14 mV | 22 mV | 3.6 uA | 1.74 s | 1.75 s | 1.15 s | 1.16 s |
+| U0TXD low | 108 mV | 71 mV | 6.2 uA | 1.09 s | below 0.3 V already | 0.76 s | below 0.3 V already |
+| U0TXD input, 45 kOhm pull-up | 188 mV | 238 mV | 7.2 uA | 2.30 s | 2.70 s | 1.60 s | 1.93 s |
+| U0TXD input, 45 kOhm pull-down | 116 mV | 88 mV | 6.4 uA | 1.39 s | 1.02 s | 0.95 s | 0.63 s |
+| U0TXD input, no pull | 142 mV | 142 mV | 6.3 uA | 2.10 s | 2.10 s | 1.44 s | 1.44 s |
+| U0RXD pull-up off (no U27 Ioff current) | 145 mV | 195 mV | 6.3 uA | 2.12 s | 2.38 s | 1.44 s | 1.67 s |
+| design option: R80 10K (rail on: 0.33 mA) | 40 mV | 92 mV | 7.2 uA | 0.38 s | 0.41 s | 0.28 s | 0.30 s |
+
+## Largest leakage that still lets VDD_GPS and RXD1 settle under 0.3 V (bisection on lsw_bf_g.cir)
+| leakage | others at nominal | every other leakage zero |
+|---|---|---|
+| I_u25_off_hot | 3.32 uA | 6.10 uA |
+| I_d9_r | 1.70 uA | 3.26 uA |
+| I_u27_off | 2.49 uA | 7.37 uA |
+| I_bak_vdd | 1.32 uA | 6.10 uA |

@@ -287,3 +287,17 @@ python3 $S/assert_check.py analog-discretes.json --blocks ../../blocks > assert_
 ตัวเลขจากทองแดงสี่ค่าใส่เป็นค่าคงที่ไว้ใน `parts_budget.py` และใน JSON คือการสูญเสียในทองแดง 0.178 W และ 0.036 W, 22 mΩ ฝั่งแบตเตอรี่ และ 4.8 mV บน +3.3V ทั้งหมดมาจาก `pp_run.py` ของการตรวจ power-path วันที่ 2026-11-24 ซึ่งไม่ได้อยู่ใน repository นี้
 
 *เขียนโดย agent `analog-discretes` แล้ว orchestrator บันทึกลงไฟล์นี้ เพราะในระบบนี้ subagent เขียนไฟล์ `.md` เองไม่ได้*
+
+## รูป (รอบแรก บอร์ด 8c3e6696)
+
+![sweep ของวงขับ buzzer](buzzer_sweep.png)
+
+*sweep ของวงขับ buzzer*
+
+![headroom ของ LED เทียบกับไฟเลี้ยง](led_headroom.png)
+
+*headroom ของ LED เทียบกับไฟเลี้ยง*
+
+![AFE ของวงอ่าน CO (ไม่ได้ประกอบ)](afe_sim.png)
+
+*AFE ของวงอ่าน CO (ไม่ได้ประกอบ)*

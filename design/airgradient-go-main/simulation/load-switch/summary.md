@@ -2,6 +2,80 @@
 
 Design: branch `v3-fixed-parts`, commit `35a7ebf`, board sha1 `8c3e6696`, root schematic sha1 `1039b1a5`. Inputs are the snapshot of that commit: `sch.net`, `bom.csv`, `board.json`, `parasitics.json`. Area: U25 TPS27081A, VDD_SW, JP1 to JP8, and what reaches parts on VDD_SW while it is off. Assertion file `load-switch.json` (written by `make_json.py`), checker output `assert_check.txt`, waveforms `lsw_waves.png`.
 
+
+## Re-run 2026-12-01 on board 842d8600 (GNSS-only load switch)
+
+**Status:** R-01 is closed: with the rail off the board draws only 7.3 µA more. Two decisions are left: the GNSS backup supply below its main supply, and R80 51K or 10K. **Corrected by the review:** the typical backup-minus-main gap is −6 mV, not −31 mV; the low-cell point to judge is the 2.80 V UV cut (−0.40 to −0.66 V), not 2.438 V, which the default data flash never reaches; the review recommends R80 10K (R-15).
+
+Board sha1 `842d8600`, root schematic sha1 `abdac7e8` (working tree of `v3-fixed-parts`). JP1–JP4 and JP6 were turned, so the sensors run from +3.3V. Only the GNSS (U18 through JP5, net VDD_GPS) and R80 51K sit behind U25. D9 and R79 are on the TX line, U27 on the RX line, and U9 is now TPS7A0233P. Rows 42 → 64: 35 superseded (kept with claim, limit, bench and last result, not evaluated; the checker prints them as PASS "looked at") and 29 live: 21 PASS, 2 FAIL, 6 GAP. New benches: `lsw_on_g.cir`, `lsw_on_g_enlow.cir`, `lsw_off_g.cir`, `lsw_off_g_pd.cir`, `lsw_bf_g.cir`, with the includes `lsw_switch_g.inc`, `lsw_gps_loads.inc`, `lsw_gps_lines.inc`. Sweep: `gps_off_sweep.py` → `gps_off_sweep.txt` (28 variants plus bisections). Waveforms: `lsw_gps_waves.png`. `backfeed_nets.py` now reads the jumpers from the netlist, follows diodes and marks Ioff parts. The first run is kept as `assert_check_2026-11-30.txt`, `backfeed_nets_2026-11-30.txt`, `load-switch_2026-11-30.json`. **Review R-01 is closed.**
+
+![Re-run 2026-12-01, board 842d8600. Top left: switch-on with only the GNSS behind U25 (EN_SW released at 1 ms; U25 current ×20). Top right: +3.3V at U4 during switch-on, change in mV. Bottom: VDD_GPS and U18 RXD1 after switch-off, while tracking (left) and after the power-down command with worst-case capacitors (right); red dotted line = Tuya's 0.3 V limit (PDF p23), dash-dot line = the 4 s firmware off time.](lsw_gps_waves.png)
+
+*Re-run 2026-12-01, board 842d8600. Top left: switch-on with only the GNSS behind U25 (EN_SW released at 1 ms; U25 current ×20). Top right: +3.3V at U4 during switch-on, change in mV. Bottom: VDD_GPS and U18 RXD1 after switch-off, while tracking (left) and after the power-down command with worst-case capacitors (right); red dotted line = Tuya's 0.3 V limit (PDF p23), dash-dot line = the 4 s firmware off time.*
+
+
+- **Decide:**
+  - U9 at 3.3 V does not settle review R-02 [F5; LSW-61, LSW-62]. With a charged cell the GNSS backup supply VDD_BAK sits −210 to +146 mV from the main supply VDD_GPS (−31 mV nominal); at the 2.438 V cut-off it is 0.74–1.05 V below. pdn-3v3 PDN-28 gets the same within 11 mV. The fix that meets the rule at every corner: feed AVDD_BAK from +3.3V ahead of U25 and remove U9 (pdn-3v3 F2, option 2).
+  - R80 51K or 10K [F6]. With 51K, VDD_GPS and RXD1 fall below 0.3 V only while the summed leakage stays under about 2–3 µA, which no datasheet on file gives; at the values assumed here they settle at 0.19 V and 0.24 V. With 10K they settle at 0.04 V and 0.09 V and reach 0.3 V in 0.4 s; the cost is 0.33 mA more while the GNSS runs (2 % of its 16 mA).
+- **GO firmware:**
+  - Power cycle of the GNSS: send the power-down command, wait 500 ms, take EN_SW low, keep it low for at least 4 s with R80 51K (at least 1 s with 10K), then switch on [N9].
+  - While the GNSS is off, make U0TXD an input with its pull-down, as Tuya PDF p25 asks: RXD1 then settles at 88 mV instead of 239 mV, and 0.3 V comes at 1.0 s instead of 2.7 s [F6].
+  - Never leave U0RXD floating while the GNSS is off: keep its pull-up on [N11].
+  - After a cold start (cell inserted), power-cycle the GNSS once [N10].
+  - Do not leave the rail on with the GNSS in software standby; switch U25 off instead [N12].
+  - Dropped: "U0TXD low before switch-off" and "no pull on IO9 while the rail is off".
+- **Measure on the first boards:** VDD_GPS and RXD1 with the rail off, at 60 °C and at room temperature, with U0TXD high; the time from EN_SW low until both are below 0.3 V; the VDD_SW rise time [F6, N1; LSW-38, 48, 49, 53].
+- **Fine:**
+  - Switch-on: 50.7 mA inrush, 2.39 V/ms, a 0.68 mV dip at U4.
+  - Switch-off: no negative spike; 31 mW peak in U25.
+  - VDD_GPS is 3.16 V at 200 mA and the lowest +3.3V; U25 reaches 60.4 °C.
+  - With the rail off, +3.3V supplies 7.3 µA more (was 1.84 mA), against the 16 mA saved; the off rail sits at 0.19 V (was 1.70 V).
+  - VDD_BAK stays at or below 3.35 V, and VDD_BAK cannot feed VDD inside the module (Tuya p27).
+  - With the GNSS on, D9 sees a reverse voltage of only a few mV.
+  - Back-feed: no path conducts any more; two paths only leak (D9, U27).
+- **One change beyond the design change:** LSW-11's limit is replaced by the −2.5 V row, as review R-08 asked (FAIL → PASS).
+
+| ID | Claim | Result vs limit (source) | Status |
+|---|---|---|---|
+| LSW-02…10, 12…15, 19…37, 39, 41, 42 | 35 rows for the sensors on VDD_SW, case b, and U9 at 2.8 V | superseded 2026-12-01; claim, limit, bench and last result kept; each row names its replacement | superseded |
+| LSW-11 | U25 gate voltage (VGS) at the lowest +3.3V | 2.995 V [2.91…3.08] vs ≥ 2.5 V, the RQ1(on) row at −2.5 V (TPS27081A p5); limit replaced per review R-08 | FAIL → PASS |
+| LSW-18 | Rail state after a U4 reset | unchanged: a GNSS switched off stays off until firmware writes P6 | PASS |
+| LSW-40 | PRRSTX held 10 ms after both supplies come up | pin 9 still not connected (user decision); covered in firmware (N10) | GAP |
+| LSW-43 | VDD_GPS 4 s after EN_SW low; power-down command first; worst-case capacitors | 0.199 V vs ≤ 0.3 V (Tuya PDF p23 §5.2.2); crosses 0.3 V at 2.31 s | PASS |
+| LSW-64 | Same, at U18 RXD1 | 0.249 V vs ≤ 0.3 V; crosses at 2.71 s | PASS |
+| LSW-44 | VDD_GPS 4 s after EN_SW low, switched off while tracking | 0.191 V vs ≤ 0.3 V; crosses at 1.60 s (RXD1 at 1.95 s) | PASS |
+| LSW-45 | VDD_GPS settled, rail off, U0TXD high | 0.189 V vs ≤ 0.3 V (p23), at the assumed leakages | PASS |
+| LSW-46 | U18 RXD1 settled, rail off | 0.239 V vs ≤ 0.3 V (p23; p25) | PASS |
+| LSW-47 | Extra +3.3V current, rail off | 7.3 µA (U25 2, R33 3.3, D9 1, U27 1 µA) vs ≤ 16 mA saved (Tuya p21) | PASS |
+| LSW-48 | D9 reverse leakage at 3.46 V and 60 °C ≤ 1.7 µA (3.3 µA if nothing else leaks) | no RB751V40 datasheet | GAP |
+| LSW-49 | U27 Ioff ≤ 2.5 µA (7.4 µA if nothing else leaks) | no SN74AUP1G34 datasheet | GAP |
+| LSW-50 | VDD_BAK cannot hold up VDD_GPS | Tuya PDF p27: "no diode between AVDD_BAK and VDD"; any leakage must stay < 1.3 µA (6.1 µA if nothing else leaks) | PASS (looked at) |
+| LSW-51 | U25 peak current at switch-on | 50.7 mA vs ≤ 3 A (TPS27081A p3) | PASS |
+| LSW-52 | +3.3V at U4 during switch-on, low corner | 3.205 V vs ≥ 3.0 V (MINI-1 T6-2) | PASS |
+| LSW-53 | VDD_SW rise, 10–90 % | 1.12 ms (EN_SW 3.31 V), 1.70 ms (EN_SW 2.2 V) vs 1.44–2.16 ms (R-V3-39); the model is outside its fit (review R-09) | GAP until measured |
+| LSW-54 / 56 | U25 PFET peak power, switch-on / switch-off | 92.8 mW / 31.3 mW vs ≤ 857 mW (p3, p4) | PASS |
+| LSW-55 | Negative spike at turn-off | none: VOUT − R2 ≥ +0.19 V vs ≥ −0.1 V (p3) | PASS |
+| LSW-57 | U25 junction temperature at the GNSS maximum, 200 mA | 60.4 °C vs ≤ 105 °C (p4; Tuya p19) | PASS |
+| LSW-58 | VDD_GPS at the lowest +3.3V and 200 mA | 3.164 V vs ≥ 2.0 V (Tuya p19) | PASS |
+| LSW-59 | R80 draws 65 µA (62–69 µA) whenever the rail is on | no standby budget exists (review REV-17) | GAP |
+| LSW-60 | R80 power | 0.238 mW vs 62.5 mW (1/16 W assumed) | PASS |
+| LSW-61 | VDD_BAK ≥ VDD_GPS, charged cell | −30.5 mV [−210…+146 mV] vs ≥ 0 V (Tuya PDF p22 §5.1) | FAIL |
+| LSW-62 | Same at the 2.438 V cut-off, U9 in dropout | −0.89 V [−1.05…−0.74] vs ≥ 0 V (TPS7A02 p6: VDO 270 mV at 200 mA) | FAIL |
+| LSW-63 | VDD_BAK at its highest | 3.35 V vs ≤ 3.63 V (Tuya p16, p19) | PASS |
+
+| ID | Row | Evidence | What it does to the board | Severity | Fix |
+|---|---|---|---|---|---|
+| F5 | LSW-61, 62 | −210…+146 mV with a charged cell; once Pack+ is below 3.20–3.46 V, U9 is in dropout and every unit is below; at 2.9 V (ship mode) −0.30…−0.56 V | The datasheet does not say. Possibly lost backup data, so slow fixes after each power cycle | fix (decide); review R-02 stays open | Ask Allystar. AVDD_BAK from +3.3V ahead of U25, U9 out: main = backup − 2–4 mV; the backup survives GNSS off periods but not ship mode. Firmware alone (GNSS off below a 3.5 V cell) covers only the low-cell part |
+| F6 | LSW-43–46, 64; GAP 38, 48, 49 | Settled 0.19 V (VDD_GPS) and 0.24 V (RXD1); the margin is gone at U25 3.3 µA, D9 1.7 µA, U27 2.5 µA, or 1.3 µA from AVDD_BAK. TPS27081A p5: 2 µA typ at 85 °C and 5 V | A warm unit may never get under 0.3 V. Tuya p23: residual voltage can upset the next power-on, and a power cycle is now the only reset | note (thin margin on assumed inputs) | Measure warm. U0TXD as input with pull-down while off. Or R80 → 10K |
+| N1 | LSW-53 | 1.12 / 1.70 ms vs 1.44–2.16 ms | Inrush 50.7 mA, harmless | note | Measure tRISE |
+| N9 | LSW-43, 44, 64 | 0.3 V reached at 2.31 s (VDD_GPS) and 2.71 s (RXD1); up to 3.71 s across the sweep | Switching on sooner restarts the receiver from a residual voltage | note (firmware) | Keep EN_SW low ≥ 4 s |
+| N10 | LSW-40 | At cell insertion both supplies rise together; PRRSTX is not connected (p22 §5.2.1 asks > 10 ms) | The receiver may start badly after a cold start | note (firmware) | One power cycle after a cold start |
+| N11 | backfeed_nets (U27) | With VDD_GPS off, U27's output is high impedance; MCU_RX (76 mm of trace) is held only by U0RXD's 45 kΩ pull-up | Without the pull-up the input floats: noise bytes | note (firmware) | Keep a pull on U0RXD |
+| N12 | LSW-59 | 65 µA through R80 whenever U25 is on | 1.6 mAh a day if the rail stays on with the GNSS idle | note (firmware) | Switch U25 off |
+| closed | F1–F4, N5 (R-01) | No I2C part on VDD_SW; D9 blocks U0TXD; rail-off extra current 7.3 µA (was 1.84 mA); off rail 0.19 V (was 1.70 V) | — | — | — |
+
+Assumed or not checked: D9 reverse leakage 1 µA at 3.3 V and 60 °C (forward 0.26 V at 1 mA, not used off); U27 Ioff 1 µA into VCC; TAU1113 VDD current after the power-down command 0 (slowest fall), unpowered leakage 1 MΩ, stop voltage 1.7 V (swept 1.5–1.95 V), internal capacitance 2.2 µF (swept 0–4.7 µF), AVDD_BAK → VDD current 0 (swept to 15 µA); "IO power below 0.3 V" (p23) read as the pin levels too; U25 off leakage 2 µA (typical at 85 °C and 5 V, no maximum at 3.3 V and 60 °C, LSW-38 GAP); C65 without a DC-bias curve (nominal for inrush, +20 % for the decay); resistors 1/16 W assumed; parasitic resistances summed over all segments (upper bounds). ESP32 chip datasheet v1.5 conflict: Table 2-1 p20 gives U0TXD "IE, OE" after reset, Appendix Table 7-1 p90 "WPU"; U0TXD is high either way. UART levels and edges belong to buses-levels; reverse current into U9 to pdn-3v3 (PDN-31).
+
 ## Bottom line (after the review)
 
 - **Decide:** the switched rail VDD_SW cannot really be switched off. With U25 off, the I2C pull-ups and U0TXD feed it to 1.45–2.72 V through the parts' pins. This is the one "stop" decision of the board (review R-01: the rail is back-fed, the parts stay half powered). Choose (a) isolate the bus from the switched parts, add a discharge resistor and take U0TXD low before switching off, or (b) GO firmware never switches VDD_SW off [findings F1–F4]. Also decide the GNSS backup supply, which sits below its main supply: ask Allystar, then probably tie the backup to the main supply (review R-02: backup must be at or above main) [finding F5].
@@ -239,3 +313,9 @@ python3 design/airgradient-go-main/simulation/load-switch/plot_waves.py
 The trace resistances in `make_json.py` and the `.inc` files come from `parasitics.json`, made by kicad-happy `analyze_pcb.py --full` followed by `extract_parasitics.py` on a copy of the project. The jumpers were read from the board's footprints, as described at the top.
 
 *Written by the `load-switch` agent; saved to this file by the orchestrator, because subagents cannot write `.md` files in this setup.*
+
+## Figures (first run, board 8c3e6696)
+
+![U25 switch-on and switch-off with the sensors on VDD_SW (case a), and the rail while off.](lsw_waves.png)
+
+*U25 switch-on and switch-off with the sensors on VDD_SW (case a), and the rail while off.*

@@ -1,0 +1,60 @@
+* UART0 to and from the GNSS U18, GO main 3.1 board 842d8600 (2026-12-01): GNSS-only load switch, D9 and U27 added.
+* TX: ESP32 TXD0 (R_esp_drv) -> U0TXD copper + U4 pad -> R74 499R -> MCU_TX copper -> D9 cathode; D9 anode = RXD1 node
+*     (Net-(D9-A): copper + U18 RXD1 pin), pulled to VDD_GPS by R79 51K. The ESP32 pulls RXD1 low through D9; the high
+*     level is R79's. No RB751V40 datasheet on file: the diode is a Schottky model whose IS is set so that Vf at 50 uA
+*     is Vf_D9_typ (25 C) or Vf_D9_hi (cold), both assumed.
+*   circuit a (typical): D9 with its junction capacitance Cj_D9_hi between anode and cathode (it bootstraps the anode
+*     up when MCU_TX rises, so the rise is faster than RC);
+*   circuit b (pessimistic, the asserted one): cold Vf, Cj_D9_hi taken to ground at the anode instead.
+* RX: U18 TXD1 -> U27 A; U27 Y (an ideal edge delayed by tpd_u27, output resistance R_u27, both assumed: no SN74AUP1G34
+*     datasheet on file) -> MCU_RX copper -> R75 499R -> U0RXD copper + U4 pin, ESP32 weak pull-up RPU_esp to +3.3V.
+* Stimulus: a single 0 bit at 115200 baud (8.68 us) from idle high, then a second one a frame later.
+* Thresholds: TAU1113 VIL 0.27 VDD / VIH 0.67 VDD (Table 7, printed p16); ESP32 VIL 0.25 VDD / VIH 0.75 VDD (module
+*     v1.4 Table 6-3 p32). Delays are counted from the driving edge at 50 % to the receiver threshold.
+.include buses-levels.values.inc
+.param IS_typ = {50u/exp(Vf_D9_typ/0.02585)}
+.param IS_cold = {50u/exp(Vf_D9_hi/0.02585)}
+.model D9TYP D(IS={IS_typ} N=1 RS=5 CJO={Cj_D9_hi} VJ=0.35 M=0.5 BV=40 IBV=1u)
+.model D9COLD D(IS={IS_cold} N=1 RS=5 CJO=0 BV=40 IBV=1u)
+
+V3 vdd 0 {V_3V3}
+Vg vgps 0 {V_GPS}
+Vtx dtx 0 PULSE({V_3V3} 0 2u 2n 2n 8.68u 34.72u)
+
+* --- TX, circuit a: typical
+Rtxa dtx u0tx_a {R_esp_drv}
+Cu0a u0tx_a 0 {C_U0TXD_hi + Cpin_U4_hi}
+R74a u0tx_a mtx_a {R74}
+Cmta mtx_a 0 {C_MCU_TX_hi}
+D9a an_a mtx_a D9TYP
+Cana an_a 0 {C_D9A_hi + Cpin_gnss_hi}
+R79a vgps an_a {R79}
+
+* --- TX, circuit b: cold Vf, Cj to ground
+Rtxb dtx u0tx_b {R_esp_drv}
+Cu0b u0tx_b 0 {C_U0TXD_hi + Cpin_U4_hi}
+R74b u0tx_b mtx_b {R74}
+Cmtb mtx_b 0 {C_MCU_TX_hi}
+D9b an_b mtx_b D9COLD
+Canb an_b 0 {C_D9A_hi + Cpin_gnss_hi + Cj_D9_hi}
+R79b vgps an_b {R79}
+
+* --- RX through U27
+Vda da 0 PULSE({V_GPS} 0 2u 2n 2n 8.68u 34.72u)
+Vy y0 0 PULSE({V_GPS} 0 {2u + tpd_u27} 1n 1n 8.68u 34.72u)
+Ry y0 mrx {R_u27}
+Cmrx mrx 0 {C_MCU_RX_hi}
+R75 mrx u0rx {R75}
+Cu0rx u0rx 0 {C_U0RXD_hi + Cpin_U4_hi}
+Rpu vdd u0rx {RPU_esp}
+
+.tran 2n 30u
+.meas tran tdf_rxd1 TRIG v(dtx) VAL='0.5*V_3V3' FALL=1 TARG v(an_b) VAL='0.27*V_GPS' FALL=1
+.meas tran tdr_rxd1 TRIG v(dtx) VAL='0.5*V_3V3' RISE=1 TARG v(an_b) VAL='0.67*V_GPS' RISE=1
+.meas tran tdr_rxd1_typ TRIG v(dtx) VAL='0.5*V_3V3' RISE=1 TARG v(an_a) VAL='0.67*V_GPS' RISE=1
+.meas tran vlo_rxd1 FIND v(an_b) AT=10.5u
+.meas tran vlo_rxd1_typ FIND v(an_a) AT=10.5u
+.meas tran tdf_u0rx TRIG v(da) VAL='0.5*V_GPS' FALL=1 TARG v(u0rx) VAL='0.25*V_3V3' FALL=1
+.meas tran tdr_u0rx TRIG v(da) VAL='0.5*V_GPS' RISE=1 TARG v(u0rx) VAL='0.75*V_3V3' RISE=1
+.meas tran vlo_u0rx FIND v(u0rx) AT=10.5u
+.end

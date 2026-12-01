@@ -1,0 +1,42 @@
+GNSS backup (VDD_BAK, U9 TPS7A0233P) against its main supply (VDD_GPS at U18), board 842d8600, calculated
+
+1. Both regulators regulating (cell high enough for U9)
+   VDD_BAK  3.3000 V nominal, 3.2455 .. 3.3545 V (SBVS277C p6: +-1.5 %, line 5 mV)
+   VDD_GPS  3.3048 V nominal with IFB 5 nA typ (3.3278 V with IFB 50 nA, the PDN-01 nominal), 3.1978 .. 3.4612 V over every corner
+   VDD_BAK - VDD_GPS: nominal -0.0048 V (IFB 5 nA) / -0.0278 V (IFB 50 nA); corners -0.2157 .. +0.1567 V   (rule: >= 0, TAU1113 PDF p22)
+   share of units with VDD_BAK < VDD_GPS at a full cell, uniform tolerances assumed, IFB 5 nA (typ): 54 %
+   share of units with VDD_BAK < VDD_GPS at a full cell, uniform tolerances assumed, IFB uniform 0-100 nA: 73 %
+
+2. Cell voltage (as the gauge reads it) below which U9 is in dropout and VDD_BAK follows Pack+
+   Pack+ = Vcell - I x 49.6 mOhm (R8, Q3 at VGS 2.5-2.9 V, BAT+ / BAT+_RS / Pack+ copper, GND copper)
+   U9 dropout at 15 uA: 20 uV (270 mV / 200 mA, Eq 1 p19)
+     I cell (assumed)   U9 leaves regulation  rule broken below: every unit  nominal unit  worst unit
+               0.00 A     3.246 .. 3.355 V                       3.198 V       3.305 V     3.461 V
+               0.10 A     3.250 .. 3.359 V                       3.203 V       3.310 V     3.466 V
+               0.30 A     3.260 .. 3.369 V                       3.213 V       3.320 V     3.476 V
+
+3. Against the cell's operating window (gauge reading)
+   full 4.20 V; GO firmware ship mode below 2.90 V; gauge UV 2.80 V (default); hardware UVP 2.438 V
+   I 0.00 A: every unit breaks the rule below 3.198 V, down to ship mode 2.90 V: 0.298 V = 23 % of the 1.30 V span from full to ship mode. Gap at 2.90 V: -0.561 .. -0.298 V
+   I 0.10 A: every unit breaks the rule below 3.203 V, down to ship mode 2.90 V: 0.303 V = 23 % of the 1.30 V span from full to ship mode. Gap at 2.90 V: -0.566 .. -0.303 V
+   I 0.30 A: every unit breaks the rule below 3.213 V, down to ship mode 2.90 V: 0.313 V = 24 % of the 1.30 V span from full to ship mode. Gap at 2.90 V: -0.576 .. -0.313 V
+   The nominal unit (VDD_BAK - VDD_GPS -0.0048 V with IFB 5 nA) breaks it over the whole span, by a few mV above a 3.30 V cell and by more below it; the worst unit (-0.216 V) breaks it over the whole span;
+   only a unit whose U9 sits high and U8 low keeps VDD_BAK >= VDD_GPS, and then only down to 3.20 V + I x R.
+   Share of capacity: not computable, the cell specification has no discharge curve (volts are not capacity).
+
+4. VDD_BAK where the cell stops (U9 in dropout), against the TAU1113 backup range 1.8-3.63 V (Table 8, PDF p19)
+   ship mode     2.900 V: VDD_BAK 2.885 .. 2.900 V
+   gauge UV      2.800 V: VDD_BAK 2.785 .. 2.800 V
+   hardware UVP  2.438 V: VDD_BAK 2.423 .. 2.438 V
+
+5. Pack+ cut while the system draws current (cell pulled, or U3 opens DSG at its UV cut): reverse current into U9
+   U9 is in dropout or regulating with its pass FET on; as Pack+ falls below VDD_BAK the output capacitors C29 + C64
+   discharge back through U9 into Pack+ (SBVS277C 7.3.2 p19: limit reverse current to 5 % of 200 mA = 10 mA, short).
+   C29 + C64 effective 1.70 uF; Pack+, SYS and U8 input (C22, C35, C4, C11, C66, C38) 34.0 uF
+    system current  Pack+ slew  reverse current  with C at +-20 %  time 3.3 -> 1.3 V
+            0.05 A      1.5 V/ms           2.5 mA            3.7 mA            1360 us
+            0.10 A      2.9 V/ms           5.0 mA            7.5 mA             680 us
+            0.20 A      5.9 V/ms          10.0 mA           15.0 mA             340 us
+            0.50 A     14.7 V/ms          25.0 mA           37.5 mA             136 us
+            1.28 A     37.6 V/ms          64.0 mA           96.0 mA              53 us
+   charge pushed back through U9 from 3.3 V to 1.3 V: 3.4 uC, whatever the current

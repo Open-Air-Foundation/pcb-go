@@ -1,0 +1,256 @@
+{
+ "ambient": {
+  "charging": 45.0,
+  "battery": 50.0,
+  "hot": 60.0
+ },
+ "board_rise_K": {
+  "charging_input_limit": [
+   16.272297168762933,
+   26.035675470020692
+  ],
+  "charging_sustained": [
+   14.11049198017012,
+   22.576787168272194
+  ],
+  "battery_avg": [
+   2.8344340615321855,
+   4.535094498451496
+  ]
+ },
+ "fuse": {
+  "t_local": 67.57678716827219,
+  "hold": 2.1848124491104732,
+  "F1_sust": 0.8630199924907519,
+  "F1_ilim": 1.0389907842772546,
+  "F2": 0.9154103826231318
+ },
+ "junctions": {
+  "U5 BQ25628 charger": {
+   "P": 0.78730202,
+   "RthJA": 60.1,
+   "Ta": 45.0,
+   "TJ": 92.316851402,
+   "TJ_60C": 107.316851402,
+   "TJ_with_rise": 114.8936385702722,
+   "limit": 120.0,
+   "source": "TREG 120 C (SLUSEG4C p11); RthJA p8"
+  },
+  "Q3 CSD83325L": {
+   "P": 0.0676,
+   "RthJA": 150.0,
+   "Ta": 45.0,
+   "TJ": 55.14,
+   "TJ_60C": 70.14,
+   "TJ_with_rise": 77.71678716827219,
+   "limit": 150.0,
+   "source": "TJ 150 C (SLPS494C p1); RthJA min Cu p3"
+  },
+  "Q6 CSD83325L": {
+   "P": 0.0676,
+   "RthJA": 150.0,
+   "Ta": 45.0,
+   "TJ": 55.14,
+   "TJ_60C": 70.14,
+   "TJ_with_rise": 77.71678716827219,
+   "limit": 150.0,
+   "source": "TJ 150 C (SLPS494C p1); RthJA min Cu p3"
+  },
+  "U8 TPS63802": {
+   "P": 0.2982677777777779,
+   "RthJA": 81.0,
+   "Ta": 50.0,
+   "TJ": 74.15969000000001,
+   "TJ_60C": 84.15969000000001,
+   "TJ_with_rise": 78.69478449845151,
+   "limit": 125.0,
+   "source": "TJ 125 C operating (SLVSEU9D p5); RthJA p5"
+  },
+  "U19 LM66200": {
+   "P": 0.08427539999999999,
+   "RthJA": 111.5,
+   "Ta": 50.0,
+   "TJ": 59.3967071,
+   "TJ_60C": 69.3967071,
+   "TJ_with_rise": 63.9318015984515,
+   "limit": 125.0,
+   "source": "TA 125 C (SLVSG04 p4, TJ internally limited); RthJA p4"
+  },
+  "U20 LP5036": {
+   "P": 0.12818000000000002,
+   "RthJA": 35.7,
+   "Ta": 50.0,
+   "TJ": 54.576026,
+   "TJ_60C": 64.576026,
+   "TJ_with_rise": 59.1111204984515,
+   "limit": 125.0,
+   "source": "TJ 125 C (SLVSEH1B p7); RthJA p7"
+  },
+  "U25 TPS27081A": {
+   "P": 0.00011000000000000002,
+   "RthJA": 105.0,
+   "Ta": 50.0,
+   "TJ": 50.01155,
+   "TJ_60C": 60.01155,
+   "TJ_with_rise": 54.5466444984515,
+   "limit": 105.0,
+   "source": "TJ 105 C recommended (SLVSBE9E p4); RDS(on) 44 mOhm at -3 V p1"
+  },
+  "U9 TPS7A0228": {
+   "P": 8.320000000000002e-05,
+   "RthJA": 179.1,
+   "Ta": 45.0,
+   "TJ": 45.01490112,
+   "TJ_60C": 60.01490112,
+   "TJ_with_rise": 67.5916882882722,
+   "limit": 125.0,
+   "source": "TJ 125 C (SBVS277C p5); RthJA DQN p5"
+  },
+  "U3 BQ27742-G1": {
+   "P": 0.000528,
+   "RthJA": 70.0,
+   "Ta": 45.0,
+   "TJ": 45.03696,
+   "TJ_60C": 60.03696,
+   "TJ_with_rise": 67.61374716827218,
+   "limit": 85.0,
+   "source": "TA 85 C operating (SLUSBV9D p6); RthJA p7; IQ 120 uA ASSUMED"
+  },
+  "U7 TPL5010": {
+   "P": 3.3999999999999996e-06,
+   "RthJA": 163.0,
+   "Ta": 50.0,
+   "TJ": 50.0005542,
+   "TJ_60C": 60.0005542,
+   "TJ_with_rise": 54.5356486984515,
+   "limit": 150.0,
+   "source": "TJ 150 C abs max (SNAS651A p5); RthJA p5"
+  },
+  "U15 TMUX121": {
+   "P": 3.4e-05,
+   "RthJA": 225.9,
+   "Ta": 50.0,
+   "TJ": 50.0076806,
+   "TJ_60C": 60.0076806,
+   "TJ_with_rise": 54.5427750984515,
+   "limit": 125.0,
+   "source": "TJ 125 C (SCDS381 p4); RthJA High K p4"
+  },
+  "U17 TCA6408A": {
+   "P": 0.0034,
+   "RthJA": 65.5,
+   "Ta": 50.0,
+   "TJ": 50.2227,
+   "TJ_60C": 60.2227,
+   "TJ_with_rise": 54.7577944984515,
+   "limit": 85.0,
+   "source": "TA 85 C operating (SCPS192E p5); RthJA RGT p6; 1 mA ASSUMED"
+  },
+  "Q4 SS8050 (buzzing)": {
+   "P": 0.109275,
+   "limit": null,
+   "source": "no datasheet on file"
+  },
+  "D6 PMEG3005EL (buzzing)": {
+   "P": 0.0106468,
+   "limit": null,
+   "source": "no datasheet on file"
+  },
+  "Q1 SIA445EDJ (+5V, 80 mA)": {
+   "P": 0.00064,
+   "limit": null,
+   "source": "no datasheet on file; RDS(on) 0.1 ohm assumed"
+  },
+  "L2 XGL4020-471MEC": {
+   "P": null,
+   "limit": null,
+   "source": "LCSC only"
+  },
+  "L3 XRIM201210S100MBCA": {
+   "P": null,
+   "limit": null,
+   "source": "LCSC only; peak current set by SSD1680 RESE, not given"
+  }
+ },
+ "ambient_parts": {
+  "U4 ESP32-C5-MINI-1": {
+   "charging": [
+    59.110491980170124,
+    67.57678716827219
+   ],
+   "battery": 54.5350944984515,
+   "limit": 85,
+   "source": "TA 85 C (module datasheet v1.4 Table 6-2 p32)"
+  },
+  "U18 TAU1113": {
+   "charging": [
+    59.110491980170124,
+    67.57678716827219
+   ],
+   "battery": 54.5350944984515,
+   "limit": 85,
+   "source": "operating 85 C (Tuya datasheet, ASSUMED page not read)"
+  },
+  "U10 SGP41": {
+   "charging": [
+    59.110491980170124,
+    67.57678716827219
+   ],
+   "battery": 54.5350944984515,
+   "limit": 50,
+   "source": "operating 50 C (SPEC-SHEET.md section 11, SGP41 datasheet v1.0)"
+  },
+  "U16 S12": {
+   "charging": [
+    59.110491980170124,
+    67.57678716827219
+   ],
+   "battery": 54.5350944984515,
+   "limit": 60,
+   "source": "works to 60 C (SPEC-SHEET.md section 11, PSP15871)"
+  },
+  "U6 HYG-8503A": {
+   "charging": [
+    59.110491980170124,
+    67.57678716827219
+   ],
+   "battery": 54.5350944984515,
+   "limit": 80,
+   "source": "operating -30..+80 C (HYG-8503A p2)"
+  },
+  "LED1-4": {
+   "charging": [
+    59.110491980170124,
+    67.57678716827219
+   ],
+   "battery": 54.5350944984515,
+   "limit": 80,
+   "source": "operating -40..+80 C (Tongjia p3)"
+  },
+  "U11 ES1 (not fitted)": {
+   "charging": [
+    59.110491980170124,
+    67.57678716827219
+   ],
+   "battery": 54.5350944984515,
+   "limit": 55,
+   "source": "operating -40..+55 C (ES1-CO-100-01 V1.4 PDF p2)"
+  }
+ },
+ "led_derate_mA_at_batt_local": 12.616226375387125,
+ "values": {
+  "p_u5": 0.78730202,
+  "p_u8": 0.2982677777777779,
+  "p_u19": 0.08427539999999999,
+  "p_u20": 0.12818000000000002,
+  "p_q3": 0.0676,
+  "I_IN_SUST": 1.8855368234250218,
+  "rise_chg_s_h10": 22.576787168272194,
+  "rise_chg_s_h16": 14.11049198017012,
+  "rise_bat_h10": 4.535094498451496,
+  "p_l1": 0.3379543440000001,
+  "p_r32": 0.06384499999999999,
+  "p_q4_worst": 0.109275,
+  "p_q4_nom": 0.0147874
+ }
+}

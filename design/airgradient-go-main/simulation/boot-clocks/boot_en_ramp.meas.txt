@@ -1,0 +1,13 @@
+t_vdd28             =   5.12873e-04
+t_vdd30             =   5.19604e-04
+t_ramp              =  2.04279e-04 targ=  5.28513e-04 trig=  3.24235e-04
+t_ramp_fast         =  1.52770e-04 targ=  4.75565e-04 trig=  3.22795e-04
+t_en_rel            =   4.20533e-01
+t_stbl_margin       =  4.20020e-01
+en_early_max        =  7.81355e-01 at=  4.61032e-04
+t_vddsw90           =   2.49150e-03
+t_sw_before_boot    =  4.18041e-01
+t_en_rise           =  1.10431e-04 targ=  4.20579e-01 trig=  4.20469e-01
+t_en_rc             =   5.48883e-04
+t_rc_margin         =  3.60103e-05
+den_early_max       =  -8.86538e-04 at=  3.25032e-04

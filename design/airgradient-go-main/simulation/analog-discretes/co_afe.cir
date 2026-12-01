@@ -1,0 +1,37 @@
+* CO read-out, NOT FITTED on revision 3.1: for when it is fitted. Behavioural; the same deck as afe_sim.py at one corner.
+* U22 LMP91002: internal zero 0.2 x VDD x (1 + ZMIS) (VREF tied to VDD_BAK, R-V3-17/R-V3-49), TIA 120k || C77,
+* RLOAD 10 ohm inside + R69 100R; the op amp a single pole, GBW 100 kHz (assumed); A1 holds RE at the zero (ideal).
+* U11 ES1-CO-100-01 (V1.4 PDF p2 specifications, p4 temperature curve): WE-RE double layer Cdl_s + Rs_s (not in the ES1 datasheet: assumed; afe_sim.py sweeps Cdl).
+* VDD_BAK = U9 TPS7A0228 2.8 V; a Pack+ dip of Pack_dip for 2 ms reaches it attenuated by PSRR_U9_dB
+* (55 dB at 1 kHz, SBVS277C p6; 30 dB here: assumed for the burst edges).
+* U23 ADS1115 converts AIN1 - AIN3: AIN1 = VOUT through R71/C80, AIN3 = 0.2 x VDD through R72/R73 with C81 (R-V3-24).
+.include analog-discretes.values.inc
+.param a_dip={Pack_dip*pow(10,-PSRR_U9_dB/20)}
+Vdd vdd 0 PWL(0 {VDD_BAK} 200m {VDD_BAK} 200.02m {VDD_BAK-a_dip} 202m {VDD_BAK-a_dip} 202.05m {VDD_BAK})
+Ezero zero 0 vdd 0 {0.2*(1+ZMIS)}
+Eamp x 0 zero inv 1e5
+Rp x y 1k
+Cp y 0 159u
+Eout vout 0 y 0 1
+Rf vout inv {RF_TIA}
+C77 vout inv {C77}
+Rl inv we {RLOAD_int+R69}
+Rs we s1 {Rs_s}
+Cdl s1 re {Cdl_s}
+Vre re zero 0
+Igas inv_src 0 PWL(0 0 20m 0 20.1m {I_step})
+Vsrc inv_src we 0
+R71 vout ain1 {R71}
+C80 ain1 0 {C80}
+R72 vdd ain3 {R72}
+R73 ain3 0 {R73}
+C81 ain3 0 {C81}
+Bd d 0 V=v(ain1)-v(ain3)
+.tran 50u 400m
+.meas tran t90abs WHEN v(d)='0.2*ZMIS*VDD_BAK+0.9*I_step*RF_TIA' RISE=1
+.meas tran t90 PARAM='t90abs-20.05m'
+.meas tran dbase FIND v(d) AT=199.5m
+.meas tran dpk MAX v(d) FROM=199.9m TO=215m
+.meas tran dmn MIN v(d) FROM=199.9m TO=215m
+.meas tran dip_ppm PARAM='max(dpk-dbase,dbase-dmn)/(RF_TIA*S_min*k_cold)'
+.end

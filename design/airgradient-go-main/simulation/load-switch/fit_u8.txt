@@ -1,0 +1,1 @@
+L_u8 = 3.004e-07 H gives 139.41 mV for the 0.9 A step of Figure 10-21 (datasheet 139.41 mV)

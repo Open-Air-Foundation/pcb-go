@@ -1,0 +1,21 @@
+* UART0 between U4 and the GNSS U18 through R74/R75 (R-V3-25), GO main 3.1 routed copper (bus_geom.py, high corner)
+* TX: ESP32 TXD0 (output resistance R_esp_drv) -> U0TXD copper + U4 pad -> R74 499R -> MCU_TX copper + U18 RXD1 pin
+* RX: U18 TXD1 (R_gnss_drv, from VOH 2.64 V at 5.3 mA) -> MCU_RX copper + pin -> R75 499R -> U0RXD copper + U4 pin
+* 115200 baud, one bit 8.68 us; edges 10-90 % at the receiving pin. Line delays (0.5 ns) are left out: RC only.
+.include buses-levels.values.inc
+V1 vdd 0 {V_3V3}
+Vtx dtx 0 PULSE(0 {V_3V3} 1u 2n 2n 8.68u 17.36u)
+Rtx dtx u0tx {R_esp_drv}
+Ctx1 u0tx 0 {C_U0TXD_hi + Cpin_U4_hi}
+R74 u0tx mtx {R74}
+Ctx2 mtx 0 {C_MCU_TX_hi + Cpin_gnss_hi}
+Vrx drx 0 PULSE(0 {V_GPS} 1u 2n 2n 8.68u 17.36u)
+Rrx drx mrx {R_gnss_drv}
+Crx1 mrx 0 {C_MCU_RX_hi + Cpin_gnss_hi}
+R75 mrx u0rx {R75}
+Crx2 u0rx 0 {C_U0RXD_hi + Cpin_U4_hi}
+.tran 0.5n 12u
+.meas tran tr_gnss_rx TRIG v(mtx) VAL='0.1*V_3V3' RISE=1 TARG v(mtx) VAL='0.9*V_3V3' RISE=1
+.meas tran tr_esp_rx TRIG v(u0rx) VAL='0.1*V_GPS' RISE=1 TARG v(u0rx) VAL='0.9*V_GPS' RISE=1
+.meas tran tf_gnss_rx TRIG v(mtx) VAL='0.9*V_3V3' FALL=1 TARG v(mtx) VAL='0.1*V_3V3' FALL=1
+.end

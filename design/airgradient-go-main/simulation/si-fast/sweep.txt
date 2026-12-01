@@ -1,0 +1,80 @@
+1. Drive strength and edge. Peak over VDD / lowest level at the receiver, V. Limits: SSD1680 +0.5 / -0.5 (Table 10-1 p40); W25N +0.4 / -0.6 (Rev C p60)
+  ePaper CS at the SSD1680:
+    40 mA (PAD_DRIVER 3)         16.5 ohm  0.5 ns   +0.917 / -0.917
+    40 mA, 1 ns edge             16.5 ohm  1.0 ns   +0.870 / -0.870
+    20 mA default                33.0 ohm  1.0 ns   +0.721 / -0.721
+    20 mA, 2 ns edge             33.0 ohm  2.0 ns   +0.462 / -0.461
+    20 mA, 0.5 ns edge           33.0 ohm  0.5 ns   +0.771 / -0.771
+    10 mA (assumed 66 ohm)       66.0 ohm  2.0 ns   +0.002 / +0.001
+    10 mA, 1 ns edge             66.0 ohm  1.0 ns   +0.030 / -0.028
+    5 mA (assumed 132 ohm)      132.0 ohm  2.0 ns   +0.000 / +0.004
+  ePaper D/C at the SSD1680:
+    40 mA (PAD_DRIVER 3)         16.5 ohm  0.5 ns   +0.916 / -0.916
+    40 mA, 1 ns edge             16.5 ohm  1.0 ns   +0.868 / -0.868
+    20 mA default                33.0 ohm  1.0 ns   +0.719 / -0.719
+    20 mA, 2 ns edge             33.0 ohm  2.0 ns   +0.412 / -0.411
+    20 mA, 0.5 ns edge           33.0 ohm  0.5 ns   +0.763 / -0.763
+    10 mA (assumed 66 ohm)       66.0 ohm  2.0 ns   +0.002 / +0.000
+    10 mA, 1 ns edge             66.0 ohm  1.0 ns   +0.040 / -0.038
+    5 mA (assumed 132 ohm)      132.0 ohm  2.0 ns   +0.000 / +0.004
+  ePaper SCLK at the SSD1680 (R63 33R):
+    40 mA (PAD_DRIVER 3)         16.5 ohm  0.5 ns   +0.095 / -0.095
+    40 mA, 1 ns edge             16.5 ohm  1.0 ns   +0.002 / -0.002
+    20 mA default                33.0 ohm  1.0 ns   +0.000 / -0.000
+    20 mA, 2 ns edge             33.0 ohm  2.0 ns   +0.000 / -0.000
+    20 mA, 0.5 ns edge           33.0 ohm  0.5 ns   +0.000 / -0.000
+    10 mA (assumed 66 ohm)       66.0 ohm  2.0 ns   +0.000 / -0.000
+    10 mA, 1 ns edge             66.0 ohm  1.0 ns   +0.000 / -0.000
+    5 mA (assumed 132 ohm)      132.0 ohm  2.0 ns   -0.001 / +0.000
+  ePaper MOSI at the SSD1680 (R65 33R):
+    40 mA (PAD_DRIVER 3)         16.5 ohm  0.5 ns   +0.125 / -0.125
+    40 mA, 1 ns edge             16.5 ohm  1.0 ns   +0.026 / -0.025
+    20 mA default                33.0 ohm  1.0 ns   +0.000 / -0.000
+    20 mA, 2 ns edge             33.0 ohm  2.0 ns   +0.000 / -0.000
+    20 mA, 0.5 ns edge           33.0 ohm  0.5 ns   +0.000 / -0.000
+    10 mA (assumed 66 ohm)       66.0 ohm  2.0 ns   +0.000 / -0.000
+    10 mA, 1 ns edge             66.0 ohm  1.0 ns   +0.000 / -0.000
+    5 mA (assumed 132 ohm)      132.0 ohm  2.0 ns   -0.003 / +0.000
+  NAND CS at the W25N /CS:
+    40 mA (PAD_DRIVER 3)         16.5 ohm  0.5 ns   +0.676 / -0.676
+    40 mA, 1 ns edge             16.5 ohm  1.0 ns   +0.328 / -0.328
+    20 mA default                33.0 ohm  1.0 ns   +0.001 / -0.001
+    20 mA, 2 ns edge             33.0 ohm  2.0 ns   +0.001 / -0.001
+    20 mA, 0.5 ns edge           33.0 ohm  0.5 ns   +0.002 / -0.002
+    10 mA (assumed 66 ohm)       66.0 ohm  2.0 ns   +0.000 / -0.000
+    10 mA, 1 ns edge             66.0 ohm  1.0 ns   +0.000 / -0.000
+    5 mA (assumed 132 ohm)      132.0 ohm  2.0 ns   +0.000 / -0.000
+  NAND SCLK at the W25N (R64 33R):
+    40 mA (PAD_DRIVER 3)         16.5 ohm  0.5 ns   +0.001 / -0.001
+    40 mA, 1 ns edge             16.5 ohm  1.0 ns   +0.000 / -0.000
+    20 mA default                33.0 ohm  1.0 ns   +0.000 / -0.000
+    20 mA, 2 ns edge             33.0 ohm  2.0 ns   +0.000 / -0.000
+    20 mA, 0.5 ns edge           33.0 ohm  0.5 ns   +0.000 / -0.000
+    10 mA (assumed 66 ohm)       66.0 ohm  2.0 ns   +0.000 / -0.000
+    10 mA, 1 ns edge             66.0 ohm  1.0 ns   +0.000 / -0.000
+    5 mA (assumed 132 ohm)      132.0 ohm  2.0 ns   -0.001 / +0.000
+
+2. Rail +3.3V at its ends (R-V3-13: 3.21-3.46 V); VDDIO and VCC are the same rail, so the limits move with it
+  VDD 3.21: ePaper CS at 20 mA +0.714 V over VDD; NAND CS at 40 mA +0.660 V
+  VDD 3.31: ePaper CS at 20 mA +0.721 V over VDD; NAND CS at 40 mA +0.676 V
+  VDD 3.46: ePaper CS at 20 mA +0.731 V over VDD; NAND CS at 40 mA +0.699 V
+
+3. Display flex tail (Z0, length at 5.5 ps/mm) and SSD1680 input C, all assumed: ePaper CS at 20 mA / 1 ns, peak over VDD at the pin
+  Z0  60: 10 mm 3 pF +0.47; 10 mm 5 pF +0.43; 10 mm 10 pF +0.32; 30 mm 3 pF +0.56; 30 mm 5 pF +0.54; 30 mm 10 pF +0.45; 50 mm 3 pF +0.67; 50 mm 5 pF +0.63; 50 mm 10 pF +0.57
+  Z0 100: 10 mm 3 pF +0.52; 10 mm 5 pF +0.50; 10 mm 10 pF +0.39; 30 mm 3 pF +0.72; 30 mm 5 pF +0.72; 30 mm 10 pF +0.67; 50 mm 3 pF +0.77; 50 mm 5 pF +0.77; 50 mm 10 pF +0.75
+  Z0 120: 10 mm 3 pF +0.56; 10 mm 5 pF +0.54; 10 mm 10 pF +0.43; 30 mm 3 pF +0.75; 30 mm 5 pF +0.75; 30 mm 10 pF +0.72; 50 mm 3 pF +0.78; 50 mm 5 pF +0.78; 50 mm 10 pF +0.77
+  range over the grid: +0.32 to +0.78 V
+
+4. The earlier lumped model (R-V3-12: 10 pF at FPC1, no flex), same 3.1 copper, peak over VDD at FPC1, V
+  40 mA (PAD_DRIVER 3)       CS +0.87  D/C +0.86  SCLK with R63 = 0 +0.86  SCLK with R63 33R +0.00
+  40 mA, 1 ns edge           CS +0.84  D/C +0.83  SCLK with R63 = 0 +0.81  SCLK with R63 33R +0.00
+  20 mA default              CS +0.26  D/C +0.21  SCLK with R63 = 0 +0.08  SCLK with R63 33R +0.00
+  20 mA, 2 ns edge           CS +0.14  D/C +0.10  SCLK with R63 = 0 +0.03  SCLK with R63 33R +0.00
+  20 mA, 0.5 ns edge         CS +0.35  D/C +0.29  SCLK with R63 = 0 +0.18  SCLK with R63 33R +0.00
+  10 mA (assumed 66 ohm)     CS +0.00  D/C +0.00  SCLK with R63 = 0 +0.00  SCLK with R63 33R +0.00
+
+5. Timing bench with SCLK and MOSI at weaker drive: W25N CLK 10-90 % (<= 5 ns, p63), SSD1680 tSCL min and tSIHLD at 4 MHz
+   33.0 ohm 2 ns: W25N 10-90 3.50 ns, slew 0.76 V/ns; tSCL min 123.4 ns, tSIHLD 123.6 ns
+   66.0 ohm 2 ns: W25N 10-90 5.64 ns, slew 0.47 V/ns; tSCL min 121.8 ns, tSIHLD 122.0 ns
+  132.0 ohm 2 ns: W25N 10-90 10.03 ns, slew 0.26 V/ns; tSCL min 118.9 ns, tSIHLD 119.1 ns
+  132.0 ohm 4 ns: W25N 10-90 10.52 ns, slew 0.25 V/ns; tSCL min 118.7 ns, tSIHLD 119.0 ns

@@ -1,0 +1,19 @@
+* BAT-12, 14, 15, 16: the cell put in backwards, no USB. DC operating point.
+* BT1 pin 1 (/BAT+) gets the cell's minus, BT1 pin 2 (/BT1-) its plus. Reference: the board's GND.
+* Q6's gates sit at BAT+_RS, the lowest node, so both halves are off and one body diode blocks; what
+* crosses Q6 is its off-state leakage, and it returns to the cell through U3's substrate diodes.
+.include battery.values.inc
+.include csd83325l.lib
+.include board_bat.inc
+.include reverse_parts.inc
+Vgnd   gnde 0    0
+Vrev   cp   cm   {Vcell_max}
+Rcp    cp   bt1m {R_contact}
+Rcm    cm   bt1p {R_contact}
+.dc Vrev {Vcell_max-0.01} {Vcell_max+0.01} 0.01
+.meas dc rev_u3_min   FIND v(m_u3min) AT={Vcell_max}
+.meas dc rev_i_u3     FIND i(Vid)     AT={Vcell_max}
+.meas dc rev_pack_min FIND v(m_pkmin) AT={Vcell_max}
+.meas dc rev_vgs6_min FIND v(m_vgs6n) AT={Vcell_max}
+.meas dc rev_vss6_max FIND v(m_vss6)  AT={Vcell_max}
+.end

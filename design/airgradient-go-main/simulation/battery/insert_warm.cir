@@ -1,0 +1,27 @@
+* BAT-03: the cell meets a board that still holds charge, with Q6 already on and Q3 off.
+* How the board gets there: the cell is taken out (or a contact bounces open for milliseconds); the
+* system drains Pack+ through Q3 until U3 drops out near its power-on reset (SLUSBV9D 6.5: VIT+ 2.09 to
+* 2.31 V, hysteresis 45 to 185 mV), its pumps stop and Q3 opens. The cell side (C75, C82, U3's filters)
+* then holds V0_warm with only U3's shutdown current to drain it, and Q6's gate, fed from BAT+_RS through
+* R68, holds V0_warm too. A cell put back in then sees a board whose Q6 is on: no soft start.
+* Reference node 0 is the cell's minus terminal; .ic sets the board's state before t_on.
+.include battery.values.inc
+.include csd83325l.lib
+.include board_bat.inc
+Vcell  cint 0   {Vcell_max}
+Rint   cint c1  {R_int_lo}
+Lcell  c1   c2  {L_cell_warm}
+Vsns   c2   c3  0
+Splus  c3   bt1p ctl 0 swc
+Rcm    0    bt1m {R_contact}
+Vctl   ctl  0   PWL(0 0 {t_on} 0 {t_on+1n} 1)
+.model swc sw(vt=0.5 vh=0.01 ron={R_contact} roff=1e9)
+.ic v(bt1p)={V0_warm} v(batpc)={V0_warm} v(bp1)={V0_warm} v(batp)={V0_warm} v(rs0)={V0_warm}
++ v(rs)={V0_warm} v(vbat)={V0_warm} v(vpwr)={V0_warm} v(srn)={V0_warm} v(srp)={V0_warm}
++ v(q6gr)={V0_warm} v(q6g)={V0_warm} v(q3d)={V0_warm} v(mid)={V0_warm/2} v(m75a)={V0_warm/2}
++ v(m75b)={V0_warm/2} v(m72)={V0_warm/2} v(c9a)=0 v(c13a)=0
+.tran 1n 40u 0 1n uic
+.meas tran u3_pin_max_warm  MAX v(m_u3max)
+.meas tran u3_pin_min_warm  MIN v(m_u3min)
+.meas tran i_cell_max_warm  MAX par('abs(i(Vsns))')
+.end

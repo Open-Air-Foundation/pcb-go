@@ -1,0 +1,14 @@
+* LSW-01: the U25 model against the Table 2 entry it was not fitted to (SLVSBE9E p11):
+* R1 10 kOhm, R2 1 kOhm, C1 1 uF, CLOAD 10 uF, VIN 3.3 V, ON/OFF stepped to VIN: 1.89 ms (10-90 %).
+.include tps27081a.lib
+V1 vin 0 3.3
+Von on 0 PWL(0 0 10u 0 11u 3.3)
+XU vin out on g r2 TPS27081A
+R1 vin g 10k
+R2 r2 0 1k
+C1 g out 1u
+CL out 0 10u
+RL out 0 1meg
+.tran 2u 15m 0 2u
+.meas tran t_rise_cal TRIG v(out) VAL=0.33 RISE=1 TARG v(out) VAL=2.97 RISE=1
+.end

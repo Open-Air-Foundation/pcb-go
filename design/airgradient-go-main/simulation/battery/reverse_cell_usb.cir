@@ -1,0 +1,19 @@
+* BAT-13, 17: the cell put in backwards with USB connected. DC operating point.
+* The charger holds its BAT pin (Pack+) at the charge voltage, 4.2 V, as it would with no cell found;
+* U3 has no supply (its VPWR is below VSS), so both its pumps are off and Q3's gates sit at VSS.
+.include battery.values.inc
+.include csd83325l.lib
+.include board_bat.inc
+.include reverse_parts.inc
+Vgnd   gnde 0    0
+Vchg   vch  0    4.2
+Rchg   vch  pack 0.1
+Vrev   cp   cm   {Vcell_max}
+Rcp    cp   bt1m {R_contact}
+Rcm    cm   bt1p {R_contact}
+.dc Vrev {Vcell_max-0.01} {Vcell_max+0.01} 0.01
+.meas dc rev_u3_min_usb   FIND v(m_u3min) AT={Vcell_max}
+.meas dc rev_i_u3_usb     FIND i(Vid)     AT={Vcell_max}
+.meas dc rev_vgs3_min_usb FIND v(m_vgs3n) AT={Vcell_max}
+.meas dc rev_vgs6_min_usb FIND v(m_vgs6n) AT={Vcell_max}
+.end

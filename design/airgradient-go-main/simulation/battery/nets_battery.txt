@@ -1,0 +1,68 @@
+# parts: pin (function) -> net
+BT1 Battery_Cell: 1 (+_1) /BAT+; 2 (-_2) /BT1-
+F2 BSMD1206L-350: 1 (1_1) /BT1-; 2 (2_2) /CELL-
+Q6 CSD83325L: A1 (S_A1) /CELL-; A2 (S_A2) /BAT-; B1 (G_B1) Net-(Q6-G-PadB1); B2 (G_B2) Net-(Q6-G-PadB1); C1 (S_C1) /CELL-; C2 (S_C2) /BAT-
+R68 10K: 1 () Net-(Q6-G-PadB1); 2 () /BAT+_RS
+NT1 NetTie_2: 1 (1_1) /BAT-; 2 (2_2) GND
+C75 0.1uF/25V: 1 () /BAT+; 2 () Net-(C75-Pad2)
+C82 0.1uF/25V: 1 () Net-(C75-Pad2); 2 () GND
+R8 5mR 1%/1W: 1 () /BAT+; 2 () /BAT+_RS
+U3 BQ27742YZFR-G1: A1 (SRP_A1) Net-(U3-SRP); A2 (CHG_A2) Net-(U3-CHG); A3 (DSG_A3) Net-(U3-DSG); B1 (SRN_B1) Net-(U3-SRN); B2 (NC_B2) unconnected-(U3-NC-PadB2); B3 (PACKP_B3) Net-(U3-PACKP); C1 (VPWR_C1) Net-(U3-VPWR); C2 (BAT_C2) Net-(U3-BAT); C3 (SDA_C3) /SDA; D1 (VSS_D1) /BAT-; D2 (HDQ_D2) unconnected-(U3-HDQ-PadD2); D3 (RC2_D3) unconnected-(U3-RC2-PadD3); E1 (REG25_E1) Net-(U3-REG25); E2 (TS_E2) Net-(U3-TS); E3 (SCL_E3) /SCL
+Q3 CSD83325L: A1 (S_A1) /BAT+_RS; A2 (S_A2) Pack+; B1 (G_B1) Net-(Q3-G-PadB1); B2 (G_B2) Net-(Q3-G-PadB2); C1 (S_C1) /BAT+_RS; C2 (S_C2) Pack+
+R5 200R: 1 () /BAT+; 2 () Net-(U3-SRN)
+R6 10R: 1 () /BAT+; 2 () Net-(U3-BAT)
+R9 10R: 1 () /BAT+; 2 () Net-(U3-VPWR)
+R12 200R: 1 () /BAT+_RS; 2 () Net-(U3-SRP)
+R13 2K: 1 () Pack+; 2 () Net-(U3-PACKP)
+R17 1K: 1 () Net-(U3-CHG); 2 () Net-(Q3-G-PadB1)
+R20 1K: 1 () Net-(U3-DSG); 2 () Net-(Q3-G-PadB2)
+C5 0.1uF/25V: 1 () /BAT+; 2 () Net-(U3-SRN)
+C7 0.1uF/25V: 1 () Net-(U3-SRP); 2 () Net-(U3-SRN)
+C9 0.1uF/25V: 1 () Net-(U3-BAT); 2 () /BAT-
+C10 0.1uF/25V: 1 () Net-(U3-SRP); 2 () /BAT+
+C13 0.1uF/25V: 1 () Net-(U3-VPWR); 2 () /BAT-
+C16 0.1uF/25V: 1 () Net-(U3-PACKP); 2 () /BAT-
+C26 1uF/50V: 1 () /BAT-; 2 () Net-(U3-REG25)
+C72 0.1uF/25V: 1 () Pack+; 2 () Net-(C72-Pad2)
+C73 0.1uF/25V: 1 () Net-(C72-Pad2); 2 () /BAT+_RS
+C22 10uF/25V: 1 () GND; 2 () Pack+
+C35 1uF/50V: 1 () GND; 2 () Pack+
+U19 LM66200DRLR: 1 (GND_1) GND; 2 (VOUT_2) Net-(C28-Pad2); 3 (VIN1_3) Net-(U19-VIN1); 4 (~{ON}_4) GND; 5 (GND_5) GND; 6 (VIN2_6) SYS; 7 (VOUT_7) Net-(C28-Pad2); 8 (ST_8) Net-(U19-ST)
+R32 50mR: 1 () Net-(C28-Pad2); 2 () Net-(U8-EN)
+R35 470mR: 1 () VBUS; 2 () Net-(U19-VIN1)
+R46 100K: 1 () VBUS; 2 () Net-(U19-ST)
+C67 1uF/50V: 1 () GND; 2 () Net-(U19-VIN1)
+C28 0.1uF/25V: 1 () GND; 2 () Net-(C28-Pad2)
+
+# nets
+/BAT+: BT1.1, C10.2, C5.1, C75.1, R5.1, R6.1, R8.1, R9.1
+/BAT+_RS: C73.2, Q3.A1, Q3.C1, R12.1, R68.2, R8.2
+/BT1-: BT1.2, F2.1
+/CELL-: F2.2, Q6.A1, Q6.C1
+/BAT-: C13.2, C16.2, C26.1, C9.2, NT1.1, Q6.A2, Q6.C2, U3.D1
+Net-(C75-Pad2): C75.2, C82.1
+Pack+: C22.2, C35.2, C72.1, Q3.A2, Q3.C2, R13.1, U5.8, U9.3, U9.4
+SYS: C11.2, C4.2, C66.2, L1.2, U19.6, U5.9
+Net-(U19-VIN1): C67.2, R35.2, U19.3
+Net-(U19-ST): R46.2, U19.8
+
+# /BAT- tracks (U3's VSS back to Q6 and NT1): layer, width mm -> length mm
+  B 0.2: 47.1
+  F 0.2: 19.4
+  F 0.25: 1.2
+  total 67.7 mm (includes the short stubs at U3)
+
+# positions (mm, side)
+  BT1 [130.9908, 89.7015] F
+  F2 [102.7316, 85.94] F
+  Q6 [102.732, 90.2] F
+  NT1 [103.55, 92.0] F DNP
+  C75 [161.4016, 85.1] F
+  C82 [160.47, 85.1] F
+  R8 [157.9996, 94.772] F
+  U3 [156.3146, 99.832] F
+  Q3 [156.5096, 102.747] F
+  R68 [109.67, 102.4] F
+  U5 [151.395, 117.785] F
+  U19 [129.6818, 111.8679] F
+  U8 [132.8938, 118.9379] F

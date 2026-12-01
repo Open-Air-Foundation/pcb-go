@@ -1,0 +1,54 @@
+* PMID switch-on on battery: the charger's boost holds PMID at VOTG; PMID_GD goes high, Q2 pulls Q1's gate
+* low through R16, and Q1 connects C20, C47 and the SPS30 (all at 0 V) to PMID.
+* GO main 3.1 (35a7ebf): U5.17 PMID - C6, C3 - Q1 source; Q1 drain = +5V - C20, C47, CN1.1; Q1 gate - R16 - Q2 drain,
+* R15 to PMID; Q2 gate = PMID_GD (R10 10K to REGN). SLUSEG4C section 8.3.6.3 p30: in boost mode PMID_GD goes
+* high when PMID rises above VOTG_UVPZ; below VOTG_UVP (3.4 V, p14) the boost stops and hiccups (p35).
+* Boost model (no maker's model used): a transconductance stage on PMID, clamped to 0 .. I_otg_lim (2.0 A, p3),
+* with its gain set so that the loop crosses over at f_otg_loop with the whole load on (C6 + C20 + C47 + SPS30),
+* and a second pole at 10 x f_otg_loop. The crossover is not in the datasheet: assumed, swept by pmid_sweep.py.
+* Q1 SiA445EDJ (datasheet not on file) as in hotplug.cir.
+.include usb-input.values.inc
+
+* boost: error low-passed, transconductance, clamp
+.param Gm_eff={6.2832*f_otg_loop*(C6*k_C6 + C20*k_C20 + C47*k_C47 + C_sps)}
+Rfb pmid fb 1k
+Cfb fb 0 {1/(6.2832*10*f_otg_loop*1000)} IC={V_otg}
+Botg 0 pmid I={min(I_otg_lim, max(0, Gm_eff*(V_otg - v(fb))))}
+Lc6 pmid c6a {ESL_C6}
+Rc6 c6a c6b {ESR_C6}
+Cc6 c6b 0 {C6*k_C6} IC={V_otg}
+Cc3 pmid 0 {C3*k_C3} IC={V_otg}
+* copper PMID to Q1
+Lpm pmid pm1 {L_pcb_pmid}
+Rpm pm1 pmq {R_pcb_pmid}
+* gate network; Q2 turns on at 100 us (PMID_GD released, R10 10K into Q2's gate: about 1 us)
+R15 pmq nq2d {R15}
+R16 nq2d ng {R16}
+Sq2 nq2d 0 q2ctl 0 SWQ2
+Vq2 q2ctl 0 PWL(0 0 100u 0 101u 4.6)
+.model SWQ2 SW(Ron={RON_Q2} Roff=1e10 Vt=1.5 Vh=0.2)
+* Q1 with a current probe at its source
+Vq1 pmq q1s 0
+Mq1 n5q ng q1s q1s PQ1
+.model PQ1 PMOS(level=1 VTO={VTO_Q1} KP={KP_Q1} LAMBDA=0.01)
+Cgs1 ng q1s {CGS_Q1} IC=0
+Cgd1 ng n5q {CGD_Q1} IC={V_otg}
+Dq1 n5q q1s DQ1
+.model DQ1 D(Is=1e-12 N=1.0 Rs=0.02)
+* +5V
+L5 n5q n51 {L_pcb_5v}
+R5 n51 p5v {R_pcb_5v}
+Lc20 p5v c20a {ESL_C20}
+Rc20 c20a c20b {ESR_C20}
+Cc20 c20b 0 {C20*k_C20} IC=0
+Cc47 p5v 0 {C47*k_C47} IC=0
+Rsps_esr p5v sps1 0.05
+Csps sps1 0 {C_sps} IC=0
+Rsps p5v 0 {R_sps_idle}
+
+.tran 5n 3m 0 20n uic
+.meas tran v_pmid_min MIN v(pmid) FROM=100u TO=3m
+.meas tran i_q1_pk MAX i(Vq1) FROM=100u TO=3m
+.meas tran t_5v_ok WHEN v(p5v)=4.5 RISE=1
+.meas tran v_5v_end FIND v(p5v) AT=3m
+.end

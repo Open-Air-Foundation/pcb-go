@@ -1,0 +1,74 @@
+I2C idle-high with VDD_SW off vs the back-fed rail's load (i2c_vddsw_off.cir circuit a)
+VIH: LIS2DH12 0.8 Vdd_IO = 2.65 V, ESP32 0.75 VDD = 2.48 V, TCA6408A/SPS30 0.7 VDD = 2.32 V (at 3.31 V);
+VIL: TCA6408A 0.99 V, ESP32 0.83 V, LIS2DH12 0.66 V, BQ25628 0.42 V
+U0TXD      R_load  bus high      rail   rail load
+low         100 ohm   0.715 V   0.111 V   1106.4 uA
+low         133 ohm   0.749 V   0.146 V   1091.7 uA
+low         178 ohm   0.794 V   0.191 V   1072.7 uA
+low         237 ohm   0.851 V   0.249 V   1048.3 uA
+low         316 ohm   0.924 V   0.322 V   1017.5 uA
+low         422 ohm   1.014 V   0.413 V    979.2 uA
+low         562 ohm   1.124 V   0.524 V    932.3 uA
+low         750 ohm   1.255 V   0.657 V    876.4 uA
+low        1000 ohm   1.407 V   0.812 V    811.6 uA
+low        1334 ohm   1.579 V   0.985 V    738.8 uA
+low        1778 ohm   1.764 V   1.173 V    659.9 uA
+low        2371 ohm   1.957 V   1.370 V    577.7 uA
+low        3162 ohm   2.150 V   1.567 V    495.6 uA
+low        4217 ohm   2.336 V   1.757 V    416.7 uA
+low        5623 ohm   2.507 V   1.933 V    343.8 uA
+low        7499 ohm   2.659 V   2.091 V    278.9 uA
+low       10000 ohm   2.791 V   2.229 V    222.9 uA
+low       13335 ohm   2.901 V   2.345 V    175.9 uA
+low       17783 ohm   2.992 V   2.442 V    137.3 uA
+low       23714 ohm   3.065 V   2.522 V    106.3 uA
+low       31623 ohm   3.122 V   2.587 V     81.8 uA
+low       42170 ohm   3.168 V   2.639 V     62.6 uA
+low       56234 ohm   3.203 V   2.681 V     47.7 uA
+low       74989 ohm   3.230 V   2.716 V     36.2 uA
+low      100000 ohm   3.250 V   2.744 V     27.4 uA
+low      133352 ohm   3.266 V   2.767 V     20.8 uA
+low      177828 ohm   3.278 V   2.788 V     15.7 uA
+low      237137 ohm   3.287 V   2.805 V     11.8 uA
+low      316228 ohm   3.294 V   2.821 V      8.9 uA
+low      421697 ohm   3.299 V   2.836 V      6.7 uA
+low      562341 ohm   3.303 V   2.851 V      5.1 uA
+low      749894 ohm   3.306 V   2.868 V      3.8 uA
+low     1000000 ohm   3.308 V   2.888 V      2.9 uA
+high        100 ohm   1.115 V   0.515 V   5150.0 uA
+high        133 ohm   1.243 V   0.645 V   4837.8 uA
+high        178 ohm   1.392 V   0.796 V   4476.2 uA
+high        237 ohm   1.559 V   0.965 V   4070.7 uA
+high        316 ohm   1.740 V   1.149 V   3632.4 uA
+high        422 ohm   1.927 V   1.340 V   3176.8 uA
+high        562 ohm   2.115 V   1.531 V   2722.2 uA
+high        750 ohm   2.294 V   1.715 V   2286.5 uA
+high       1000 ohm   2.460 V   1.885 V   1884.9 uA
+high       1334 ohm   2.607 V   2.037 V   1527.8 uA
+high       1778 ohm   2.735 V   2.170 V   1220.2 uA
+high       2371 ohm   2.842 V   2.282 V    962.4 uA
+high       3162 ohm   2.930 V   2.376 V    751.2 uA
+high       4217 ohm   3.001 V   2.452 V    581.5 uA
+high       5623 ohm   3.058 V   2.514 V    447.1 uA
+high       7499 ohm   3.103 V   2.565 V    342.0 uA
+high      10000 ohm   3.139 V   2.606 V    260.6 uA
+high      13335 ohm   3.168 V   2.639 V    197.9 uA
+high      17783 ohm   3.191 V   2.667 V    150.0 uA
+high      23714 ohm   3.210 V   2.690 V    113.4 uA
+high      31623 ohm   3.225 V   2.710 V     85.7 uA
+high      42170 ohm   3.239 V   2.728 V     64.7 uA
+high      56234 ohm   3.250 V   2.744 V     48.8 uA
+high      74989 ohm   3.260 V   2.759 V     36.8 uA
+high     100000 ohm   3.270 V   2.774 V     27.7 uA
+high     133352 ohm   3.278 V   2.788 V     20.9 uA
+high     177828 ohm   3.285 V   2.802 V     15.8 uA
+high     237137 ohm   3.291 V   2.815 V     11.9 uA
+high     316228 ohm   3.296 V   2.829 V      8.9 uA
+high     421697 ohm   3.301 V   2.842 V      6.7 uA
+high     562341 ohm   3.304 V   2.856 V      5.1 uA
+high     749894 ohm   3.306 V   2.871 V      3.8 uA
+high    1000000 ohm   3.308 V   2.892 V      2.9 uA
+U0TXD low: bus high >= 2.65 V (LIS2DH12 VIH) needs R_load >= 7499 ohm (rail draw <= 279 uA)
+U0TXD low: bus high >= 2.32 V (0.7 VDD) needs R_load >= 4217 ohm (rail draw <= 417 uA)
+U0TXD high: bus high >= 2.65 V (LIS2DH12 VIH) needs R_load >= 1778 ohm (rail draw <= 1220 uA)
+U0TXD high: bus high >= 2.32 V (0.7 VDD) needs R_load >= 1000 ohm (rail draw <= 1885 uA)

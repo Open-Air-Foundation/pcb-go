@@ -1,0 +1,26 @@
+* Charger interrupt through the expander (R-V3-30): BQ25628 ~INT (open drain, 256 us low pulse, SLUSEG4C 8.3.8.3 p31)
+* -> CHG_INT (R62 100K to +3.3V, routed copper + U17 P3 Cio 8.5 pF + U5 pin 10 pF) -> U17 P3.
+* TCA6408A: any change of an input raises INT after tiv (4 us max, SCPS192E 6.8 p9); INT is reset when the input returns to
+* its old level (8.3.3 p20), so it follows CHG_INT and does not latch. Input threshold taken at 0.5 VCCP (between VIL 0.3 and
+* VIH 0.7 VCCP, p5); tiv as a 4 us delay line. EXP_INT: open drain (0.4 V at 3 mA) with R61 100K, copper + U4 pin.
+.include buses-levels.values.inc
+V1 vdd 0 {V_3V3}
+Vp pls 0 PULSE(0 1 10u 10n 10n {t_INT} 1)
+R62 vdd chg {R62}
+Cchg chg 0 {C_CHG_INT_hi + Cpin_U17_P_hi + Cpin_dflt_hi}
+Sbq chg 0 pls 0 SWQ
+.model SWQ SW(RON={R_bq_int} ROFF=1e12 VT=0.5 VH=0.05)
+Bdet det 0 V = 0.5*(1 - tanh((V(chg) - 0.5*V_EXP)/0.02))
+Tdl det 0 detd 0 Z0=50 TD={t_iv}
+Rdl detd 0 50
+R61 vdd exp {R61}
+Cexp exp 0 {C_EXP_INT_hi + Cpin_U4_hi + Cpin_dflt_hi}
+Sint exp 0 detd 0 SWI
+.model SWI SW(RON={R_tca_int} ROFF=1e12 VT=0.25 VH=0.02)
+.tran 50n 320u
+.meas tran t_low_io6 TRIG v(exp) VAL='0.5*V_3V3' FALL=1 TARG v(exp) VAL='0.5*V_3V3' RISE=1
+.meas tran t_chg_low TRIG v(chg) VAL='0.5*V_EXP' FALL=1 TARG v(chg) VAL='0.5*V_EXP' RISE=1
+.meas tran t_chg_rise TRIG v(chg) VAL='0.3*V_EXP' RISE=1 TARG v(chg) VAL='0.7*V_EXP' RISE=1
+.meas tran t_exp_rise TRIG v(exp) VAL='0.25*V_3V3' RISE=1 TARG v(exp) VAL='0.75*V_3V3' RISE=1
+.meas tran v_exp_low MIN v(exp) FROM=20u TO=250u
+.end

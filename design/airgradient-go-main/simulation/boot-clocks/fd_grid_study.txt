@@ -1,0 +1,9 @@
+xtal_cap_fd.py grid study on xtal_geom.json (window 119.8,117.6 - 126.8,125.6 mm)
+grid_mm  mask  C_P_gnd_pF  C_N_gnd_pF  C_PN_pF   microstrip_w0.2_pF_per_mm
+0.05     yes   1.3073      1.2972      0.00233  0.1048
+0.025    yes   1.3182      1.3113      0.00247  0.1095
+0.0125   yes   1.3248      1.3186      0.00256  0.1123
+0.05     no    1.2828      1.2728      0.00217  0.1013
+0.025    no    1.2912      1.2845      0.00229  0.1057
+Hammerstad-Jensen, w 0.2 mm, h 0.1164 mm, er 4.16, t 0, no mask: 0.1081 pF/mm (eeff 3.14, Z0 54.7 ohm)
+Taken: C_P 1.33 pF, C_N 1.32 pF (the 0.05/0.025/0.0125 mm sequence 1.307/1.318/1.325 converges near 1.33), +-4 % for grid, mask and model

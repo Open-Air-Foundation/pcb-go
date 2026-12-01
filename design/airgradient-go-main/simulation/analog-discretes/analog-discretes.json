@@ -1,0 +1,495 @@
+{
+ "block": "analog-discretes",
+ "values": {
+  "V33": "3.308 3%",
+  "V33_TXdip": 0.05,
+  "dV_cu33": 0.0048,
+  "Ta_chg": 45,
+  "Ta_bat": 50,
+  "rise_chg": "18.35 23.1%",
+  "rise_bat": 4.5,
+  "R23": "1K 5%",
+  "R_io": 16.5,
+  "VOH_frac": 1.0,
+  "VOH_frac_min": 0.8,
+  "R_coil": "16 18.75%",
+  "L_coil": "200u",
+  "BF_Q4": 160,
+  "F_buzz": 2700,
+  "BF_Q4_min": 85,
+  "R_coil_min": 13,
+  "V33_min": 3.21,
+  "VBE_Q4": "0.85 15%",
+  "K_IREF": "105 5%",
+  "V_IREF": 0.7,
+  "R49": "10K 1%",
+  "Vf_GB_max20": 3.4,
+  "Vf_GB_min20": 2.8,
+  "Vf_GB_typ7": 3.015,
+  "dVf_GB": 0.085,
+  "Vf_R_max20": 2.4,
+  "Vf_R_min20": 1.8,
+  "dVf_R": 0.2,
+  "VSAT_max": 0.35,
+  "R_cath_max": 0.214,
+  "IVCC_U20": 0.01,
+  "theta_U20": 35.7,
+  "VREGN_max": 5.2,
+  "R10": "10K 5%",
+  "VQON": 5.0,
+  "RQON": "250K",
+  "R_on_Q7": "1K 100%",
+  "P_U5": 0.787,
+  "theta_U5": 60.1,
+  "P_U8": 0.298,
+  "theta_U8": 81.0,
+  "P_U19": 0.0843,
+  "theta_U19": 111.5,
+  "P_Q3": 0.0676,
+  "theta_Q3": 150.0,
+  "I_IN_SUST": 1.886,
+  "I_CHG": 2.0,
+  "hold_F_68C": 2.185,
+  "VDD_BAK": "2.8 1.5%",
+  "RF_TIA": "120K",
+  "C77": "0.1u",
+  "RLOAD_int": 10,
+  "R69": 100,
+  "R71": "1K",
+  "C80": "1u",
+  "R72": "120K",
+  "R73": "30K",
+  "C81": "47n",
+  "Cdl_s": "100u",
+  "Rs_s": 10,
+  "Pack_dip": 0.15,
+  "PSRR_U9_dB": 30,
+  "ZMIS": 0.017,
+  "I_step": "300n",
+  "C_max_ppm": 100,
+  "S_max": "45n",
+  "k_hot": 1.4286,
+  "S_min": "15n",
+  "k_cold": 0.44,
+  "LSB_ADC": "62.5u",
+  "zero_frac": 0.2,
+  "R26": "4.7K 1%",
+  "Cbus_max": "154p",
+  "Cpin_max": "10p",
+  "R_leak": "10G 90%"
+ },
+ "assertions": [
+  {
+   "id": "ANA-BZ-01",
+   "claim": "Buzzer coil voltage while Q4 is on, nominal corner (L_coil 200 uH assumed, BF 160 assumed)",
+   "source": "HYG-8503A spec 2021-08-22 (documents/misc) p2: operating voltage 2-4 Vp-p (1/2 duty square)",
+   "kind": "sim",
+   "bench": "buzzer.cir",
+   "meas": "vcoil_pp",
+   "min": 2,
+   "max": 4,
+   "unit": "V"
+  },
+  {
+   "id": "ANA-BZ-02",
+   "claim": "Buzzer coil voltage at the worst corner: hFE 85 (assumed low SS8050 class), coil 13 ohm, +3.3V 3.21 V, IO8 high 0.8 x VDD",
+   "source": "HYG-8503A spec 2021-08-22 (documents/misc) p2: operating voltage 2-4 Vp-p; p3: base current high enough to saturate the transistor",
+   "kind": "sim",
+   "bench": "buzzer_worst.cir",
+   "meas": "vcoil_pp",
+   "min": 2,
+   "max": 4,
+   "unit": "V"
+  },
+  {
+   "id": "ANA-BZ-03",
+   "claim": "Q4 base drive saturates SS8050 at the coil current: IB 1.7-2.6 mA for IC up to 0.25 A, forced beta 65-135 (buzzer_sweep.txt)",
+   "source": "SS8050 datasheet (hFE and VCE(sat) at IC 0.25 A): NOT ON FILE in documents/; HYG-8503A p3 asks for saturation",
+   "kind": "review",
+   "done": ""
+  },
+  {
+   "id": "ANA-BZ-04",
+   "claim": "Q4 VCE at turn-off with D6 clamping: 3.51-3.74 V (buzzer_sweep.txt) against SS8050 VCEO",
+   "source": "SS8050 datasheet (VCEO) and PMEG3005EL datasheet (VR, IF): NOT ON FILE in documents/",
+   "kind": "review",
+   "done": ""
+  },
+  {
+   "id": "ANA-BZ-05",
+   "claim": "Inductive load U6 has a path for its turn-off current",
+   "source": "intent connections/buzzer_qon.csv (R-V3-44); D6 pin 1 cathode per NXP PMEG3005EB/EL Rev 01 p2 as cited there",
+   "kind": "review",
+   "done": "analog-discretes agent 2026-11-30, IN/sch.net: D6.2 (anode) on Net-(Q4-C) with U6.2 and Q4.3, D6.1 (cathode) on +3.3V with U6.1; buzzer_sweep.txt: D6 carries 0.13-0.25 A peak after turn-off and VCE stays under 3.74 V"
+  },
+  {
+   "id": "ANA-BZ-06",
+   "claim": "Peak current the buzzer branch draws from +3.3V, nominal corner, against the 132 mA the +3.3V budget carries for U6",
+   "source": "R-V3-13 (power path: buzzer 132 mA from the HYG-8503A datasheet, in the 892 mA peak); pp_run.py LOADS_33 (peak load per pad)",
+   "kind": "sim",
+   "bench": "buzzer.cir",
+   "meas": "i_pk",
+   "max": "132m",
+   "unit": "A"
+  },
+  {
+   "id": "ANA-BZ-07",
+   "claim": "Average current of the buzzer branch, nominal corner, against the same 132 mA",
+   "source": "R-V3-13 (buzzer 132 mA)",
+   "kind": "sim",
+   "bench": "buzzer.cir",
+   "meas": "i_avg",
+   "max": "132m",
+   "unit": "A"
+  },
+  {
+   "id": "ANA-BZ-08",
+   "claim": "IO8 source current into R23 and Q4's base, IO8 driven to the rail",
+   "source": "ESP32-C5-MINI-1 datasheet v1.4 Table 6-3 p32: IOH 40 mA at VOH >= 2.64 V (PAD_DRIVER 3)",
+   "kind": "calc",
+   "expr": "(V33*VOH_frac-VBE_Q4)/(R23+R_io)",
+   "max": "40m",
+   "unit": "A"
+  },
+  {
+   "id": "ANA-LED-01",
+   "claim": "LED full-scale current K x VIREF / R49 (device-to-device +-5 % in K) against the LED's derated maximum at 60 C",
+   "source": "LP5036 SLVSEH1B (documents/peripherals) p8 (KIREF 105, VIREF 0.7 V, IERR_DD +-5 %), Eq. 1 p18; Tongjia TJ-S1608SW6TDSLCCYRGB-A5 spec (documents/misc) p4-p6 derating: 20 mA at 25 C to 5 mA at 85 C -> 11.25 mA at 60 C",
+   "kind": "calc",
+   "expr": "K_IREF*V_IREF/R49",
+   "max": "11.25m",
+   "unit": "A"
+  },
+  {
+   "id": "ANA-LED-02",
+   "claim": "Green/blue headroom at U20 OUT, highest-Vf bin (3.4 V at 20 mA less 85 mV to 7.35 mA), +3.3V at its tolerance, cathode line 0.214 ohm",
+   "source": "LP5036 SLVSEH1B (documents/peripherals) p8: VSAT max 0.35 V (20 mA, Max_Current_Option 0); Tongjia TJ-S1608SW6TDSLCCYRGB-A5 spec (documents/misc) p3 Vf G/B 2.8-3.4 V at 20 mA, p5/p6 curve; R-V3-13 rail",
+   "kind": "calc",
+   "expr": "V33-dV_cu33-(Vf_GB_max20-dVf_GB)-K_IREF*V_IREF/R49*R_cath_max",
+   "min": 0.35,
+   "unit": "V"
+  },
+  {
+   "id": "ANA-LED-03",
+   "claim": "Green/blue headroom, typical Vf (3.015 V at 7.35 mA read off p5/p6), +3.3V at its tolerance",
+   "source": "LP5036 SLVSEH1B (documents/peripherals) p8: VSAT max 0.35 V; Tongjia TJ-S1608SW6TDSLCCYRGB-A5 spec (documents/misc) p5/p6 typical curve; R-V3-13 rail",
+   "kind": "calc",
+   "expr": "V33-dV_cu33-Vf_GB_typ7-K_IREF*V_IREF/R49*R_cath_max",
+   "min": 0.35,
+   "unit": "V"
+  },
+  {
+   "id": "ANA-LED-04",
+   "claim": "Red headroom, highest-Vf bin (2.4 V at 20 mA less 0.20 V to 7.35 mA), rail low and in a TX dip",
+   "source": "LP5036 SLVSEH1B (documents/peripherals) p8: VSAT max 0.35 V; Tongjia TJ-S1608SW6TDSLCCYRGB-A5 spec (documents/misc) p3 Vf R 1.8-2.4 V, p4 curve; R-V3-13 (3.16 V at TX)",
+   "kind": "calc",
+   "expr": "V33-V33_TXdip-dV_cu33-(Vf_R_max20-dVf_R)-K_IREF*V_IREF/R49*R_cath_max",
+   "min": 0.35,
+   "unit": "V"
+  },
+  {
+   "id": "ANA-LED-05",
+   "claim": "U20 VCC (+3.3V) inside the recommended range",
+   "source": "LP5036 SLVSEH1B (documents/peripherals) p7: VCC 2.7-5.5 V",
+   "kind": "calc",
+   "expr": "V33",
+   "min": 2.7,
+   "max": 5.5,
+   "unit": "V"
+  },
+  {
+   "id": "ANA-LED-06",
+   "claim": "U20 junction: 50 C + (12 outputs at full scale, lowest-Vf bins, rail high; VCC 10 mA) x RthJA",
+   "source": "LP5036 SLVSEH1B (documents/peripherals) p7: TJ max 125 C, RthJA 35.7 C/W (RJV); p8 IVCC 10 mA max; Tongjia TJ-S1608SW6TDSLCCYRGB-A5 spec (documents/misc) p3 lowest Vf bins; SPEC-SHEET.md section 11 for 50 C",
+   "kind": "calc",
+   "expr": "Ta_bat+theta_U20*(4*K_IREF*V_IREF/R49*((V33-(Vf_R_min20-dVf_R))+2*(V33-(Vf_GB_min20-dVf_GB)))+V33*IVCC_U20)",
+   "max": 125,
+   "unit": "C"
+  },
+  {
+   "id": "ANA-LED-07",
+   "claim": "Power in one green or blue die, highest-Vf bin at full scale",
+   "source": "Tongjia TJ-S1608SW6TDSLCCYRGB-A5 spec (documents/misc) p3: Pd 108 mW (G, B)",
+   "kind": "calc",
+   "expr": "Vf_GB_max20*K_IREF*V_IREF/R49",
+   "max": "108m",
+   "unit": "W"
+  },
+  {
+   "id": "ANA-LED-08",
+   "claim": "LED current against the derating curve at the board's local temperature while charging (45 C + mean rise)",
+   "source": "Tongjia TJ-S1608SW6TDSLCCYRGB-A5 spec (documents/misc) p4-p6 forward-current derating (20 mA at 25 C to 5 mA at 85 C, linear)",
+   "kind": "calc",
+   "expr": "K_IREF*V_IREF/R49/(0.020-0.015*(Ta_chg+rise_chg-25)/60)",
+   "max": 1,
+   "unit": ""
+  },
+  {
+   "id": "ANA-SW-01",
+   "claim": "What Q2, Q5, Q7 switch and their load current",
+   "source": "IN/sch.net; BQ25628 SLUSEG4C p16 (QON 5.0 V through 250 kohm); GDEY0213B74 spec p29 reference circuit",
+   "kind": "review",
+   "done": "analog-discretes agent 2026-11-30, IN/sch.net: Q2 ZVN4106F gate PMID_GD (U5.3, R10 10K to REGN), drain pulls R15 15K (to PMID) / R16 20K (to Q1 gate): turns Q1 SIA445EDJ on, PMID -> +5V for the SPS30 on CN1; load PMID/15K <= 0.43 mA at 6.4 V. Q5 SI1308EDL is the e-paper booster switch: drain L3 10 uH from +3.3V and D5 to PREVGH, source R43 2.2R (RESE sense), gate GDR from FPC1.2: load is L3's peak current, set by the SSD1680, not given in Rev 0.14 (see ANA-SW-05). Q7 SI1308EDL shifts QON: gate +3.3V, source QON_3V3 (IO5, R78 100K), drain QON (U5.7, SW1): load 5.0 V / 250 kohm = 20 uA"
+  },
+  {
+   "id": "ANA-SW-02",
+   "claim": "U5 PMID_GD sinks R10's current when it pulls Q2's gate low",
+   "source": "BQ25628 SLUSEG4C p7: output sink current PMID_GD 6 mA; p14: VREGN max 5.2 V",
+   "kind": "calc",
+   "expr": "VREGN_max/R10",
+   "max": "6m",
+   "unit": "A"
+  },
+  {
+   "id": "ANA-SW-03",
+   "claim": "Q2 VGS available, VREGN min 4.4 V at VBUS 5 V (SLUSEG4C p14), against the ZVN4106F RDS(on) test condition",
+   "source": "ZVN4106F datasheet: NOT ON FILE in documents/ and not cited in requirements.md",
+   "kind": "review",
+   "done": ""
+  },
+  {
+   "id": "ANA-SW-04",
+   "claim": "Q7 VGS available, +3.3V min 3.21 V less IO5 VOL 0.32 V = 2.89 V, against the SI1308EDL RDS(on) test condition",
+   "source": "SI1308EDL datasheet (Vishay 63399): NOT ON FILE in documents/; connections/buzzer_qon.csv quotes only VGS(th) 0.6-1.5 V, IGSS, IDSS",
+   "kind": "review",
+   "done": ""
+  },
+  {
+   "id": "ANA-SW-05",
+   "claim": "Q5 gate drive (SSD1680 GDR high level) and peak drain current (RESE threshold over R43 2.2R, L3 10 uH) against SI1308EDL limits",
+   "source": "SSD1680 Rev 0.14 gives neither GDR level nor RESE threshold; SI1308EDL and XRIM201210S100MBCA datasheets NOT ON FILE; GDEY0213B74 p29 uses 47 uH 500 mA",
+   "kind": "review",
+   "done": ""
+  },
+  {
+   "id": "ANA-SW-06",
+   "claim": "QON low level when IO5 pulls it through Q7 (R_on_Q7 0-2 kohm assumed)",
+   "source": "BQ25628 SLUSEG4C p16: VIL_QON 0.4 V max, VQON 5.0 V, RQON 250 kohm; ESP32-C5-MINI-1 v1.4 Table 6-3 p32: VOL 0.1 x VDD",
+   "kind": "calc",
+   "expr": "0.1*V33+VQON/RQON*R_on_Q7",
+   "max": 0.4,
+   "unit": "V"
+  },
+  {
+   "id": "ANA-CO-01",
+   "claim": "for when fitted (CO read-out is DNP on 3.1): U22 supply VDD_BAK (U9 2.8 V +-1.5 %) inside the LMP91002 range",
+   "source": "TPS7A02 SBVS277C p1 (2.8 V, +-1.5 %); design/parts/LMP91002SDX/part.md: SNIS163B p4 supply 2.7-3.6 V",
+   "kind": "calc",
+   "expr": "VDD_BAK",
+   "min": 2.7,
+   "max": 3.6,
+   "unit": "V"
+  },
+  {
+   "id": "ANA-CO-02",
+   "claim": "for when fitted (CO read-out is DNP on 3.1): U23 supply VDD_BAK inside the ADS1115 range",
+   "source": "design/parts/ADS1115IDGSR/part.md: SBAS444E p4 supply 2.0-5.5 V",
+   "kind": "calc",
+   "expr": "VDD_BAK",
+   "min": 2.0,
+   "max": 5.5,
+   "unit": "V"
+  },
+  {
+   "id": "ANA-CO-03",
+   "claim": "for when fitted (CO read-out is DNP on 3.1): largest AIN1 - AIN3: 100 ppm x 45 nA/ppm x 1.43 (50 C) x 120k, against the PGA's full scale",
+   "source": "ES1-CO-100-01 V1.4 PDF p2 (30 +- 15 nA/ppm, 0-100 ppm), PDF p4 temperature curve (25 vs 17.5 nA/ppm at 50 / 20 C); R-V3-17 (+-2.048 V)",
+   "kind": "calc",
+   "expr": "C_max_ppm*S_max*k_hot*RF_TIA",
+   "max": 2.048,
+   "unit": "V"
+  },
+  {
+   "id": "ANA-CO-04",
+   "claim": "for when fitted (CO read-out is DNP on 3.1): largest VOUT (zero + signal) as a share of VDD_BAK",
+   "source": "design/parts/ADS1115IDGSR/part.md: SBAS444E p4 analog inputs GND to VDD operating",
+   "kind": "calc",
+   "expr": "(zero_frac*VDD_BAK+C_max_ppm*S_max*k_hot*RF_TIA)/VDD_BAK",
+   "max": 1,
+   "unit": ""
+  },
+  {
+   "id": "ANA-CO-05",
+   "claim": "for when fitted (CO read-out is DNP on 3.1): one ADC LSB in ppm at the lowest sensitivity (15 nA/ppm at 20 C, x 0.44 at -10 C)",
+   "source": "ES1-CO-100-01 V1.4 PDF p2: resolution 0.1 ppm (16-bit ADC); PDF p4 temperature curve (7.7 vs 17.5 nA/ppm at -10 / 20 C; -10 C from SPEC-SHEET.md section 11); R-V3-17 (62.5 uV LSB)",
+   "kind": "calc",
+   "expr": "LSB_ADC/(RF_TIA*S_min*k_cold)",
+   "max": 0.1,
+   "unit": "ppm"
+  },
+  {
+   "id": "ANA-CO-06",
+   "claim": "for when fitted (CO read-out is DNP on 3.1): reading noise 0.1-10 Hz from the LMP91002: 0.02-0.87 ppm pp at 30 nA/ppm, up to 3.9 at 15 nA/ppm and -10 C, over a sensor capacitance of 10 uF-10 mF (afe_sim.txt)",
+   "source": "LMP91002 input noise (SNIS163B): NOT ON FILE (only part.md extracts); ES1 double-layer capacitance not in V1.4",
+   "kind": "review",
+   "done": ""
+  },
+  {
+   "id": "ANA-CO-07",
+   "claim": "for when fitted (CO read-out is DNP on 3.1): 90 % response of AIN1 - AIN3 to a 10 ppm step (Cdl 100 uF assumed)",
+   "source": "ES1-CO-100-01 V1.4 PDF p2: T90 < 30 s (the read-out must not be slower than the sensor)",
+   "kind": "sim",
+   "bench": "co_afe.cir",
+   "meas": "t90",
+   "max": 30,
+   "unit": "s"
+  },
+  {
+   "id": "ANA-CO-08",
+   "claim": "for when fitted (CO read-out is DNP on 3.1): a 150 mV Pack+ dip through U9 at 30 dB PSRR (assumed), on AIN1 - AIN3, in ppm at the lowest sensitivity",
+   "source": "ES1-CO-100-01 V1.4 PDF p2: resolution 0.1 ppm; TPS7A02 SBVS277C p6 (PSRR 55 dB at 1 kHz)",
+   "kind": "sim",
+   "bench": "co_afe.cir",
+   "meas": "dip_ppm",
+   "max": 0.1,
+   "unit": "ppm"
+  },
+  {
+   "id": "ANA-CO-09",
+   "claim": "for when fitted (CO read-out is DNP on 3.1): I2C rise time with U22 and U23 on the bus (R-V3-51 bus 154 pF + 2 pins x 10 pF)",
+   "source": "NXP UM10204 rev 6 Table 10: t_r 1000 ns (Standard mode; the LMP91002 is a 100 kHz part, part.md p7); R-V3-51 bus capacitance",
+   "kind": "calc",
+   "expr": "0.8473*R26*(Cbus_max+2*Cpin_max)",
+   "max": "1u",
+   "unit": "s"
+  },
+  {
+   "id": "ANA-CO-10",
+   "claim": "for when fitted (CO read-out is DNP on 3.1): surface leakage from VDD_BAK (U22.11, 0.131 mm on F.Cu, co_we_clearance.json) into WE, 1-19 Gohm assumed, in ppm at the lowest sensitivity",
+   "source": "ES1-CO-100-01 V1.4 PDF p2: resolution 0.1 ppm, PDF p4 sensitivity at -10 C",
+   "kind": "calc",
+   "expr": "(VDD_BAK-zero_frac*VDD_BAK)/R_leak/(S_min*k_cold)",
+   "max": 0.1,
+   "unit": "ppm"
+  },
+  {
+   "id": "ANA-TH-01",
+   "claim": "U5 BQ25628 junction at the input limit, 45 C ambient (0.79 W, parts_budget.py)",
+   "source": "BQ25628 SLUSEG4C p11: TREG 120 C; p8: RthJA 60.1 C/W; SPEC-SHEET.md section 11 (45 C)",
+   "kind": "calc",
+   "expr": "Ta_chg+P_U5*theta_U5",
+   "max": 120,
+   "unit": "C"
+  },
+  {
+   "id": "ANA-TH-02",
+   "claim": "U5 junction with the board's own mean rise while charging (14-23 K)",
+   "source": "BQ25628 SLUSEG4C p11: TREG 120 C (charge current folds back above it); p8 RthJA",
+   "kind": "calc",
+   "expr": "Ta_chg+rise_chg+P_U5*theta_U5",
+   "max": 120,
+   "unit": "C"
+  },
+  {
+   "id": "ANA-TH-03",
+   "claim": "U8 TPS63802 junction at 0.81 A out, a 3.0 V cell, 50 C (0.30 W)",
+   "source": "TPS63802 SLVSEU9D p5: TJ 125 C operating, RthJA 81 C/W",
+   "kind": "calc",
+   "expr": "Ta_bat+rise_bat+P_U8*theta_U8",
+   "max": 125,
+   "unit": "C"
+  },
+  {
+   "id": "ANA-TH-04",
+   "claim": "U19 LM66200 junction at 1.13 A (84 mW)",
+   "source": "LM66200 SLVSG04 p4: TA 125 C (TJ internally limited), RthJA 111.5 C/W; p5 RON 66 mOhm",
+   "kind": "calc",
+   "expr": "Ta_bat+rise_bat+P_U19*theta_U19",
+   "max": 125,
+   "unit": "C"
+  },
+  {
+   "id": "ANA-TH-05",
+   "claim": "Q3 / Q6 CSD83325L junction at the 2 A charge (68 mW each), with the board's rise",
+   "source": "CSD83325L SLPS494C p1: TJ 150 C; p3: RthJA 150 C/W (minimum copper); RS1S2(on) 13 mOhm max x 1.3 hot (assumed)",
+   "kind": "calc",
+   "expr": "Ta_chg+rise_chg+P_Q3*theta_Q3",
+   "max": 150,
+   "unit": "C"
+  },
+  {
+   "id": "ANA-TH-06",
+   "claim": "U4 module ambient while charging: 45 C + the board's mean rise",
+   "source": "ESP32-C5-MINI-1 datasheet v1.4 Table 6-2 p32: operating ambient 85 C",
+   "kind": "calc",
+   "expr": "Ta_chg+rise_chg",
+   "max": 85,
+   "unit": "C"
+  },
+  {
+   "id": "ANA-TH-07",
+   "claim": "U10 SGP41 ambient while charging: 45 C + the board's mean rise",
+   "source": "SPEC-SHEET.md section 11: SGP41 -10 to 50 C (SGP41 datasheet v1.0)",
+   "kind": "calc",
+   "expr": "Ta_chg+rise_chg",
+   "max": 50,
+   "unit": "C"
+  },
+  {
+   "id": "ANA-TH-08",
+   "claim": "U16 S12 ambient while charging: 45 C + the board's mean rise",
+   "source": "SPEC-SHEET.md section 11: S12 works from -10 to 60 C (PSP15871)",
+   "kind": "calc",
+   "expr": "Ta_chg+rise_chg",
+   "max": 60,
+   "unit": "C"
+  },
+  {
+   "id": "ANA-TH-09",
+   "claim": "U6 buzzer ambient while charging",
+   "source": "HYG-8503A spec 2021-08-22 (documents/misc) p2: operating -30 to +80 C",
+   "kind": "calc",
+   "expr": "Ta_chg+rise_chg",
+   "max": 80,
+   "unit": "C"
+  },
+  {
+   "id": "ANA-TH-10",
+   "claim": "F1 at the sustained 1.89 A input against its hold current at the local 68 C (45 C + 23 K)",
+   "source": "R-V3-50: BHFUSE BSMD1206L p3 hold 2.45 A at 60 C, 2.10 A at 70 C (interpolated 2.18 A at 68 C)",
+   "kind": "calc",
+   "expr": "I_IN_SUST/hold_F_68C",
+   "max": 1,
+   "unit": ""
+  },
+  {
+   "id": "ANA-TH-11",
+   "claim": "F2 at the 2 A charge against its hold current at the local 68 C",
+   "source": "R-V3-50: BHFUSE BSMD1206L p3",
+   "kind": "calc",
+   "expr": "I_CHG/hold_F_68C",
+   "max": 1,
+   "unit": ""
+  },
+  {
+   "id": "ANA-TH-12",
+   "claim": "Q4 SS8050 junction while buzzing: 15 mW nominal, 109 mW out of saturation (buzzer_sweep.txt)",
+   "source": "SS8050 datasheet (RthJA, TJ max): NOT ON FILE in documents/",
+   "kind": "review",
+   "done": ""
+  },
+  {
+   "id": "ANA-TH-13",
+   "claim": "L1, L2, L3, R32, Q1, D3-D6: current and temperature ratings",
+   "source": "datasheets NOT ON FILE in documents/ (parts_budget.py uses LCSC descriptions for L1 and R32 only)",
+   "kind": "review",
+   "done": ""
+  },
+  {
+   "id": "ANA-TH-14",
+   "claim": "Low-power fitted ICs (U3, U7, U9, U12-U15, U17, U18, U25, U26, D7, D8) stay at the local ambient",
+   "source": "parts_budget.txt junction table (each part's RthJA and limit with its page); U13 SPL07 and U18 TAU1113 limits not read",
+   "kind": "review",
+   "done": "analog-discretes agent 2026-11-30, parts_budget.txt: each dissipates under 4 mW (U17 1 mA assumed, U3 120 uA assumed), so TJ is within 0.3 K of the local ambient, 59-68 C while charging at 45 C; the read limits are 85 C or more (U3, U17 85 C; U9, U15 125 C; U25 105 C; U7 150 C)"
+  },
+  {
+   "id": "ANA-TH-15",
+   "claim": "for when fitted (CO read-out is DNP on 3.1): U11 ES1 ambient while charging: 45 C + the board's mean rise",
+   "source": "ES1-CO-100-01 V1.4 PDF p2: operating -40 to +55 C",
+   "kind": "calc",
+   "expr": "Ta_chg+rise_chg",
+   "max": 55,
+   "unit": "C"
+  }
+ ]
+}

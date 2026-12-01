@@ -1,0 +1,42 @@
+CHARGE  USB1 to F1                          2.27 A     4.0 mV     1.8 mOhm     8.5 mW | run F 0.60 mm 1.13 A 4.3 mm: 0.3 K
+CHARGE  VBUS: F1 to charger                 2.27 A    15.0 mV     6.6 mOhm    34.0 mW | via 0.3 0.75 A, IPC 2 K
+CHARGE  SW: charger to L1                   2.95 A     5.4 mV     1.8 mOhm    16.1 mW | via 0.35 1.16 A, IPC 5 K
+CHARGE  SYS: L1 to charger and U19          2.95 A    14.8 mV     5.0 mOhm    19.3 mW | run F 0.20 mm 1.40 A 0.4 mm: 0.0 K | neck F 0.20 mm 1.40 A 0.4 mm: IPC 42 K, at most 0.0 K | via 0.3 0.64 A, IPC 2 K
+CHARGE  Pack+: charger to Q3                2.00 A    25.3 mV    12.7 mOhm    50.6 mW | run F 0.40 mm 1.58 A 0.9 mm: 0.1 K | neck F 0.40 mm 1.58 A 0.9 mm: IPC 18 K, at most 0.1 K | via 0.3 0.74 A, IPC 2 K
+CHARGE  BAT+_RS: Q3 to R8                   2.00 A     9.3 mV     4.6 mOhm    18.6 mW | run F 0.30 mm 0.83 A 0.8 mm: 0.0 K | neck F 0.45 mm 1.35 A 0.2 mm: IPC 10 K, at most 0.0 K | via 0.3 0.89 A, IPC 3 K
+CHARGE  BAT+: R8 to cell contact            2.00 A     7.8 mV     3.9 mOhm    15.5 mW | run B 1.25 mm 2.00 A 9.5 mm: 4.6 K | via 0.3 0.40 A, IPC 1 K
+CHARGE  BT1-: cell contact to F2            2.00 A     0.4 mV     0.2 mOhm     0.7 mW | run F 1.20 mm 2.00 A 0.4 mm: 0.0 K
+CHARGE  CELL-: F2 to Q6                     2.00 A     1.4 mV     0.7 mOhm     2.9 mW
+CHARGE  BAT-: Q6 to the net tie             2.00 A     0.5 mV     0.2 mOhm     0.9 mW | via 0.3 0.00 A, IPC 0 K
+CHARGE  VBUS: F1 to R35 (option, 1 A)       1.00 A    65.1 mV    65.1 mOhm    65.1 mW | run 2 0.80 mm 1.00 A 45.1 mm: 38.0 K | neck 2 0.80 mm 1.00 A 45.1 mm: IPC 38 K, at most 76.8 K | via 0.3 1.00 A, IPC 4 K
+CHARGE  PMID: charger to Q1                 0.08 A     2.3 mV    28.4 mOhm     0.2 mW | via 0.3 0.08 A, IPC 0 K
+CHARGE  +5V: Q1 to CN1                      0.08 A     0.1 mV     1.1 mOhm     0.0 mW
+
++3.3V load 929 mA (50 mA of it behind U25). BATTERY case: battery-side copper 22 mOhm, U8 input 1.32 A at 2.58 V, SPS30 boost 0.15 A, cell 1.47 A. CHARGE case: coil 2.95 A
+
+BATTERY SYS: charger to U19                 1.47 A    21.8 mV    14.8 mOhm    29.1 mW | run F 0.20 mm 1.03 A 0.4 mm: 0.0 K | neck F 0.20 mm 1.03 A 0.4 mm: IPC 21 K, at most 0.0 K | via 0.3 0.90 A, IPC 3 K
+BATTERY U19 to R32                          1.32 A     1.5 mV     1.1 mOhm     2.0 mW
+BATTERY R32 to U8 VIN                       1.32 A     3.2 mV     2.5 mOhm     4.3 mW | via 0.3 0.00 A, IPC 0 K
+BATTERY U8 to L2 (L1 pin)                   1.32 A     2.0 mV     1.5 mOhm     2.7 mW | run F 0.45 mm 1.32 A 1.0 mm: 0.0 K | neck F 0.30 mm 1.32 A 0.3 mm: IPC 19 K, at most 0.0 K
+BATTERY L2 to U8 (L2 pin)                   1.32 A     2.1 mV     1.6 mOhm     2.7 mW | run F 0.45 mm 1.32 A 1.0 mm: 0.0 K | neck F 0.30 mm 1.32 A 0.3 mm: IPC 19 K, at most 0.0 K
+BATTERY +3.3V: U8 to every load             0.93 A     5.1 mV     5.5 mOhm     3.3 mW | run F 0.20 mm 0.32 A 0.6 mm: 0.0 K | via 0.3 0.32 A, IPC 0 K
+BATTERY +3.3V: U8 to U4 alone               0.43 A     2.1 mV     4.9 mOhm     0.9 mW | run F 0.20 mm 0.32 A 0.6 mm: 0.0 K | via 0.3 0.32 A, IPC 0 K
+        drop at each +3.3V load, all on (mV): L3.1 5.1, LED3.1 4.9, U20.40 4.8, FPC1.16 4.6, FPC1.15 4.6, LED2.1 4.3, LED4.1 4.2, CN2.1 4.2, LED1.1 4.1, U4.3 3.5, U25 3.2, U6.1 3.2, JP7.1 2.9, U26.4 2.8, JP8.1 1.5, U15.9 0.8, U8 -0.0
+BATTERY +3.3V: U8 to U25 alone              0.05 A     0.6 mV    11.1 mOhm     0.0 mW | via 0.15 0.05 A, IPC 0 K
+BATTERY +3.3V: U8 to U6 (buzzer) alone      0.25 A     1.4 mV     5.6 mOhm     0.4 mW | via 0.3 0.25 A, IPC 0 K
+BATTERY VDD_SW: U25 to the jumpers          0.05 A     1.4 mV    27.5 mOhm     0.0 mW | via 0.3 0.05 A, IPC 0 K
+BATTERY VDD_SW: U25 to JP5 (GNSS) alone     0.02 A     1.3 mV    61.0 mOhm     0.0 mW | via 0.3 0.02 A, IPC 0 K
+BATTERY VDD_SGP: JP1 to U10                 0.01 A     0.1 mV    10.3 mOhm     0.0 mW
+BATTERY VDD_SHT: JP2 to U12                 0.00 A     0.0 mV     7.4 mOhm     0.0 mW
+BATTERY VDD_SPL: JP3 to U13                 0.00 A     0.0 mV     6.2 mOhm     0.0 mW
+BATTERY VDD_S12: JP4 to U16                 0.02 A     0.2 mV     8.4 mOhm     0.0 mW | via 0.3 0.02 A, IPC 0 K
+BATTERY VDD_GPS: JP5 to U18                 0.02 A     1.0 mV    46.2 mOhm     0.0 mW | via 0.3 0.02 A, IPC 0 K
+        S12 supply chain, DC, mV: U8 to U25.4, all on 3.22; U25 on-resistance (R_U25 at I_SW) 4.27; VDD_SW U25 to JP4.1, all switched on 0.35; JP4 bridge 0.02; VDD_S12 JP4.2 to U16.2 0.17; total 8.03
+BATTERY VDD_EXP: JP7 to U17                 0.00 A     0.0 mV     3.6 mOhm     0.0 mW
+BATTERY VDD_ACC: JP8 to U14                 0.00 A     0.0 mV     6.6 mOhm     0.0 mW
+BATTERY VDD_CN3: JP6 to CN3 (per 0.1 A)     0.10 A     0.7 mV     6.8 mOhm     0.1 mW
+BATTERY VDD_BAK: U9 to U18                  0.00 A     0.4 mV   381.8 mOhm     0.0 mW | via 0.2 0.00 A, IPC 0 K
+BATTERY Buzzer: U6 to Q4                    0.25 A     1.5 mV     6.1 mOhm     0.4 mW
+BATTERY Pack+: Q3 to U9 (GNSS backup LDO)   0.00 A     0.0 mV    12.7 mOhm     0.0 mW | via 0.3 0.00 A, IPC 0 K
+BATTERY GND: every return to the net tie    1.47 A     2.7 mV     1.8 mOhm     4.0 mW | via 0.3 0.53 A, IPC 1 K
+CHARGE  GND: cell and loads back to USB     3.03 A     6.6 mV     2.2 mOhm    15.8 mW | run F 0.50 mm 0.89 A 0.7 mm: 0.0 K | via 0.3 0.89 A, IPC 3 K

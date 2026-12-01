@@ -1,0 +1,22 @@
+* VDD_SW turn-off, case a, with the SHT4x heater at its 100 mA maximum (v7.3 p9) as the hardest load to stop.
+* EN_SW released at 1 ms (rail on), driven low by U17 P6 at 20 ms. Trace inductance L_path_sw included.
+.include load-switch.values.inc
+.include tps27081a.lib
+.param I_sht_heat=0.1
+.include lsw_rail.inc
+.include lsw_switch.inc
+.include lsw_loads_a.inc
+Rleak far 0 {R_leak_sw}
+Vp6 p6ctl 0 PWL(0 1 1m 1 1.001m 0 20m 0 20.001m 1)
+Bneg dneg 0 V = v(sw)-v(r2pin)
+Bpq pq 0 V = (v(vin25i)-v(sw))*i(Vsense25)
+.ic v(sw)=0 v(fa)=0 v(far)=0 v(sgp)=0 v(sgpv)=0 v(sht)=0 v(spl)=0 v(s12)=0 v(gps)=0 v(cn3)=0
+.tran 2u 90m 0 5u
+.meas tran toff_a TRIG v(en) VAL=1.0 FALL=1 TARG v(sw) VAL=2.9772 FALL=1
+.meas tran vsw_90ms FIND v(sw) AT=89.9m
+.meas tran vneg_mag PARAM='-vneg_off'
+.meas tran vneg_off MIN v(dneg) FROM=20m TO=90m
+.meas tran ipk_off MAX i(Vsense25) FROM=20m TO=90m
+.meas tran pq_pk_off MAX v(pq) FROM=20m TO=90m
+.meas tran eq_off INTEG v(pq) FROM=20m TO=90m
+.end

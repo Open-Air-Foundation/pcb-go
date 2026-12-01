@@ -1,0 +1,28 @@
+* TPS27081A behavioral model (U25), built from TI SLVSBE9E (June 2015), documents/power/.
+* Not TI's model: no vendor model was fetched (BRIEF rules). Basis of each element:
+*   Q1 PFET  level-1, VTO -0.486 V, KP 9.03 A/V^2: fitted to RQ1(on) typ, p5
+*            (44 mOhm at VGS -3.0 V and 155 mOhm at VGS -1.2 V; it then gives 84 mOhm at -1.8 V
+*            against 82 typ, 55 at -2.5 V against 50 typ). KP1 is scaled by 44/77 for the max column.
+*   Q2 NMOS  level-1, VTO 0.0906 V, KP 1.35e-3 A/V^2: fitted so that the standard circuit of
+*            Table 2 p11 (R1 10k, R2 1k, C1 1 uF, CLOAD 10 uF, ON/OFF stepped to VIN) gives
+*            3.68 ms at VIN 1.2 V and 1.44 ms at VIN 5 V. The 3.3 V entry (1.89 ms) is held out:
+*            lsw_calib.cir checks it (LSW-01). Q2 sets the slew: it is a source follower into R2
+*            during the plateau, so its VGS at the working current matters, and at R2 = 10k the
+*            current is ten times lower than in Table 2.
+*   Cgs, Cgd of Q1: 500 pF and 100 pF, assumed (not in the datasheet). Rise time moves < 0.5 %
+*            between 100 pF/30 pF and 1.5 nF/400 pF (checked with cal_fit.py).
+*   body diode VOUT->VIN: IS 1e-12, N 1.2: 0.84 V at 0.6 A, under VFSD max 1 V at 0.6 A (p5).
+*   off-state leakage VIN->VOUT: parameter IOFF (p5 gives it only for R1 = 10 kOhm).
+* Pins: VIN VOUT ONOFF R1C1 R2 (pins 4, 2/3, 5, 6, 1).
+.subckt TPS27081A vin vout onoff r1c1 r2 params: KP1=9.03 IOFF=0
+M1 vout r1c1 vin vin PQ1_U25 W=1 L=1
+.model PQ1_U25 PMOS LEVEL=1 VTO=-0.486 KP={KP1} LAMBDA=0.01 IS=1e-18
+Cgs vin r1c1 500p
+Cgd vout r1c1 100p
+Dbody vout vin DBODY_U25
+.model DBODY_U25 D IS=1e-12 N=1.2 RS=0.05
+M2 r1c1 onoff r2 r2 NQ2_U25 W=1 L=1
+.model NQ2_U25 NMOS LEVEL=1 VTO=0.0906 KP=1.35e-3 LAMBDA=0.02 IS=1e-18
+Ioff vin vout {IOFF}
+Ron_lk onoff r2 1G
+.ends TPS27081A

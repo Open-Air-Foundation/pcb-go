@@ -1,0 +1,83 @@
+* +3.3V start-up (U8 TPS63802 soft start), the switched rail VDD_SW (U25), and U4's CHIP_PU (/EN)
+* held low by the watchdog U7 (TPL5010 RSTn, open drain) with R31 100K and C33 500 pF.
+* Case: cell put in, no USB. Time zero = U8 input above its UVLO and EN thresholds (EN tied to VIN).
+*
+* Models (each one the least that answers the question; bases named):
+*  U8: after T_del (SLVSEU9D 8.5, Tdelay 321 us typ) the switch current limit ramps from zero
+*      (SLVSEU9D 9.3.5). Modelled as an average output current S_ss*(t-T_del) into the rail until
+*      the rail reaches V_set, then ideal regulation. S_ss is fitted to SLVSEU9D Figure 10-30
+*      (VOUT 0 -> 3.3 V in 123 us with one 22 uF 0603 6.3 V output capacitor, 10-22 uF effective):
+*      S = 2*C*V/t^2 = 4.4 to 9.6 kA/s. Not a loop model: it cannot show overshoot or ringing.
+*  +3.3V rail: one capacitor C_3v3 (effective value after DC bias, assumed; see summary.md) and a
+*      resting load R_sleep (assumed).
+*  U25 + VDD_SW: output follows VIN with a linear rise of t_rise_sw/0.8 (10-90 % = t_rise_sw,
+*      TPS27081A SLVSBE9E Eq. 3, as R-V3-39) once ON/OFF (EN_SW, R33 from +3.3V into C_ensw)
+*      exceeds V_on_sw (SLVSBE9E Eq. 5) and VIN > 1 V (SLVSBE9E 7.4.1). U17 P6 is an input after
+*      its power-on reset (SCPS192E Table 8-8), so only R33 sets EN_SW.
+*  U7: RSTn is a 300 ohm switch to ground (VOL 0.3 V at 1 mA, SNAS651A 7.5) from the moment +3.3V
+*      passes V_por_tpl until t_rext + t_rstn later (SNAS651A 8.3.3 and Figure 9: low during POR
+*      and the reading of REXT, then tRSTn). V_por_tpl is not in SNAS651A: assumed. Below it RSTn
+*      is taken as open (worst case: EN then follows +3.3V through R31).
+*  A second copy of the rail (node vddf) runs the fast corner: C_3v3_min, S_ss_max.
+*  A third copy (node en_rc) has R31/C33 without U7, to show what the RC alone would do.
+.include boot-clocks.values.inc
+
+* ---- U8 and the +3.3V rail, nominal
+Bconv 0 vdd I = min(S_ss*max(time-T_del,0), max((V_set-V(vdd))/1m, -5))
+C3v3 vdd 0 {C_3v3} ic=0
+Rsl vdd 0 {R_sleep}
+
+* ---- the same, fast corner
+Bconvf 0 vddf I = min(S_ss_max*max(time-T_del,0), max((V_set-V(vddf))/1m, -5))
+C3v3f vddf 0 {C_3v3_min} ic=0
+Rslf vddf 0 {R_sleep}
+
+* ---- EN_SW and VDD_SW (behavioural U25)
+R33 vdd ensw {R33}
+Censw ensw 0 {C_ensw} ic=0
+Btsw 0 tsw I = u(V(ensw)-V_on_sw)*u(V(vdd)-1)
+Ctsw tsw 0 1 ic=0
+Bvsw vsw 0 V = V(vdd)*min(1, V(tsw)*0.8/t_rise_sw)
+Rvsw vsw 0 1meg
+
+* ---- U7 TPL5010 RSTn and the /EN node
+Btmr 0 tpor I = u(V(vdd)-V_por_tpl)
+Ctmr tpor 0 1 ic=0
+R31 vdd en {R31}
+C33 en 0 {C33} ic=0
+Cenp en 0 {C_en_pin} ic=0
+Cent en 0 {C_en_trace} ic=0
+Brst en 0 I = V(en)/R_on_rst*u(V(vdd)-V_por_tpl)*u(t_rext+t_rstn-V(tpor))
+
+* ---- R31/C33 alone (U7 not holding), for comparison only
+R31b vdd en_rc {R31}
+C33b en_rc 0 {C33} ic=0
+Cenpb en_rc 0 {C_en_pin} ic=0
+* CHIP_PU against VIH_nRST = 0.75 x VDD at each instant (positive: the chip sees EN high)
+Bdh den 0 V = V(en)-0.75*V(vdd)
+Bdr denrc 0 V = V(en_rc)-0.75*V(vdd)
+
+.tran 1u 0.6 0 4u uic
+
+* +3.3V crosses 2.8 V (module datasheet v1.4 Figure 4-2) and 3.0 V (Table 6-2 minimum)
+.meas tran t_vdd28 WHEN v(vdd)=2.8 RISE=1
+.meas tran t_vdd30 WHEN v(vdd)=3.0 RISE=1
+* ramp from the start of switching to 99 % of V_set (TCA6408A SCPS192E Table 10-1 tRT)
+.meas tran t_ramp TRIG v(vdd) VAL=1m RISE=1 TARG v(vdd) VAL='0.99*V_set' RISE=1
+.meas tran t_ramp_fast TRIG v(vddf) VAL=1m RISE=1 TARG v(vddf) VAL='0.99*V_set' RISE=1
+* CHIP_PU released: crosses VIH_nRST = 0.75 x VDD (Table 6-3) after U7 lets go
+.meas tran t_en_rel WHEN v(en)='0.75*V_set' RISE=1 FROM=10m
+.meas tran t_stbl_margin PARAM='t_en_rel-t_vdd28'
+* EN during the first millisecond, before U7 holds it (relative to VIL_nRST = 0.25 x VDD)
+.meas tran en_early_max MAX v(en) FROM=0 TO=2m
+* VDD_SW at 90 % of +3.3V, and how long before U4 leaves reset
+.meas tran t_vddsw90 WHEN v(vsw)='0.9*V_set' RISE=1
+.meas tran t_sw_before_boot PARAM='t_en_rel-t_vddsw90'
+* EN rise after release: 10 % to 90 %
+.meas tran t_en_rise TRIG v(en) VAL='0.1*V_set' RISE=1 FROM=10m TARG v(en) VAL='0.9*V_set' RISE=1 FROM=10m
+* R31/C33 alone: CHIP_PU above 0.75 x V(vdd) while +3.3V is still under 2.8 V?
+.meas tran t_en_rc WHEN v(denrc)=0 RISE=1 FROM={T_del+1u}
+.meas tran t_rc_margin PARAM='t_en_rc-t_vdd28'
+* the real EN node during the ramp: largest excess over 0.75 x VDD before U7 holds it
+.meas tran den_early_max MAX v(den) FROM={T_del+1u} TO=5m
+.end

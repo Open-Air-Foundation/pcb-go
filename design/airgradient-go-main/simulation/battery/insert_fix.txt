@@ -1,0 +1,6 @@
+insert_sweep.py --fixes: worst highest U3 pin over VSS (limit 5.5 V, SLUSBV9D 6.1) over L_cell 10-300 nH, L_ext and L_batm 15/60 nH, Q6 VGS(th) 0.7 V, cell 20 mOhm
+
+as built                                                re-insertion 5.988 V (VPWR/BAT 4.250), cold insertion 4.857 V
+C5, C10 tied to VPWR (after R9) instead of BAT+         re-insertion 4.355 V (VPWR/BAT 4.250), cold insertion 4.867 V
+C5, C10 tied to VSS instead of BAT+                     re-insertion 4.249 V (VPWR/BAT 4.249), cold insertion 4.839 V
+snubber 1 ohm + 2 x 1 uF in series, BAT+ to VSS at U3   re-insertion 4.930 V (VPWR/BAT 4.250), cold insertion 4.857 V

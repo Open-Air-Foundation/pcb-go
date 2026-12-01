@@ -1,0 +1,78 @@
+* VBUS hot-plug: a stiff 5 V source behind a USB-C cable switched onto the board at t = 0
+* GO main 3.1 (35a7ebf). Path from the netlist: USB1 VBUS (A4B9, B4A9) - F1 - VBUS (C12, C30, U5.18);
+* U5's reverse-blocking FET (RBFET) is off at plug-in, so PMID (C6, C3) charges through its body diode
+* (SLUSEG4C p20, p35: "propagation across the RBFET body diode"). Q1 is meant to be off (PMID_GD low for the
+* 30 ms of poor-source qualification, p16, p30), but its gate is only held by R15 + R16 to PMID: the bench
+* shows how far Q1 conducts while PMID steps up, and what reaches +5V (C20, C47, CN1 pin 1, the SPS30).
+* Models (every value from usb-input.values.inc; assumed figures are named there and swept by hotplug_sweep.py):
+*   source: ideal step to V_src in t_edge; cable: R_cable (VBUS + GND round trip) and L_cable in series;
+*   USB1 contacts R_usb1; F1 at its resistance R_F1 (R-V3-50: 0.002 to 0.013 ohm);
+*   capacitors: nominal x DC-bias factor k_*, with ESR and ESL; copper R and L from the board between parts;
+*   RBFET body diode and Q1 (SiA445EDJ, datasheet not on file) as a level-1 PMOS with fixed Cgs, Cgd;
+*   SPS30: input capacitance C_sps (not in its datasheet: assumed) and its idle current (p3: 330 uA typ).
+.include usb-input.values.inc
+
+Vsrc src 0 PWL(0 0 {t_edge} {V_src})
+Vin src a 0
+Rcab a b {R_cable}
+Lcab b c {L_cable}
+Rusb c d {R_usb1}
+Lusb_f1 d d1 {L_pcb_usb_f1}
+Rusb_f1 d1 f1a {R_pcb_usb_f1}
+RF1 f1a vb_f1 {R_F1}
+* C12 beside F1
+Rf1_c12 vb_f1 vb12 1m
+Lc12 vb12 c12a {ESL_C12}
+Rc12 c12a c12b {ESR_C12}
+Cc12 c12b 0 {C12*k_C12}
+* copper C12 to U5 pin 18
+Lvb vb12 vb1 {L_pcb_vbus}
+Rvb vb1 vbus {R_pcb_vbus}
+Lc30 vbus c30a {ESL_C30}
+Rc30 c30a c30b {ESR_C30}
+Cc30 c30b 0 {C30*k_C30}
+* U5 RBFET body diode VBUS -> PMID, converter off
+Drb vbus pmid DRB
+.model DRB D(Is=1e-11 N=1.05 Rs=0.03)
+Rq_u5 vbus 0 250k
+Lc6 pmid c6a {ESL_C6}
+Rc6 c6a c6b {ESR_C6}
+Cc6 c6b 0 {C6*k_C6}
+Cc3 pmid 0 {C3*k_C3}
+* copper PMID to Q1
+Lpm pmid pm1 {L_pcb_pmid}
+Rpm pm1 pmq {R_pcb_pmid}
+* gate network: R15 PMID to Q2 drain, R16 Q2 drain to Q1 gate; Q2 off (control at 0 V)
+R15 pmq nq2d {R15}
+R16 nq2d ng {R16}
+Sq2 nq2d 0 q2ctl 0 SWQ2
+Vq2 q2ctl 0 0
+.model SWQ2 SW(Ron={RON_Q2} Roff=1e10 Vt=1.5 Vh=0.2)
+* Q1: source PMID, drain +5V
+Mq1 n5q ng pmq pmq PQ1
+.model PQ1 PMOS(level=1 VTO={VTO_Q1} KP={KP_Q1} LAMBDA=0.01)
+Cgs1 ng pmq {CGS_Q1}
+Cgd1 ng n5q {CGD_Q1}
+Dq1 n5q pmq DQ1
+.model DQ1 D(Is=1e-12 N=1.0 Rs=0.02)
+* copper Q1 to C20, C47, CN1
+L5 n5q n51 {L_pcb_5v}
+R5 n51 p5v {R_pcb_5v}
+Lc20 p5v c20a {ESL_C20}
+Rc20 c20a c20b {ESR_C20}
+Cc20 c20b 0 {C20*k_C20}
+Cc47 p5v 0 {C47*k_C47}
+* SPS30 on CN1 (35 mm cable left out)
+Rsps_esr p5v sps1 0.05
+Csps sps1 0 {C_sps}
+Rsps p5v 0 {R_sps_idle}
+
+.tran 5n 2m 0 20n uic
+.meas tran v_vbus_pk MAX v(vbus)
+.meas tran v_pmid_pk MAX v(pmid)
+.meas tran v_5v_pk MAX v(p5v)
+.meas tran v_5v_end FIND v(p5v) AT=2m
+.meas tran i_in_pk MAX i(Vin)
+.meas tran q_in INTEG i(Vin) FROM=0 TO=2m
+.meas tran c_eq PARAM='q_in/V_src'
+.end

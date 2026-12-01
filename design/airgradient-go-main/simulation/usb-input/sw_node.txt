@@ -1,0 +1,15 @@
+SW node, U5 pin 16 to L1 pad 1, coil current 2.83 A, copper at 20 C
+  resistance 1.85 mOhm = 5 % of the coil's 35 mOhm; 5.2 mV, 14.8 mW
+  loss by part: F.Cu fill 0.3 mW, In2 fill 13.4 mW, vias 1.1 mW, tracks 0.0 mW
+  vias at U5: 7: (151.40, 117.17) drill 0.35 0.19 A, (152.22, 117.97) drill 0.15 0.12 A, (152.57, 117.97) drill 0.15 0.18 A, (151.40, 117.78) drill 0.35 0.69 A, (151.87, 117.97) drill 0.15 0.18 A, (151.40, 118.40) drill 0.35 1.11 A, (152.92, 117.97) drill 0.15 0.35 A
+  vias at L1: 5: (151.74, 122.01) drill 0.3 0.28 A, (152.53, 122.02) drill 0.3 0.31 A, (151.72, 121.22) drill 0.4 1.02 A, (151.74, 122.88) drill 0.3 0.13 A, (152.53, 121.22) drill 0.4 1.09 A
+  In2 island: outline 14.2 mm2, copper 12.3 mm2 (87 % of the outline); vias of other nets inside the outline: GND (152.40, 118.36), GND (152.04, 118.36), /QON (150.85, 117.53); tracks of other nets across it on that layer: none
+  SDA      routed copper to SW copper of its layer: 0.25 mm at (150.65, 120.45) on In2; over or under the island: 1.6 mm of track
+  SCL      routed copper to SW copper of its layer: 0.35 mm at (153.55, 120.35) on In2; over or under the island: 2.3 mm of track
+  CHG_INT  routed copper to SW copper of its layer: 0.25 mm at (150.65, 119.95) on In2; over or under the island: 1.7 mm of track
+
+  SW-01  resistance against the coil's (item 5: negligible)                   5 %                                        report
+  SW-02  vias at the SW pin (item 5: multiple; PWR-52: 1 A a via)             7 vias, 1.11 A in one                      FAIL
+  SW-03  vias at the coil (item 5: multiple; PWR-52: 1 A a via)               5 vias, 1.09 A in one                      FAIL
+  SW-04  vias and tracks of other signals in the island (item 5: a wide trace) 1 vias, 0 tracks                           FAIL
+  SW-05  SDA and SCL away from the SW node (item 8)                           SDA 0.25 mm, 1.6 mm over or under, SCL 0.35 mm, 2.3 mm over or under report

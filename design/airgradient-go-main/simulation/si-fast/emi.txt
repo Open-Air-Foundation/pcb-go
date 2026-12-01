@@ -1,0 +1,3 @@
+Radiated estimate at 3 m, worst harmonic 30-1000 MHz, case d (33 ohm, 1 ns), board loops only, all sections in phase:
+  SCLK 10 MHz (NAND clock on the shared bus): least margin to FCC Class B 3 m 32.1 dB at 390 MHz (13.9 dBuV/m); highest 13.9 dBuV/m at 390 MHz
+  MOSI 5 MHz toggle: least margin to FCC Class B 3 m 35.5 dB at 335 MHz (10.5 dBuV/m); highest 10.5 dBuV/m at 335 MHz

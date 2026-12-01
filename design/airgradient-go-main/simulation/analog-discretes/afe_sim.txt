@@ -1,0 +1,49 @@
+1. VOUT noise 0.1-10 Hz from the LMP91002 (3.4 uVpp at the sensor; SNIS163B not on file), by sensor capacitance:
+  C      10 uF, R   10 ohm: gain at 1 Hz      8, VOUT      76 uVpp = 0.02 ppm pp at 30 nA/ppm, 0.04 at 15, 0.10 at 15 and -10 C
+  C      10 uF, R  100 ohm: gain at 1 Hz      8, VOUT      76 uVpp = 0.02 ppm pp at 30 nA/ppm, 0.04 at 15, 0.10 at 15 and -10 C
+  C     100 uF, R   10 ohm: gain at 1 Hz     75, VOUT     676 uVpp = 0.19 ppm pp at 30 nA/ppm, 0.38 at 15, 0.85 at 15 and -10 C
+  C     100 uF, R  100 ohm: gain at 1 Hz     75, VOUT     584 uVpp = 0.16 ppm pp at 30 nA/ppm, 0.32 at 15, 0.74 at 15 and -10 C
+  C    1000 uF, R   10 ohm: gain at 1 Hz    601, VOUT    2139 uVpp = 0.59 ppm pp at 30 nA/ppm, 1.19 at 15, 2.70 at 15 and -10 C
+  C    1000 uF, R  100 ohm: gain at 1 Hz    455, VOUT    1392 uVpp = 0.39 ppm pp at 30 nA/ppm, 0.77 at 15, 1.76 at 15 and -10 C
+  C   10000 uF, R   10 ohm: gain at 1 Hz    990, VOUT    3121 uVpp = 0.87 ppm pp at 30 nA/ppm, 1.73 at 15, 3.94 at 15 and -10 C
+  C   10000 uF, R  100 ohm: gain at 1 Hz    569, VOUT    1848 uVpp = 0.51 ppm pp at 30 nA/ppm, 1.03 at 15, 2.33 at 15 and -10 C
+  RF Johnson 0.20 uVrms; one LSB 62.5 uV = 0.017 ppm (typ), 0.035 (min), 0.079 (min, -10 C)
+
+2. 10 ppm step and Pack+ dip (2 ms) through U9, read as AIN1 - AIN3:
+  Pack+ dip   20 mV, PSRR 30 dB -> VDD_BAK  0.632 mV; AIN1-AIN3 peak    5.02 uV (0.0063 ppm), over one conversion  -0.035 uV = 0.0000 ppm (15 nA/ppm at -10 C)
+  Pack+ dip   20 mV, PSRR 55 dB -> VDD_BAK  0.036 mV; AIN1-AIN3 peak    0.28 uV (0.0004 ppm), over one conversion  -0.002 uV = 0.0000 ppm (15 nA/ppm at -10 C)
+  Pack+ dip   60 mV, PSRR 30 dB -> VDD_BAK  1.897 mV; AIN1-AIN3 peak   15.07 uV (0.0190 ppm), over one conversion  -0.104 uV = 0.0001 ppm (15 nA/ppm at -10 C)
+  Pack+ dip   60 mV, PSRR 55 dB -> VDD_BAK  0.107 mV; AIN1-AIN3 peak    0.85 uV (0.0011 ppm), over one conversion  -0.006 uV = 0.0000 ppm (15 nA/ppm at -10 C)
+  Pack+ dip  150 mV, PSRR 30 dB -> VDD_BAK  4.743 mV; AIN1-AIN3 peak   37.68 uV (0.0476 ppm), over one conversion  -0.260 uV = 0.0003 ppm (15 nA/ppm at -10 C)
+  Pack+ dip  150 mV, PSRR 55 dB -> VDD_BAK  0.267 mV; AIN1-AIN3 peak    2.12 uV (0.0027 ppm), over one conversion  -0.015 uV = 0.0000 ppm (15 nA/ppm at -10 C)
+  step: 10 ppm (300 nA) moves AIN1-AIN3 36.0 mV, 90 % in 46 ms (sensor T90 < 30 s, ES1 V1.4 PDF p2); zero 0.560 V, VOUT 0.570 V
+  worst signal: 6.43 uA -> AIN1-AIN3 0.771 V of +-2.048 V, VOUT 1.340 V (rail 2.8 V)
+
+3. I2C with U22 and U23 fitted (R26/R30 4.7K +1 %):
+  98+2x5pF: 108 pF, rise 434 ns (1000 ns at 100 kHz, UM10204 Table 10); LMP91002 runs 10-100 kHz
+  154+2x5pF: 164 pF, rise 660 ns (1000 ns at 100 kHz, UM10204 Table 10); LMP91002 runs 10-100 kHz
+  98+2x10pF: 118 pF, rise 475 ns (1000 ns at 100 kHz, UM10204 Table 10); LMP91002 runs 10-100 kHz
+  154+2x10pF: 174 pF, rise 700 ns (1000 ns at 100 kHz, UM10204 Table 10); LMP91002 runs 10-100 kHz
+
+4. Surface leakage into WE (outer layers, copper within 0.5 mm):
+  F Net-(U22-C2)     0.127 mm, 0.00 V across 1e+09 ohm: 0.000 nA = 0.0000 ppm (30 nA/ppm), 0.0000 (15, -10 C)
+  F Net-(U22-C2)     0.127 mm, 0.00 V across 1e+10 ohm: 0.000 nA = 0.0000 ppm (30 nA/ppm), 0.0000 (15, -10 C)
+  F Net-(U22-C2)     0.127 mm, 0.00 V across 1e+11 ohm: 0.000 nA = 0.0000 ppm (30 nA/ppm), 0.0000 (15, -10 C)
+  F VDD_BAK          0.131 mm, 2.24 V across 1e+09 ohm: 2.240 nA = 0.0747 ppm (30 nA/ppm), 0.3394 (15, -10 C)
+  F VDD_BAK          0.131 mm, 2.24 V across 1e+10 ohm: 0.224 nA = 0.0075 ppm (30 nA/ppm), 0.0339 (15, -10 C)
+  F VDD_BAK          0.131 mm, 2.24 V across 1e+11 ohm: 0.022 nA = 0.0007 ppm (30 nA/ppm), 0.0034 (15, -10 C)
+  F Net-(U22-C1)     0.199 mm, 0.00 V across 1e+09 ohm: 0.000 nA = 0.0000 ppm (30 nA/ppm), 0.0000 (15, -10 C)
+  F Net-(U22-C1)     0.199 mm, 0.00 V across 1e+10 ohm: 0.000 nA = 0.0000 ppm (30 nA/ppm), 0.0000 (15, -10 C)
+  F Net-(U22-C1)     0.199 mm, 0.00 V across 1e+11 ohm: 0.000 nA = 0.0000 ppm (30 nA/ppm), 0.0000 (15, -10 C)
+  F /CO/CO_RE        0.210 mm, 0.00 V across 1e+09 ohm: 0.000 nA = 0.0000 ppm (30 nA/ppm), 0.0000 (15, -10 C)
+  F /CO/CO_RE        0.210 mm, 0.00 V across 1e+10 ohm: 0.000 nA = 0.0000 ppm (30 nA/ppm), 0.0000 (15, -10 C)
+  F /CO/CO_RE        0.210 mm, 0.00 V across 1e+11 ohm: 0.000 nA = 0.0000 ppm (30 nA/ppm), 0.0000 (15, -10 C)
+  F GND              0.280 mm, 0.56 V across 1e+09 ohm: 0.560 nA = 0.0187 ppm (30 nA/ppm), 0.0848 (15, -10 C)
+  F GND              0.280 mm, 0.56 V across 1e+10 ohm: 0.056 nA = 0.0019 ppm (30 nA/ppm), 0.0085 (15, -10 C)
+  F GND              0.280 mm, 0.56 V across 1e+11 ohm: 0.006 nA = 0.0002 ppm (30 nA/ppm), 0.0008 (15, -10 C)
+  B Net-(U3-REG25)   0.215 mm, 1.94 V across 1e+09 ohm: 1.940 nA = 0.0647 ppm (30 nA/ppm), 0.2939 (15, -10 C)
+  B Net-(U3-REG25)   0.215 mm, 1.94 V across 1e+10 ohm: 0.194 nA = 0.0065 ppm (30 nA/ppm), 0.0294 (15, -10 C)
+  B Net-(U3-REG25)   0.215 mm, 1.94 V across 1e+11 ohm: 0.019 nA = 0.0006 ppm (30 nA/ppm), 0.0029 (15, -10 C)
+  B VDD_BAK          0.492 mm, 2.24 V across 1e+09 ohm: 2.240 nA = 0.0747 ppm (30 nA/ppm), 0.3394 (15, -10 C)
+  B VDD_BAK          0.492 mm, 2.24 V across 1e+10 ohm: 0.224 nA = 0.0075 ppm (30 nA/ppm), 0.0339 (15, -10 C)
+  B VDD_BAK          0.492 mm, 2.24 V across 1e+11 ohm: 0.022 nA = 0.0007 ppm (30 nA/ppm), 0.0034 (15, -10 C)

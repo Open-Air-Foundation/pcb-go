@@ -1,0 +1,37 @@
+* VDD_SW off, case a, awake: what the always-on side pushes into the unpowered parts, and where the rail floats.
+* I2C idle (both lines released, high through R26/R30). 2 s run; measures over the last 0.5 s.
+.include load-switch.values.inc
+.include tps27081a.lib
+.include lsw_bf_a.inc
+
+* U0TXD idles high while awake (on from reset: chip v1.5 Table 2-1 'IE, OE'); driver assumed R_tx_drv
+Vtx bf txw 0
+Rtxd txw u0txd {R_tx_drv}
+R74 u0txd mcutx {R74_tx}
+Vd_u18_rxd mcutx d0 0
+D_u18_rxd d0 gps DESD
+Bpsht dpsht 0 V = max(v(sda),v(scl))-v(sht)
+Bps12 dps12 0 V = max(v(sda),v(scl))-v(s12)
+Bgio dgio 0 V = max(v(mcutx),v(mcurx))
+
+.tran 20u 2 0 20u uic
+.meas tran vsw_avg_a_awake AVG v(far) FROM=1.5 TO=2
+.meas tran vsw_min_a_awake MIN v(far) FROM=1.5 TO=2
+.meas tran vsw_max_a_awake MAX v(far) FROM=1.5 TO=2
+.meas tran ibf_a_awake AVG i(Vbf) FROM=1.5 TO=2
+.meas tran isda_a_awake AVG i(Vsda) FROM=1.5 TO=2
+.meas tran iscl_a_awake AVG i(Vscl) FROM=1.5 TO=2
+.meas tran itx_a_awake AVG i(Vtx) FROM=1.5 TO=2
+.meas tran irx_a_awake AVG i(Vrx) FROM=1.5 TO=2
+.meas tran itx_pk_a_awake MAX i(Vtx) FROM=1.5 TO=2
+.meas tran id_u10_a_awake MAX i(Vd_u10_sda) FROM=1.5 TO=2
+.meas tran id_u12_a_awake MAX i(Vd_u12_sda) FROM=1.5 TO=2
+.meas tran id_u13_a_awake MAX i(Vd_u13_sda) FROM=1.5 TO=2
+.meas tran id_u16_a_awake MAX i(Vd_u16_sda) FROM=1.5 TO=2
+.meas tran id_u18_a_awake MAX i(Vd_u18_rxd) FROM=1.5 TO=2
+.meas tran vpin_sht_a_awake MAX v(dpsht) FROM=1.5 TO=2
+.meas tran vpin_s12_a_awake MAX v(dps12) FROM=1.5 TO=2
+.meas tran vgio_a_awake MAX v(dgio) FROM=1.5 TO=2
+.meas tran sda_min_a_awake MIN v(sda) FROM=1.5 TO=2
+.meas tran sda_margin_a_awake PARAM='sda_min_a_awake-0.75*V33_src'
+.end

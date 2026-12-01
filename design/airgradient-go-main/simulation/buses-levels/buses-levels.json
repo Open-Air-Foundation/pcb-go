@@ -1,0 +1,779 @@
+{
+ "block": "buses-levels",
+ "board": "GO main 3.1, branch v3-fixed-parts, commit 35a7ebf, board sha1 8c3e6696",
+ "values": {
+  "R26": "4.7K 1%",
+  "R30": "4.7K 1%",
+  "R31": "100K 1%",
+  "R33": "1M 1%",
+  "R38": "100K 1%",
+  "R60": "100K 1%",
+  "R61": "100K 1%",
+  "R62": "100K 1%",
+  "R74": "499R 1%",
+  "R75": "499R 1%",
+  "R76": "100K 1%",
+  "R77": "10K 1%",
+  "R38T": "100K 1%",
+  "V_3V3": "3.31 2%",
+  "V_EXP": "3.31 2%",
+  "V_ACC": "3.31 2%",
+  "V_GPS": "3.31 2%",
+  "V_U7": "3.31 2%",
+  "V_TOUCH": "3.31 2%",
+  "V_SSD": "3.31 2%",
+  "V_SHT_on": "3.31 2%",
+  "V_SHT_off": 0,
+  "Cpin_U4_lo": "2p",
+  "Cpin_U4_hi": "4p",
+  "Cpin_U17_SCL_lo": "6p",
+  "Cpin_U17_SCL_hi": "7p",
+  "Cpin_U17_SDA_lo": "7p",
+  "Cpin_U17_SDA_hi": "8p",
+  "Cpin_U17_P_hi": "8.5p",
+  "Cpin_dflt_lo": "5p",
+  "Cpin_dflt_hi": "10p",
+  "Cpin_U15_lo": "1.7p",
+  "Cpin_U15_hi": "3.4p",
+  "Cpin_CAP1203_lo": "5p",
+  "Cpin_CAP1203_hi": "10p",
+  "Cpin_SPS30_lo": "5p",
+  "Cpin_SPS30_hi": "10p",
+  "Cpin_gnss_hi": "10p",
+  "C_cable_lo": "1.5p",
+  "C_cable_hi": "4p",
+  "R_on_U15": 8,
+  "Ron_gauge": 400,
+  "R_esp_ol": 17.7,
+  "Ileak_SDA_max": "69.45u",
+  "I_iz_gnss": "1u",
+  "IIH_esp": "50n",
+  "VOH_gnss": 2.64,
+  "VOL_gnss": 0.4,
+  "I_lk_int_tca": "1u",
+  "Ibias_bq_int": "1u",
+  "IIH_tca_p": "1u",
+  "VOL_bq_int": 0.3,
+  "Ileak_cap1203": "5u",
+  "I_rstn_lk": "1n",
+  "I_en_esp": "50n",
+  "VIH_onoff": 1.0,
+  "VIL_onoff": 0.2,
+  "R_P_ol": 31.25,
+  "R_P_oh": 50,
+  "IIH_tmux_en": "1u",
+  "I_ssd_in": "1u",
+  "II_tca_rst": "0.1u",
+  "VQON": 5.0,
+  "RQON": "250K",
+  "R_q7": 1,
+  "R_sa0_pu": "23.1K",
+  "t_INT": "256u",
+  "t_iv": "4u",
+  "R_SW_OFF": "20.6K",
+  "R_SW_OFF_GNSS": 125,
+  "UART_HIGH": 0,
+  "R_esp_drv": 35,
+  "R_gnss_drv": 125,
+  "R_bq_int": 60,
+  "R_tca_int": 133,
+  "C_rail_SW": "13.4u",
+  "C_CHG_INT_hi": "13.83p",
+  "C_EN_SW_hi": "12.82p",
+  "C_EXP_INT_hi": "6.481p",
+  "C_EXP_RST_hi": "4.489p",
+  "C_INT_hi": "8.082p",
+  "C_MCU_RX_hi": "12.25p",
+  "C_MCU_TX_hi": "11.21p",
+  "C_U0RXD_hi": "7.015p",
+  "C_U0TXD_hi": "7.016p",
+  "C_cu_SCL_hi": "43.43p",
+  "C_cu_SCL_lo": "36.26p",
+  "C_cu_SDA_hi": "42.31p",
+  "C_cu_SDA_lo": "35.36p",
+  "C_pad_SCL_hi": "2.4p",
+  "C_pad_SCL_lo": "0.8p",
+  "C_pad_SDA_hi": "2.4p",
+  "C_pad_SDA_lo": "0.8p",
+  "C_pm_SCL_hi": "0.594p",
+  "C_pm_SCL_lo": "0.348p",
+  "C_pm_SDA_hi": "0.723p",
+  "C_pm_SDA_lo": "0.456p",
+  "C_touch_cu_SCL_hi": "3.962p",
+  "C_touch_cu_SCL_lo": "2.772p",
+  "C_touch_cu_SDA_hi": "4.85p",
+  "C_touch_cu_SDA_lo": "3.133p",
+  "C_via_SCL_hi": "8.055p",
+  "C_via_SCL_lo": "4.027p",
+  "C_via_SDA_hi": "7.02p",
+  "C_via_SDA_lo": "3.51p",
+  "Cb_SDA_hi": "180.7p",
+  "Cb_SCL_hi": "180.8p",
+  "Cb_SDA_lo": "100p",
+  "Cb_SCL_lo": "100.1p",
+  "T_half_SCL": "5u"
+ },
+ "value_sources": {
+  "R26, R30": "netlist and IN/bom.csv: 4.7K C25900 (UNI-ROYAL 0402WGF4701TCE, F = 1 %), R-V3-51",
+  "R31, R38, R60, R61, R62, R76": "netlist: 100K C60491 (0402WGF1003TCE, 1 %)",
+  "R33": "netlist: 1M C138033 (RC0402FR-071ML, 1 %), R-V3-52",
+  "R77": "netlist: 10K C327797, 1 % assumed",
+  "R74, R75": "netlist: 499R C2960788 (FRC0402F4990TS, 1 %), R-V3-25",
+  "R38T": "touch pad board R38 100K, INT pull-up to its VCC (PCB/touch-pad netlist); 1 % assumed",
+  "V_*": "+3.3V = 3.31 V (SPEC-SHEET.md section 6); +-2 % assumed for the TPS63802 output (FB accuracy and R22/R24): the pdn-3v3 agent has the exact band. Each IC's rail gets its own name so a jumper change shows (V_EXP JP7, V_ACC JP8, V_GPS JP5 and U25, V_SHT JP2 and U25); toleranced separately, which is conservative for parts that share +3.3V",
+  "V_SHT_off": "VDD_SHT with VDD_SW off, before any back-feed charges it",
+  "Cpin_U4": "ESP32-C5-MINI-1 v1.4 Table 6-3 p32: CIN 2 pF typ, no max; hi 4 pF assumed for the module's own trace",
+  "Cpin_U17": "TCA6408A SCPS192E 6.5 p7: Ci SCL 6/7 pF, Cio SDA 7/8 pF, P-port 7.5/8.5 pF (typ/max)",
+  "Cpin_dflt": "no pin figure in the part's document (BQ27742, BQ25628, SGP41, SHT4x, LIS2DH12, S12, LP5036; SPL07-003 has no document on file): UM10204 rev 6 Table 9 Ci <= 10 pF for any Sm/Fm device; 5 pF typ assumed",
+  "Cpin_U15": "TMUX121 SCDS381 6.6 p5: CON 1.7 pF typ (switch on); off-state not given; hi x2 assumed",
+  "Cpin_CAP1203": "CAP1203 DS00001572B Table 2-2 p8: CIN 5 pF typ; hi UM10204 10 pF",
+  "Cpin_SPS30": "SPS30 datasheet v2.0 gives none: 5/10 pF as Cpin_dflt",
+  "Cpin_gnss": "TAU1113 (Tuya 2025-02-24) gives none: UM10204-style 10 pF assumed",
+  "C_cable": "cable 1 or 2: 35 mm, 5 wires, 1.0 mm pitch (SPEC-SHEET.md section 10) at 30-80 pF/m to the neighbouring wires, plus 0.2-0.6 pF per header pin end: assumed",
+  "R_on_U15": "TMUX121 p5 RON max 8 ohm at VS 2.4 V",
+  "Ron_gauge": "BQ27742 SLUSBV9D 6.3 p7: VOL 0.4 V at IOL 1 mA, read as a 400 ohm sink (worst case the spec point allows)",
+  "R_esp_ol": "ESP32-C5-MINI-1 v1.4 Table 6-3 p32: IOL 28 mA at VOL 0.495 V (PAD_DRIVER 3) = 17.7 ohm",
+  "Ileak_SDA_max": "sum of datasheet maxima on one line: ESP32 50 nA (p32), TCA6408A 0.1 uA (p7), BQ27742 0.3 uA (p7), BQ25628 1 uA (p15), LP5036 1 uA (p8), TMUX121 2 uA on-leakage (p5), CAP1203 5 uA (p8), and 10 uA (UM10204 Table 9) for SGP41, SHT4x, SPL07, LIS2DH12, S12, SPS30",
+  "I_iz_gnss, VOH_gnss, VOL_gnss": "TAU1113 Table 7 (printed p16-17, PDF p18-19): IIZ +-1 uA, VOH 2.64 V at 5.3 mA, VOL 0.4 V at 3.9 mA, VIH 0.67 VDD, VIL 0.27 VDD; Table 5 (printed p14): VImax 3.6 V",
+  "IIH_esp, I_en_esp": "ESP32-C5-MINI-1 v1.4 Table 6-3 p32: IIH/IIL 50 nA",
+  "I_lk_int_tca": "TCA6408A gives no off-state leakage for INT: 1 uA assumed",
+  "Ibias_bq_int, VOL_bq_int": "BQ25628 SLUSEG4C p15: INT leakage 1 uA, VOL 0.3 V at 5 mA",
+  "IIH_tca_p, R_P_ol, R_P_oh, II_tca_rst": "TCA6408A p7: P-port IIH 1 uA; VOL 0.25 V at 8 mA and VOH 2.6 V at -8 mA (VCCP 3 V) read as 31 / 50 ohm; SCL/SDA/RESET II 0.1 uA",
+  "Ileak_cap1203": "CAP1203 p8: +-5 uA, powered or unpowered",
+  "I_rstn_lk": "TPL5010 SNAS651A p6: IOHRSTn 1 nA",
+  "VIH_onoff, VIL_onoff": "TPS27081A SLVSBE9E 6.5 p5: VIH 1 V, VIL 0.2 V at 85 C",
+  "IIH_tmux_en": "TMUX121 p5: EN IIH 1 uA",
+  "I_ssd_in": "SSD1680 Rev 0.14 gives no input current: 1 uA assumed",
+  "VQON, RQON": "BQ25628 p16: QON pulled up internally to 5.0 V through 250 kOhm",
+  "R_q7": "SI1308EDL on-resistance at VGS 3 V: no datasheet in documents/; 1 ohm assumed (20 uA flows)",
+  "R_sa0_pu": "LIS2DH12 Rev 6 Table 3 p9: 30.4 kOhm at 2.5 V, 20.4 kOhm at 3.6 V; 23.1 kOhm interpolated at 3.31 V",
+  "t_INT, t_iv": "BQ25628 8.3.8.3 p31: 256 us INT pulse; TCA6408A 6.8 p9: tiv 4 us max",
+  "R_SW_OFF": "load of the unpowered VDD_SW parts before any of them starts, from datasheet standby figures at 3.3 V: SGP41 idle 105 uA max (p5), SHT4x idle 1 uA max (p9), S12 average 34 uA (p1), TAU1113 standby 15 uA (Tuya p6), SPL07 5 uA assumed: 160 uA -> 20.6 kOhm. Assumed; agent load-switch computes the back-feed",
+  "R_SW_OFF_GNSS": "the same rail once the GNSS module starts from it: VDD >= 2.0 V (Tuya p6 operating range) at 16 mA (GPS/QZSS acquisition, p6): 125 ohm. Assumed",
+  "UART_HIGH": "0: firmware drives U0TXD low before VDD_SW goes off (requirements.md, Load switch ECO, firmware list); 1 in the sweep",
+  "R_esp_drv": "ESP32 output resistance at the default drive strength: 35 ohm assumed (17.7 ohm at PAD_DRIVER 3, p32)",
+  "R_gnss_drv": "TAU1113 (3.3 - 2.64 V) / 5.3 mA = 125 ohm",
+  "R_bq_int": "BQ25628 INT 0.3 V at 5 mA = 60 ohm (p15)",
+  "R_tca_int": "TCA6408A INT 0.4 V at 3 mA = 133 ohm (p7)",
+  "C_rail_SW": "VDD_SW decoupling: C89, C90 0.1 uF, C46 1 uF, C44 1 uF, C39 0.1 uF, C52, C57 0.1 uF, C50 1 uF, C65 10 uF, C40 1 uF (netlist): 14.5 uF nominal, 13.4 uF with DC bias at 2 V assumed",
+  "T_half_SCL": "assumed: 100 kHz (R-V3-51) with equal halves, the ESP32 counting its high period from its own release of SCL (no clock synchronisation); the ESP32-C5 technical reference manual is not in documents/"
+ },
+ "assertions": [
+  {
+   "id": "BUS-01",
+   "claim": "SCL bus capacitance, worst case, SPS30 switched in",
+   "kind": "calc",
+   "expr": "C_cu_SCL_hi + C_via_SCL_hi + C_pad_SCL_hi + Cpin_U4_hi + Cpin_U17_SCL_hi + 8*Cpin_dflt_hi + Cpin_U15_hi + C_cable_hi + C_touch_cu_SCL_hi + Cpin_CAP1203_hi + C_pm_SCL_hi + C_cable_hi + Cpin_SPS30_hi",
+   "max": "400p",
+   "unit": "F",
+   "source": "NXP UM10204 rev 6 Table 10 (Cb <= 400 pF); BQ25628 SLUSEG4C p15 CBUS 400 pF; CAP1203 p8 CLOAD 400 pF"
+  },
+  {
+   "id": "BUS-02",
+   "claim": "SDA bus capacitance, worst case, SPS30 switched in",
+   "kind": "calc",
+   "expr": "C_cu_SDA_hi + C_via_SDA_hi + C_pad_SDA_hi + Cpin_U4_hi + Cpin_U17_SDA_hi + 8*Cpin_dflt_hi + Cpin_U15_hi + C_cable_hi + C_touch_cu_SDA_hi + Cpin_CAP1203_hi + C_pm_SDA_hi + C_cable_hi + Cpin_SPS30_hi",
+   "max": "400p",
+   "unit": "F",
+   "source": "NXP UM10204 rev 6 Table 10 (Cb <= 400 pF); BQ25628 SLUSEG4C p15 CBUS 400 pF; CAP1203 p8 CLOAD 400 pF"
+  },
+  {
+   "id": "BUS-03",
+   "claim": "SCL rise time 0.8473 R30 Cb against Standard-mode",
+   "kind": "calc",
+   "expr": "0.8473*R30*(C_cu_SCL_hi + C_via_SCL_hi + C_pad_SCL_hi + Cpin_U4_hi + Cpin_U17_SCL_hi + 8*Cpin_dflt_hi + Cpin_U15_hi + C_cable_hi + C_touch_cu_SCL_hi + Cpin_CAP1203_hi + C_pm_SCL_hi + C_cable_hi + Cpin_SPS30_hi)",
+   "max": "1000n",
+   "unit": "s",
+   "source": "NXP UM10204 rev 6 Table 10 (t_r <= 1000 ns, Standard-mode, the bus speed R-V3-51 sets)"
+  },
+  {
+   "id": "BUS-04",
+   "claim": "SDA rise time 0.8473 R26 Cb against Standard-mode",
+   "kind": "calc",
+   "expr": "0.8473*R26*(C_cu_SDA_hi + C_via_SDA_hi + C_pad_SDA_hi + Cpin_U4_hi + Cpin_U17_SDA_hi + 8*Cpin_dflt_hi + Cpin_U15_hi + C_cable_hi + C_touch_cu_SDA_hi + Cpin_CAP1203_hi + C_pm_SDA_hi + C_cable_hi + Cpin_SPS30_hi)",
+   "max": "1000n",
+   "unit": "s",
+   "source": "NXP UM10204 rev 6 Table 10 (t_r <= 1000 ns, Standard-mode, the bus speed R-V3-51 sets)"
+  },
+  {
+   "id": "BUS-05",
+   "claim": "SCL rise time against the gauge's and touch IC's 300 ns",
+   "kind": "calc",
+   "expr": "0.8473*R30*(C_cu_SCL_hi + C_via_SCL_hi + C_pad_SCL_hi + Cpin_U4_hi + Cpin_U17_SCL_hi + 8*Cpin_dflt_hi + Cpin_U15_hi + C_cable_hi + C_touch_cu_SCL_hi + Cpin_CAP1203_hi + C_pm_SCL_hi + C_cable_hi + Cpin_SPS30_hi)",
+   "max": "300n",
+   "unit": "s",
+   "source": "BQ27742-G1 SLUSBV9D 6.21 p11 (tR <= 300 ns, its only timing table); CAP1203 DS00001572B Table 2-2 p8 (tRISE <= 300 ns, 10-400 kHz)"
+  },
+  {
+   "id": "BUS-06",
+   "claim": "SDA rise time against the gauge's and touch IC's 300 ns",
+   "kind": "calc",
+   "expr": "0.8473*R26*(C_cu_SDA_hi + C_via_SDA_hi + C_pad_SDA_hi + Cpin_U4_hi + Cpin_U17_SDA_hi + 8*Cpin_dflt_hi + Cpin_U15_hi + C_cable_hi + C_touch_cu_SDA_hi + Cpin_CAP1203_hi + C_pm_SDA_hi + C_cable_hi + Cpin_SPS30_hi)",
+   "max": "300n",
+   "unit": "s",
+   "source": "BQ27742-G1 SLUSBV9D 6.21 p11 (tR <= 300 ns, its only timing table); CAP1203 DS00001572B Table 2-2 p8 (tRISE <= 300 ns, 10-400 kHz)"
+  },
+  {
+   "id": "BUS-07",
+   "claim": "SCL rise on the routed RC ladder, worst receiver, Sm limit",
+   "kind": "sim",
+   "bench": "i2c_scl_ladder.cir",
+   "meas": "tr_scl_max",
+   "max": "1000n",
+   "unit": "s",
+   "source": "NXP UM10204 rev 6 Table 10 (t_r <= 1000 ns, Standard-mode, the bus speed R-V3-51 sets)"
+  },
+  {
+   "id": "BUS-08",
+   "claim": "SDA rise on the routed RC ladder, worst receiver, Sm limit",
+   "kind": "sim",
+   "bench": "i2c_sda_ladder.cir",
+   "meas": "tr_sda_max",
+   "max": "1000n",
+   "unit": "s",
+   "source": "NXP UM10204 rev 6 Table 10 (t_r <= 1000 ns, Standard-mode, the bus speed R-V3-51 sets)"
+  },
+  {
+   "id": "BUS-09",
+   "claim": "SCL rise on the routed RC ladder against 300 ns",
+   "kind": "sim",
+   "bench": "i2c_scl_ladder.cir",
+   "meas": "tr_scl_max",
+   "max": "300n",
+   "unit": "s",
+   "source": "BQ27742-G1 SLUSBV9D 6.21 p11 (tR <= 300 ns, its only timing table); CAP1203 DS00001572B Table 2-2 p8 (tRISE <= 300 ns, 10-400 kHz)"
+  },
+  {
+   "id": "BUS-10",
+   "claim": "SDA rise on the routed RC ladder against 300 ns",
+   "kind": "sim",
+   "bench": "i2c_sda_ladder.cir",
+   "meas": "tr_sda_max",
+   "max": "300n",
+   "unit": "s",
+   "source": "BQ27742-G1 SLUSBV9D 6.21 p11 (tR <= 300 ns, its only timing table); CAP1203 DS00001572B Table 2-2 p8 (tRISE <= 300 ns, 10-400 kHz)"
+  },
+  {
+   "id": "BUS-11",
+   "claim": "R26 at or above Rp(min) = (VDD - 0.4 V) / 3 mA",
+   "kind": "calc",
+   "expr": "R26*0.003/(V_3V3-0.4)",
+   "min": 1,
+   "source": "NXP UM10204 rev 6 7.1 (VOL 0.4 V at IOL 3 mA)"
+  },
+  {
+   "id": "BUS-12",
+   "claim": "R30 at or above Rp(min) = (VDD - 0.4 V) / 3 mA",
+   "kind": "calc",
+   "expr": "R30*0.003/(V_3V3-0.4)",
+   "min": 1,
+   "source": "NXP UM10204 rev 6 7.1 (VOL 0.4 V at IOL 3 mA)"
+  },
+  {
+   "id": "BUS-13",
+   "claim": "R26 keeps the gauge's sink inside its spec point (1 mA)",
+   "kind": "calc",
+   "expr": "R26*0.001/(V_3V3-0.4)",
+   "min": 1,
+   "source": "BQ27742-G1 SLUSBV9D 6.3 p7 (VOL 0.4 V at IOL 1 mA, the only point given)"
+  },
+  {
+   "id": "BUS-14",
+   "claim": "SDA low from the weakest sink under the lowest VIL",
+   "kind": "calc",
+   "expr": "V_3V3*Ron_gauge/(Ron_gauge+R26)",
+   "max": 0.4,
+   "unit": "V",
+   "source": "LP5036 SLVSEH1B 7.5 p8 (VIL 0.4 V, the lowest on the bus; BQ25628 p15 0.42 V next); BQ27742 p7 (0.4 V at 1 mA)"
+  },
+  {
+   "id": "BUS-15",
+   "claim": "Idle high with all datasheet leakage over the top VIH",
+   "kind": "calc",
+   "expr": "(V_3V3 - Ileak_SDA_max*R26)/(0.8*V_3V3)",
+   "min": 1,
+   "source": "LIS2DH12 DocID025056 Rev 6 Table 6 p12 (VIH 0.8 Vdd_IO, the highest on the bus); leakages: see value_sources"
+  },
+  {
+   "id": "BUS-16",
+   "claim": "VDD_SW off: bus idle high, unpowered parts not started",
+   "kind": "sim",
+   "bench": "i2c_vddsw_off.cir",
+   "meas": "vhi_nostart",
+   "min": 2.64,
+   "unit": "V",
+   "source": "LIS2DH12 Rev 6 Table 6 p12 (VIH 0.8 Vdd_IO = 2.65 V at 3.31 V); TCA6408A p5 0.7 VCCI"
+  },
+  {
+   "id": "BUS-17",
+   "claim": "VDD_SW off: bus idle high once the GNSS starts",
+   "kind": "sim",
+   "bench": "i2c_vddsw_off.cir",
+   "meas": "vhi_gnss",
+   "min": 2.64,
+   "unit": "V",
+   "source": "LIS2DH12 Rev 6 Table 6 p12 (VIH 0.8 Vdd_IO); TAU1113 Tuya p6 (operates from 2.0 V, 16 mA)"
+  },
+  {
+   "id": "BUS-18",
+   "claim": "VDD_SW off: SDA rise to 0.7 VDD, parts not started",
+   "kind": "sim",
+   "bench": "i2c_vddsw_off.cir",
+   "meas": "tr_off",
+   "max": "1000n",
+   "unit": "s",
+   "source": "NXP UM10204 rev 6 Table 10 (t_r <= 1000 ns, Standard-mode, the bus speed R-V3-51 sets)"
+  },
+  {
+   "id": "BUS-19",
+   "claim": "SHT4x pin under VDD + 0.3 V with VDD_SW on",
+   "kind": "calc",
+   "expr": "V_3V3/(V_SHT_on+0.3)",
+   "max": 1,
+   "source": "SHT4x datasheet v7.3 Table 6 p10 (any pin VSS - 0.3 ... VDD + 0.3 V)"
+  },
+  {
+   "id": "BUS-20",
+   "claim": "SHT4x pin under VDD + 0.3 V with VDD_SW off",
+   "kind": "calc",
+   "expr": "V_3V3/(V_SHT_off+0.3)",
+   "max": 1,
+   "source": "SHT4x datasheet v7.3 Table 6 p10 (any pin VSS - 0.3 ... VDD + 0.3 V); requirements.md Load switch ECO Open 'I2C with VDD_SW off'"
+  },
+  {
+   "id": "BUS-21",
+   "claim": "S12 SDA/SCL injection current with VBB off",
+   "kind": "calc",
+   "expr": "V_3V3/R26",
+   "max": "15m",
+   "unit": "A",
+   "source": "Senseair S12 PSP15871 Rev 4 4.4 p6 (input current +-15 mA); 4.1 p5 lists VBB + 0.3 V as the operating range"
+  },
+  {
+   "id": "BUS-22",
+   "claim": "SGP41 SDA/SCL limit while unpowered",
+   "kind": "review",
+   "done": "",
+   "source": "Sensirion SGP41 datasheet v1.0 Table 5 p7 lists supply ratings only: no pin rating to judge against"
+  },
+  {
+   "id": "BUS-23",
+   "claim": "SPL07-003 pins: capacitance, levels, ratings, SDO/CSB",
+   "kind": "review",
+   "done": "",
+   "source": "Goermicro SPL07-003 datasheet v1.0 is not in documents/ (documents/README.md section 3: confidential)"
+  },
+  {
+   "id": "BUS-24",
+   "claim": "Bus high under BQ27742 SDA/SCL abs max (also in shutdown)",
+   "kind": "calc",
+   "expr": "V_3V3",
+   "max": 5.5,
+   "unit": "V",
+   "source": "BQ27742-G1 SLUSBV9D 6.1 p6 (open-drain IO -0.3 ... 5.5 V, not supply-relative)"
+  },
+  {
+   "id": "BUS-25",
+   "claim": "Bus high under BQ25628 SDA/SCL/INT abs max",
+   "kind": "calc",
+   "expr": "V_3V3",
+   "max": 6,
+   "unit": "V",
+   "source": "BQ25628 SLUSEG4C 7.1 p7 (CE, STAT, SCL, SDA, INT, REGN, QON -0.3 ... 6 V)"
+  },
+  {
+   "id": "BUS-26",
+   "claim": "Bus high under SPS30 and TMUX121 pin limits (unpowered too)",
+   "kind": "calc",
+   "expr": "V_3V3",
+   "max": 5.5,
+   "unit": "V",
+   "source": "SPS30 v2.0 p3 (I/O -0.3 ... 5.5 V); TMUX121 SCDS381 6.1 p4 (VS, VD -0.5 ... 5.5 V, power-off protected)"
+  },
+  {
+   "id": "BUS-27",
+   "claim": "Bus high over BQ27742 VIH(OD) 1.2 V with full leakage",
+   "kind": "calc",
+   "expr": "(V_3V3 - Ileak_SDA_max*R26)/1.2",
+   "min": 1,
+   "source": "BQ27742-G1 SLUSBV9D p7 (VIH(OD) 1.2 V)"
+  },
+  {
+   "id": "BUS-28",
+   "claim": "ESP32 low on SDA/SCL under the lowest VIL (LP5036)",
+   "kind": "calc",
+   "expr": "0.1*V_3V3 + V_3V3/R26*R_esp_ol",
+   "max": 0.4,
+   "unit": "V",
+   "source": "ESP32-C5-MINI-1 v1.4 Table 6-3 p32 (VOL 0.1 VDD, 28 mA at 0.495 V); LP5036 SLVSEH1B p8 (VIL 0.4 V)"
+  },
+  {
+   "id": "BUS-29",
+   "claim": "UART ESP32 TXD high over TAU1113 VIH",
+   "kind": "calc",
+   "expr": "(0.8*V_3V3 - I_iz_gnss*R74)/(0.67*V_GPS)",
+   "min": 1,
+   "source": "ESP32-C5-MINI-1 v1.4 Table 6-3 p32 (VOH 0.8 VDD); TAU1113 Table 7 printed p16 (VIH 0.67 VDD)"
+  },
+  {
+   "id": "BUS-30",
+   "claim": "UART ESP32 TXD low under TAU1113 VIL",
+   "kind": "calc",
+   "expr": "(0.1*V_3V3 + I_iz_gnss*R74)/(0.27*V_GPS)",
+   "max": 1,
+   "source": "ESP32 v1.4 p32 (VOL 0.1 VDD); TAU1113 Table 7 printed p16 (VIL 0.27 VDD)"
+  },
+  {
+   "id": "BUS-31",
+   "claim": "UART TAU1113 TXD high over ESP32 VIH",
+   "kind": "calc",
+   "expr": "(VOH_gnss - IIH_esp*R75)/(0.75*V_3V3)",
+   "min": 1,
+   "source": "TAU1113 Table 7 printed p17 (VOH 2.64 V at 5.3 mA, VDD 3.3 V); ESP32 v1.4 p32 (VIH 0.75 VDD)"
+  },
+  {
+   "id": "BUS-32",
+   "claim": "UART TAU1113 TXD low under ESP32 VIL",
+   "kind": "calc",
+   "expr": "(VOL_gnss + IIH_esp*R75)/(0.25*V_3V3)",
+   "max": 1,
+   "source": "TAU1113 Table 7 printed p17 (VOL 0.4 V at 3.9 mA); ESP32 v1.4 p32 (VIL 0.25 VDD)"
+  },
+  {
+   "id": "BUS-33",
+   "claim": "UART TXD high under TAU1113 VImax (VDD on or off)",
+   "kind": "calc",
+   "expr": "V_3V3/3.6",
+   "max": 1,
+   "source": "TAU1113 Table 5 printed p14 (digital I/O input -0.5 ... 3.6 V, not tied to VDD)"
+  },
+  {
+   "id": "BUS-34",
+   "claim": "UART edge at U18 RXD1 through R74, 10-90 %",
+   "kind": "sim",
+   "bench": "uart_rc.cir",
+   "meas": "tr_gnss_rx",
+   "max": "543n",
+   "unit": "s",
+   "source": "assumed criterion: one 16x oversampling period at 115200 baud (8.68 us / 16); neither the module nor the TAU1113 document gives an edge limit; TAU1113 default 9600 baud (Tuya printed p23)"
+  },
+  {
+   "id": "BUS-35",
+   "claim": "UART edge at U4 RXD0 through R75, 10-90 %",
+   "kind": "sim",
+   "bench": "uart_rc.cir",
+   "meas": "tr_esp_rx",
+   "max": "543n",
+   "unit": "s",
+   "source": "assumed criterion: one 16x oversampling period at 115200 baud; no document gives an edge limit"
+  },
+  {
+   "id": "BUS-36",
+   "claim": "R75 contention current and the GNSS output rating",
+   "kind": "review",
+   "source": "R-V3-25; TAU1113 Table 7 printed p17 (output characterised at 5.3 mA high, 3.9 mA low; no output current rating)",
+   "done": "Claude 2026-11-30, netlist IN/sch.net: a UART tool driving U0RXD against U18 TXD1 sees V/R75 = 3.31 V / 499 = 6.6 mA, above the 3.9-5.3 mA the TAU1113 is characterised at; the document gives no absolute output current, so it is not a rating breach. In normal use both ends are CMOS inputs (1 uA). Back-feed through R74 with VDD_SW off: agent load-switch."
+  },
+  {
+   "id": "BUS-37",
+   "claim": "EXP_INT high at IO6 over ESP32 VIH",
+   "kind": "calc",
+   "expr": "(V_3V3 - (I_lk_int_tca + IIH_esp)*R61)/(0.75*V_3V3)",
+   "min": 1,
+   "source": "ESP32 v1.4 p32 (VIH 0.75 VDD); TCA6408A p3 (INT open drain, pull-up); R-V3-06"
+  },
+  {
+   "id": "BUS-38",
+   "claim": "EXP_INT low at IO6 under ESP32 VIL",
+   "kind": "calc",
+   "expr": "R_tca_int*V_3V3/R61/(0.25*V_3V3)",
+   "max": 1,
+   "source": "TCA6408A p7 (INT IOL 3 mA at 0.4 V); ESP32 v1.4 p32 (VIL 0.25 VDD)"
+  },
+  {
+   "id": "BUS-39",
+   "claim": "CHG_INT high at U17 P3 over 0.7 VCCP",
+   "kind": "calc",
+   "expr": "(V_3V3 - (Ibias_bq_int + IIH_tca_p)*R62)/(0.7*V_EXP)",
+   "min": 1,
+   "source": "TCA6408A p5 (VIH 0.7 VCCP); BQ25628 p15 (INT leakage 1 uA); R-V3-08"
+  },
+  {
+   "id": "BUS-40",
+   "claim": "CHG_INT low at U17 P3 under 0.3 VCCP",
+   "kind": "calc",
+   "expr": "VOL_bq_int/(0.3*V_EXP)",
+   "max": 1,
+   "source": "BQ25628 p15 (INT VOL 0.3 V at 5 mA); TCA6408A p5 (VIL 0.3 VCCP)"
+  },
+  {
+   "id": "BUS-41",
+   "claim": "CHG_INT rise to 0.7 VCCP short against the 256 us pulse",
+   "kind": "calc",
+   "expr": "1.2*R62*(C_CHG_INT_hi + Cpin_U17_P_hi + Cpin_dflt_hi)/t_INT",
+   "max": 0.05,
+   "source": "BQ25628 SLUSEG4C 8.3.8.3 p31 (256 us pulse); TCA6408A p5 (VIH 0.7 VCCP: ln(1/0.3) = 1.2 time constants); criterion: within 5 % of the pulse"
+  },
+  {
+   "id": "BUS-42",
+   "claim": "EXP_INT low at IO6 for one charger pulse, width",
+   "kind": "sim",
+   "bench": "int_chg_pulse.cir",
+   "meas": "t_low_io6",
+   "min": "252u",
+   "unit": "s",
+   "source": "BQ25628 8.3.8.3 p31 (256 us); TCA6408A 6.8 p9 (tiv 4 us) and 8.3.3 p20 (INT follows the port, not latched)"
+  },
+  {
+   "id": "BUS-43",
+   "claim": "A 256 us low on IO6 wakes the chip from deep sleep (EXT1)",
+   "kind": "review",
+   "done": "",
+   "source": "R-V3-30 open bench check; ESP32-C5-MINI-1 v1.4 gives no minimum EXT1 wake pulse; TCA6408A 8.3.3 p20 (INT released when P3 returns)"
+  },
+  {
+   "id": "BUS-44",
+   "claim": "Touch INT high at U17 P4 over 0.7 VCCP",
+   "kind": "calc",
+   "expr": "(V_TOUCH - (Ileak_cap1203 + IIH_tca_p)*R38T)/(0.7*V_EXP)",
+   "min": 1,
+   "source": "CAP1203 p8 (leakage +-5 uA); TCA6408A p5, p7; touch pad board R38 100K"
+  },
+  {
+   "id": "BUS-45",
+   "claim": "Touch INT low at U17 P4 under 0.3 VCCP",
+   "kind": "calc",
+   "expr": "0.4/(0.3*V_EXP)",
+   "max": 1,
+   "source": "CAP1203 p8 (VOL 0.4 V at 8 mA); TCA6408A p5 (VIL 0.3 VCCP)"
+  },
+  {
+   "id": "BUS-46",
+   "claim": "ACC_INT high (LIS2DH12 push-pull) over 0.7 VCCP",
+   "kind": "calc",
+   "expr": "0.9*V_ACC/(0.7*V_EXP)",
+   "min": 1,
+   "source": "LIS2DH12 Rev 6 Table 6 p12 (VOH 0.9 Vdd_IO); TCA6408A p5 (VIH 0.7 VCCP)"
+  },
+  {
+   "id": "BUS-47",
+   "claim": "ACC_INT low under 0.3 VCCP",
+   "kind": "calc",
+   "expr": "0.1*V_ACC/(0.3*V_EXP)",
+   "max": 1,
+   "source": "LIS2DH12 p12 (VOL 0.1 Vdd_IO); TCA6408A p5"
+  },
+  {
+   "id": "BUS-48",
+   "claim": "WD_RST: ESP32 high over TPL5010 DONE VIH",
+   "kind": "calc",
+   "expr": "0.8*V_3V3/(0.7*V_U7)",
+   "min": 1,
+   "source": "ESP32 v1.4 p32 (VOH 0.8 VDD); TPL5010 SNAS651A p6 (VIH 0.7 VDD)"
+  },
+  {
+   "id": "BUS-49",
+   "claim": "WD_RST: ESP32 low under TPL5010 DONE VIL",
+   "kind": "calc",
+   "expr": "0.1*V_3V3/(0.3*V_U7)",
+   "max": 1,
+   "source": "ESP32 v1.4 p32 (VOL 0.1 VDD); TPL5010 p6 (VIL 0.3 VDD)"
+  },
+  {
+   "id": "BUS-50",
+   "claim": "EN: TPL5010 RSTn low under ESP32 VIL_nRST",
+   "kind": "calc",
+   "expr": "0.3/(0.25*V_3V3)",
+   "max": 1,
+   "source": "TPL5010 p6 (VOLRSTn 0.3 V at 1 mA); ESP32 v1.4 p32-33 (VIL_nRST 0.25 VDD)"
+  },
+  {
+   "id": "BUS-51",
+   "claim": "EN high through R31 over ESP32 VIH_nRST",
+   "kind": "calc",
+   "expr": "(V_3V3 - (I_rstn_lk + I_en_esp)*R31)/(0.75*V_3V3)",
+   "min": 1,
+   "source": "TPL5010 p6 (IOHRSTn 1 nA); ESP32 v1.4 p32 (VIH_nRST 0.75 VDD)"
+  },
+  {
+   "id": "BUS-52",
+   "claim": "EN_SW high (U17 P6 input, R33) over TPS27081A VIH",
+   "kind": "calc",
+   "expr": "(V_3V3 - IIH_tca_p*R33)/VIH_onoff",
+   "min": 1,
+   "source": "TPS27081A SLVSBE9E p5 (VIH 1 V); TCA6408A p7 (P-port IIH 1 uA); R-V3-52"
+  },
+  {
+   "id": "BUS-53",
+   "claim": "EN_SW low (U17 P6 driven) under TPS27081A VIL at 85 C",
+   "kind": "calc",
+   "expr": "R_P_ol*V_3V3/R33/VIL_onoff",
+   "max": 1,
+   "source": "TPS27081A p5 (VIL 0.2 V at 85 C); TCA6408A p7 (VOL 0.25 V at 8 mA)"
+  },
+  {
+   "id": "BUS-54",
+   "claim": "EN_PM1 high (P1 input or high, R38) over TMUX121 VIH",
+   "kind": "calc",
+   "expr": "(V_3V3 - (IIH_tca_p + IIH_tmux_en)*R38)/1.4",
+   "min": 1,
+   "source": "TMUX121 SCDS381 p5 (VIH 1.4 V, EN IIH 1 uA); TCA6408A p7"
+  },
+  {
+   "id": "BUS-55",
+   "claim": "EN_PM1 low (P1 driven) under TMUX121 VIL",
+   "kind": "calc",
+   "expr": "R_P_ol*V_3V3/R38/0.4",
+   "max": 1,
+   "source": "TMUX121 p5 (VIL 0.4 V); TCA6408A p7"
+  },
+  {
+   "id": "BUS-56",
+   "claim": "ePaper RES high (U17 P2) over SSD1680 VIH 0.8 VDDIO",
+   "kind": "calc",
+   "expr": "(V_EXP - R_P_oh*I_ssd_in)/(0.8*V_SSD)",
+   "min": 1,
+   "source": "SSD1680 Rev 0.14 Table 11-1 p40 (VIH 0.8 VDDIO; VDDIO = VCI = +3.3V at FPC1 15/16); TCA6408A p7"
+  },
+  {
+   "id": "BUS-57",
+   "claim": "ePaper RES low under SSD1680 VIL 0.2 VDDIO",
+   "kind": "calc",
+   "expr": "0.25/(0.2*V_SSD)",
+   "max": 1,
+   "source": "SSD1680 p40 (VIL 0.2 VDDIO); TCA6408A p7 (VOL 0.25 V at 8 mA, VCCP 3 V)"
+  },
+  {
+   "id": "BUS-58",
+   "claim": "ePaper RES high under SSD1680 VIN max VDDIO + 0.5 V",
+   "kind": "calc",
+   "expr": "V_EXP/(V_SSD+0.5)",
+   "max": 1,
+   "source": "SSD1680 Rev 0.14 Table 10-1 p40 (VIN -0.5 ... VDDIO + 0.5 V)"
+  },
+  {
+   "id": "BUS-59",
+   "claim": "EXP_RST: ESP32 high over U17 RESET VIH 0.7 VCCI",
+   "kind": "calc",
+   "expr": "0.8*V_3V3/(0.7*V_EXP)",
+   "min": 1,
+   "source": "ESP32 v1.4 p32 (VOH 0.8 VDD); TCA6408A p5 (RESET VIH 0.7 VCCI); R-V3-52"
+  },
+  {
+   "id": "BUS-60",
+   "claim": "EXP_RST: ESP32 low under U17 RESET VIL 0.3 VCCI",
+   "kind": "calc",
+   "expr": "0.1*V_3V3/(0.3*V_EXP)",
+   "max": 1,
+   "source": "ESP32 v1.4 p32; TCA6408A p5"
+  },
+  {
+   "id": "BUS-61",
+   "claim": "EXP_RST idle (IO27 input at reset) over VIH via R60",
+   "kind": "calc",
+   "expr": "(V_EXP - (II_tca_rst + IIH_esp)*R60)/(0.7*V_EXP)",
+   "min": 1,
+   "source": "TCA6408A p7 (RESET II 0.1 uA), p5 (VIH 0.7 VCCI); ESP32 p32"
+  },
+  {
+   "id": "BUS-62",
+   "claim": "QON low through Q7 under BQ25628 VIL_QON",
+   "kind": "calc",
+   "expr": "0.1*V_3V3 + VQON/RQON*R_q7",
+   "max": 0.4,
+   "unit": "V",
+   "source": "BQ25628 SLUSEG4C p16 (VIL_QON 0.4 V; QON pulled up to 5.0 V via 250 kOhm); ESP32 v1.4 p32 (VOL 0.1 VDD)"
+  },
+  {
+   "id": "BUS-63",
+   "claim": "QON high with the charger unpowered (Q7 body diode)",
+   "kind": "calc",
+   "expr": "(V_3V3 - 0.7)/1.3",
+   "min": 1,
+   "source": "BQ25628 p15 (VIH_QON 1.3 V)"
+  },
+  {
+   "id": "BUS-64",
+   "claim": "Q7 keeps QON's internal 5 V off IO5",
+   "kind": "review",
+   "source": "BQ25628 p16 (QON internal pull-up 5.0 V); ESP32 v1.4 p32 (input up to VDD + 0.3 V)",
+   "done": "Claude 2026-11-30, netlist IN/sch.net: Q7 gate on +3.3V, source QON_3V3 (R78 100K to +3.3V, U4 IO5), drain QON. With QON at 5 V and IO5 high, VGS = 0: Q7 off, its body diode (source to drain) reverse biased; IO5 sees at most +3.3V."
+  },
+  {
+   "id": "BUS-65",
+   "claim": "EEPA (S12 pin 6) output levels into U4 IO9",
+   "kind": "review",
+   "done": "",
+   "source": "Senseair PCN16844 and PSP15871 Rev 4 give neither level nor polarity for EEPA (documents/README.md; CHANGES-v3.md section 6)"
+  },
+  {
+   "id": "BUS-66",
+   "claim": "No two devices share an address; address pins tied",
+   "kind": "review",
+   "source": "LIS2DH12 p25; TCA6408A p3; CAP1203 p9; LP5036 p21 Table 2; SHT4x p1 (SHT40-AD1B, SPEC-SHEET.md section 2); BQ27742 p22; SGP41 p12; S12 TDE15933 p3; SPS30 p16; BQ25628 p39; R-V3-33",
+   "done": "Claude 2026-11-30, netlist IN/sch.net and board IN/board.json. Main segment: 0x18 LIS2DH12 (U14.3 SA0 on GND, a 0.2 mm F.Cu track to its pad; CS via R59 to VDD_ACC = I2C), 0x20 TCA6408A (U17.16 ADDR on GND), 0x28 CAP1203 (touch board, fixed), 0x33 LP5036 (U20.39 ADDR1 on +3.3V, U20.38 ADDR0 via R47 0R to +3.3V; R48 not fitted) and its broadcast 0x1C, 0x44 SHT40-AD1B, 0x55 BQ27742, 0x59 SGP41, 0x68 S12 (COMSEL U16.8 on GND = I2C), 0x6A BQ25628, 0x76 or 0x77 SPL07-003 (see BUS-67). Behind U15 (SEL on GND = D to SxA when EN low): 0x69 SPS30 (SEL on GND through cable 1). Not fitted: LMP91002 0x48, ADS1115 0x49 (ADDR to VDD_BAK). No duplicate among fitted parts, whatever SPL07 answers. CN3 has no device in the product."
+  },
+  {
+   "id": "BUS-67",
+   "claim": "SPL07-003 address: SDO (U13.5) and CSB (U13.6) left open",
+   "kind": "review",
+   "done": "",
+   "source": "Goermicro SPL07-003 datasheet v1.0 not in documents/: whether SDO and CSB have internal pull-ups (address 0x77, I2C mode) cannot be read"
+  },
+  {
+   "id": "BUS-68",
+   "claim": "LIS2DH12 SA0 pull-up disconnected by firmware (0x90 to CTRL_REG0)",
+   "kind": "review",
+   "done": "",
+   "source": "LIS2DH12 Rev 6 Table 3 p9, Table 13 note 1 p21, Table 26 p33: SA0 internal pull-up 20-54 kOhm on by default; SA0 is grounded (R-V3-33)"
+  },
+  {
+   "id": "BUS-69",
+   "claim": "Always-connected current in deep sleep, VDD_SW on",
+   "kind": "calc",
+   "expr": "V_ACC/R_sa0_pu + V_3V3/(R76+R77)",
+   "unit": "A",
+   "source": "no standby budget in requirements.md or SPEC-SHEET.md (section 6: battery life not specified); paths in summary.md"
+  },
+  {
+   "id": "BUS-70",
+   "claim": "Always-connected current in deep sleep, VDD_SW off",
+   "kind": "calc",
+   "expr": "V_ACC/R_sa0_pu + V_3V3/R33",
+   "unit": "A",
+   "source": "no standby budget in requirements.md or SPEC-SHEET.md; paths in summary.md"
+  },
+  {
+   "id": "BUS-71",
+   "claim": "U17 reset by EXP_RST frees a held bus; JP7 on +3.3V",
+   "kind": "review",
+   "source": "R-V3-52; TCA6408A 6.7 p8 (tW 4 ns), 8.3.4 p20; netlist",
+   "done": "Claude 2026-11-30, netlist: JP7 bridged 1-2 (VDD_EXP = +3.3V), IO27 -> EXP_RST -> U17.1 with R60 100K to VDD_EXP. A low of >= 4 ns resets U17: ports become inputs, R33 turns VDD_SW on. While P2 is an input, ePaper RES floats (SSD1680 RES# has no pull on record) until firmware drives P2 again (known, R-V3-52)."
+  },
+  {
+   "id": "BUS-72",
+   "claim": "Digital nets on U9's 2.8 V rail (VDD_BAK)",
+   "kind": "review",
+   "source": "netlist IN/sch.net; design/parts/ADS1115IDGSR/part.md (digital pins -0.3 ... 5.5 V, independent of VDD, p4)",
+   "done": "Claude 2026-11-30, netlist: VDD_BAK feeds U18 V_BCKP (a supply pin) and the not-fitted CO block only. No fitted digital net runs between the 2.8 V rail and another rail. If U22/U23 are fitted they sit on the +3.3V-pulled SDA/SCL: the ADS1115's pins are rated to 5.5 V regardless of VDD; design/parts/LMP91002SDX/part.md gives no SDA/SCL rating."
+  },
+  {
+   "id": "BUS-73",
+   "claim": "SCL high time at 0.7 VDD at 100 kHz, worst-case bus",
+   "kind": "calc",
+   "expr": "T_half_SCL - 1.204*R30*(C_cu_SCL_hi + C_via_SCL_hi + C_pad_SCL_hi + Cpin_U4_hi + Cpin_U17_SCL_hi + 8*Cpin_dflt_hi + Cpin_U15_hi + C_cable_hi + C_touch_cu_SCL_hi + Cpin_CAP1203_hi + C_pm_SCL_hi + C_cable_hi + Cpin_SPS30_hi)",
+   "min": "4u",
+   "unit": "s",
+   "source": "NXP UM10204 rev 6 Table 10 (tHIGH >= 4.0 us, Standard-mode); S12 TDE15933 Table 2.1 p5; TCA6408A 6.6 p8 (tsch 4 us)"
+  },
+  {
+   "id": "BUS-74",
+   "claim": "SCL high time at the LIS2DH12's 0.8 Vdd_IO, worst-case bus",
+   "kind": "calc",
+   "expr": "T_half_SCL - 1.609*R30*(C_cu_SCL_hi + C_via_SCL_hi + C_pad_SCL_hi + Cpin_U4_hi + Cpin_U17_SCL_hi + 8*Cpin_dflt_hi + Cpin_U15_hi + C_cable_hi + C_touch_cu_SCL_hi + Cpin_CAP1203_hi + C_pm_SCL_hi + C_cable_hi + Cpin_SPS30_hi)",
+   "min": "4u",
+   "unit": "s",
+   "source": "LIS2DH12 Rev 6 Table 8 p14 (tw(SCLH) >= 4.0 us, Standard-mode, measured at 0.2 and 0.8 Vdd_IO)"
+  }
+ ]
+}

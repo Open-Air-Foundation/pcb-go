@@ -1,0 +1,22 @@
+* TPS63802 load-step fit (SLVSEU9D Figure 10-21, p25): VI 2.5 V, VO 3.3 V, MODE low, 100 mA to 1 A in 1 us,
+* C2 = one GRM188R60J226MEA0 (22 uF 6.3 V 0603, ESR 10 mOhm, Table 10-3 p19). The scope's cursors read 3.31413 V
+* before and 3.17472 V at the bottom: -139.41 mV. The regulator is an ideal source behind Rr, then Lr in parallel
+* with Rd (Rd = 1e6 is the plain series R-L of the 2026-11-06 fit). pdn_fit.py finds Lr for a dip of
+* 139.41 mV x k_vin and checks the values in pdn-3v3.json. Values from the include; FIT_LR, FIT_RD override them.
+.include pdn-3v3.values.inc
+.param FIT_LR={Lr}
+.param FIT_RD={Rd}
+Vset vs 0 3.31413
+Rr vs r1 {Rr}
+Lr r1 r2 {FIT_LR}
+Rd r1 r2 {FIT_RD}
+Vro r2 out 0
+C2 out c2a {C_fit*k_fit}
+R2 c2a c2b {ESR_fit}
+L2 c2b 0 {ESL_fit}
+Il out 0 PWL(0 0.1 20u 0.1 21u 1.0 300u 1.0)
+.tran 10n 300u
+.meas tran v0 FIND v(out) AT=19u
+.meas tran vmin MIN v(out) FROM=19u TO=300u
+.meas tran dip_fit PARAM='v0-vmin'
+.end

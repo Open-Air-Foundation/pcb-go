@@ -1,0 +1,31 @@
+field solve (xtal_cap.json, grid 0.025 mm, mask True):
+  board copper to ground: P 1.318 pF, N 1.311 pF; P to N 0.0025 pF
+  module side per node at nominal (C_IN 2.0 + C_mod 0.55 + C_body 0.15): 2.70 pF
+  total stray per node: P 4.02 pF, N 4.01 pF; lumped (series of the two) 2.01 pF
+
+CL at nominal: 6.110 pF  (target 6 pF)
+CL over C87/C88 +-0.25 pF and the field solve +-4 %: 5.959 to 6.261 pF
+CL adding the assumed module-side spreads (C_IN 1.5-2.5, C_mod 0.3-0.8, C_body 0-0.3 pF): 5.509 to 6.711 pF
+
+pullability at CL 6.11 pF: 33.6 ppm/pF  (from FC-135R p2 C1 3.4 fF, C0 1.0 pF typ)
+offset at 25 C if Y1 is CL    6 pF: nominal   -3.8 ppm; design corners   -8.7 to   +1.4; with module spreads  -22.4 to  +18.3 ppm
+offset at 25 C if Y1 is CL    7 pF: nominal  +26.6 ppm; design corners  +21.6 to  +31.8; with module spreads   +8.0 to  +48.7 ppm
+offset at 25 C if Y1 is CL    9 pF: nominal  +69.1 ppm; design corners  +64.1 to  +74.3; with module spreads  +50.5 to  +91.2 ppm
+offset at 25 C if Y1 is CL 12.5 pF: nominal +113.2 ppm; design corners +108.2 to +118.4; with module spreads  +94.5 to +135.3 ppm
+turnover term at -40 C, Ti 30 C: -196 ppm (B -0.04 ppm/C^2 max)
+turnover term at -40 C, Ti 20 C: -144 ppm (B -0.04 ppm/C^2 max)
+turnover term at +85 C, Ti 20 C: -169 ppm (B -0.04 ppm/C^2 max)
+turnover term at +85 C, Ti 30 C: -121 ppm (B -0.04 ppm/C^2 max)
+
+drive level, ST AN2867 form DL = ESR (pi f Ctot Vpp)^2 / 2, Ctot = load on the input pin, ESR 50 kOhm max:
+  Vpp 3.31 V, Ctot 12.22 pF: 0.433 uW
+  Vpp 3.31 V, Ctot 13.42 pF: 0.523 uW
+  Vpp 3.60 V, Ctot 12.22 pF: 0.513 uW
+  Vpp 3.60 V, Ctot 13.42 pF: 0.618 uW
+  Vpp 1.00 V, Ctot 12.22 pF: 0.040 uW
+  Vpp 1.00 V, Ctot 13.42 pF: 0.048 uW
+  Vpp 0.60 V, Ctot 12.22 pF: 0.014 uW
+  Vpp 0.60 V, Ctot 13.42 pF: 0.017 uW
+  0.5 uW is reached at Vpp 3.24 V with the largest load (13.42 pF)
+
+critical gm (4 ESR w^2 (C0+CL)^2): this board 0.43 uA/V; Espressif reference (70 kOhm, 12 pF caps, same stray) 0.96 uA/V; ratio 0.445

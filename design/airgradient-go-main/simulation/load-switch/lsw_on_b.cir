@@ -1,0 +1,27 @@
+* VDD_SW turn-on, all eight jumpers on VDD_SW (case b).
+* U17 P6 holds EN_SW low, then becomes an input at 1 ms and R33 pulls EN_SW up (U17 P6 leakage 0 here).
+* +3.3V from the U8 model (lsw_rail.inc) at its nominal 3.308 V; U4 draws I_u4_base.
+.include load-switch.values.inc
+.include tps27081a.lib
+.param I_sht_heat=0
+.include lsw_rail.inc
+.include lsw_switch.inc
+.include lsw_loads_a.inc
+.include lsw_loads_b_extra.inc
+Rleak far 0 {R_leak_sw}
+Vp6 p6ctl 0 PWL(0 1 1m 1 1.001m 0)
+Bd dsw 0 V = ddt(v(sw))
+Bpq pq 0 V = (v(vin25i)-v(sw))*i(Vsense25)
+.ic v(sw)=0 v(fa)=0 v(far)=0 v(sgp)=0 v(sgpv)=0 v(sht)=0 v(spl)=0 v(s12)=0 v(gps)=0 v(cn3)=0 v(exp)=0 v(acc)=0
+.tran 1u 12m 0 2u
+.meas tran t_rise_b TRIG v(sw) VAL=0.3308 RISE=1 TARG v(sw) VAL=2.9772 RISE=1
+.meas tran psup_b TRIG v(s12) VAL=0.2 RISE=1 TARG v(s12) VAL=3.05 RISE=1
+.meas tran dvdt_b MAX v(dsw) FROM=1m TO=12m
+.meas tran ipk_b MAX i(Vsense25) FROM=1m TO=12m
+.meas tran vu4_pre_b FIND v(u4) AT=0.99m
+.meas tran vu4_min_b MIN v(u4) FROM=1m TO=12m
+.meas tran dip_b PARAM='vu4_pre_b-vu4_min_b'
+.meas tran vu4_low_b PARAM='V33_low-(V33_src-vu4_min_b)'
+.meas tran vsw_end_b FIND v(s12) AT=11.9m
+.meas tran pq_pk_b MAX v(pq) FROM=1m TO=12m
+.end

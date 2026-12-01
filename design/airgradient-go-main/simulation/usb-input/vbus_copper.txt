@@ -1,0 +1,4 @@
+USB input copper at 2.27 A, copper at 20 C (board 3.1 35a7ebf)
+  USB1 to F1         Net-(F1-Pad1)    1.76 mOhm     4.0 mV     8.5 mW  vias 0, most current in one 0.00 A  (3.0 board: 1.8 mOhm, 4.0 mV)
+  F1 to U5 pin 18    VBUS             6.60 mOhm    15.0 mV    34.0 mW  vias 12, most current in one 0.75 A  (3.0 board: 6.5 mOhm, 14.7 mV)
+    drop F1 to C12 0.2 mV, F1 to C30 13.5 mV

@@ -1,0 +1,41 @@
+* SCL rise time on the routed RC ladder of GO main 3.1 (commit 35a7ebf, board 8c3e6696), copper at its high corner
+* ladder_scl_hi.inc: every track piece of /SCL as R with its C (xsec_fd.py: er 4.6, +10 % coupling), vias, pad metal (bus_geom.py)
+* Pins: each fitted part's capacitance at its pad (buses-levels.json values; sources in value_sources). U22, U23 not fitted: pad metal only.
+* Off board: the touch pad board (cable 2, its copper, CAP1203) at CN2; the SPS30 (cable 1, its pin) behind U15's RON, switch on.
+* The ESP32 has just released the line from 0 V; the pull-up charges the tree. 30-70 % of VDD (UM10204 Table 10), at every receiver.
+.include buses-levels.values.inc
+.include ladder_scl_hi.inc
+V1 vdd 0 {V_3V3}
+R30 vdd p_R30_1 {R30}
+X1 p_CN2_3 p_CN3_3 p_R30_1 p_U10_6 p_U12_2 p_U13_2 p_U14_1 p_U15_1 p_U16_4 p_U17_12 p_U20_42 p_U22_3 p_U23_10 p_U3_E3 p_U4_7 p_U5_13 scl_hi
+C_U4_7 p_U4_7 0 {Cpin_U4_hi}
+C_U17_12 p_U17_12 0 {Cpin_U17_SCL_hi}
+C_U3_E3 p_U3_E3 0 {Cpin_dflt_hi}
+C_U5_13 p_U5_13 0 {Cpin_dflt_hi}
+C_U10_6 p_U10_6 0 {Cpin_dflt_hi}
+C_U12_2 p_U12_2 0 {Cpin_dflt_hi}
+C_U13_2 p_U13_2 0 {Cpin_dflt_hi}
+C_U14_1 p_U14_1 0 {Cpin_dflt_hi}
+C_U16_4 p_U16_4 0 {Cpin_dflt_hi}
+C_U20_42 p_U20_42 0 {Cpin_dflt_hi}
+C_U15_1 p_U15_1 0 {Cpin_U15_hi}
+C_touch p_CN2_3 0 {C_cable_hi + C_touch_cu_SCL_hi + Cpin_CAP1203_hi}
+R_on p_U15_1 spsx {R_on_U15}
+C_sps spsx 0 {C_pm_SCL_hi + C_cable_hi + Cpin_SPS30_hi}
+.tran 1n 4u uic
+.meas tran tr_u4_7 TRIG v(p_U4_7) VAL='0.3*V_3V3' RISE=1 TARG v(p_U4_7) VAL='0.7*V_3V3' RISE=1
+.meas tran tr_u17_12 TRIG v(p_U17_12) VAL='0.3*V_3V3' RISE=1 TARG v(p_U17_12) VAL='0.7*V_3V3' RISE=1
+.meas tran tr_u3_e3 TRIG v(p_U3_E3) VAL='0.3*V_3V3' RISE=1 TARG v(p_U3_E3) VAL='0.7*V_3V3' RISE=1
+.meas tran tr_u5_13 TRIG v(p_U5_13) VAL='0.3*V_3V3' RISE=1 TARG v(p_U5_13) VAL='0.7*V_3V3' RISE=1
+.meas tran tr_u10_6 TRIG v(p_U10_6) VAL='0.3*V_3V3' RISE=1 TARG v(p_U10_6) VAL='0.7*V_3V3' RISE=1
+.meas tran tr_u12_2 TRIG v(p_U12_2) VAL='0.3*V_3V3' RISE=1 TARG v(p_U12_2) VAL='0.7*V_3V3' RISE=1
+.meas tran tr_u13_2 TRIG v(p_U13_2) VAL='0.3*V_3V3' RISE=1 TARG v(p_U13_2) VAL='0.7*V_3V3' RISE=1
+.meas tran tr_u14_1 TRIG v(p_U14_1) VAL='0.3*V_3V3' RISE=1 TARG v(p_U14_1) VAL='0.7*V_3V3' RISE=1
+.meas tran tr_u16_4 TRIG v(p_U16_4) VAL='0.3*V_3V3' RISE=1 TARG v(p_U16_4) VAL='0.7*V_3V3' RISE=1
+.meas tran tr_u20_42 TRIG v(p_U20_42) VAL='0.3*V_3V3' RISE=1 TARG v(p_U20_42) VAL='0.7*V_3V3' RISE=1
+.meas tran tr_u15_1 TRIG v(p_U15_1) VAL='0.3*V_3V3' RISE=1 TARG v(p_U15_1) VAL='0.7*V_3V3' RISE=1
+.meas tran tr_cn2_3 TRIG v(p_CN2_3) VAL='0.3*V_3V3' RISE=1 TARG v(p_CN2_3) VAL='0.7*V_3V3' RISE=1
+.meas tran tr_sps TRIG v(spsx) VAL='0.3*V_3V3' RISE=1 TARG v(spsx) VAL='0.7*V_3V3' RISE=1
+.meas tran tr_scl_max param='max(max(max(max(max(max(max(max(max(max(max(max(tr_u4_7,tr_u17_12),tr_u3_e3),tr_u5_13),tr_u10_6),tr_u12_2),tr_u13_2),tr_u14_1),tr_u16_4),tr_u20_42),tr_u15_1),tr_cn2_3),tr_sps)'
+.meas tran v_scl_end FIND v(p_U4_7) AT=3.9u
+.end

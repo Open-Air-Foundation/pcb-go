@@ -1,0 +1,46 @@
+* Impedance of +3.3V seen from U4's supply pad (pad 3 to U4's ground pads), GO main 3.1 (35a7ebf, board 8c3e6696).
+* The output side of pdn_tx.cir with every source at zero: U8 as Rr and Lr || Rd (fitted to SLVSEU9D Figure 10-21 by
+* pdn_fit.py), the capacitors with tolerance, DC-bias factor, ESR and ESL, the copper from pdn_extract.py. 1 A AC into
+* U4's pad: |V| is |Z|. The TX step (1 us edge) carries its energy below 0.35 / 1 us = 350 kHz.
+.include pdn-3v3.values.inc
+Rr 0 r1 {Rr}
+Lr r1 u8o {Lr}
+Rd r1 u8o {Rd}
+C36 u8o n36 {22u*k_22u_out*C_tol}
+R36e n36 n36b {R_33_u8_c36+ESR_22u}
+L36e n36b 0 {ESL_0805}
+C37 u8o n37 {22u*k_22u_out*C_tol}
+R37e n37 n37b {R_33_u8_c37+ESR_22u}
+L37e n37b 0 {ESL_0805}
+C59 u8o n59 {0.1u*k_100n}
+R59e n59 n59b {R_33_u8_c59+ESR_100n}
+L59e n59b 0 {ESL_0402}
+Cfar u8o nfar {(1u*k_1u+4.7u*k_4u7+0.2u*k_100n)*C_tol}
+Rfar nfar nfarb {R_far}
+Lfar nfarb 0 {L_far}
+R825 u8o n825 {R_33_u8_u25}
+L825 n825 u25 {L_33_u8_u25}
+Ru25 u25 vsw {R_U25}
+Csw vsw nsw {(10u*k_10u+3u*k_1u+0.4u*k_100n)*C_tol}
+Rswe nsw nswb {R_sw_caps}
+Lswe nswb 0 {ESL_0603}
+R84 u8o n84 {R_33_u8_u4}
+L84 n84 u4 {L_33_u8_u4}
+C21 u4 n21 {22u*k_22u_0402*C_tol}
+R21e n21 n21b {R_33_u4_c21+ESR_22u_0402}
+L21e n21b u4g {ESL_0402}
+C17 u4 n17 {0.1u*k_100n}
+R17e n17 n17b {R_33_u4_c17+ESR_100n}
+L17e n17b u4g {ESL_0402}
+Rgu4 u4g 0 {R_gnd_u4_u8}
+Iac u4g u4 DC 0 AC 1
+Eu4 u4d 0 u4 u4g 1
+.control
+ac dec 100 1k 100meg
+meas ac z_pk_u4 MAX vm(u4d) FROM=1k TO=1meg
+let zlim = 0.999 * z_pk_u4
+meas ac f_pk_u4 WHEN vm(u4d)=$&zlim RISE=1
+meas ac z_350k FIND vm(u4d) AT=350k
+meas ac z_hf_pk MAX vm(u4d) FROM=1meg TO=100meg
+.endc
+.end

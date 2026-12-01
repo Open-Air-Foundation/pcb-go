@@ -1,0 +1,14 @@
+Q2 fit: VTO 0.0906 V, KP 0.00135 A/V^2 (fitted to 1.2 V and 5 V)
+  Table 2 VIN 1.2 V: model 3.680 ms, datasheet 3.68 ms (+0.0 %)
+  Table 2 VIN 3.3 V: model 1.694 ms, datasheet 1.89 ms (-10.4 %)
+  Table 2 VIN 5.0 V: model 1.440 ms, datasheet 1.44 ms (+0.0 %)
+GO values (R76 100K, R77 10K, C89 0.1 uF, VIN 3.31 V, CLOAD 10 uF):
+  ON/OFF 3.31 V: tRISE 1.104 ms
+  ON/OFF 2.31 V: tRISE 1.592 ms
+  ON/OFF 1.6 V: tRISE 2.508 ms
+Bracket with a level-1 Q2 of threshold 1.0 V fitted to the 3.3 V entry alone:
+  KP 0.003933: 5 V 1.448 ms (datasheet 1.44); GO at ON/OFF 3.31 V 1.368 ms, at 2.31 V 2.584 ms
+Sensitivity to the assumed Q1 capacitances (GO values, ON/OFF 3.31 V):
+  Cgs 100 pF, Cgd 30 pF: 1.103 ms
+  Cgs 500 pF, Cgd 100 pF: 1.104 ms
+  Cgs 1500 pF, Cgd 400 pF: 1.108 ms

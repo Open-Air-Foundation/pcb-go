@@ -1,0 +1,16 @@
+* VDD_SW turn-on, case a, with EN_SW at its lowest high level: U17 P6 input leakage 1 uA max (SCPS192E p7)
+* plus 0.1 uA assumed for U25 ON/OFF, through R33 1M: EN_SW settles near 2.2 V instead of 3.3 V.
+.include load-switch.values.inc
+.include tps27081a.lib
+.param I_sht_heat=0
+.include lsw_rail.inc
+.include lsw_switch.inc
+.include lsw_loads_a.inc
+Rleak far 0 {R_leak_sw}
+Ileak_worst en 0 {IIH_P6+I_onoff_lk}
+Vp6 p6ctl 0 PWL(0 1 1m 1 1.001m 0)
+.ic v(sw)=0 v(fa)=0 v(far)=0 v(sgp)=0 v(sgpv)=0 v(sht)=0 v(spl)=0 v(s12)=0 v(gps)=0 v(cn3)=0
+.tran 1u 15m 0 2u
+.meas tran ven_hi FIND v(en) AT=14.9m
+.meas tran t_rise_enlow TRIG v(sw) VAL=0.3308 RISE=1 TARG v(sw) VAL=2.9772 RISE=1
+.end

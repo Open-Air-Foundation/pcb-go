@@ -1,0 +1,27 @@
+* Fit check of csd83325l.lib against SLPS494C p3 (RS1S2(on) of both halves in series at IS 5 A,
+* datasheet typ 17.5 / 10.9 / 9.9 mOhm at VGS 2.5 / 3.8 / 4.5 V) and the source-to-source diode
+* (VF(S-S) 0.79 V typ at 5 A, VG1S1 0 V, VG2S2 4.5 V).
+.include csd83325l.lib
+Vs1 s1 0 0
+Vg g s1 dc 2.5
+M1 d g s1 nhalf
+M2 d g2 s2 nhalf
+Vg2 g2 s2 dc 2.5
+Is s2 0 dc -5
+.control
+op
+print v(s2)/5
+alter Vg dc = 3.8
+alter Vg2 dc = 3.8
+op
+print v(s2)/5
+alter Vg dc = 4.5
+alter Vg2 dc = 4.5
+op
+print v(s2)/5
+alter Vg dc = 0
+alter Is dc = 5
+op
+print -v(s2)
+.endc
+.end

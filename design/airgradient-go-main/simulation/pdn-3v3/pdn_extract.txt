@@ -1,0 +1,28 @@
+R_33_u8_u4                   4.95 mOhm  +3.3V U8.6 to U4.3
+R_33_u8_c36                  0.60 mOhm  +3.3V U8.6 to C36.2
+R_33_u8_c37                  0.75 mOhm  +3.3V U8.6 to C37.2
+R_33_u8_c59                  5.92 mOhm  +3.3V U8.6 to C59.2
+R_33_u4_c21                  2.51 mOhm  +3.3V U4.3 to C21.2
+R_33_u4_c17                  2.23 mOhm  +3.3V U4.3 to C17.2
+R_33_u8_u25                 11.06 mOhm  +3.3V U8.6 to U25.4 (load switch input)
+R_33_u8_u6                   5.64 mOhm  +3.3V U8.6 to U6.1 (buzzer)
+R_sw_u25_jp4                12.61 mOhm  VDD_SW U25.2+3 to JP4.1
+R_s12_jp4_u16                8.39 mOhm  VDD_S12 JP4.2 to U16.2
+R_s12_u16_c50                5.43 mOhm  VDD_S12 U16.2 to C50.2
+R_gnd_u4_u8                  0.88 mOhm  GND U4 ground pads to U8 ground pins
+R_gnd_u16_u8                 1.41 mOhm  GND U16 ground pads to U8 ground pins
+R_gnd_c36_u8                 0.89 mOhm  GND C36.1 to U8 ground pins
+R_gnd_c38_u8                 0.80 mOhm  GND C38.1 to U8 ground pins
+R_gnd_u8_nt1                 2.57 mOhm  GND U8 ground pins to NT1 (the net tie to the cell's BAT-)
+R_in_r32_u8                  2.45 mOhm  U8 VIN: R32.2 to U8.10
+R_in_u8_c38                  0.35 mOhm  U8 VIN: U8.10 to C38.2
+R_or_u19_r32                 1.14 mOhm  U19 VOUT to R32.1
+R_sys_u5_u19                16.30 mOhm  SYS U5.9 to U19.6 (battery mode path)
+L_plane_u8_u4                0.24 nH  +3.3V In2 over GND In1, U8 to U4, 21.9 mm, 3 / 2 vias within 4 mm
+L_plane_u8_u25               0.23 nH  +3.3V In2 over GND In1, U8 to U25, 19.1 mm, 3 / 2 vias within 4 mm
+R_Packp                     12.66 mOhm  pp_run.py: Pack+: charger to Q3
+R_BATp_RS                    4.64 mOhm  pp_run.py: BAT+_RS: Q3 to R8
+R_BATp                       3.88 mOhm  pp_run.py: BAT+: R8 to cell contact
+R_BT1m                       0.18 mOhm  pp_run.py: BT1-: cell contact to F2
+R_CELLm                      0.72 mOhm  pp_run.py: CELL-: F2 to Q6
+R_BATm                       0.23 mOhm  pp_run.py: BAT-: Q6 to the net tie

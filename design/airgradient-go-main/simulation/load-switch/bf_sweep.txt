@@ -1,0 +1,44 @@
+## case a, awake: U0TXD high (R74 feeds the GNSS); I2C idle high
+| variant | V_SW avg | V_SW min | V_SW max | extra I from +3.3V | I via R74 | SDA min | SHT4x pin - VDD |
+|---|---|---|---|---|---|---|---|
+| nominal | 1.86 V | 1.70 V | 2.00 V | 1837 uA | 1446 uA | 2.29 V | 0.58 V |
+| R_leak_sw 3k | 1.86 V | 1.70 V | 2.00 V | 1830 uA | 1440 uA | 2.28 V | 0.58 V |
+| R_leak_sw 30k | 1.86 V | 1.71 V | 2.00 V | 1835 uA | 1444 uA | 2.29 V | 0.58 V |
+| R_leak_sw 300k | 1.86 V | 1.71 V | 2.00 V | 1837 uA | 1446 uA | 2.29 V | 0.58 V |
+| R_leak_sw 10M | 1.86 V | 1.70 V | 2.00 V | 1837 uA | 1446 uA | 2.29 V | 0.58 V |
+| IS_esd 1e-15 | 1.86 V | 1.70 V | 2.00 V | 1705 uA | 1340 uA | 2.34 V | 0.64 V |
+| IS_esd 1e-12 | 1.86 V | 1.71 V | 2.00 V | 2101 uA | 1658 uA | 2.17 V | 0.46 V |
+| V_gnss_off 1.5 | 1.77 V | 1.50 V | 2.00 V | 2043 uA | 1612 uA | 2.08 V | 0.59 V |
+| V_gnss_off 1.95 | 1.98 V | 1.94 V | 2.00 V | 1582 uA | 1240 uA | 2.51 V | 0.57 V |
+| GNSS never starts | 2.72 V | 2.72 V | 2.72 V | 73 uA | 37 uA | 3.23 V | 0.51 V |
+| GNSS never starts, S12 34uA from 2.0V | 2.72 V | 2.72 V | 2.72 V | 73 uA | 37 uA | 3.23 V | 0.51 V |
+| S12 draws 20 mA from 1.5 V | 1.47 V | 1.47 V | 1.47 V | 2702 uA | 2142 uA | 2.06 V | 0.59 V |
+| I_u25_off 14uA (85 C estimate) | 1.86 V | 1.71 V | 2.00 V | 1851 uA | 1446 uA | 2.29 V | 0.58 V |
+| R_leak 30k, IS 1e-12 | 1.86 V | 1.71 V | 2.00 V | 2100 uA | 1657 uA | 2.17 V | 0.46 V |
+
+## case a, sleep: U0TXD released; I2C idle high
+| variant | V_SW avg | V_SW min | V_SW max | extra I from +3.3V | I via R74 | SDA min | SHT4x pin - VDD |
+|---|---|---|---|---|---|---|---|
+| nominal | 1.86 V | 1.70 V | 2.00 V | 391 uA | 0 uA | 2.28 V | 0.58 V |
+| R_leak_sw 3k | 1.56 V | 1.56 V | 1.56 V | 522 uA | 0 uA | 2.14 V | 0.58 V |
+| R_leak_sw 30k | 1.86 V | 1.70 V | 2.00 V | 390 uA | 0 uA | 2.28 V | 0.58 V |
+| R_leak_sw 300k | 1.86 V | 1.70 V | 2.00 V | 391 uA | 0 uA | 2.28 V | 0.58 V |
+| R_leak_sw 10M | 1.86 V | 1.70 V | 2.00 V | 391 uA | 0 uA | 2.28 V | 0.58 V |
+| IS_esd 1e-15 | 1.86 V | 1.70 V | 2.00 V | 364 uA | 0 uA | 2.34 V | 0.64 V |
+| IS_esd 1e-12 | 1.86 V | 1.70 V | 2.00 V | 443 uA | 0 uA | 2.17 V | 0.47 V |
+| V_gnss_off 1.5 | 1.78 V | 1.51 V | 2.00 V | 426 uA | 0 uA | 2.09 V | 0.59 V |
+| V_gnss_off 1.95 | 1.98 V | 1.95 V | 2.00 V | 340 uA | 0 uA | 2.53 V | 0.57 V |
+| GNSS never starts | 2.62 V | 2.62 V | 2.62 V | 73 uA | 0 uA | 3.15 V | 0.53 V |
+| GNSS never starts, S12 34uA from 2.0V | 2.62 V | 2.62 V | 2.62 V | 73 uA | 0 uA | 3.15 V | 0.53 V |
+| S12 draws 20 mA from 1.5 V | 1.45 V | 1.45 V | 1.45 V | 571 uA | 0 uA | 2.03 V | 0.59 V |
+| I_u25_off 14uA (85 C estimate) | 1.86 V | 1.70 V | 2.00 V | 405 uA | 0 uA | 2.28 V | 0.58 V |
+| R_leak 30k, IS 1e-12 | 1.86 V | 1.70 V | 2.00 V | 442 uA | 0 uA | 2.17 V | 0.47 V |
+
+## case a, rail off with every line held low (no back-feed): lsw_off_idle.cir
+| variant | time to 1.0 V | V at 10 s | V at 60 s | floor (120 s) |
+|---|---|---|---|---|
+| nominal (R_leak 1M, U25 off 0.4 uA) | 10.1 s | 1.01 V | 0.38 V | 0.357 V |
+| R_leak_sw 100k | 0.9 s | 0.04 V | 0.04 V | 0.040 V |
+| R_leak_sw 10M | nan s | 1.59 V | 1.59 V | 1.585 V |
+| U25 off 0.05 uA (datasheet typ, R1 10k) | 8.3 s | 0.91 V | 0.09 V | 0.050 V |
+| U25 off 14 uA (85 C estimate) | nan s | 1.66 V | 1.66 V | 1.656 V |

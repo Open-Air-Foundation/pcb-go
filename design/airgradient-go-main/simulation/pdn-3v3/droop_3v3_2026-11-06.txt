@@ -1,0 +1,14 @@
+fitted loop L 299 nH gives 139 mV for the datasheet step
+step 316 mA: dip at U8 26.4, U4 28.8, S12 26.4 mV
+step 400 mA: dip at U8 33.4, U4 36.5, S12 33.4 mV
+step 426 mA: dip at U8 35.6, U4 38.9, S12 35.6 mV
+one more 22 uF at U8, 426 mA: [30.0, 33.3, 30.0]
+Budget, V. FB +-1 %, R22 and R24 +-1 % assumed; line + load 0.4 %; copper from the DC solve; IFB 100 nA max
+  475k/91k old nominal  Vout 3.097: U4 at TX 3.053 (min 3.0, margin 53 mV); S12 steady 3.092 (42), TX 3.057 (7)
+  475k/91k old RSS      Vout 3.049: U4 at TX 3.005 (min 3.0, margin 5 mV); S12 steady 3.044 (-6), TX 3.009 (-41)
+  475k/91k old worst    Vout 3.016: U4 at TX 2.971 (min 3.0, margin -29 mV); S12 steady 3.011 (-39), TX 2.975 (-75)
+  475k/91k old nominal 3.1099; divider-only 3.028..3.194; highest with line/load 3.207, with IFB 3.255
+  511k/91k new nominal  Vout 3.294: U4 at TX 3.250 (min 3.0, margin 250 mV); S12 steady 3.289 (239), TX 3.254 (204)
+  511k/91k new RSS      Vout 3.243: U4 at TX 3.198 (min 3.0, margin 198 mV); S12 steady 3.238 (188), TX 3.202 (152)
+  511k/91k new worst    Vout 3.207: U4 at TX 3.162 (min 3.0, margin 162 mV); S12 steady 3.202 (152), TX 3.166 (116)
+  511k/91k new nominal 3.3077; divider-only 3.220..3.398; highest with line/load 3.412, with IFB 3.463

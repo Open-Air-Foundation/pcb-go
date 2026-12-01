@@ -1,0 +1,65 @@
+* I2C with VDD_SW off (GO main 3.1, JP1 to JP6 bridged 1-2: SGP41, SHT4x, SPL07, S12, GNSS and CN3 on VDD_SW)
+* R26/R30 pull SDA/SCL up from +3.3V. Each switched I2C part (U10, U12, U13, U16) is taken to clamp its SDA and SCL
+* to its own supply through an ESD diode (SHT4x and S12 limit their pins to VDD + 0.3 V: SHT4x v7.3 p10, PSP15871 p5;
+* SGP41 and SPL07 give no rating). The four supplies are VDD_SW through the jumpers: one diode of area 4 per line.
+* Model of the off rail: its decoupling (C_rail_SW) and the unpowered parts' draw as a resistance:
+*   circuit a: R_SW_OFF, the datasheet standby figures (160 uA at 3.3 V) - no part has started;
+*   circuit b: R_SW_OFF_GNSS, the GNSS module started from the back-fed rail (2.0 V, 16 mA);
+*   circuit c: as a, SDA released at 1 us from a low, for the rise time with the clamp in place.
+* U0TXD feeds the rail through R74 and the TAU1113's RXD clamp when UART_HIGH = 1 (firmware drives it low: 0).
+* U25 off-state leakage into VDD_SW: 2 uA (TPS27081A p5, 85 C). ESD diode: generic, 0.6 V at 100 uA (assumed).
+.include buses-levels.values.inc
+.model DESD D(IS=1e-14 N=1 CJO=1p)
+V1 vdd 0 {V_3V3}
+Vtx txd 0 {V_3V3*UART_HIGH}
+
+* --- a: rail loaded by the standby draw only
+R26a vdd sda_a {R26}
+R30a vdd scl_a {R30}
+Cba sda_a 0 {Cb_SDA_hi}
+Cca scl_a 0 {Cb_SCL_hi}
+Dsa sda_a vsw_a DESD 4
+Dca scl_a vsw_a DESD 4
+R74a txd mtx_a {R74}
+Dta mtx_a vsw_a DESD
+Ia vdd vsw_a 2u
+Rla vsw_a 0 {R_SW_OFF}
+Csa vsw_a 0 {C_rail_SW}
+
+* --- b: the GNSS module has started from the back-fed rail
+R26b vdd sda_b {R26}
+R30b vdd scl_b {R30}
+Cbb sda_b 0 {Cb_SDA_hi}
+Ccb scl_b 0 {Cb_SCL_hi}
+Dsb sda_b vsw_b DESD 4
+Dcb scl_b vsw_b DESD 4
+R74b txd mtx_b {R74}
+Dtb mtx_b vsw_b DESD
+Ib vdd vsw_b 2u
+Rlb vsw_b 0 {R_SW_OFF_GNSS}
+Csb vsw_b 0 {C_rail_SW}
+
+* --- c: as a, SDA held low by the ESP32 (20 ohm) until 1 us
+R26c vdd sda_c {R26}
+R30c vdd scl_c {R30}
+Cbc sda_c 0 {Cb_SDA_hi}
+Ccc scl_c 0 {Cb_SCL_hi}
+Dsc sda_c vsw_c DESD 4
+Dcc scl_c vsw_c DESD 4
+R74c txd mtx_c {R74}
+Dtc mtx_c vsw_c DESD
+Ic vdd vsw_c 2u
+Rlc vsw_c 0 {R_SW_OFF}
+Csc vsw_c 0 {C_rail_SW}
+Vctl ctl 0 PWL(0 1 1u 1 1.001u 0)
+Sdrv sda_c 0 ctl 0 SWD
+.model SWD SW(RON=20 ROFF=1e12 VT=0.5 VH=0.05)
+
+.tran 5n 8u
+.meas tran vhi_nostart FIND v(sda_a) AT=0.5u
+.meas tran vrail_nostart FIND v(vsw_a) AT=0.5u
+.meas tran vhi_gnss FIND v(sda_b) AT=0.5u
+.meas tran vrail_gnss FIND v(vsw_b) AT=0.5u
+.meas tran tr_off TRIG v(sda_c) VAL='0.3*V_3V3' RISE=1 TARG v(sda_c) VAL='0.7*V_3V3' RISE=1
+.meas tran vhi_c FIND v(sda_c) AT=7.9u
+.end

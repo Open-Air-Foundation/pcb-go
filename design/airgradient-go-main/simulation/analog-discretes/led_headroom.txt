@@ -1,0 +1,14 @@
+Full scale I_set = 7.35 mA. Current reached, % of I_set (VSAT typ 0.25 V / max 0.35 V):
+anode                            R min           R typ           R max           G min           G typ           G max           B min           B typ           B max
+3.16 V (TX burst)          100 / 100 %     100 / 100 %     100 / 100 %      99 /  98 %      83 /  73 %       5 /   5 %      99 /  98 %      83 /  73 %       5 /   5 %
+3.21 V (worst low)         100 / 100 %     100 / 100 %     100 / 100 %     100 /  99 %      90 /  82 %      12 /  11 %     100 /  99 %      90 /  82 %      12 /  11 %
+3.308 V (nominal)          100 / 100 %     100 / 100 %     100 / 100 %     100 /  99 %      97 /  92 %      40 /  36 %     100 /  99 %      97 /  92 %      40 /  36 %
+3.41 V (worst high)        100 / 100 %     100 / 100 %     100 / 100 %     100 / 100 %      99 /  97 %      71 /  62 %     100 / 100 %      99 /  97 %      71 /  62 %
+Headroom VOUT = anode - Vf at 7.35 mA (typical curve shifted to the bin), against VSAT max 0.35 V (p8):
+  3.16 V (TX burst)      R typ +1.355 V, R max +0.955 V, G typ +0.140 V, G max -0.160 V, B typ +0.140 V, B max -0.160 V
+  3.21 V (worst low)     R typ +1.405 V, R max +1.005 V, G typ +0.190 V, G max -0.110 V, B typ +0.190 V, B max -0.110 V
+  3.308 V (nominal)      R typ +1.503 V, R max +1.103 V, G typ +0.288 V, G max -0.012 V, B typ +0.288 V, B max -0.012 V
+  3.41 V (worst high)    R typ +1.605 V, R max +1.205 V, G typ +0.390 V, G max +0.090 V, B typ +0.390 V, B max +0.090 V
+Cold (+70 mV on Vf, assumed): typical G/B at 3.21 V reaches 79 % (VSAT typ) / 69 % (VSAT max)
+G max bin needs an anode of 3.66 V for 95 % of I_set with VSAT 0.35 V (3.56 V with 0.25 V)
+B max bin needs an anode of 3.66 V for 95 % of I_set with VSAT 0.35 V (3.56 V with 0.25 V)

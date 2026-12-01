@@ -1,0 +1,37 @@
+buzzer.cir over 162 corners (grid: {"L_coil": [5e-05, 0.0002, 0.001], "R_coil": [13.0, 16.0, 19.0], "BF_Q4": [85.0, 160.0, 300.0], "V33": [3.21, 3.308, 3.41], "VOH_frac": [1.0, 0.8]})
+  i_pk          135.001 ..  249.732 mA   min at {'L_coil': 0.001, 'R_coil': 19.0, 'BF_Q4': 85.0, 'V33': 3.21, 'VOH_frac': 0.8}  max at {'L_coil': 5e-05, 'R_coil': 13.0, 'BF_Q4': 300.0, 'V33': 3.41, 'VOH_frac': 1.0}
+  i_avg          55.297 ..  122.441 mA   min at {'L_coil': 0.001, 'R_coil': 19.0, 'BF_Q4': 85.0, 'V33': 3.21, 'VOH_frac': 0.8}  max at {'L_coil': 5e-05, 'R_coil': 13.0, 'BF_Q4': 300.0, 'V33': 3.41, 'VOH_frac': 1.0}
+  i_rms          82.156 ..  173.858 mA   min at {'L_coil': 0.001, 'R_coil': 19.0, 'BF_Q4': 85.0, 'V33': 3.21, 'VOH_frac': 0.8}  max at {'L_coil': 5e-05, 'R_coil': 13.0, 'BF_Q4': 300.0, 'V33': 3.41, 'VOH_frac': 1.0}
+  vce_pk          3.505 ..    3.740 V    min at {'L_coil': 5e-05, 'R_coil': 19.0, 'BF_Q4': 85.0, 'V33': 3.21, 'VOH_frac': 0.8}  max at {'L_coil': 0.0002, 'R_coil': 13.0, 'BF_Q4': 300.0, 'V33': 3.41, 'VOH_frac': 1.0}
+  vce_on          0.120 ..    1.511 V    min at {'L_coil': 0.001, 'R_coil': 19.0, 'BF_Q4': 300.0, 'V33': 3.21, 'VOH_frac': 1.0}  max at {'L_coil': 5e-05, 'R_coil': 13.0, 'BF_Q4': 85.0, 'V33': 3.41, 'VOH_frac': 0.8}
+  vcoil_pp        1.759 ..    3.287 V    min at {'L_coil': 0.0002, 'R_coil': 13.0, 'BF_Q4': 85.0, 'V33': 3.21, 'VOH_frac': 0.8}  max at {'L_coil': 0.001, 'R_coil': 19.0, 'BF_Q4': 300.0, 'V33': 3.41, 'VOH_frac': 1.0}
+  beta_forced    64.510 ..  134.481      min at {'L_coil': 0.001, 'R_coil': 19.0, 'BF_Q4': 85.0, 'V33': 3.41, 'VOH_frac': 1.0}  max at {'L_coil': 5e-05, 'R_coil': 13.0, 'BF_Q4': 300.0, 'V33': 3.21, 'VOH_frac': 0.8}
+  p_q4            7.259 ..  109.275 mW   min at {'L_coil': 0.001, 'R_coil': 19.0, 'BF_Q4': 300.0, 'V33': 3.21, 'VOH_frac': 1.0}  max at {'L_coil': 5e-05, 'R_coil': 13.0, 'BF_Q4': 85.0, 'V33': 3.41, 'VOH_frac': 0.8}
+  id6_pk        129.426 ..  246.864 mA   min at {'L_coil': 5e-05, 'R_coil': 19.0, 'BF_Q4': 85.0, 'V33': 3.21, 'VOH_frac': 0.8}  max at {'L_coil': 0.0002, 'R_coil': 13.0, 'BF_Q4': 300.0, 'V33': 3.41, 'VOH_frac': 1.0}
+  id6_avg         0.715 ..   36.794 mA   min at {'L_coil': 5e-05, 'R_coil': 19.0, 'BF_Q4': 85.0, 'V33': 3.21, 'VOH_frac': 0.8}  max at {'L_coil': 0.001, 'R_coil': 13.0, 'BF_Q4': 300.0, 'V33': 3.41, 'VOH_frac': 1.0}
+  p_d6            0.197 ..   10.647 mW   min at {'L_coil': 5e-05, 'R_coil': 19.0, 'BF_Q4': 85.0, 'V33': 3.21, 'VOH_frac': 0.8}  max at {'L_coil': 0.001, 'R_coil': 13.0, 'BF_Q4': 300.0, 'V33': 3.41, 'VOH_frac': 1.0}
+  icoil_rms      88.457 ..  174.630 mA   min at {'L_coil': 0.001, 'R_coil': 19.0, 'BF_Q4': 85.0, 'V33': 3.21, 'VOH_frac': 0.8}  max at {'L_coil': 5e-05, 'R_coil': 13.0, 'BF_Q4': 300.0, 'V33': 3.41, 'VOH_frac': 1.0}
+  ib_on           1.735 ..    2.577 mA   min at {'L_coil': 5e-05, 'R_coil': 13.0, 'BF_Q4': 300.0, 'V33': 3.21, 'VOH_frac': 0.8}  max at {'L_coil': 0.001, 'R_coil': 19.0, 'BF_Q4': 85.0, 'V33': 3.41, 'VOH_frac': 1.0}
+corners where Q4 is out of saturation (VCE > 0.4 V at the end of the on half): 45 of 162
+   L_coil=5e-05, R_coil=13, BF_Q4=85, V33=3.41, VOH_frac=0.8: VCE 1.51 V, coil 1.90 V, Ic 146 mA, Q4 109 mW
+   L_coil=0.0002, R_coil=13, BF_Q4=85, V33=3.41, VOH_frac=0.8: VCE 1.51 V, coil 1.90 V, Ic 146 mA, Q4 104 mW
+   L_coil=0.001, R_coil=13, BF_Q4=85, V33=3.41, VOH_frac=0.8: VCE 1.51 V, coil 1.90 V, Ic 146 mA, Q4 74 mW
+   L_coil=0.001, R_coil=13, BF_Q4=85, V33=3.308, VOH_frac=0.8: VCE 1.48 V, coil 1.83 V, Ic 140 mA, Q4 70 mW
+   L_coil=5e-05, R_coil=13, BF_Q4=85, V33=3.308, VOH_frac=0.8: VCE 1.48 V, coil 1.83 V, Ic 141 mA, Q4 103 mW
+   L_coil=0.0002, R_coil=13, BF_Q4=85, V33=3.308, VOH_frac=0.8: VCE 1.48 V, coil 1.83 V, Ic 141 mA, Q4 98 mW
+   L_coil=0.0002, R_coil=13, BF_Q4=85, V33=3.21, VOH_frac=0.8: VCE 1.45 V, coil 1.76 V, Ic 135 mA, Q4 92 mW
+   L_coil=0.001, R_coil=13, BF_Q4=85, V33=3.21, VOH_frac=0.8: VCE 1.45 V, coil 1.76 V, Ic 135 mA, Q4 66 mW
+   L_coil=5e-05, R_coil=13, BF_Q4=85, V33=3.21, VOH_frac=0.8: VCE 1.45 V, coil 1.76 V, Ic 135 mA, Q4 97 mW
+   L_coil=5e-05, R_coil=16, BF_Q4=85, V33=3.41, VOH_frac=0.8: VCE 1.08 V, coil 2.33 V, Ic 145 mA, Q4 78 mW
+   L_coil=0.0002, R_coil=16, BF_Q4=85, V33=3.41, VOH_frac=0.8: VCE 1.08 V, coil 2.33 V, Ic 146 mA, Q4 73 mW
+   L_coil=0.001, R_coil=16, BF_Q4=85, V33=3.41, VOH_frac=0.8: VCE 1.08 V, coil 2.33 V, Ic 146 mA, Q4 49 mW
+corners with the coil under the buzzer's 2 Vp-p operating minimum (HYG-8503A p2): 9
+by BF_Q4 (all other corners): lowest coil voltage / highest VCE(on) / highest Q4 mW
+   BF    85: 1.76 V / 1.51 V / 109 mW
+   BF   160: 2.95 V / 0.26 V / 31 mW
+   BF   300: 3.03 V / 0.18 V / 23 mW
+nominal (L 200u, R 16, BF 160, 3.308 V, VOH 1.0): i_pk 0.1983, i_avg 0.09231, i_rms 0.1325, vce_pk 3.624, vce_on 0.1533, vcoil_pp 3.155, p_q4 0.01479
+bad corner (L 200u, R 13, BF 85, 3.21 V, VOH 0.8): i_pk 0.1381, i_avg 0.06567, i_rms 0.09372, vce_pk 3.507, vce_on 1.451, vcoil_pp 1.759, p_q4 0.09237
+bad corner with R23 470 ohm: VCE(on) 0.200 V, coil 3.01 V, IB 3.61 mA, forced beta 64, rail peak 233 mA, Q4 22 mW
+bad corner with R23 330 ohm: VCE(on) 0.161 V, coil 3.05 V, IB 5.05 mA, forced beta 47, rail peak 235 mA, Q4 19 mW
+bad corner with R23 220 ohm: VCE(on) 0.142 V, coil 3.07 V, IB 7.35 mA, forced beta 32, rail peak 236 mA, Q4 18 mW

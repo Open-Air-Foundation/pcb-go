@@ -1,0 +1,28 @@
+{
+ "/INT": {
+  "len_mm": {
+   "B.Cu|0.250": 53.48
+  },
+  "total_mm": 53.48,
+  "vias": 0
+ },
+ "/SDA": {
+  "len_mm": {
+   "F.Cu|0.250": 49.04,
+   "B.Cu|0.250": 2.95
+  },
+  "total_mm": 51.99,
+  "vias": 2
+ },
+ "/SCL": {
+  "len_mm": {
+   "B.Cu|0.250": 50.86
+  },
+  "total_mm": 50.86,
+  "vias": 0
+ },
+ "board": {
+  "thickness_mm": 1.0,
+  "copper_layers": 2
+ }
+}

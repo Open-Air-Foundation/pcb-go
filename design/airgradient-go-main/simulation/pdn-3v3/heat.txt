@@ -1,0 +1,10 @@
+copper loss on the plate 193 mW; board 36.8 cm2; h 10 W/m2K a face
+rise: mean 2.62 K (all heat over both faces: 2.62 K), highest 4.72 K at (156.4,116.2), lowest 0.54 K
+   Pack+: charger to Q3                 50.6 mW
+   VBUS: F1 to charger                  34.0 mW
+   SYS: L1 to charger and U19           19.3 mW
+   BAT+_RS: Q3 to R8                    18.6 mW
+   SW: charger to L1                    16.0 mW
+   GND: cell and loads back to USB      15.8 mW
+   BAT+: R8 to cell contact             15.5 mW
+   USB1 to F1                            8.5 mW

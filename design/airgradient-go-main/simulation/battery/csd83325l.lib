@@ -1,0 +1,26 @@
+* One half of the TI CSD83325L common-drain dual N-FET (Q3 and Q6), behavioural VDMOS model.
+* Basis: SLPS494C (November 2023) p3, Electrical Characteristics, typical column:
+*   RS1S2(on) 17.5 / 10.9 / 9.9 mOhm at VGS 2.5 / 3.8 / 4.5 V for both halves in series
+*     -> per half Rch = 1/(Kp*(VGS-Vto)) + Rd + Rs, fitted: Kp 104 A/V2, Rd + Rs 2.1 mOhm
+*     (model gives 17.0 / 11.1 / 9.7 mOhm and VF(S-S) 0.80 V at 5 A: fet_fit.cir)
+*   VGS(th) 1.0 V typ (0.7 to 1.4 V)
+*   Ciss 902 pF, Coss 187 pF, Crss 111 pF at VS1S2 6 V (per single FET):
+*     Cgs 790 pF, Cgd 100 pF (min) to 500 pF (max, low VDS), Cds as body-diode Cjo 300 pF
+*   VF(S-S) 0.79 V at 5 A: Is 2e-12, N 1, Rb 8 mOhm
+*   BVS1S2 12 V min
+* Not modelled: gate ESD diodes (IGSS 10 uA at 10 V), temperature, avalanche.
+.model nhalf VDMOS(Vto=1.0 Kp=104 Rd=1.05m Rs=1.05m Rg=1 lambda=0.01
++ Cgs=790p Cgdmax=500p Cgdmin=100p a=1 Cjo=300p Vj=0.7 m=0.4
++ Is=2e-12 N=1 Rb=8m BV=13 IBV=250u)
+* Threshold corners for sweeps (SLPS494C p3: VGS(th) 0.7 V min, 1.4 V max); same fit otherwise
+.model nhalf_vtlo VDMOS(Vto=0.7 Kp=104 Rd=1.05m Rs=1.05m Rg=1 lambda=0.01
++ Cgs=790p Cgdmax=500p Cgdmin=100p a=1 Cjo=300p Vj=0.7 m=0.4
++ Is=2e-12 N=1 Rb=8m BV=13 IBV=250u)
+.model nhalf_vthi VDMOS(Vto=1.4 Kp=104 Rd=1.05m Rs=1.05m Rg=1 lambda=0.01
++ Cgs=790p Cgdmax=500p Cgdmin=100p a=1 Cjo=300p Vj=0.7 m=0.4
++ Is=2e-12 N=1 Rb=8m BV=13 IBV=250u)
+* Q6 in the benches: the VGS(th) minimum corner, the worst case of insert_sweep.py (a lower threshold
+* turns Q6 on harder when the board's capacitance pulls its gate up at insertion)
+.model nq6 VDMOS(Vto=0.7 Kp=104 Rd=1.05m Rs=1.05m Rg=1 lambda=0.01
++ Cgs=790p Cgdmax=500p Cgdmin=100p a=1 Cjo=300p Vj=0.7 m=0.4
++ Is=2e-12 N=1 Rb=8m BV=13 IBV=250u)

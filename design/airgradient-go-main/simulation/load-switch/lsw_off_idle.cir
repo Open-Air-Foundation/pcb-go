@@ -1,0 +1,20 @@
+* VDD_SW after turn-off with every line into the switched parts held low (no back-feed): how long until the
+* rail is below the S12's 0.2 V (SDV, PSP15871 p5). U25's off-state leakage is a resistance from VIN that
+* draws I_u25_off at 3.3 V; the unpowered parts are R_leak_sw. Both assumed (LSW-38: not specified).
+.include load-switch.values.inc
+V33 bf 0 {V33_src}
+Roff bf far {V33_src/I_u25_off}
+Rleak far 0 {R_leak_sw}
+* C46, C44, C50, C40 (1 uF); C39, C52, C57 (0.1 uF); C65 (10 uF); module internal; C90
+Ctot far 0 {4*C_1u+3*C_100n+C_10u+C_gnss_int+C90}
+* SGP41 idle (105 uA max) above 1.7 V, S12 34 uA above V_s12_bf_on, GNSS 21 mA above 2.0 V: each stops below
+Bsgp far 0 I = {I_sgp_idle}*0.5*(1+tanh((v(far)-1.7)/0.03))
+Bs12 far 0 I = {I_s12_bf}*0.5*(1+tanh((v(far)-{V_s12_bf_on})/0.03))
+Bgps far 0 I = {I_gnss}*0.5*(1+tanh((v(far)-{V_gnss_on})/0.03))
+.ic v(far)=3.3
+.tran 1m 120 0 50m uic
+.meas tran t_1v0 WHEN v(far)=1.0 FALL=1
+.meas tran v_10s FIND v(far) AT=10
+.meas tran v_60s FIND v(far) AT=60
+.meas tran v_floor FIND v(far) AT=119
+.end

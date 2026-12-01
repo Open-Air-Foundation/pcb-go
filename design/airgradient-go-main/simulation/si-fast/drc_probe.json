@@ -1,0 +1,82 @@
+{
+ "source": "kicad-cli pcb drc on a copy with usb_pair skew 0.001 mm and uncoupled 0.01 mm (drc_probe.sh); usb_pair violations only",
+ "kicad_version": "10.0.1",
+ "violations": [
+  {
+   "description": "Skew between tracks out of range (rule 'usb_pair' max skew 0.0010 mm; actual -0.0757 mm; target net length 48.6627 mm (from /USB_D+); actual 48.5871 mm)",
+   "items": [
+    {
+     "description": "Track [/USB_D-] on B.Cu, length 4.1500 mm",
+     "pos": {
+      "x": 152.812,
+      "y": 131.8
+     },
+     "uuid": "fde02d0d-c985-4016-87cb-8ef09ada86ea"
+    }
+   ],
+   "severity": "error",
+   "type": "skew_out_of_range"
+  },
+  {
+   "description": "Skew between tracks out of range (rule 'usb_pair' max skew 0.0010 mm; actual -0.0011 mm; target net length 1.4751 mm (from /USB+); actual 1.4740 mm)",
+   "items": [
+    {
+     "description": "Track [/USB-] on F.Cu, length 1.4320 mm",
+     "pos": {
+      "x": 122.992,
+      "y": 116.01
+     },
+     "uuid": "64ff5cf9-fcb6-423b-a06c-95723d9a175d"
+    }
+   ],
+   "severity": "error",
+   "type": "skew_out_of_range"
+  },
+  {
+   "description": "Differential uncoupled length too long (usb_pair maximum uncoupled length 0.0100 mm; actual 8.7598 mm)",
+   "items": [
+    {
+     "description": "Track (arc) [/USB_D+] on B.Cu, length 0.2387 mm",
+     "pos": {
+      "x": 148.6775,
+      "y": 125.6726
+     },
+     "uuid": "22872407-911d-4df6-8346-0564bf9b4fd6"
+    },
+    {
+     "description": "Via [/USB_D-] on F.Cu - B.Cu",
+     "pos": {
+      "x": 152.812,
+      "y": 131.8
+     },
+     "uuid": "389571e5-0d8d-4272-8903-c5d67aee73cd"
+    }
+   ],
+   "severity": "error",
+   "type": "diff_pair_uncoupled_length_too_long"
+  },
+  {
+   "description": "Differential uncoupled length too long (usb_pair maximum uncoupled length 0.0100 mm; actual 0.0707 mm)",
+   "items": [
+    {
+     "description": "Track [/USB+] on F.Cu, length 1.4220 mm",
+     "pos": {
+      "x": 122.992,
+      "y": 115.07
+     },
+     "uuid": "66820c64-4914-4dd0-8e59-886f627b8184"
+    },
+    {
+     "description": "Track [/USB-] on F.Cu, length 0.0566 mm",
+     "pos": {
+      "x": 121.56,
+      "y": 116.01
+     },
+     "uuid": "39a928fb-95c4-4077-83be-33222b307753"
+    }
+   ],
+   "severity": "error",
+   "type": "diff_pair_uncoupled_length_too_long"
+  }
+ ]
+}

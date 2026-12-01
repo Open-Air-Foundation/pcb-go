@@ -1,0 +1,6 @@
+Figure 10-21 capacitor: 22 uF x k_fit 0.5 = 11.0 uF, ESR 10 mOhm; Rr 5 mOhm
+model A series Rr+Lr   figure   dip  139.4 mV: Lr   293.5 nH, Rd 1e+06 ohm (check: 139.4 mV)
+model A series Rr+Lr   x k_vin  dip  164.5 mV: Lr   401.4 nH, Rd 1e+06 ohm (check: 164.5 mV)
+model B Rr+(Lr||Rd)    figure   dip  139.4 mV: Lr  1257.6 nH, Rd 0.2415 ohm (check: 139.4 mV)
+model B Rr+(Lr||Rd)    x k_vin  dip  164.5 mV: Lr  1749.8 nH, Rd 0.2849 ohm (check: 164.5 mV)
+pdn-3v3.json carries Lr 1749.8 nH, Rd 0.2849 ohm: model B, x k_vin

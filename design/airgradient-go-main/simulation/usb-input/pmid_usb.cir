@@ -1,0 +1,65 @@
+* PMID switch-on with USB in: VBUS from a source at the USB minimum through a cable, F1, the RBFET (on) to PMID;
+* PMID_GD goes high after poor-source qualification (SLUSEG4C p30) and Q1 connects C20, C47 and the SPS30.
+* The ILIM pin senses the input current: above VILIM_OCP (0.9 V, i.e. 1.125 x KILIM / R21) the charger drives
+* PMID_GD low (p23, p35), and VBUS below VPOORSRC (3.6 to 3.75 V, p9) counts as the source removed (p34).
+* The buck is in soft start: a constant I_conv drawn from PMID (assumed, swept by pmid_sweep.py).
+* Q1 SiA445EDJ (datasheet not on file) as in hotplug.cir. The source ramps up over 1 ms and settles; Q2 turns
+* on at 3 ms.
+.include usb-input.values.inc
+
+Vsrc src 0 PWL(0 0 1m {V_usb_min})
+Vin src a 0
+Rcab a b {R_cable_fwd}
+Lcab b c {L_cable_fwd}
+Rusb c d {R_usb1_max}
+Rusb_f1 d f1a {R_pcb_usb_f1}
+RF1 f1a vb_f1 {R_F1_max}
+Rf1_c12 vb_f1 vb12 1m
+Lc12 vb12 c12a {ESL_C12}
+Rc12 c12a c12b {ESR_C12}
+Cc12 c12b 0 {C12*k_C12}
+Lvb vb12 vb1 {L_pcb_vbus}
+Rvb vb1 vbus {R_pcb_vbus}
+Lc30 vbus c30a {ESL_C30}
+Rc30 c30a c30b {ESR_C30}
+Cc30 c30b 0 {C30*k_C30}
+* RBFET on
+Rrb vbus pmid {R_rbfet}
+* buck input in soft start
+Iconv pmid 0 PWL(0 0 1m 0 1.5m {I_conv})
+Lc6 pmid c6a {ESL_C6}
+Rc6 c6a c6b {ESR_C6}
+Cc6 c6b 0 {C6*k_C6}
+Cc3 pmid 0 {C3*k_C3}
+Lpm pmid pm1 {L_pcb_pmid}
+Rpm pm1 pmq {R_pcb_pmid}
+R15 pmq nq2d {R15}
+R16 nq2d ng {R16}
+Sq2 nq2d 0 q2ctl 0 SWQ2
+Vq2 q2ctl 0 PWL(0 0 3m 0 3.001m 4.6)
+.model SWQ2 SW(Ron={RON_Q2} Roff=1e10 Vt=1.5 Vh=0.2)
+Vq1 pmq q1s 0
+Mq1 n5q ng q1s q1s PQ1
+.model PQ1 PMOS(level=1 VTO={VTO_Q1} KP={KP_Q1} LAMBDA=0.01)
+Cgs1 ng q1s {CGS_Q1}
+Cgd1 ng n5q {CGD_Q1}
+Dq1 n5q q1s DQ1
+.model DQ1 D(Is=1e-12 N=1.0 Rs=0.02)
+L5 n5q n51 {L_pcb_5v}
+R5 n51 p5v {R_pcb_5v}
+Lc20 p5v c20a {ESL_C20}
+Rc20 c20a c20b {ESR_C20}
+Cc20 c20b 0 {C20*k_C20}
+Cc47 p5v 0 {C47*k_C47}
+Rsps_esr p5v sps1 0.05
+Csps sps1 0 {C_sps}
+Rsps p5v 0 {R_sps_idle}
+
+.tran 5n 5m 0 20n
+.meas tran v_5v_before FIND v(p5v) AT=2.99m
+.meas tran i_vbus_pk MAX i(Vin) FROM=3m TO=5m
+.meas tran v_vbus_min MIN v(vbus) FROM=3m TO=5m
+.meas tran v_pmid_min MIN v(pmid) FROM=3m TO=5m
+.meas tran i_q1_pk MAX i(Vq1) FROM=3m TO=5m
+.meas tran t_5v_ok WHEN v(p5v)=4.5 RISE=1
+.end

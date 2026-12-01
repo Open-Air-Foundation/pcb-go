@@ -1,0 +1,142 @@
+{
+ "R_33_u8_u4": {
+  "value": 0.004945971392917091,
+  "unit": "ohm",
+  "what": "+3.3V U8.6 to U4.3"
+ },
+ "R_33_u8_c36": {
+  "value": 0.0006026930826278957,
+  "unit": "ohm",
+  "what": "+3.3V U8.6 to C36.2"
+ },
+ "R_33_u8_c37": {
+  "value": 0.0007508484012842036,
+  "unit": "ohm",
+  "what": "+3.3V U8.6 to C37.2"
+ },
+ "R_33_u8_c59": {
+  "value": 0.005923665125731588,
+  "unit": "ohm",
+  "what": "+3.3V U8.6 to C59.2"
+ },
+ "R_33_u4_c21": {
+  "value": 0.002510647507316733,
+  "unit": "ohm",
+  "what": "+3.3V U4.3 to C21.2"
+ },
+ "R_33_u4_c17": {
+  "value": 0.0022320781030542025,
+  "unit": "ohm",
+  "what": "+3.3V U4.3 to C17.2"
+ },
+ "R_33_u8_u25": {
+  "value": 0.011060652246111182,
+  "unit": "ohm",
+  "what": "+3.3V U8.6 to U25.4 (load switch input)"
+ },
+ "R_33_u8_u6": {
+  "value": 0.0056384580605931605,
+  "unit": "ohm",
+  "what": "+3.3V U8.6 to U6.1 (buzzer)"
+ },
+ "R_sw_u25_jp4": {
+  "value": 0.01261089044687744,
+  "unit": "ohm",
+  "what": "VDD_SW U25.2+3 to JP4.1"
+ },
+ "R_s12_jp4_u16": {
+  "value": 0.008389591929742776,
+  "unit": "ohm",
+  "what": "VDD_S12 JP4.2 to U16.2"
+ },
+ "R_s12_u16_c50": {
+  "value": 0.005432494661446391,
+  "unit": "ohm",
+  "what": "VDD_S12 U16.2 to C50.2"
+ },
+ "R_gnd_u4_u8": {
+  "value": 0.0008818848048604456,
+  "unit": "ohm",
+  "what": "GND U4 ground pads to U8 ground pins"
+ },
+ "R_gnd_u16_u8": {
+  "value": 0.001406020399998845,
+  "unit": "ohm",
+  "what": "GND U16 ground pads to U8 ground pins"
+ },
+ "R_gnd_c36_u8": {
+  "value": 0.0008891896701331392,
+  "unit": "ohm",
+  "what": "GND C36.1 to U8 ground pins"
+ },
+ "R_gnd_c38_u8": {
+  "value": 0.0007979662612973025,
+  "unit": "ohm",
+  "what": "GND C38.1 to U8 ground pins"
+ },
+ "R_gnd_u8_nt1": {
+  "value": 0.0025692838104864712,
+  "unit": "ohm",
+  "what": "GND U8 ground pins to NT1 (the net tie to the cell's BAT-)"
+ },
+ "R_in_r32_u8": {
+  "value": 0.0024501738472247547,
+  "unit": "ohm",
+  "what": "U8 VIN: R32.2 to U8.10"
+ },
+ "R_in_u8_c38": {
+  "value": 0.00035243011099638893,
+  "unit": "ohm",
+  "what": "U8 VIN: U8.10 to C38.2"
+ },
+ "R_or_u19_r32": {
+  "value": 0.0011351531889304256,
+  "unit": "ohm",
+  "what": "U19 VOUT to R32.1"
+ },
+ "R_sys_u5_u19": {
+  "value": 0.016300909811264617,
+  "unit": "ohm",
+  "what": "SYS U5.9 to U19.6 (battery mode path)"
+ },
+ "L_plane_u8_u4": {
+  "value": 2.3576214870564906e-10,
+  "unit": "H",
+  "what": "+3.3V In2 over GND In1, U8 to U4, 21.9 mm, 3 / 2 vias within 4 mm"
+ },
+ "L_plane_u8_u25": {
+  "value": 2.28665090096874e-10,
+  "unit": "H",
+  "what": "+3.3V In2 over GND In1, U8 to U25, 19.1 mm, 3 / 2 vias within 4 mm"
+ },
+ "R_Packp": {
+  "value": 0.012657532782399662,
+  "unit": "ohm",
+  "what": "pp_run.py: Pack+: charger to Q3"
+ },
+ "R_BATp_RS": {
+  "value": 0.004644209389223411,
+  "unit": "ohm",
+  "what": "pp_run.py: BAT+_RS: Q3 to R8"
+ },
+ "R_BATp": {
+  "value": 0.0038795147809455527,
+  "unit": "ohm",
+  "what": "pp_run.py: BAT+: R8 to cell contact"
+ },
+ "R_BT1m": {
+  "value": 0.0001797222055646451,
+  "unit": "ohm",
+  "what": "pp_run.py: BT1-: cell contact to F2"
+ },
+ "R_CELLm": {
+  "value": 0.0007235163246774655,
+  "unit": "ohm",
+  "what": "pp_run.py: CELL-: F2 to Q6"
+ },
+ "R_BATm": {
+  "value": 0.00022826467487706677,
+  "unit": "ohm",
+  "what": "pp_run.py: BAT-: Q6 to the net tie"
+ }
+}

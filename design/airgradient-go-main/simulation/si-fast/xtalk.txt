@@ -1,0 +1,25 @@
+aggressor          victim               lay   Lc mm    gap     kL     kC  noise mV margin mV  holder
+/ePaper SCLK       /ePaper D{slash}C    3      25.1  0.150  0.090  0.089        77       662  driver 33 ohm
+/ePaper D{slash}C  /ePaper SCLK         3      25.1  0.150  0.096  0.095       179       662  driver 66 ohm
+/ePaper CS         /ePaper SCLK         3      24.0  0.150  0.090  0.089       162       662  driver 66 ohm
+/ePaper SCLK       /ePaper CS           3      24.0  0.150  0.096  0.095        82       662  driver 33 ohm
+/ePaper D{slash}C  /ePaper CS           F      25.8  0.160  0.167  0.093       260       662  driver 33 ohm
+/ePaper CS         /ePaper D{slash}C    F      25.8  0.160  0.167  0.093       260       662  driver 33 ohm
+/ePaper D{slash}C  /INT                 3      19.7  0.175  0.072  0.071       136       993  pull-up 10000 ohm
+/ePaper CS         /ePaper RES          F       7.4  0.111  0.214  0.132        84       662  driver 50 ohm
+/ePaper MOSI       /ePaper BUSY         3      11.9  0.195  0.064  0.063        32       828  driver 500 ohm
+/ePaper SCLK       /ePaper D{slash}C    F      17.1  0.250  0.106  0.047        48       662  driver 33 ohm
+/ePaper D{slash}C  /ePaper SCLK         F      17.1  0.250  0.106  0.047        97       662  driver 66 ohm
+/ePaper MOSI       /MCU_TX              B       2.9  0.110  0.249  0.167        23       828  driver 532 ohm
+/ePaper SCLK       /EXP_INT             F       3.3  0.154  0.175  0.099        16       828  pull-up 100000 ohm
+/USB_D-            /ACC_INT             B       2.9  0.140  0.188  0.110         4       993  driver 100 ohm
+/ePaper MOSI       Net-(U3-REG25)       B       9.3  0.315  0.082  0.032        17       662  driver 66 ohm
+/ePaper D{slash}C  /ePaper CS           3      12.7  0.500  0.004  0.004         3       662  driver 33 ohm
+/ePaper CS         /ePaper D{slash}C    3      12.7  0.500  0.004  0.004         3       662  driver 33 ohm
+/ePaper MOSI       Net-(U5-TS)          B       2.4  0.200  0.136  0.068        12       662  driver 66 ohm
+/MOSI              /NAND MISO           B       1.9  0.189  0.144  0.074        23       828  driver 58 ohm
+/NAND MISO         /MOSI                B       1.9  0.189  0.144  0.074         8       662  driver 33 ohm
+/ePaper SCLK       /INT                 3      11.7  0.550  0.003  0.003         2       993  pull-up 10000 ohm
+/MOSI              /SDA                 F       1.3  0.200  0.135  0.068        15       828  pull-up 4700 ohm
+/ePaper MOSI       /MCU_RX              B       2.6  0.340  0.076  0.029         6       828  driver 532 ohm
+/ePaper D{slash}C  /ePaper RES          F       4.4  0.472  0.044  0.013        13       662  driver 50 ohm

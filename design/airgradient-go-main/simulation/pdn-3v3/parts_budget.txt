@@ -1,0 +1,29 @@
+USB input, sustained 2 A charge: 1.89 A; peaks to the input limit 2.27 A (max 2.50)
+fuse: BSMD1206L-350
+  fuse hold at 25 C: 3.50 A | F1 sustained 54 %, at the input limit 65 % | F2 at 2 A 57 %
+  fuse hold at 40 C: 2.92 A | F1 sustained 65 %, at the input limit 78 % | F2 at 2 A 68 %
+  fuse hold at 50 C: 2.65 A | F1 sustained 71 %, at the input limit 86 % | F2 at 2 A 75 %
+  fuse hold at 60 C: 2.45 A | F1 sustained 77 %, at the input limit 93 % | F2 at 2 A 82 %
+  fuse hold at 70 C: 2.10 A | F1 sustained 90 %, at the input limit 108 % | F2 at 2 A 95 %
+L1: rms 2.96 A of 4.2 (70 %), peak 3.29 A of Isat 5.4 (61 %), loss 0.37 W
+U5: loss 0.78 W, RthJA 60.1 C/W (p8) -> +47 K; TJ at 25/40 C ambient 72/87 C, TREG 120 C (p11, default p51)
+Q3/Q6: 2 A of 8 A (p1), 68 mW each, RthJA 150 (p1 note) -> +10 K
+  U5 charger             0.78 W
+  L1                     0.37 W
+  F1                     0.03 W
+  F2                     0.03 W
+  Q3                     0.07 W
+  Q6                     0.07 W
+  R8                     0.02 W
+  USB1 contacts          0.07 W
+  copper                 0.19 W
+  system (loads + U8)    0.33 W
+heat on the board at the input limit 1.95 W -> mean rise 26 K (h 10, convection only) / 17 K (h 16, with radiation)
+sustained 2 A charge: charger + L1 0.87 W, board 1.68 W -> mean rise 23 K / 14 K
+if ICHG 1.5 A: input 1.41 A (F1 at 60 C 57 %), F2 at 60 C 61 %, board 1.24 W -> mean rise 17 K / 11 K
+U8: 0.929 A of 2 A for VI >= 2.3 V (p1) = 46 %; loss 0.34 W, RthJA 81 (p5) -> +28 K; input 2.58 V
+U19: 1.32 A of 2.5 A (p4) = 53 %; 115 mW at 66 mOhm (p5) -> +13 K (111.5 C/W)
+R32: 87 mW of 250 mW (LCSC C247602 description, not on file) = 35 %
+at the cut-off: U8 input 1.89 A at 1.89 V; U8 loss 0.42 W -> +34 K; U19 217 mW at 61 mOhm (p5, -40..85 C) -> +24 K; R32 178 mW (71 % of the LCSC 250 mW)
+charger BAT pin at a 3.0 V cell, 1.47 A: 2.82 to 2.85 V; OTG exits below 2.7-2.9 V (VBAT_OTG_MIN=0, default, p9 p53)
+cell: charge 2.0 A of 2.6 A max (spec 4.9) = 77 %; charging 0-45 C (4.13); discharge 1.47 A of 7.8 A

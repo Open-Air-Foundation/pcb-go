@@ -1,0 +1,42 @@
+* Buzzer U6 (HYG-8503A) switched by Q4 (SS8050) from U4 IO8 through R23; flyback diode D6 (PMEG3005EL) to +3.3V.
+* Netlist IN/sch.net: U6.1 +3.3V, U6.2 Net-(Q4-C); Q4 B via R23 1K from /BUZZ (U4 IO8), E to GND; D6 anode Q4-C, cathode +3.3V.
+* Coil: R from HYG-8503A spec 2021-08-22 p2 (16 +-3 ohm); L not given there: L_coil assumed, swept in buzzer_sweep.py.
+* Drive: 2700 Hz, 1/2 duty square (HYG-8503A p2). IO8 modelled as a source at the rail with R_io 16.5 ohm
+* (ESP32-C5-MINI-1 datasheet v1.4 Table 6-3 p32: IOH 40 mA at VOH >= 2.64 V, PAD_DRIVER 3);
+* VOH_frac scales the high level (1.0 here; the spec floor 0.8 x VDD is a corner of buzzer_sweep.py).
+* Q4 and D6: generic models (no SS8050 or PMEG3005EL datasheet on file); BF_Q4 assumed, swept in buzzer_sweep.py.
+* The diaphragm's motional back-EMF is not modelled.
+.include analog-discretes.values.inc
+.param T_bz={1/F_buzz}
+Vrail rail 0 {V33}
+Vsense rail p33 0
+Lc p33 c1 {L_coil}
+Rc c1 coll {R_coil}
+D6 coll d6k DSCH
+Vd6s d6k p33 0
+Vqc coll qc 0
+Q4 qc base 0 QSS8050
+Vib bx base 0
+R23 io bx {R23}
+Rio gpio io {R_io}
+Vgpio gpio 0 PULSE(0 {V33*VOH_frac} 1m 20n 20n {0.5*T_bz-20n} {T_bz})
+.model DSCH D(IS=5u N=1.05 RS=0.15 CJO=50p BV=30)
+.model QSS8050 NPN(IS=3e-14 BF={BF_Q4} VAF=100 IKF=1.2 ISE=1e-14 NE=1.5 BR=10 RB=4 RC=0.25 RE=0.1 CJE=25p CJC=12p TF=0.6n TR=40n)
+.options reltol=1e-4
+.tran 0.1u 5.5m 0 0.1u
+* measure window: periods 4 to 11 after the drive starts at 1 ms
+.meas tran i_pk   MAX i(Vsense) FROM={1m+4*T_bz} TO={1m+12*T_bz}
+.meas tran i_avg  AVG i(Vsense) FROM={1m+4*T_bz} TO={1m+12*T_bz}
+.meas tran i_rms  RMS i(Vsense) FROM={1m+4*T_bz} TO={1m+12*T_bz}
+.meas tran vce_pk MAX v(coll)   FROM={1m+4*T_bz} TO={1m+12*T_bz}
+.meas tran vce_on FIND v(coll) AT={1m+8*T_bz+0.5*T_bz-1u}
+.meas tran ic_end FIND i(Vsense) AT={1m+8*T_bz+0.5*T_bz-1u}
+.meas tran ib_on  FIND i(Vib) AT={1m+8*T_bz+0.5*T_bz-1u}
+.meas tran vcoil_pp PARAM='V33-vce_on'
+.meas tran beta_forced PARAM='ic_end/ib_on'
+.meas tran p_q4 AVG par('v(qc)*i(Vqc)+v(base)*i(Vib)') FROM={1m+4*T_bz} TO={1m+12*T_bz}
+.meas tran id6_avg AVG i(Vd6s) FROM={1m+4*T_bz} TO={1m+12*T_bz}
+.meas tran p_d6 AVG par('(v(coll)-v(p33))*i(Vd6s)') FROM={1m+4*T_bz} TO={1m+12*T_bz}
+.meas tran icoil_rms RMS i(Lc) FROM={1m+4*T_bz} TO={1m+12*T_bz}
+.meas tran id6_pk MAX i(Vd6s) FROM={1m+4*T_bz} TO={1m+12*T_bz}
+.end

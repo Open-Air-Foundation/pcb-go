@@ -1,0 +1,32 @@
+* Board power-up, case a: +3.3V comes up from 0 (U8 soft start, ramp assumed t_ramp33) while U17 is still
+* in its power-on reset, so P6 is an input and R33 pulls EN_SW up with the rail. U4 IO27 has its weak
+* pull-up from reset (chip v1.5 Table 2-1) and R60 holds EXP_RST high, so nothing holds U17 in reset.
+.include load-switch.values.inc
+.include tps27081a.lib
+.param I_sht_heat=0
+.param t_ramp33=0.5m
+* rail as lsw_rail.inc, with the source ramped
+Vr33 r33 0 PWL(0 0 0.2m 0 {0.2m+t_ramp33} {V33_src})
+Rr33 r33 x33 5m
+Lr33 x33 p33u8 {L_u8}
+Cu8 p33u8 cu8 {C_u8_eff}
+Rcu8 cu8 0 3m
+Rp4 p33u8 a4 {R_33_br}
+Lp4 a4 u4 {L_33_br}
+Rp25 p33u8 a25 {R_33_br}
+Lp25 a25 vin25 {L_33_br}
+Cu4 u4 cu4 {C_u4_eff}
+Rcu4 cu4 0 5m
+Bu4 u4 0 I = {I_u4_base}*0.5*(1+tanh((v(u4)-2.5)/0.05))
+.include lsw_switch.inc
+.include lsw_loads_a.inc
+Rleak far 0 {R_leak_sw}
+Vp6 p6ctl 0 0
+.tran 1u 15m 0 2u uic
+.meas tran t33_ok WHEN v(u4)=3.05 RISE=1
+.meas tran tsw_ok WHEN v(s12)=3.05 RISE=1
+.meas tran lag_pu PARAM='tsw_ok-t33_ok'
+.meas tran psup_pu TRIG v(s12) VAL=0.2 RISE=1 TARG v(s12) VAL=3.05 RISE=1
+.meas tran ven_pu FIND v(en) AT=14.9m
+.meas tran vsw_pu FIND v(s12) AT=14.9m
+.end

@@ -1,0 +1,22 @@
+BQ25628 TS thresholds with R18 5.23k, R19 30.1k, NTC1 NCP15XH103F03RC (35a7ebf)
+ratio = V(TS)/V(TS_BIAS); temperatures in C; corners: R18, R19 1 %, NTC R25 1 %, B 1 %, threshold min..max
+
+threshold                        edge      typ %  T at typ, nominal parts   T range, all corners  action
+TH1 COLD   0 C                   rising     73.3                    -0.20      -2.49 ..     2.03  charge suspended above this ratio (colder) (p11)
+TH1 COLDZ  2.5 C                 falling    72.2                     2.24       0.02 ..     4.33  TS_COOL settings resume below (p11)
+TH2 COOL  10 C                   rising     68.4                     9.70       7.83 ..    11.53  TS_COOL (ICHG 20 %) above (p12)
+TH3 PRECOOL 15 C                 rising     65.5                    14.76      13.05 ..    16.43  TS_PRECOOL (unchanged at reset) above (p12)
+TH4 PREWARM 35 C                 falling    52.0                    34.87      33.41 ..    36.39  TS_PREWARM (unchanged at reset) below (p12)
+TH5 WARM  45 C                   falling    44.8                    44.85      43.29 ..    46.48  TS_WARM below: VREG-200 mV, ICHG unchanged at reset (p13)
+TH5 WARM  40 C (setting 000b)    falling    48.4                    39.87      38.36 ..    41.43  TS_WARM below, if TS_TH4_TH5_TH6 = 000b (p13)
+TH6 HOT   60 C                   falling    34.4                    59.96      58.15 ..    61.88  charge suspended below this ratio (hotter) (p13)
+
+ratio at   0 C: nominal 73.21 %, corners 72.71 .. 73.71 %
+ratio at  45 C: nominal 44.69 %, corners 44.05 .. 45.34 %
+ratio at  60 C: nominal 34.38 %, corners 33.68 .. 35.07 %
+
+NTC values for the assertion file (catalogue centre value; tolerance = R25 1 % + B 1 % shift at T):
+  RNTC_0C = 27.219k, tolerance 2.04 %
+  RNTC_45C = 4.917k, tolerance 1.71 %
+
+TS_BIAS current with the thermistor shorted: REGN 5.2 V max (p14) / R18 min = 1.00 mA (ITS_BIAS_FAULT min 2.5 mA, p14)

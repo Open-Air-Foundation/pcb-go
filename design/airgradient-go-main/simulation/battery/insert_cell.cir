@@ -1,0 +1,32 @@
+* BAT-01, 02, 04 to 11: a fully charged cell goes into the holder of an uncharged board.
+* Which contact closes last does not matter: the board floats and touches the cell only at its two
+* contacts, so cell, contact and board form one series loop and every voltage across a part is the
+* same either way (checked: both orders gave identical results to 5 digits). Reference node 0 is the
+* cell's minus terminal; the plus contact closes at t_on.
+* After the step, U3 starts its CHG pump at t_por and its DSG pump at t_dsg (SLUSBV9D Fig 15: POR ->
+* UVP fault state with CHG on and DSG off -> NORMAL when VBAT > VUVPREL), which connects Pack+, U5 and,
+* through U5's BATFET, SYS and U19. The times are compressed: the ringing of the insertion has died
+* out long before t_por, so the two events do not interact.
+.include battery.values.inc
+.include csd83325l.lib
+.include board_bat.inc
+Vcell  cint 0   {Vcell_max}
+Rint   cint c1  {R_int_lo}
+Lcell  c1   c2  {L_cell_cold}
+Vsns   c2   c3  0
+Splus  c3   bt1p ctl 0 swc
+Rcm    0    bt1m {R_contact}
+Vctl   ctl  0   PWL(0 0 {t_on} 0 {t_on+1n} 1)
+.model swc sw(vt=0.5 vh=0.01 ron={R_contact} roff=1e9)
+.tran 1n {t_stop} 0 2n uic
+.meas tran u3_pin_max   MAX v(m_u3max)
+.meas tran u3_pin_min   MIN v(m_u3min)
+.meas tran pack_max     MAX v(m_pack)
+.meas tran sys_max      MAX v(m_sys)
+.meas tran q6_vgs_max   MAX v(m_vgs6x)
+.meas tran q6_vgs_min   MIN v(m_vgs6n)
+.meas tran q6_vds_max   MAX v(m_vds6)
+.meas tran q3_vgs_max   MAX v(m_vgs3)
+.meas tran i_cell_max   MAX par('abs(i(Vsns))')
+.meas tran t_over_scd   INTEG v(m_scd)
+.end

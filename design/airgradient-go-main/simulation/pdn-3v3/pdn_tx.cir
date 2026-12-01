@@ -1,0 +1,150 @@
+* +3.3V during a Wi-Fi TX burst of U4, with the S12 lamp pulse and the buzzer starting at the same moment, the cell
+* at the protector's cut-off. GO main 3.1 (35a7ebf, board 8c3e6696). Every name in braces is a value of pdn-3v3.json;
+* pdn_sweep.py runs this bench over the assumed values.
+*
+* Source side: the cell at V_UVP's low corner (bq27742-G1 hardware UVP, SLUSBV9D Table 1 p4 and p8) at its terminal
+* under the load before the burst, behind its own resistance and lead inductance; F2, Q6, the copper of the cell's
+* return, R8, Q3, the battery-side copper, the BATFET (Pack+ to SYS), SYS copper, U19, R32 and U8's input copper, the
+* real capacitors of Pack+, SYS, U19's output and U8's input. U8 takes P = Vout x Iout / eta from its input; both
+* constant-power loads ramp in over the first 20 us so that the operating point starts on the high-voltage branch.
+* SPS30 on (charger OTG), a constant power on SYS.
+* Output side: U8 is the source Vset (the low corner of the divider, VFB and regulation) behind Rr and Lr || Rd, fitted
+* to SLVSEU9D Figure 10-21 by pdn_fit.py. Copper resistances from pdn_extract.py on the routed board; capacitors with
+* tolerance, DC-bias factor, ESR and ESL (mounting included). U4's and U16's local grounds hang on GND copper to U8.
+.include pdn-3v3.values.inc
+
+* ---- operating point before the burst, to put the cell's terminal at V_UVP's low corner
+.param Vcut={V_UVP*(1-tol_UVP)}
+.param Vset={VFB*(1-tol_VFB)*(1+R22*(1-tol_R)/(R24*(1+tol_R)))*(1-k_reg_tol)}
+.param Rneg={R_F2+R_Q6+R_cu_neg+R_gnd_ret}
+.param Rpos={R_R8+R_Q3+R_cu_pos}
+.param Rb={Rneg+Rpos+R_BATFET}
+.param Rs={R_cu_sys+R_U19+R_cu_or+R32+R_cu_in}
+.param Iout0={I_U4_pre+I_other+I_SW_dc}
+.param Pin0={Vset*Iout0/eta}
+.param Ib0={P_sps/(eta_otg*Vcut)}
+.param Aq={Vcut-Rb*Ib0}
+.param Vin0={(Aq+sqrt(Aq*Aq-4*(Rb+Rs)*Pin0))/2}
+.param Icell0={Pin0/Vin0+Ib0}
+.param Vemf={Vcut+R_cell*Icell0}
+.param t1=100u
+.param tr=1u
+
+* ---- cell and battery side
+Vcell ce 0 {Vemf}
+Lcell ce c1 {L_cell}
+* 1 ohm across the lead inductance: no effect below 3 MHz, keeps the integrator out of trouble at the step
+Rlcell ce c1 1
+Rcell c1 ct {R_cell}
+Rneg ct c3 {Rneg}
+Rpos c3 pk {Rpos}
+C22 pk n22 {10u*k_10u*C_tol}
+R22e n22 n22b {ESR_10u}
+L22e n22b 0 {ESL_0603}
+C35 pk n35 {1u*k_1u*C_tol}
+R35e n35 n35b {ESR_1u}
+L35e n35b 0 {ESL_0402}
+Rbf pk sys {R_BATFET}
+C4 sys n4 {2*10u*k_10u*C_tol}
+R4e n4 n4b {ESR_10u/2}
+L4e n4b 0 {ESL_0603/2}
+Bsps sys 0 I={P_sps/(eta_otg*max(v(sys),1.0))*min(time/20u,1)}
+Rcsys sys u19i {R_cu_sys}
+C66 u19i n66 {1u*k_1u*C_tol}
+R66e n66 n66b {ESR_1u}
+L66e n66b 0 {ESL_0402}
+Ru19 u19i orr {R_U19}
+C28 orr n28 {0.1u*k_100n}
+R28e n28 n28b {ESR_100n}
+L28e n28b 0 {ESL_0402}
+Rcor orr r32a {R_cu_or}
+R32 r32a r32b {R32}
+Rcin r32b vin {R_cu_in}
+C38 vin n38 {22u*k_22u_in*C_tol}
+R38e n38 n38b {ESR_22u}
+L38e n38b 0 {ESL_0805}
+Vsin vin vin2 0
+* input power follows the output power through 0.5 us (the converter's own response is slower than that)
+Bpw pw 0 V={v(u8o)*i(Vro)/eta*min(time/20u,1)}
+Rpw pw pwf 1
+Cpw pwf 0 0.5u
+Bu8in vin2 0 I={v(pwf)/max(v(vin2),1.0)}
+* U8's output current over its typical capability at the present VIN: SLVSEU9D Figure 10-2 p22 (VO 3.3 V), read off the
+* plot at 1.3/1.5/1.6/1.8/2.0/2.3/2.8 V. Above 1 the converter cannot hold +3.3V: the bench's ideal source does not show it
+Bcap capn 0 V={pwl(v(vin2),1.3,0.15,1.5,0.5,1.6,0.8,1.8,1.23,2.0,1.6,2.3,2.1,2.8,2.95)}
+Bratio ratio 0 V={i(Vro)/max(v(capn),0.01)}
+
+* ---- U8 output: fitted source
+Vset vs 0 {Vset}
+Rr vs r1 {Rr}
+Lr r1 r2 {Lr}
+Rd r1 r2 {Rd}
+Vro r2 u8o 0
+* C36, C37 beside U8 (22 uF 25 V 0805), C59 0.1 uF 6 mm away
+C36 u8o n36 {22u*k_22u_out*C_tol}
+R36e n36 n36b {R_33_u8_c36+ESR_22u}
+L36e n36b 0 {ESL_0805}
+C37 u8o n37 {22u*k_22u_out*C_tol}
+R37e n37 n37b {R_33_u8_c37+ESR_22u}
+L37e n37b 0 {ESL_0805}
+C59 u8o n59 {0.1u*k_100n}
+R59e n59 n59b {R_33_u8_c59+ESR_100n}
+L59e n59b 0 {ESL_0402}
+* the far capacitors of +3.3V (C43 1 uF, C45 4.7 uF, C24 and C69 0.1 uF), lumped
+Cfar u8o nfar {(1u*k_1u+4.7u*k_4u7+0.2u*k_100n)*C_tol}
+Rfar nfar nfarb {R_far}
+Lfar nfarb 0 {L_far}
+Iother u8o 0 {I_other}
+
+* ---- U4: plane run from U8, C21 (22 uF 10 V 0402) and C17 (0.1 uF), both grounded beside U4
+R84 u8o n84 {R_33_u8_u4}
+L84 n84 u4 {L_33_u8_u4}
+C21 u4 n21 {22u*k_22u_0402*C_tol}
+R21e n21 n21b {R_33_u4_c21+ESR_22u_0402}
+L21e n21b u4g {ESL_0402}
+C17 u4 n17 {0.1u*k_100n}
+R17e n17 n17b {R_33_u4_c17+ESR_100n}
+L17e n17b u4g {ESL_0402}
+Iu4 u4 u4g PWL(0 {I_U4_pre} {t1} {I_U4_pre} {t1+tr} {I_TX} 1 {I_TX})
+Rgu4 u4g 0 {R_gnd_u4_u8}
+Eu4 u4d 0 u4 u4g 1
+
+* ---- buzzer U6: 2.7 kHz, half duty (HYG-8503A spec p1), first on-edge with the burst; peak I_buz from
+* simulation/analog-discretes/buzzer_sweep.txt (198 mA nominal, 135-250 mA over its corners)
+R86 u8o u6 {R_33_u8_u6}
+Ibuz u6 0 PULSE(0 {I_buz} {t1} {tr} {tr} {0.5/f_buz-tr} {1/f_buz})
+
+* ---- switched rail: U8 to U25, U25 on, VDD_SW to JP4, the bridge, VDD_S12 to U16 (S12)
+R825 u8o n825 {R_33_u8_u25}
+L825 n825 u25 {L_33_u8_u25}
+Ru25 u25 vsw {R_U25}
+Csw vsw nsw {(10u*k_10u+3u*k_1u+0.4u*k_100n)*C_tol}
+Rswe nsw nswb {R_sw_caps}
+Lswe nswb 0 {ESL_0603}
+Isw vsw 0 {I_SW_dc}
+Rjp vsw jp4 {R_sw_u25_jp4+R_JP}
+Rs12 jp4 u16 {R_s12_jp4_u16}
+C50 u16 n50 {1u*k_1u*C_tol}
+R50e n50 n50b {R_s12_u16_c50+ESR_1u}
+L50e n50b u16g {ESL_0402}
+Is12 u16 u16g PWL(0 0 {t1} 0 {t1+tr} {I_S12_pk} 1 {I_S12_pk})
+Rgu16 u16g 0 {R_gnd_u16_u8}
+Es12 u16d 0 u16 u16g 1
+
+.options method=gear
+.tran 20n 700u
+.meas tran v_u4_pre FIND v(u4d) AT=99u
+.meas tran v_u4_min MIN v(u4d) FROM=99u TO=700u
+.meas tran dip_u4 PARAM='v_u4_pre-v_u4_min'
+.meas tran v_s12_min MIN v(u16d) FROM=99u TO=700u
+.meas tran v_u8o_min MIN v(u8o) FROM=99u TO=700u
+.meas tran vin_pre FIND v(vin) AT=99u
+.meas tran vin_min MIN v(vin) FROM=99u TO=700u
+.meas tran vcell_pre FIND v(ct) AT=99u
+.meas tran vcell_min MIN v(ct) FROM=99u TO=700u
+.meas tran iin_max MAX i(Vsin) FROM=99u TO=700u
+.meas tran v_pack_min MIN v(pk) FROM=99u TO=700u
+.meas tran cap_ratio_max MAX v(ratio) FROM=99u TO=700u
+.meas tran v_u19_min MIN v(u19i) FROM=99u TO=700u
+.meas tran iin_pre FIND i(Vsin) AT=99u
+.end

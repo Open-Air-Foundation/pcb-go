@@ -1,0 +1,54 @@
+{
+ "we_nets": [
+  "Net-(U22-WE)",
+  "/CO/CO_S"
+ ],
+ "outer_layers": [
+  "F",
+  "B"
+ ],
+ "nearest_mm_within_1mm": {
+  "F": {
+   "Net-(U22-C2)": 0.127,
+   "VDD_BAK": 0.131,
+   "Net-(U22-C1)": 0.199,
+   "/CO/CO_RE": 0.21,
+   "GND": 0.28,
+   "/ePaper MOSI": 0.547,
+   "/CO/CO_VOUT": 0.585,
+   "/CO/CO_CE": 0.72
+  },
+  "1": {
+   "GND": 0.25,
+   "VDD_BAK": 0.492,
+   "/ePaper MOSI": 0.547,
+   "/CO/CO_VOUT": 0.662
+  },
+  "2": {
+   "/CO/CO_VOUT": 0.199,
+   "+3.3V": 0.25,
+   "/CO/CO_RE": 0.334,
+   "VDD_BAK": 0.492,
+   "/ePaper MOSI": 0.547
+  },
+  "3": {
+   "/ePaper MOSI": 0.236,
+   "VDD_SW": 0.25,
+   "VDD_BAK": 0.492,
+   "/CO/CO_VOUT": 0.662
+  },
+  "4": {
+   "GND": 0.25,
+   "VDD_BAK": 0.492,
+   "/ePaper MOSI": 0.547,
+   "/CO/CO_VOUT": 0.662
+  },
+  "B": {
+   "Net-(U3-REG25)": 0.215,
+   "VDD_BAK": 0.492,
+   "Net-(U3-TS)": 0.535,
+   "/ePaper MOSI": 0.547,
+   "/CO/CO_VOUT": 0.662
+  }
+ }
+}

@@ -1,0 +1,65 @@
+insert_sweep.py: 680 runs (battery.json values, swept: L_cell [1e-08, 3e-08, 1e-07, 3e-07], R_int_lo [0.02, 0.045], L_ext [1.5e-08, 6e-08], L_batm [1.5e-08, 6e-08], q6 ['nhalf', 'nhalf_vtlo'], R_cp [7600.0, 16000.0], V0_warm [1.0, 1.2, 1.4, 1.7, 2.0, 2.4])
+
+== cold: 128 runs
+  max u3_pin_max     4.857  at L_cell=3e-07, R_int_lo=0.02, L_ext=1.5e-08, L_batm=6e-08, q6=nhalf_vtlo, R_cp=7600.0
+  max srp_srn_max    4.857  at L_cell=3e-07, R_int_lo=0.02, L_ext=1.5e-08, L_batm=6e-08, q6=nhalf_vtlo, R_cp=7600.0
+  max vpwr_vbat_max  4.841  at L_cell=3e-07, R_int_lo=0.02, L_ext=1.5e-08, L_batm=6e-08, q6=nhalf_vtlo, R_cp=7600.0
+  max pack_max       4.955  at L_cell=3e-07, R_int_lo=0.02, L_ext=6e-08, L_batm=1.5e-08, q6=nhalf_vtlo, R_cp=7600.0
+  max sys_max        4.948  at L_cell=3e-07, R_int_lo=0.02, L_ext=6e-08, L_batm=1.5e-08, q6=nhalf_vtlo, R_cp=7600.0
+  max i_cell_max     21.84  at L_cell=1e-08, R_int_lo=0.02, L_ext=6e-08, L_batm=6e-08, q6=nhalf_vtlo, R_cp=7600.0
+  max t_over_scd     6.174e-06  at L_cell=3e-07, R_int_lo=0.02, L_ext=6e-08, L_batm=6e-08, q6=nhalf_vtlo, R_cp=7600.0
+  runs with a U3 pin over 5.5 V: 0 of 128
+    L_cell     10 nH: U3 pin 4.252 to 4.381 V
+    L_cell     30 nH: U3 pin 4.252 to 4.447 V
+    L_cell    100 nH: U3 pin 4.252 to 4.417 V
+    L_cell    300 nH: U3 pin 4.473 to 4.857 V
+== warm: 384 runs
+  max u3_pin_max     5.988  at L_cell=3e-07, R_int_lo=0.02, L_ext=1.5e-08, L_batm=6e-08, q6=nhalf_vtlo, V0_warm=1.0
+  max srp_srn_max    5.988  at L_cell=3e-07, R_int_lo=0.02, L_ext=1.5e-08, L_batm=6e-08, q6=nhalf_vtlo, V0_warm=1.0
+  max vpwr_vbat_max  4.25  at L_cell=1e-07, R_int_lo=0.02, L_ext=6e-08, L_batm=6e-08, q6=nhalf_vtlo, V0_warm=2.0
+  max i_cell_max     5.379  at L_cell=1e-08, R_int_lo=0.02, L_ext=1.5e-08, L_batm=1.5e-08, q6=nhalf_vtlo, V0_warm=1.0
+  runs with a U3 pin over 5.5 V: 124 of 384
+    L_cell     10 nH: U3 pin 4.520 to 5.353 V
+    L_cell     30 nH: U3 pin 4.643 to 5.692 V
+    L_cell    100 nH: U3 pin 4.997 to 5.968 V
+    L_cell    300 nH: U3 pin 5.230 to 5.988 V
+== v2: 32 runs
+  max u3_pin_max     6.267  at L_cell=1e-07, R_int_lo=0.02, L_ext=1.5e-08, L_batm=6e-08
+  max srp_srn_max    6.267  at L_cell=1e-07, R_int_lo=0.02, L_ext=1.5e-08, L_batm=6e-08
+  max vpwr_vbat_max  4.25  at L_cell=3e-08, R_int_lo=0.02, L_ext=6e-08, L_batm=6e-08
+  max pack_max       0.06055  at L_cell=1e-08, R_int_lo=0.02, L_ext=6e-08, L_batm=6e-08
+  max sys_max        4.518e-09  at L_cell=3e-08, R_int_lo=0.02, L_ext=6e-08, L_batm=6e-08
+  max i_cell_max     7.787  at L_cell=1e-08, R_int_lo=0.02, L_ext=1.5e-08, L_batm=1.5e-08
+  max t_over_scd     0  at L_cell=1e-08, R_int_lo=0.02, L_ext=1.5e-08, L_batm=1.5e-08
+  runs with a U3 pin over 5.5 V: 24 of 32
+    L_cell     10 nH: U3 pin 4.794 to 5.649 V
+    L_cell     30 nH: U3 pin 5.154 to 6.031 V
+    L_cell    100 nH: U3 pin 5.746 to 6.267 V
+    L_cell    300 nH: U3 pin 6.023 to 6.196 V
+== cold-stress: 32 runs
+  max u3_pin_max     5.746  at L_cell=1e-06, R_int_lo=0.02, L_ext=1.5e-08, L_batm=6e-08, q6=nhalf_vtlo, R_cp=7600.0
+  max srp_srn_max    5.746  at L_cell=1e-06, R_int_lo=0.02, L_ext=1.5e-08, L_batm=6e-08, q6=nhalf_vtlo, R_cp=7600.0
+  max vpwr_vbat_max  5.738  at L_cell=1e-06, R_int_lo=0.02, L_ext=1.5e-08, L_batm=6e-08, q6=nhalf_vtlo, R_cp=7600.0
+  max pack_max       5.792  at L_cell=1e-06, R_int_lo=0.02, L_ext=6e-08, L_batm=1.5e-08, q6=nhalf_vtlo, R_cp=7600.0
+  max sys_max        5.787  at L_cell=1e-06, R_int_lo=0.02, L_ext=6e-08, L_batm=1.5e-08, q6=nhalf_vtlo, R_cp=7600.0
+  max i_cell_max     14.02  at L_cell=1e-06, R_int_lo=0.02, L_ext=1.5e-08, L_batm=1.5e-08, q6=nhalf_vtlo, R_cp=7600.0
+  max t_over_scd     2.358e-06  at L_cell=1e-06, R_int_lo=0.02, L_ext=1.5e-08, L_batm=1.5e-08, q6=nhalf_vtlo, R_cp=7600.0
+  runs with a U3 pin over 5.5 V: 16 of 32
+    L_cell   1000 nH: U3 pin 5.248 to 5.746 V
+== warm-stress: 96 runs
+  max u3_pin_max     5.83  at L_cell=1e-06, R_int_lo=0.02, L_ext=6e-08, L_batm=6e-08, q6=nhalf_vtlo, V0_warm=1.0
+  max srp_srn_max    5.83  at L_cell=1e-06, R_int_lo=0.02, L_ext=6e-08, L_batm=6e-08, q6=nhalf_vtlo, V0_warm=1.0
+  max vpwr_vbat_max  4.271  at L_cell=1e-06, R_int_lo=0.02, L_ext=6e-08, L_batm=1.5e-08, q6=nhalf_vtlo, V0_warm=1.2
+  max i_cell_max     1.13  at L_cell=1e-06, R_int_lo=0.02, L_ext=6e-08, L_batm=1.5e-08, q6=nhalf_vtlo, V0_warm=1.0
+  runs with a U3 pin over 5.5 V: 50 of 96
+    L_cell   1000 nH: U3 pin 5.154 to 5.830 V
+== v2-stress: 8 runs
+  max u3_pin_max     6.028  at L_cell=1e-06, R_int_lo=0.02, L_ext=1.5e-08, L_batm=1.5e-08
+  max srp_srn_max    6.028  at L_cell=1e-06, R_int_lo=0.02, L_ext=1.5e-08, L_batm=1.5e-08
+  max vpwr_vbat_max  4.272  at L_cell=1e-06, R_int_lo=0.02, L_ext=6e-08, L_batm=1.5e-08
+  max pack_max       0.03632  at L_cell=1e-06, R_int_lo=0.02, L_ext=6e-08, L_batm=1.5e-08
+  max sys_max        2.894e-09  at L_cell=1e-06, R_int_lo=0.02, L_ext=6e-08, L_batm=1.5e-08
+  max i_cell_max     1.504  at L_cell=1e-06, R_int_lo=0.02, L_ext=6e-08, L_batm=1.5e-08
+  max t_over_scd     0  at L_cell=1e-06, R_int_lo=0.02, L_ext=1.5e-08, L_batm=1.5e-08
+  runs with a U3 pin over 5.5 V: 8 of 8
+    L_cell   1000 nH: U3 pin 5.997 to 6.028 V

@@ -1,0 +1,20 @@
+Coupled runs of USB_D+ / USB_D- (edge gap <= 0.55 mm): layer, edge gap, width -> length
+  B gap 0.300 w 0.2:  37.80 mm  Zdiff  91.3 ohm with 10 um mask er 3.8,  94.7 without; Zodd 45.6, Zcomm 25.7, k_L 0.086
+  length-weighted Zdiff (mask) 91.3 ohm; range over all coupled pieces 91.3-94.7 ohm
+  IPC-2141 closed form, w 0.2 gap 0.3 h 0.1164 er 4.16: Zdiff 90.0 ohm
+
+Paths from the series resistor (R28.2 / R27.1) to USB1's pins, mm and ps:
+  D+ to A6: 44.479 mm, 264.1 ps, 2 vias
+  D+ to B6: 44.479 mm, 264.1 ps, 2 vias
+  D- to A7: 44.058 mm, 261.6 ps, 2 vias
+  D- to B7: 44.058 mm, 261.6 ps, 2 vias
+  D+ to D7: 42.284 mm, 251.1 ps, 1 vias
+  D- to D8: 39.200 mm, 232.8 ps, 1 vias
+  skew along the path: 0.422 mm, 2.50 ps (full-speed bit 83.3 ns)
+  not beside the other line (edge gap > 0.55 mm or not parallel): D+ to A6 6.68 of 44.48 mm, D- to A7 6.26 of 44.06 mm (KiCad's own measure of the uncoupled length is in the DRC probe)
+
+Capacitance to ground per line, pF: D+ copper 5.89 (46.8 mm) + 2 vias + D7 0.42 + pads + U4 2 = 9.56; D- copper 5.91 (46.9 mm) + 2 vias + D8 0.42 + pads + U4 2 = 9.58; difference 0.01
+  D7/D8 alone: 0.42 pF each (TPD1E05U06 SLVSBO7O p7, typical), 0.05-0.07 pF channel-to-channel variation (p7, for the multi-channel parts)
+  C31/C32 (1nF/50V, DNP): if fitted, 1 nF per line; full-speed edges need tens of pF at most
+
+Summary: {"zdiff_weighted": 91.2784, "zdiff_min": 91.2784, "zdiff_max": 94.6685, "coupled_len": 37.7999, "skew_mm": 0.4217, "skew_ps": 2.5044, "uncoupled_dp": 6.6794, "uncoupled_dm": 6.2577, "len_dp_a6": 44.4793, "len_dm_a7": 44.0576, "c_dp": 9.5622, "c_dm": 9.5765, "td_dp": 264.1042, "td_dm": 261.5998}

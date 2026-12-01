@@ -2002,7 +2002,7 @@
 		)
 		(uuid "ffc94578-9e38-5ce0-ab76-bf460ed6d680")
 	)
-	(text "R-V3-55: LED4 is on\nOUT15-17 (was OUT9-11),\nso its lines stay under\nground, clear of the\nGNSS feed."
+	(text "LED4 is on\nOUT15-17 (was OUT9-11),\nso its lines stay under\nground, clear of the\nGNSS feed."
 		(exclude_from_sim no)
 		(at 166.37 34.29 0)
 		(effects

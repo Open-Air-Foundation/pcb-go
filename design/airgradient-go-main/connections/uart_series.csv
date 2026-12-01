@@ -3,8 +3,20 @@ ref,pin,pin_name,net,note
 U4,39,TXD0,U0TXD,ROM boot log comes out here
 R74,1,,U0TXD,series R beside U4
 R74,2,,MCU_TX,
-U18,3,RXD1,MCU_TX,GNSS receive
-U18,2,TXD1,MCU_RX,GNSS transmit
+U18,3,RXD1,Net-(D9-A),GNSS receive: through D9 since R-V3-64
+U18,2,TXD1,/GNSS/GNSS_TXD,GNSS transmit: into U27 since R-V3-64
 R75,1,,MCU_RX,series R beside U4
 R75,2,,U0RXD,
 U4,40,RXD0,U0RXD,
+# R-V3-64 (2026-12-01): the UART cannot feed the GNSS while VDD_GPS is off
+D9,1,K,MCU_TX,RB751V40T1G: U0TXD pulls RXD1 low through it
+D9,2,A,Net-(D9-A),
+R79,1,,VDD_GPS,51K: RXD1 high from the receiver's own supply
+R79,2,,Net-(D9-A),
+U27,2,,/GNSS/GNSS_TXD,input A (the KiCad 74xGxx symbol leaves A and Y unnamed); SN74AUP1G34 with Ioff: output high-Z while VDD_GPS is off
+U27,4,,MCU_RX,output Y
+U27,5,VCC,VDD_GPS,
+U27,3,GND,GND,
+U27,1,NC,NC,
+C91,1,,VDD_GPS,0.1 uF at U27
+C91,2,,GND,

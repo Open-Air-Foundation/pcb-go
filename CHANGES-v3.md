@@ -13,9 +13,9 @@ The other boards (touch pad, LED + touch, SCD4x module) are the same in both.
 
 For v1 as well, with the three versions next to each other, see `VERSIONS.md`.
 
-In short: v3 keeps the outline, the mounting holes and every connector, switch and sensor where v2 has them; the four screw holes at the bottom corners are drilled smaller. It changes which ESP32 pin does what (ten pins), wires the interrupt lines so touch, motion and the charger can wake the chip from deep sleep, adds a 32.768 kHz crystal for the sleep clock, raises the rail from 3.11 V to 3.31 V, makes a 2 A charge possible, adds protection against a reversed cell and a fuse at the cell, moves the four LEDs under the battery holder, gives the GNSS antenna the matching network of its manual, and adds an unfitted read-out circuit for a CO sensor. It puts the sensors behind a load switch, with a solder jumper per part to try out which can go there, and for that the board has six layers instead of four. All copper was redrawn.
+In short: v3 keeps the outline, the mounting holes and every connector, switch and sensor where v2 has them; the four screw holes at the bottom corners are drilled smaller. It changes which ESP32 pin does what (ten pins), wires the interrupt lines so touch, motion and the charger can wake the chip from deep sleep, adds a 32.768 kHz crystal for the sleep clock, raises the rail from 3.11 V to 3.31 V, makes a 2 A charge possible, adds protection against a reversed cell and a fuse at the cell, moves the four LEDs under the battery holder, gives the GNSS antenna the matching network of its manual, and adds an unfitted read-out circuit for a CO sensor. It puts the GNSS receiver behind a load switch (the sensors were there too until 2026-12-01), with a solder jumper per part to choose its rail, and for that the board has six layers instead of four; the GNSS backup pin runs from the 3.3 V rail, and the backup LDO U9 is gone. All copper was redrawn.
 
-The full record, with the reason and the source for every number, is `design/requirements.md` (rows R-V3-01 to R-V3-43 and R-V3-47 to R-V3-62). IDs in the tables below point there.
+The full record, with the reason and the source for every number, is `design/requirements.md` (rows R-V3-01 to R-V3-43 and R-V3-47 to R-V3-68). IDs in the tables below point there.
 
 ## 1. Firmware: pin map
 
@@ -34,8 +34,8 @@ The full record, with the reason and the source for every number, is `design/req
 | IO8 | 20 | BUZZ | BUZZ | |
 | IO9 | 21 | ePaper RES | **EEPA** | S12 rev 2 pin 6, "EEPROM write in progress". Input. Polarity not in the S12 documents yet (R-V3-07) |
 | IO10 | 22 | ePaper BUSY | ePaper BUSY | |
-| IO11 (TXD0) | 39 | MCU_TX | MCU_TX through 499 Ω | R74 (R-V3-25) |
-| IO12 (RXD0) | 40 | MCU_RX | MCU_RX through 499 Ω | R75 |
+| IO11 (TXD0) | 39 | MCU_TX | MCU_TX through 499 Ω | R74 (R-V3-25), then D9 into the GNSS receiver's RXD1, which R79 pulls up to the receiver's own supply (R-V3-64) |
+| IO12 (RXD0) | 40 | MCU_RX | MCU_RX through 499 Ω | R75; MCU_RX is driven by the buffer U27, high impedance while the GNSS is off (R-V3-64) |
 | IO13, IO14 | 23, 24 | USB D-, D+ | USB D-, D+ | ESD diodes D7 (D+) and D8 (D-) added |
 | IO15 | 26 | not used | **ePaper CS** | 100K pull-up R39 (R-V3-37) |
 | IO23 | 31 | SCLK | SCLK | 33 Ω in each branch (R63 display, R64 NAND) |
@@ -55,8 +55,8 @@ The full record, with the reason and the source for every number, is `design/req
 | P3 | ePaper D/C | **CHG_INT** | input, 100K pull-up R62 |
 | P4 | INT (touch) | INT (touch) | input |
 | P5 | ACC_INT | ACC_INT | input |
-| P6 | SD_CS | **EN_SW** | output: low turns the sensors' rail off; as an input (the default) R33 1M keeps it on (R-V3-52). A microSD socket on the module's land uses NAND CS (IO7) (R-V3-47) |
-| P7 | not connected | not connected | was CO_MENB; the LMP91002's MENB is tied to GND instead (R-V3-54) |
+| P6 | SD_CS | **EN_SW** | output: high turns the GNSS receiver's rail on. As an input (the default after power-up and after a U17 reset) R33 100K to GND keeps it off (R-V3-68; a 1M pull-up kept it on from R-V3-52). A microSD socket on the module's land uses NAND CS (IO7) (R-V3-47) |
+| P7 | not connected | **S12_EN** | output: low holds the S12 in shutdown (reset). As an input R44 100K keeps the S12 running (R-V3-66). Before: not connected, and CO_MENB until R-V3-54 |
 | `~INT` | not connected | **EXP_INT** to IO6 | |
 
 ## 2. Firmware: what follows from it
@@ -71,17 +71,18 @@ The full record, with the reason and the source for every number, is `design/req
 - **NAND.** CS is on IO7 (direct), so the NAND driver needs no expander call in the chip-select path. The NAND sits on the memory module U26 (R-V3-47): same part, same bus; expander P6 switches the sensors' rail now (R-V3-52). The land still takes a microSD socket instead (fit R3, R54, R58, C42, C71; pins 1 and 8 by hand): it then answers on the same bus and CS. Hold SCLK (IO23) and MOSI (IO25) at a level in sleep: the NAND's standby current is specified only with its inputs at GND or VCC.
 - **Watchdog.** TPL5010 DONE is on IO4.
 - **S12.** `EEPA` on IO9 tells when the sensor writes its EEPROM, so power is not cut during a write.
-- **UART0** keeps its pins. The 499 Ω resistors do not matter at GNSS baud rates.
+- **UART0** keeps its pins. The 499 Ω resistors do not matter at GNSS baud rates. While the GNSS is off, U0TXD is an input with its pull-down or an output driven low, also in sleep, never high and never floating; leave U0RXD's pull-up on. After each GNSS power-on send the UART settings again (the module starts at 9600 baud) and drop its first bytes; 230400 baud at most (R-V3-64).
 - **Rail.** The system rail is 3.31 V (3.11 V in v2).
-- **Switched rail.** `EN_SW` is U17 P6 (R-V3-52). As an input (the default) the pull-up R33 turns the load switch on; P6 as an output driven low turns it off, from the HP core or from the LP core over LP I2C in deep sleep. Firmware that never touches U17's configuration runs with everything powered, as before. `EXP_RST` (IO27) resets U17 when pulsed low: the way back if the bus is held while the rail is off. JP7 must keep U17 on `+3.3V`.
-  - As built, the S12, SGP41, SHT4x, SPL07, the GNSS receiver's VCC and the header CN3 are on the switched rail. The I/O expander and the accelerometer are not (section 5 has the jumpers).
-  - After switching on, wait for the rail (1.8 ms, ±20 %) and then for each part's own start-up. The SGP41 needs its conditioning again.
-  - Do not switch off while the S12 writes its EEPROM (`EEPA`).
-  - With the rail off, the unpowered parts probably hold SDA and SCL low, so I2C to everything else stops, and U0TXD at 3.3 V can feed the GNSS receiver through R74. End I2C traffic and drive U0TXD low first. Neither is measured yet (section 6).
+- **Switched rail.** `EN_SW` is U17 P6 (R-V3-52), and only the GNSS receiver's supply is on the rail since 2026-12-01 (R-V3-63). R33 pulls `EN_SW` to GND (R-V3-68): the GNSS is off after power-up and after every U17 reset until firmware sets P6 to an output driven high, from the HP core or from the LP core over LP I2C in deep sleep. `EXP_RST` (IO27) resets U17 when pulsed low; write P6 and P7 again afterwards. JP7 must keep U17 on `+3.3V`.
+  - To switch the GNSS off: its power-down command, 500 ms, then `EN_SW` low, kept low for at least 1 s before it goes high again (R80 must take the rail below 0.3 V, R-V3-65).
+  - After switching on, wait for the rail (1.8 ms, ±20 %) and then for the module's own start.
+  - **The current GO firmware has the 3.0 map** (P6 SD_CS, P7 CO_MENB, both driven high): on a 3.1 board it keeps the GNSS on for good.
+- **S12 enable.** `S12_EN` is U17 P7 (R-V3-66). Set P7's output bit to 1 before making it an output. To reset the S12, drive P7 low only outside an EEPROM write (`EEPA`), for at least 10 ms (an assumption: the datasheet gives none), and wait 30 ms before I2C.
 - **LEDs.** Full-scale current is 7.35 mA (14.4 mA in v2), so the same brightness value gives about half the light. LED1 to LED3 stay on LP5036 outputs 0 to 8. **LED4 is on outputs 15 to 17** (it was on 9 to 11; R-V3-55), blue, green, red in that order as before: its brightness register is `LED5_BRIGHTNESS` (0Dh, was 0Bh), its colour registers are 23h, 24h and 25h (were 1Dh, 1Eh, 1Fh), and its bank bit is `LED5_Bank_EN`. The move keeps LED4's lines under the ground plane where they pass the GNSS feed.
 - **Charging.** The input current limit set by the ILIM pin is 2.05 to 2.50 A (about 1.0 A in v2) and the input fuse holds 3.5 A (2.45 A at 60 °C, R-V3-50), so a 2 A charge is possible. Keep the charger's thermal regulation at 120 °C (TREG = 1, the reset value). What the charger actually draws is still what firmware writes to IINDPM and ICHG. With USB plugged in, the 3.3 V system now always runs through the charger (VBUS, U5, SYS); there is no direct VBUS path any more.
 - **Cell fuse.** F2 sits between the cell and everything else, the gauge included. The gauge measures the cell through it: 2 to 13 mΩ more, on top of Q6's 11 mΩ. It holds 3.5 A at 25 °C, 2.65 A at 50 °C and 2.45 A at 60 °C (R-V3-50; the first part held 2.0 A at 50 °C), so a 2 A charge holds in a warm device; if it ever trips, it cuts the cell off until it cools, and the device restarts as after a battery change. It stands over the two battery thermistors and warms them while current flows.
-- **CO circuit** (not fitted): LMP91002 at 0x48, always answering: its MENB is tied to GND (R-V3-54; it was `CO_MENB` on P7); ADS1115 at 0x49, read AIN1 - AIN3.
+- **CO circuit** (not fitted): LMP91002 at 0x48, always answering: its MENB is tied to GND (R-V3-54; it was `CO_MENB` on P7); ADS1115 at 0x49, read AIN1 - AIN3. It runs from `+3.3V` since R-V3-67, so in ship mode the sensor is unbiased and needs its warm-up after wake.
+- **GNSS backup.** The backup pin runs from `+3.3V` (R-V3-67): ship mode turns it off, so the GNSS cold-starts after wake from ship mode.
 
 ## 3. Hardware changes and why
 
@@ -92,7 +93,10 @@ The full record, with the reason and the source for every number, is `design/req
 | Pin map | see section 1 | see section 1 | NAND CS and display D/C off the expander (each change was an I2C write); I2C on the LP pins; IO0 and IO1 for the crystal | R-V3-03, 07, 30, 37 |
 | Storage | W25N512 NAND U1 on the main board; microSD socket place TF1 and an SD-NAND alternative U2, both not fitted | memory module U26 on TF1's land: the W25N512GV with its decoupling and pull-ups on a castellated 2-layer board; U1, U2, TF1 and 13 passives gone, a microSD socket still fits the land | fewer parts on the main board | R-V3-47 |
 | System rail | 3.11 V (R22 475K) | 3.31 V (R22 511K), net `+3.1V` renamed `+3.3V` | at 3.11 V, tolerance plus the Wi-Fi transmit dip took the module and the S12 under their minimum | R-V3-13 |
-| Sensor rail | every part on the one 3.3 V rail | load switch U25 (TPS27081A, the part of OpenAir MAX) makes `VDD_SW` from `+3.3V`; R76 100K, R77 10K and C89 0.1 µF give a 1.8 ms rise, C90 0.1 µF bypasses the output; `EN_SW` on U17 P6 (on IO27 until R-V3-52). Solder jumpers JP1 to JP8 put the S12, SGP41, SHT4x, SPL07, GNSS, CN3, the expander and the accelerometer on either rail | to cut what the sensors draw at rest, and to find out on the prototype which parts can go behind the switch | R-V3-39, 40 |
+| Switched rail | every part on the one 3.3 V rail | load switch U25 (TPS27081A, the part of OpenAir MAX) makes `VDD_SW` from `+3.3V`; R76 100K, R77 10K and C89 0.1 µF give a 1.8 ms rise, C90 0.1 µF bypasses the output, R80 10K discharges it; `EN_SW` on U17 P6 with R33 100K to GND (off by default). As built only the GNSS receiver (JP5) is on it; solder jumpers JP1 to JP8 put the S12, SGP41, SHT4x, SPL07, GNSS, CN3, the expander and the accelerometer on either rail | to cut what the GNSS draws when it is not needed. The sensors left the rail on 2026-12-01: through their I2C pins they kept it from switching off | R-V3-39, 40, 52, 63, 65, 68 |
+| GNSS UART | direct | D9 with R79 51K into the receiver's RXD1; buffer U27 (SN74AUP1G34, on the receiver's supply) on its TXD1 | so that neither line feeds the receiver while it is off | R-V3-64 |
+| GNSS backup supply | U9, a 2.8 V LDO from the pack | the 3.3 V rail; U9, C29 and C35 gone | the module's datasheet asks for a backup at or above the main supply; U9 sat below it | R-V3-67 |
+| S12 enable | pull-up R44 only | U17 P7 (`S12_EN`), R44 stays | firmware can hold the S12 in shutdown to reset it | R-V3-66 |
 | Layers | four | six, still 0.8 mm: one for the switched rail and its tracks, one more ground plane | on four layers the switched rail needs about 158 mm of track through a full board | R-V3-41 |
 | Reverse battery | none | Q6 (CSD83325L) in the cell's minus lead, R68 10K | a cell put in backwards reached the gauge and the charger | R-V3-15 |
 | Battery short | nothing before the protector: a short at the contacts, or on the 81 mm of BAT+ track to the sense resistor, was neither seen nor cut | F2, a 3.5 A resettable fuse (the part of F1, R-V3-50), in the cell's minus lead at the contact; no copper pour within 0.6 mm of the battery pads or under the holder's clips | v2.1 units burned when a clip touched ground copper through scratched solder mask | R-V3-42, 50 |
@@ -108,7 +112,7 @@ The full record, with the reason and the source for every number, is `design/req
 | GNSS antenna | series 0 Ω, two unfitted capacitors, no matching | T network of the antenna's manual: L4 6.2 nH, L5 6.2 nH, C86 100 pF; pads and clear area as the manual draws them | the antenna was never matched | R-V3-31 |
 | GNSS module | | U18 moved 1.0 mm west | its ground pad sat under the battery holder's flange | R-V3-18 |
 | S12 | pin 6 not connected | `EEPA` to IO9; lands for S12 rev 2, pads 5 to 8 end inside the board | new S12 revision | R-V3-07, 21 |
-| CO sensor | footprint only | read-out circuit: U22 LMP91002, U23 ADS1115, both not fitted, on U9's always-on 2.8 V (U24's own 3.0 V LDO until R-V3-49) | to be tested apart from the board first | R-V3-17, 24, 26, 49 |
+| CO sensor | footprint only | read-out circuit: U22 LMP91002, U23 ADS1115, both not fitted, on `+3.3V` (U24's own 3.0 V LDO until R-V3-49, then U9's 2.8 V until R-V3-67) | to be tested apart from the board first | R-V3-17, 24, 26, 49, 67 |
 | Charger NTC divider | R18, R19 part numbers of other values | part numbers match the values (5.23k, 30.1k) | the assembly BOM is built from that field; values did not change | R-V3-27 |
 | Accelerometer | address pin on ground through pour slivers only | track from U14 pad 3 to ground | if the sliver broke, the address would move from 0x18 to 0x19 | R-V3-33 |
 | Screw holes | four plated holes at the bottom corners, drilled 2.5 mm in a 2.6 mm pad | drilled 1.82 mm, same pad | under the upper two the enclosure has a boss with a 1.5 mm pilot bore, so only a screw passes the board there. The 2.5 mm drill left a 0.05 mm ring | R-V3-35 |
@@ -116,13 +120,13 @@ The full record, with the reason and the source for every number, is `design/req
 
 ## 4. Parts
 
-Fitted, new in v3: C82, C86, C87, C88, C89, C90, F2, L4, L5, Q6, R61 to R68, R74 to R77, D7, D8, U25, Y1.
+Fitted, new in v3: C82, C86, C87, C88, C89, C90, C91, D7, D8, D9, F2, L4, L5, Q6, R61 to R68, R74 to R77, R79, R80, U25, U27, Y1.
 
 Solder jumpers, new in v3: JP1 to JP8, three pads of 0.6 × 1.0 mm each. They are bare pads, in neither the BOM nor the position file.
 
 Not fitted, new in v3 (CO circuit): C76, C77, C79, C80, C81, R69, R71 to R73, U22, U23 (C84, C85 and U24 removed by R-V3-49; R70 removed by R-V3-54).
 
-Removed: R45, C61, C62 (the old antenna network); U1, C15, C19, R2, R14 (to the memory module), U2, C14, C18, TF1, R50 to R53, R55 to R57 (R-V3-47).
+Removed: U9, C29, C35 (the GNSS backup LDO, R-V3-67); R45, C61, C62 (the old antenna network); U1, C15, C19, R2, R14 (to the memory module), U2, C14, C18, TF1, R50 to R53, R55 to R57 (R-V3-47).
 
 Not fitted any more: R3 (the module has its own /CS pull-up). Kept, not fitted, for a microSD socket on the module's land: R3, R54, R58, C42, C71 (R-V3-47).
 
@@ -136,6 +140,7 @@ Changed:
 | R21 | 2.49K (C25884) | 1.1K (C2845203) |
 | R22 | 475K (C5713272) | 511K (C5126239) |
 | R26, R30 | 10K (C327797) | 4.7K (C25900; 100K C60491 until R-V3-51) |
+| R33 | 100K pull-up of IO27 (C60491) | 100K (C60491) from `EN_SW` to GND (R-V3-68; 1M to `+3.3V` from R-V3-52) |
 | R49 | 5.1K (C105872) | 10K (C327797) |
 | R18 | 5.23k (C25907) | 5.23k (C2933105) |
 | R35, R46 | fitted | not fitted |
@@ -145,7 +150,7 @@ Changed:
 
 U4's symbol had two pins numbered 12 and none numbered 11 (both not connected): pad 11 has its own pin now. The 3.3 V net is named `+3.3V` (`+3.1V` in v2).
 
-Files: `PCB/airgradient-go-main/BOM.csv` (schematic BOM) and `PCB/airgradient-go-main/production/Airgradient-GO_3.0*` (gerbers, drill, assembly BOM, positions).
+Files: `PCB/airgradient-go-main/BOM.csv` (schematic BOM) and `PCB/airgradient-go-main/production/Airgradient-GO_3.1*` (gerbers, drill, assembly BOM, positions).
 
 ## 5. Layout
 
@@ -197,16 +202,18 @@ The load switch U25 lies below C37, the regulator's output capacitor, at (155.40
 
 | Jumper | Part | Built on | At (x, y) | From the jumper to the part |
 |---|---|---|---|---|
-| JP1 | SGP41 (U10) | `VDD_SW` | 156.90, 133.35, **bottom side** | beside R41 and C46: 3 mm of bottom copper |
-| JP2 | SHT4x (U12) | `VDD_SW` | 128.75, 135.50 | between the two buttons: 21 mm on layer 4 to the neck of the sensor's tab |
-| JP3 | SPL07 (U13) | `VDD_SW` | 152.00, 125.45, upright | south-west of CN3, beside C12: 12 mm on layer 4 |
-| JP4 | S12 (U16), with its enable pull-up R44 | `VDD_SW` | 146.20, 114.37 | beside C50: 1.2 mm of top copper |
+| JP1 | SGP41 (U10) | `+3.3V` (on `VDD_SW` until R-V3-63) | 156.90, 133.35, **bottom side** | beside R41 and C46: 3 mm of bottom copper |
+| JP2 | SHT4x (U12) | `+3.3V` (on `VDD_SW` until R-V3-63) | 128.75, 135.50 | between the two buttons: 21 mm on layer 4 to the neck of the sensor's tab |
+| JP3 | SPL07 (U13) | `+3.3V` (on `VDD_SW` until R-V3-63) | 152.00, 125.45, upright | south-west of CN3, beside C12: 12 mm on layer 4 |
+| JP4 | S12 (U16), with its enable pull-up R44 | `+3.3V` (on `VDD_SW` until R-V3-63) | 146.20, 114.37 | beside C50: 1.2 mm of top copper |
 | JP5 | GNSS receiver VCC (U18) | `VDD_SW` | 138.85, 59.90 | the top corner beside U18: 9 mm on layer 4 |
-| JP6 | header CN3, pin 5 | `VDD_SW` | 151.70, 113.50 | above C40: 4 mm of top copper |
+| JP6 | header CN3, pin 5 | `+3.3V` (on `VDD_SW` until R-V3-63) | 151.70, 113.50 | above C40: 4 mm of top copper |
 | JP7 | I/O expander (U17), with its reset pull-up R60 | `+3.3V` | 128.10, 132.45 | between the two buttons: 13 mm on layer 4 |
 | JP8 | accelerometer (U14), with its CS pull-up R59 | `+3.3V` | 136.15, 133.90 | beside R59: 1.3 mm of top copper |
 
-On each jumper the centre pad is the part. One end pad is joined to it in copper: that is the rail it is built on. For the other rail, cut that bridge and solder the centre pad to the other end pad.
+On each jumper the centre pad is the part. One end pad is joined to it in copper: that is the rail it is built on. For the other rail, cut that bridge and solder the centre pad to the other end pad. JP1 to JP4 and JP6 were turned 180° on 2026-12-01 (R-V3-63), so the bridged side lies on `+3.3V`; their copper did not move.
+
+**GNSS UART parts and R80** (R-V3-64, 65). D9, R79, U27 and C91 stand on the bottom side under the GNSS receiver's west pad row (x 140.3 to 143.3, y 61.5 to 67.5); the receiver's pad-1 ground via moved 0.9 mm to (140.9, 60.3) and serves U27 too. R80 stands beside C90 at (155.0, 112.04). `S12_EN` runs from U17 pad 10 to U16 pad 5, about 60 mm on the bottom layer and layer 4 (R-V3-66). U9, C29 and C35 left their places by the CO block; the old backup track from there to the receiver stays, as part of the 3.3 V net (R-V3-67).
 
 Why four jumpers are not beside their parts: next to the expander run BUZZ, EXP_INT and SCL, 2 mm from the crystal; the SHT4x stands on a tab whose neck carries four tracks and no more, to keep the board's heat out of the sensor; round the GNSS receiver's supply pin lie the display's boost converter and three LED tracks; under the one free spot beside the SPL07 run two USB tracks on the bottom side, so no via fits there.
 
@@ -224,7 +231,7 @@ The battery holder has a foot on the top side round its screw at (155.47, 71.15)
 | A tag for v3 | not yet (see the top) |
 | LEDs about 1 cm in from the top edge, behind the battery holder | all four are under the holder now (section 5): LED1 and LED4 13 mm below the top edge, LED2 and LED3 still 2 mm below it, under the holder's bar. The places come from a sketch made after the meeting and are not confirmed yet |
 | The antenna turned along the top edge | not done. Its feed pad would sit 0.8 mm from the GNSS module's pads, and its manual asks for 2 mm to ground (R-V3-28) |
-| CO circuit: keep the footprint, do not fit it, give it its own low-noise LDO and a filter at VREF | footprints kept, nothing fitted, LDO U24 added. No separate RC at the LMP91002's VREF: there is no room for two more parts at that pin, so VREF shares the LDO's rail with VDD (R-V3-26) Its LDO U24 went again in R-V3-49: U9 (2.8 V, not low-noise) feeds the block, by Tanapat's choice. |
+| CO circuit: keep the footprint, do not fit it, give it its own low-noise LDO and a filter at VREF | footprints kept, nothing fitted, LDO U24 added. No separate RC at the LMP91002's VREF: there is no room for two more parts at that pin, so VREF shares the LDO's rail with VDD (R-V3-26) Its LDO U24 went again in R-V3-49: U9 (2.8 V, not low-noise) feeds the block, by Tanapat's choice. Since R-V3-67 U9 is gone too and the block is on `+3.3V`. |
 | F1: a footprint that takes a resettable fuse, a one-time fuse or 0 Ω | the 1206 footprint takes all three. A 2.6 A resettable fuse is fitted; the part for production is not chosen |
 | 2 A charge as a user setting | firmware. The hardware allows it (section 2); a full charge with logged temperatures has not been run |
 | A smaller LED driver | no change, the LP5036 stays |
@@ -245,11 +252,11 @@ The I2C pull-ups were 100K by choice, for the current while a line is low; the d
 - SPI clock edges at the display and at the NAND with the 33 Ω resistors.
 - The accelerometer answers at 0x18.
 - S12 `EEPA`: polarity and timing.
-- The switched rail: its rise when `EN_SW` goes high (1.8 ms expected), and what the board draws asleep with the rail off against on.
-- I2C with the switched rail off: do the charger, the gauge, the expander, the LED driver and the touch pad still answer? If not, the choice is a second TMUX121 between the bus and the switched parts or a firmware rule; not decided.
-- GNSS with the switched rail off: current into the receiver from U0TXD through R74.
-- The S12's supply at U16 during a lamp pulse: it comes through U25, 10 mm of the layer-4 pour and JP4's copper bridge now, not straight from the plane.
-- U25's leakage when off is not specified for the 100K gate resistor.
+- The switched rail: its rise when `EN_SW` goes high (1.8 ms expected), what the board draws asleep with the rail off against on, and the GNSS supply while off on a warm board: below 0.3 V, and how long it takes to get there.
+- The GNSS backup pin against its main supply at the module during a Wi-Fi burst with the LEDs and the buzzer on: up to 1.5 mV below is expected in that case (R-V3-67).
+- The S12 with its EN held low: does it release the I2C bus? And EEPA's polarity (Senseair).
+- U25's leakage when off is not specified for the 100K gate resistor; R80 10K keeps the rail at 0.20 V at the datasheet's 20 µA.
+- The RB751V40 (D9) and SN74AUP1G34 (U27) datasheets are not in `documents/`: the simulation used stated assumptions for them.
 - The eight jumpers against the enclosure. Their places were found on the board alone: JP7 and JP2 stand between the two buttons, JP1 on the bottom side beside the SGP41, JP5 in the top corner, JP3 beside C12.
 - A plug in CN3: nothing stands before the header's mouth now, but the plug's own drawing is not in `documents/`. C89 ends 0.6 mm north of the opening's edge and U25's body 1.4 mm (R-V3-43).
 - The jumper's size: bridge one and cut one by hand before more boards are ordered with it.

@@ -20287,7 +20287,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "JP1-8: pad 2 feeds the part.\n1-2 is bridged: JP1-6 on VDD_SW,\nJP7-8 on +3.3V. For the other rail\ncut 1-2 and solder 2-3 (R-V3-40)."
+	(text "JP1-8: pad 2 feeds the part.\n1-2 is bridged: JP5 (GNSS) on VDD_SW,\nJP1-4 and JP6-8 on +3.3V. For the other rail\ncut 1-2 and solder 2-3."
 		(exclude_from_sim no)
 		(at 231.14 391.16 0)
 		(effects
@@ -20298,7 +20298,7 @@
 		)
 		(uuid "1f9015fe-8ee8-5419-ba42-7de91ece75e0")
 	)
-	(text "C90: bypass at VOUT\n(SLVSBE9E p17)"
+	(text "C90: bypass at VOUT\n(SLVSBE9E p17)\nR80: VDD_SW < 0.3 V\nwhen off (TAU1113\n5.2.2, p20); 10K:\nU25 leak 20 uA max\n-> 0.2 V (SLVSBE9E p5)"
 		(exclude_from_sim no)
 		(at 203.2 391.16 0)
 		(effects
@@ -20309,7 +20309,7 @@
 		)
 		(uuid "472937c7-d95d-54af-935c-9c59e44d96bd")
 	)
-	(text "Cell fuse (R-V3-42): F2 is the only thing on BT1-.\nA short from BAT+ to anything returns through it."
+	(text "Cell fuse: F2 is the only thing on BT1-.\nA short from BAT+ to anything returns through it."
 		(exclude_from_sim no)
 		(at 17.81 220.1926 0)
 		(effects
@@ -20320,7 +20320,7 @@
 		)
 		(uuid "594fc09a-2046-4c34-a4e2-3f1a9447aa9c")
 	)
-	(text "R76 100K, R77 10K, C89 0.1uF (R-V3-39)\ntRISE = 3.9 R77 C89 / VIN^(2/3) = 1.8 ms\nVGS 3.0 V: 44 mOhm typ. 30 uA while on\nEN_SW = U17 P6 with R33 1M: on at power-up and\nafter a U17 reset; IO27 = EXP_RST -> U17 ~RESET (R-V3-52).\nJP7 must keep U17 on +3.3V: U17 switches VDD_SW"
+	(text "R76 100K, R77 10K, C89 0.1uF\ntRISE = 3.9 R77 C89 / VIN^(2/3) = 1.8 ms\nVGS 3.0 V: 44 mOhm typ. 30 uA while on\nEN_SW = U17 P6, R33 100K to GND: GNSS off at power-up\nand after a U17 reset until firmware drives P6 high\n(P-port leak 1 uA max x 100K = 0.1 V < VIL 0.2 V,\nSCPS192E p7, SLVSBE9E p5). Keep it off >= 1 s\nbefore turning it on again (R80, C65). IO27 = EXP_RST -> U17 ~RESET.\nJP7 must keep U17 on +3.3V: U17 switches VDD_SW"
 		(exclude_from_sim no)
 		(at 203.2 284.48 0)
 		(effects
@@ -20331,7 +20331,7 @@
 		)
 		(uuid "6057843e-4a2d-597d-947c-b05fe1c9177e")
 	)
-	(text "R35, R46 DNP (R-V3-19):\nU19 VIN1 off raw VBUS\n(6 V abs max), SYS only"
+	(text "R35, R46 DNP:\nU19 VIN1 off raw VBUS\n(6 V abs max), SYS only"
 		(exclude_from_sim no)
 		(at 212.09 245.745 0)
 		(effects
@@ -20342,7 +20342,7 @@
 		)
 		(uuid "6eb47e4b-850d-4cef-bd06-6d61fac20cb9")
 	)
-	(text "Memory module U26 (R-V3-47): W25N512GV with its\n0.1 uF + 1 uF and 100K pull-ups (/CS, /WP, /HOLD)\non the module (PCB/airgradient-go-memory), soldered on\nTF1's land; SPI through R64, R66, R67 (33R), /CS on IO7.\nFor a microSD socket instead: fit R3, R54, R58, C71, C42."
+	(text "Memory module U26: W25N512GV with its\n0.1 uF + 1 uF and 100K pull-ups (/CS, /WP, /HOLD)\non the module (PCB/airgradient-go-memory), soldered on\nTF1's land; SPI through R64, R66, R67 (33R), /CS on IO7.\nFor a microSD socket instead: fit R3, R54, R58, C71, C42."
 		(exclude_from_sim no)
 		(at 405.14 351.1804 0)
 		(effects
@@ -20353,7 +20353,7 @@
 		)
 		(uuid "8ceceb19-e39b-43ce-88cf-4e6d23070402")
 	)
-	(text "R63, R64, R65, R66: SCLK and MOSI source series, one\nper branch at U4 (R-V3-10, R-V3-12).\nZ0 about 58 ohm less R_drv 33 ohm parallel with the\nother branch = 34 ohm, so 33R.\nR67: MISO series, U1 side of the run to U4 (R-V3-12).\nSimulated: damps little, costs nothing."
+	(text "R63, R64, R65, R66: SCLK and MOSI source series, one\nper branch at U4.\nZ0 about 58 ohm less R_drv 33 ohm parallel with the\nother branch = 34 ohm, so 33R.\nR67: MISO series, U1 side of the run to U4.\nSimulated: damps little, costs nothing."
 		(exclude_from_sim no)
 		(at 381 167.513 0)
 		(effects
@@ -20364,7 +20364,7 @@
 		)
 		(uuid "8fe0441f-5d16-4629-ae5d-641865b8119e")
 	)
-	(text "Q7, R78 (R-V3-45): QON idles\nat 5 V, IO5 sees 3.3 V."
+	(text "Q7, R78: QON idles\nat 5 V, IO5 sees 3.3 V."
 		(exclude_from_sim no)
 		(at 455.93 107.1626 0)
 		(effects
@@ -20375,7 +20375,7 @@
 		)
 		(uuid "adb463d3-1ffc-4f80-8dab-b43b54bcb631")
 	)
-	(text "Charger input, 2 A charge (R-V3-16):\nF1 BSMD1206L-350: hold 3.5 A at 25 C,\n2.45 A at 60 C (R-V3-50); carries up to ~2.05 A.\nR21 1.1K: IINREG = 2250/2500/2750 / 1.1k\n= 2.05/2.27/2.50 A (SLUSEG4C 8.3.3.4),\nalso with EN_EXTILIM = 1."
+	(text "Charger input, 2 A charge:\nF1 BSMD1206L-350: hold 3.5 A at 25 C,\n2.45 A at 60 C; carries up to ~2.05 A.\nR21 1.1K: IINREG = 2250/2500/2750 / 1.1k\n= 2.05/2.27/2.50 A (SLUSEG4C 8.3.3.4),\nalso with EN_EXTILIM = 1."
 		(exclude_from_sim no)
 		(at 185.42 121.92 0)
 		(effects
@@ -20386,7 +20386,7 @@
 		)
 		(uuid "af1ca3ee-330a-4671-93bf-ebc5fde242a6")
 	)
-	(text "CHG_INT: U5 BQ25628 ~INT -> U17 P3 (R-V3-30)\n  open drain, 256 us low pulse (SLUSEG4C 8.3.8.3)\n  not held: EXP_INT follows it for 256 us, then read\n  the charger flags (they latch until read)\nEXP_INT: U17 TCA6408A ~INT -> U4 IO6 (R-V3-37)\n  touch P4 + ACC_INT P5, held until read (SCPS192E 8.3.3)\n  LP_GPIO6: also wakes the chip from deep sleep\nPull-ups: CONTROLLER pull-up row, 100K each\n  EXP_INT R61 (R-V3-06), CHG_INT R62 (R-V3-08)\nePaper D/C: U4 IO26, was IO0 (R-V3-37)\nePaper CS: U4 IO15, was IO6 (R-V3-37)\nNAND CS: U4 IO7, was U17 P2 (R-V3-03)\n32 kHz crystal on IO0/IO1: block RTC 32K (R-V3-36)"
+	(text "CHG_INT: U5 BQ25628 ~INT -> U17 P3\n  open drain, 256 us low pulse (SLUSEG4C 8.3.8.3)\n  not held: EXP_INT follows it for 256 us, then read\n  the charger flags (they latch until read)\nEXP_INT: U17 TCA6408A ~INT -> U4 IO6\n  touch P4 + ACC_INT P5, held until read (SCPS192E 8.3.3)\n  LP_GPIO6: also wakes the chip from deep sleep\nPull-ups: CONTROLLER pull-up row, 100K each\n  EXP_INT R61, CHG_INT R62\nePaper D/C: U4 IO26, was IO0\nePaper CS: U4 IO15, was IO6\nNAND CS: U4 IO7, was U17 P2\n32 kHz crystal on IO0/IO1: block RTC 32K\nS12_EN: U17 P7 -> S12 EN (high = on); R44 100K keeps\n  it on, firmware pulls it low to reset the S12 (PSP15871 p5)"
 		(exclude_from_sim no)
 		(at 469.9 228.6 0)
 		(effects
@@ -20397,7 +20397,7 @@
 		)
 		(uuid "b20b2658-976d-5830-99f6-816464bc56aa")
 	)
-	(text "Y1 FC-135R CL 6 pF, ESR 50 kOhm max (FC-135R p2)\nESP32-C5 limit ESR <= 70 kOhm (MINI-1 v1.3 Fig 9-1 p49)\nC87 = C88 = 2 x (CL - Cstray) = 2 x (6 - 2) = 8.2 pF C0G (R-V3-36)\nXTAL_32K_P/N = U4 IO0/IO1 (R-V3-36)\nMoved off those pins (R-V3-37): EXP_INT to IO6,\n  ePaper CS to IO15, ePaper D/C to IO26"
+	(text "Y1 FC-135R CL 6 pF, ESR 50 kOhm max (FC-135R p2)\nESP32-C5 limit ESR <= 70 kOhm (MINI-1 v1.3 Fig 9-1 p49)\nC87 = C88 = 2 x (CL - Cstray) = 2 x (6 - 2) = 8.2 pF C0G\nXTAL_32K_P/N = U4 IO0/IO1\nMoved off those pins: EXP_INT to IO6,\n  ePaper CS to IO15, ePaper D/C to IO26"
 		(exclude_from_sim no)
 		(at 444.5 149.86 0)
 		(effects
@@ -20408,7 +20408,7 @@
 		)
 		(uuid "b8e42800-ba61-55d6-97ce-11b240b8f029")
 	)
-	(text "Reverse battery (R-V3-15): Q6 in the BT1- lead, gates on\nBAT+_RS (BAT+ past R8). Cell in backwards: gates at its - end,\nQ6 off, the two body diodes block. U3 sits across\nthe cell and Q3 can conduct reversed: no protection.\nDrop 10.9 mohm typ at VGS 3.8 V (SLPS494C), 22 mV at 2 A."
+	(text "Reverse battery: Q6 in the BT1- lead, gates on\nBAT+_RS (BAT+ past R8). Cell in backwards: gates at its - end,\nQ6 off, the two body diodes block. U3 sits across\nthe cell and Q3 can conduct reversed: no protection.\nDrop 10.9 mohm typ at VGS 3.8 V (SLPS494C), 22 mV at 2 A."
 		(exclude_from_sim no)
 		(at 81.28 233.68 0)
 		(effects
@@ -20419,7 +20419,7 @@
 		)
 		(uuid "c8469b90-4229-4c2f-83ec-0afd4f51b8ed")
 	)
-	(text "D6 (R-V3-44): carries the coil's current\nwhen Q4 turns off."
+	(text "D6: carries the coil's current\nwhen Q4 turns off."
 		(exclude_from_sim no)
 		(at 480.06 329.4126 0)
 		(effects
@@ -20430,7 +20430,7 @@
 		)
 		(uuid "d3cf9c1b-9124-433b-be2c-371e682fec14")
 	)
-	(text "R74/R75 499R (R-V3-25):\nEspressif asks it on U0TXD;\nR75 lets a tool drive RX0."
+	(text "R74/R75 499R:\nEspressif asks it on U0TXD;\nR75 lets a tool drive RX0."
 		(exclude_from_sim no)
 		(at 340.36 144.78 0)
 		(effects
@@ -20482,12 +20482,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "099eef0f-0c1a-4fdf-98e0-7873ef67cc76")
-	)
-	(junction
-		(at 76.2 378.46)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "0a0a8dc3-4b3d-4070-87cb-d144f608aa28")
 	)
 	(junction
 		(at 58.42 147.32)
@@ -20892,12 +20886,6 @@
 		(uuid "a7b3c57c-3e13-424b-966b-7eaa8209c52c")
 	)
 	(junction
-		(at 72.39 378.46)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a7cfc5a8-5c5b-4131-9c23-eb2dd87b6bfc")
-	)
-	(junction
 		(at 309.88 353.06)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -20982,12 +20970,6 @@
 		(uuid "ca83db87-4c3b-44eb-af85-83ef189ce487")
 	)
 	(junction
-		(at 105.41 378.46)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "cace2e07-2773-4607-b7fa-c0a9fc78e8b4")
-	)
-	(junction
 		(at 222.25 59.69)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -21060,12 +21042,6 @@
 		(uuid "f3ca67ff-109e-436f-87d3-2e0b4b24e0e2")
 	)
 	(junction
-		(at 111.76 378.46)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "f5b2397b-f3b2-4025-87c9-c24087365ab6")
-	)
-	(junction
 		(at 73.66 294.64)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -21088,10 +21064,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "fcde0ecd-af64-409d-9862-59c89d01da1e")
-	)
-	(no_connect
-		(at 444.5 260.35)
-		(uuid "f377474d-9395-4a3a-b39c-7ecfa7ed0095")
 	)
 	(no_connect
 		(at 524.51 298.45)
@@ -21681,16 +21653,6 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 378.46) (xy 111.76 382.27)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "223ab1ec-a004-4e2e-98b2-2bb843f1ef57")
-	)
-	(wire
-		(pts
 			(xy 73.66 327.66) (xy 83.82 327.66)
 		)
 		(stroke
@@ -21951,16 +21913,6 @@
 	)
 	(wire
 		(pts
-			(xy 78.74 392.43) (xy 78.74 381)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2e3eb773-f4f5-4bb3-8c66-3e0442159dab")
-	)
-	(wire
-		(pts
 			(xy 398.78 234.95) (xy 405.13 234.95)
 		)
 		(stroke
@@ -22201,16 +22153,6 @@
 	)
 	(wire
 		(pts
-			(xy 105.41 378.46) (xy 102.87 378.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3cfa3562-61a4-4aeb-a875-3d2259382ddf")
-	)
-	(wire
-		(pts
 			(xy 403.86 54.61) (xy 415.29 54.61)
 		)
 		(stroke
@@ -22218,26 +22160,6 @@
 			(type default)
 		)
 		(uuid "3cfc1376-4f68-4837-ac84-450098c722a0")
-	)
-	(wire
-		(pts
-			(xy 111.76 372.11) (xy 111.76 378.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3d34baf4-5a45-4c0a-a6e9-879927a06efc")
-	)
-	(wire
-		(pts
-			(xy 111.76 378.46) (xy 105.41 378.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3d3e744d-b9f6-43da-aa16-d052721b92fd")
 	)
 	(wire
 		(pts
@@ -22678,16 +22600,6 @@
 			(type default)
 		)
 		(uuid "56925230-6977-499e-9e2e-46e93efe95a7")
-	)
-	(wire
-		(pts
-			(xy 76.2 378.46) (xy 85.09 378.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "57e69fe8-fdda-46ba-9628-9645b1cad57b")
 	)
 	(wire
 		(pts
@@ -23208,16 +23120,6 @@
 			(type default)
 		)
 		(uuid "6f767c8f-222d-4cd7-95f2-3b82078641d4")
-	)
-	(wire
-		(pts
-			(xy 72.39 378.46) (xy 76.2 378.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6ffa4945-1564-4681-a4c3-ee2b58da9404")
 	)
 	(wire
 		(pts
@@ -23901,16 +23803,6 @@
 	)
 	(wire
 		(pts
-			(xy 102.87 381) (xy 105.41 381)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "932aa190-ce4b-4668-9524-85c1ec18a874")
-	)
-	(wire
-		(pts
 			(xy 250.19 90.17) (xy 250.19 92.71)
 		)
 		(stroke
@@ -24111,16 +24003,6 @@
 	)
 	(wire
 		(pts
-			(xy 124.46 392.43) (xy 124.46 375.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9c5012d8-682d-4384-80d8-0dfddc5f10a9")
-	)
-	(wire
-		(pts
 			(xy 74.93 64.77) (xy 80.01 64.77)
 		)
 		(stroke
@@ -24138,16 +24020,6 @@
 			(type default)
 		)
 		(uuid "9e840306-99a4-46d9-b0b7-a8d77cb48cc6")
-	)
-	(wire
-		(pts
-			(xy 63.5 378.46) (xy 72.39 378.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9f121cb3-cee6-4aff-b3c9-8df94e802af6")
 	)
 	(wire
 		(pts
@@ -24481,16 +24353,6 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 389.89) (xy 111.76 392.43)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ab4eef05-fa0a-497a-8329-7f59db8e8e4a")
-	)
-	(wire
-		(pts
 			(xy 58.42 175.26) (xy 58.42 158.75)
 		)
 		(stroke
@@ -24628,16 +24490,6 @@
 			(type default)
 		)
 		(uuid "b3842204-e8b9-45b6-9075-31244796b162")
-	)
-	(wire
-		(pts
-			(xy 124.46 375.92) (xy 102.87 375.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b3c7f230-f7b3-4c3f-91df-cf706c571dc9")
 	)
 	(wire
 		(pts
@@ -24911,16 +24763,6 @@
 	)
 	(wire
 		(pts
-			(xy 72.39 388.62) (xy 72.39 392.43)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c131d936-75b9-4c73-b8b1-7024b7367b78")
-	)
-	(wire
-		(pts
 			(xy 429.26 375.92) (xy 429.26 378.46)
 		)
 		(stroke
@@ -25168,16 +25010,6 @@
 			(type default)
 		)
 		(uuid "cc163812-87ad-45d1-925f-b2ce72caea02")
-	)
-	(wire
-		(pts
-			(xy 72.39 378.46) (xy 72.39 381)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cc29efc7-377f-e929-ac9c-362e9b164640")
 	)
 	(wire
 		(pts
@@ -25431,16 +25263,6 @@
 	)
 	(wire
 		(pts
-			(xy 78.74 381) (xy 85.09 381)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "da853630-c64c-414c-a094-5a5b3eec9b68")
-	)
-	(wire
-		(pts
 			(xy 388.62 97.79) (xy 388.62 104.14)
 		)
 		(stroke
@@ -25508,16 +25330,6 @@
 			(type default)
 		)
 		(uuid "e04025ed-06d8-4ec0-8480-b2390e2714fe")
-	)
-	(wire
-		(pts
-			(xy 63.5 377.19) (xy 63.5 378.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e07bfcb5-9597-4888-9aba-e698cf3c9e42")
 	)
 	(wire
 		(pts
@@ -25598,16 +25410,6 @@
 			(type default)
 		)
 		(uuid "e26246eb-25d1-4b56-92c7-5fccadde769c")
-	)
-	(wire
-		(pts
-			(xy 105.41 381) (xy 105.41 378.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e35420d5-fa0e-497b-b1fe-f4da21238bd2")
 	)
 	(wire
 		(pts
@@ -26663,16 +26465,6 @@
 		)
 		(uuid "4d12782a-b326-4ce5-ba63-16b00f2bc367")
 	)
-	(label "Pack+"
-		(at 153.67 128.27 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "5009177b-29a7-4887-91f2-22e6252d1eef")
-	)
 	(label "SD_DAT2"
 		(at 406.4 400.05 0)
 		(effects
@@ -27104,7 +26896,7 @@
 		(uuid "a8b2be41-2e1d-4bb4-973c-cc6da55acb14")
 	)
 	(label "EN_SW"
-		(at 377.19 209.55 0)
+		(at 377.19 191.77 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -28528,84 +28320,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3.3V")
-		(at 111.76 372.11 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "109f9e9a-1069-4284-b79f-bd9e9dd24d07")
-		(property "Reference" "#PWR073"
-			(at 111.76 375.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Pack+"
-			(at 111.76 367.03 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 111.76 372.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 111.76 372.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
-			(at 111.76 372.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4db00d27-9332-436d-8290-f21719d9764c")
-		)
-		(instances
-			(project "airgradient-go-main"
-				(path "/63bfc1c7-4623-455a-8f83-dca1d491c7db"
-					(reference "#PWR073")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:VDD")
 		(at 361.95 191.77 0)
 		(unit 1)
@@ -28927,8 +28641,7 @@
 	)
 	(symbol
 		(lib_id "AG_lib-oaf:SolderJumper_3_Bridged12_Supply")
-		(at 302.26 327.66 0)
-		(mirror x)
+		(at 302.26 327.66 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -28946,7 +28659,7 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Value" "1-2"
@@ -33009,7 +32722,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 377.19 200.66 180)
+		(at 377.19 200.66 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -33027,10 +32740,10 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
-		(property "Value" "1M"
+		(property "Value" "100K"
 			(at 379.73 201.9299 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33038,7 +32751,7 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
@@ -33052,7 +32765,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount_1MR-1004-1_C138033.html"
+		(property "Datasheet" "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount_100KR-1003-1_C60491.html"
 			(at 387.35 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -33063,7 +32776,7 @@
 				)
 			)
 		)
-		(property "Description" "RC0402FR-071ML"
+		(property "Description" "Resistor"
 			(at 377.19 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -33074,7 +32787,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C138033"
+		(property "LCSC Part" "C60491"
 			(at 389.89 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -33113,8 +32826,7 @@
 	)
 	(symbol
 		(lib_id "AG_lib-oaf:SolderJumper_3_Bridged12_Supply")
-		(at 302.26 314.96 0)
-		(mirror x)
+		(at 302.26 314.96 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -33132,7 +32844,7 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Value" "1-2"
@@ -33935,85 +33647,6 @@
 			(project "airgradient-go-main"
 				(path "/63bfc1c7-4623-455a-8f83-dca1d491c7db"
 					(reference "#PWR051")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:VDD")
-		(at 377.19 191.77 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "40b50737-4524-41d8-b977-3b92e925f297")
-		(property "Reference" "#PWR065"
-			(at 377.19 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3.3V"
-			(at 379.73 190.4999 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 377.19 191.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 377.19 191.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VDD\""
-			(at 377.19 191.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "019f546e-6ae7-4bdc-a030-1af199325cef")
-		)
-		(instances
-			(project "airgradient-go-main"
-				(path "/63bfc1c7-4623-455a-8f83-dca1d491c7db"
-					(reference "#PWR065")
 					(unit 1)
 				)
 			)
@@ -35168,221 +34801,6 @@
 			(project "airgradient-go-main"
 				(path "/63bfc1c7-4623-455a-8f83-dca1d491c7db"
 					(reference "TP5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "easyeda2kicad-oaf:TPS7A0228DQNR")
-		(at 93.98 378.46 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "4d390a7e-124f-4eb1-bf44-73f7399bf8b1")
-		(property "Reference" "U9"
-			(at 93.98 368.3 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TPS7A0228DQNR"
-			(at 93.98 370.84 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "easyeda2kicad-oaf:X2SON-4_L1.0-W1.0-P0.65-TL-EP"
-			(at 93.98 388.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 93.98 378.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 93.98 378.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part" "C5220175"
-			(at 93.98 391.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" ""
-			(at 93.98 378.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "4"
-			(uuid "f83a47f9-ffad-4693-9b03-eedf34b5f105")
-		)
-		(pin "3"
-			(uuid "f24467d4-1bdf-40a3-b1ad-0fd0af2fe5fd")
-		)
-		(pin "2"
-			(uuid "25b55da5-d448-411a-9307-357668242270")
-		)
-		(pin "1"
-			(uuid "0c29e885-0cbc-4c0b-8e79-0a0eb3d380b0")
-		)
-		(pin "5"
-			(uuid "400141f2-3cee-4323-bab3-e931e5ed54e8")
-		)
-		(instances
-			(project "airgradient-go-main"
-				(path "/63bfc1c7-4623-455a-8f83-dca1d491c7db"
-					(reference "U9")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 111.76 386.08 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "4ec52624-c1e0-4177-927c-59ff1038f3ca")
-		(property "Reference" "C35"
-			(at 115.57 384.8099 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "1uF/50V"
-			(at 115.57 387.3499 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 119.38 386.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 111.76 386.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "CC0402KRX5R9BB105"
-			(at 111.76 386.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part" "C7500380"
-			(at 121.92 386.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" ""
-			(at 111.76 386.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d7f36181-eb6a-4184-bd94-a5dec72f366c")
-		)
-		(pin "2"
-			(uuid "02e7be67-44c1-4c34-92e3-f70ad9c56aed")
-		)
-		(instances
-			(project "airgradient-go-main"
-				(path "/63bfc1c7-4623-455a-8f83-dca1d491c7db"
-					(reference "C35")
 					(unit 1)
 				)
 			)
@@ -36862,8 +36280,7 @@
 	)
 	(symbol
 		(lib_id "AG_lib-oaf:SolderJumper_3_Bridged12_Supply")
-		(at 302.26 378.46 0)
-		(mirror x)
+		(at 302.26 378.46 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -36881,7 +36298,7 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Value" "1-2"
@@ -37026,8 +36443,7 @@
 	)
 	(symbol
 		(lib_id "AG_lib-oaf:SolderJumper_3_Bridged12_Supply")
-		(at 302.26 340.36 0)
-		(mirror x)
+		(at 302.26 340.36 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -37045,7 +36461,7 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Value" "1-2"
@@ -37208,110 +36624,6 @@
 			(project "airgradient-go-main"
 				(path "/63bfc1c7-4623-455a-8f83-dca1d491c7db"
 					(reference "R7")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 72.39 384.81 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "652936b0-e967-4057-a4ea-861aa199c816")
-		(property "Reference" "C29"
-			(at 79.375 383.5399 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "1uF/50V"
-			(at 79.375 386.0799 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 80.01 384.81 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 72.39 384.81 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "CC0402KRX5R9BB105"
-			(at 72.39 384.81 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part" "C7500380"
-			(at 82.55 384.81 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" ""
-			(at 72.39 384.81 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "789a2041-ab2b-4862-92ab-94f3953c37e6")
-		)
-		(pin "2"
-			(uuid "29bf890c-ad36-47a6-bbf1-b4a83e6e68a1")
-		)
-		(instances
-			(project "airgradient-go-main"
-				(path "/63bfc1c7-4623-455a-8f83-dca1d491c7db"
-					(reference "C29")
 					(unit 1)
 				)
 			)
@@ -37987,85 +37299,6 @@
 			(project "airgradient-go-main"
 				(path "/63bfc1c7-4623-455a-8f83-dca1d491c7db"
 					(reference "C89")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:Earth")
-		(at 111.76 392.43 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "701de003-660e-4d67-8abb-bc463b1fdd31")
-		(property "Reference" "#PWR074"
-			(at 111.76 398.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PGND"
-			(at 114.3 393.6999 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 111.76 392.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 111.76 392.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"Earth\""
-			(at 111.76 392.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ad64644e-fddc-4e7d-9a61-af950f9d9f83")
-		)
-		(instances
-			(project "airgradient-go-main"
-				(path "/63bfc1c7-4623-455a-8f83-dca1d491c7db"
-					(reference "#PWR074")
 					(unit 1)
 				)
 			)
@@ -39465,8 +38698,7 @@
 	)
 	(symbol
 		(lib_id "AG_lib-oaf:SolderJumper_3_Bridged12_Supply")
-		(at 302.26 353.06 0)
-		(mirror x)
+		(at 302.26 353.06 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -39484,7 +38716,7 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Value" "1-2"
@@ -39934,96 +39166,6 @@
 			(project "airgradient-go-main"
 				(path "/63bfc1c7-4623-455a-8f83-dca1d491c7db"
 					(reference "#PWR012")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 76.2 378.46 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp yes)
-		(fields_autoplaced yes)
-		(uuid "82774bdc-58c6-4161-8240-9305949c6cea")
-		(property "Reference" "TP7"
-			(at 78.74 371.3479 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "VDD_BAK"
-			(at 78.74 373.8879 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 81.28 378.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 81.28 378.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 76.2 378.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" ""
-			(at 76.2 378.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1568bab7-bb82-46e0-a363-113e14aa28a2")
-		)
-		(instances
-			(project "airgradient-go-main"
-				(path "/63bfc1c7-4623-455a-8f83-dca1d491c7db"
-					(reference "TP7")
 					(unit 1)
 				)
 			)
@@ -45807,162 +44949,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:Earth")
-		(at 72.39 392.43 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "c06fba1f-5d78-42c9-9118-6f8782940ede")
-		(property "Reference" "#PWR054"
-			(at 72.39 398.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PGND"
-			(at 72.39 396.24 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		)
-		(property "Footprint" ""
-			(at 72.39 392.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 72.39 392.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"Earth\""
-			(at 72.39 392.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "db43f8f7-83e0-408e-b185-11231a13531e")
-		)
-		(instances
-			(project "airgradient-go-main"
-				(path "/63bfc1c7-4623-455a-8f83-dca1d491c7db"
-					(reference "#PWR054")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3.3V")
-		(at 63.5 377.19 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "c1e0a52a-a897-43af-b90c-fbf42ea701a4")
-		(property "Reference" "#PWR052"
-			(at 63.5 381 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VDD_BAK"
-			(at 63.5 373.634 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		)
-		(property "Footprint" ""
-			(at 63.5 377.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 63.5 377.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
-			(at 63.5 377.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4c2dc71a-bc6d-4925-b421-cc47177f9d84")
-		)
-		(instances
-			(project "airgradient-go-main"
-				(path "/63bfc1c7-4623-455a-8f83-dca1d491c7db"
-					(reference "#PWR052")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:VDD")
 		(at 304.8 30.48 0)
 		(unit 1)
@@ -48940,85 +47926,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:Earth")
-		(at 78.74 392.43 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "e5d0d34e-b87c-49bd-817f-ca4f069ed3bf")
-		(property "Reference" "#PWR057"
-			(at 78.74 398.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PGND"
-			(at 81.28 393.6999 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 78.74 392.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 78.74 392.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"Earth\""
-			(at 78.74 392.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6344e24a-75fd-4728-99aa-6bf80321a341")
-		)
-		(instances
-			(project "airgradient-go-main"
-				(path "/63bfc1c7-4623-455a-8f83-dca1d491c7db"
-					(reference "#PWR057")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:VDD")
 		(at 287.02 323.85 0)
 		(unit 1)
@@ -50404,85 +49311,6 @@
 	)
 	(symbol
 		(lib_id "power:Earth")
-		(at 124.46 392.43 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "f9866c16-14f1-4740-8d55-94e36c958749")
-		(property "Reference" "#PWR077"
-			(at 124.46 398.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PGND"
-			(at 127 393.6999 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 124.46 392.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 124.46 392.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"Earth\""
-			(at 124.46 392.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0b976296-1495-4045-84b0-51e4fb6db6f2")
-		)
-		(instances
-			(project "airgradient-go-main"
-				(path "/63bfc1c7-4623-455a-8f83-dca1d491c7db"
-					(reference "#PWR077")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:Earth")
 		(at 139.7 57.15 0)
 		(mirror y)
 		(unit 1)
@@ -51787,7 +50615,7 @@
 	)
 	(sheet
 		(at 525.78 140.97)
-		(size 30.48 20.32)
+		(size 30.48 22.86)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -51810,7 +50638,7 @@
 			)
 		)
 		(property "Sheetfile" "sensors.kicad_sch"
-			(at 525.78 161.89 0)
+			(at 525.78 164.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -51871,6 +50699,16 @@
 		(pin "SDA" bidirectional
 			(at 556.26 158.75 0)
 			(uuid "7dd6f490-5766-5c0f-b43e-2942bf414bfd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "S12_EN" bidirectional
+			(at 556.26 161.29 0)
+			(uuid "991129fe-7490-4c6e-9a79-8774574cee82")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -52111,7 +50949,7 @@
 		)
 		(uuid "d47c0b0d-1103-5587-9f7c-35009922605f")
 	)
-	(text "ALWAYS-ON 2.8 V"
+	(text "GNSS BACKUP SUPPLY"
 		(exclude_from_sim no)
 		(at 15.24 352.425 0)
 		(effects
@@ -52314,6 +51152,401 @@
 			(justify left top)
 		)
 		(uuid "e34e6d76-9ec2-5a66-bff1-9d2ef7c5cfbd")
+	)
+	(wire
+		(pts
+			(xy 264.16 334.01) (xy 269.24 334.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6567a630-1e70-4a72-be89-3a73a182445b")
+	)
+	(junction
+		(at 264.16 334.01)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9b7e993a-51f4-4745-9bc2-fc05890eb148")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 269.24 337.82 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "fa372731-a1d1-45c2-91a7-10f664b443a1")
+		(property "Reference" "R80"
+			(at 271.78 336.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10K"
+			(at 271.78 339.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 269.24 337.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://lcsc.com/product-detail/Others_Huaxin-S-T-MR04X1002FTL_C327797.html"
+			(at 269.24 337.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 269.24 337.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" "C327797"
+			(at 269.24 337.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" ""
+			(at 269.24 337.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "fbce9995-f5e5-4091-a1cc-5721ca3870a1")
+		)
+		(pin "1"
+			(uuid "f0ac53a1-453c-430d-aad6-97bda25fc0b5")
+		)
+		(instances
+			(project "airgradient-go-main"
+				(path "/63bfc1c7-4623-455a-8f83-dca1d491c7db"
+					(reference "R80")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:Earth")
+		(at 269.24 341.63 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "af56b050-3a6e-4c24-b5ed-de93b83f22e6")
+		(property "Reference" "#PWR186"
+			(at 269.24 347.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 269.24 345.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 269.24 341.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 269.24 341.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"Earth\""
+			(at 248.92 341.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "78a6ec18-02cc-41d0-afea-b8e16626bcdb")
+		)
+		(instances
+			(project "airgradient-go-main"
+				(path "/63bfc1c7-4623-455a-8f83-dca1d491c7db"
+					(reference "#PWR186")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 444.5 260.35) (xy 455.93 260.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4acf5891-c088-44ad-9c8d-4c97dedc140b")
+	)
+	(label "S12_EN"
+		(at 455.93 260.35 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6d4b40ca-90db-454c-842e-c122e83aded7")
+	)
+	(label "S12_EN"
+		(at 556.26 161.29 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "64daa9b4-4999-4679-a44f-65782277be65")
+	)
+	(text "U9 (TPS7A0233P from Pack+) is removed: U18 V_BCKP (C64 at the pin)\nand the CO AFE (not fitted) run from +3.3V.\nBackup >= main at every corner (Tuya TAU1113 p22, 5.1):\nmain is +3.3V less the drop across U25.\nShip mode turns +3.3V off: the GNSS then loses its backup\ndata and cold-starts after wake."
+		(exclude_from_sim no)
+		(at 25.4 365.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "8f8199c4-c9c2-44c4-ba89-7c487580eb02")
+	)
+	(symbol
+		(lib_id "power:Earth")
+		(at 377.19 209.55 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f35b6d6e-3bea-4907-bf32-49b76dc65102")
+		(property "Reference" "#PWR190"
+			(at 377.19 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 377.19 213.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 269.24 341.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 269.24 341.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"Earth\""
+			(at 248.92 341.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d3cbd5c4-dbb0-41ff-897e-c5af587724cf")
+		)
+		(instances
+			(project "airgradient-go-main"
+				(path "/63bfc1c7-4623-455a-8f83-dca1d491c7db"
+					(reference "#PWR190")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3.3V")
+		(at 153.67 128.27 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5c560f47-74b4-4c51-9b39-9cbd76cabe7b")
+		(property "Reference" "#PWR073"
+			(at 153.67 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Pack+"
+			(at 153.67 124.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 111.76 372.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 111.76 372.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+			(at 111.76 372.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3127fe8d-d38c-4716-81d2-2d132ed380bc")
+		)
+		(instances
+			(project "airgradient-go-main"
+				(path "/63bfc1c7-4623-455a-8f83-dca1d491c7db"
+					(reference "#PWR073")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(sheet_instances
 		(path "/"

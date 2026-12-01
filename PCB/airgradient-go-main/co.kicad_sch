@@ -1374,7 +1374,7 @@
 		)
 		(uuid "56095e2c-f080-5f04-8805-f204f307e24c")
 	)
-	(text "CO AFE (R-V3-17, 24, 26, 49), not fitted\nSupply: VDD_BAK 2.8 V from U9, always on\nU22 0x48: TIA 120k, zero 20 % of VDD_BAK\nU23 0x49: AIN1 - AIN3 = I x 120k"
+	(text "CO AFE, not fitted\nSupply: +3.3V (U9 removed; off in ship mode)\nU22 0x48: TIA 120k, zero 20 % of +3.3V\nU23 0x49: AIN1 - AIN3 = I x 120k"
 		(exclude_from_sim no)
 		(at 129.54 109.22 0)
 		(effects
@@ -2049,7 +2049,7 @@
 				)
 			)
 		)
-		(property "Value" "VDD_BAK"
+		(property "Value" "+3.3V"
 			(at 164.808 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2678,7 +2678,7 @@
 				)
 			)
 		)
-		(property "Value" "VDD_BAK"
+		(property "Value" "+3.3V"
 			(at 182.88 26.924 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2849,7 +2849,7 @@
 				)
 			)
 		)
-		(property "Value" "VDD_BAK"
+		(property "Value" "+3.3V"
 			(at 105.41 34.544 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3603,7 +3603,7 @@
 				)
 			)
 		)
-		(property "Value" "VDD_BAK"
+		(property "Value" "+3.3V"
 			(at 194.31 49.784 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3774,7 +3774,7 @@
 				)
 			)
 		)
-		(property "Value" "VDD_BAK"
+		(property "Value" "+3.3V"
 			(at 87.63 70.104 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3969,7 +3969,7 @@
 				)
 			)
 		)
-		(property "Value" "VDD_BAK"
+		(property "Value" "+3.3V"
 			(at 171.45 73.914 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4047,7 +4047,7 @@
 				)
 			)
 		)
-		(property "Value" "VDD_BAK"
+		(property "Value" "+3.3V"
 			(at 176.53 32.004 0)
 			(show_name no)
 			(do_not_autoplace no)

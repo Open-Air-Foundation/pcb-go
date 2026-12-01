@@ -54,7 +54,7 @@ Documents in this checkout:
 
 | Board | Directory | Production set | Layers | Used by | Description |
 |---|---|---|---|---|---|
-| Main board | `PCB/airgradient-go-main/` | `Airgradient-GO_3.0` | 6 | v3 | MCU, power and charging, cell protection and fuel gauge, sensors, LEDs, storage |
+| Main board | `PCB/airgradient-go-main/` | `Airgradient-GO_3.1` | 6 | v3 | MCU, power and charging, cell protection and fuel gauge, sensors, LEDs, storage |
 | Touch pad | `PCB/touch-pad/` | `Touch_sensor_v2.1` | 2 | v2, v3 | Three capacitive pads with the CAP1203 controller; 5-pin cable to the main board |
 | LED + touch controller | `PCB/led-touch/` | `AG-GO-LED_1.0` | 2 | v1 only | RGB LEDs, LED driver and touch controller of v1 |
 | SCD4x module | `PCB/scd4x-module/` | `SCD4x_module_0.1` | 2 | optional | CO₂ daughterboard. The standard configuration uses the on-board Senseair S12 |
@@ -70,8 +70,8 @@ Documents in this checkout:
 | Cell fuse, resettable, 3.5 A | BSMD1206L-350 | F2 |
 | Input power switch | LM66200 ideal-diode switch | U19 |
 | Buck-boost converter (3.3 V rail) | TPS63802 | U8 |
-| Load switch for the sensors' rail, with a solder jumper per part | TPS27081A | U25, JP1 to JP8 |
-| LDO, GNSS backup supply | TPS7A0228 | U9 |
+| Load switch for the GNSS receiver's rail, with a solder jumper per part | TPS27081A | U25, JP1 to JP8 |
+| GNSS UART isolation: Schottky diode, buffer with Ioff | RB751V40, SN74AUP1G34 | D9, U27 |
 | Hardware watchdog | TPL5010 | U7 |
 | NAND flash (512 Mb), on the memory module soldered on the microSD socket's land (`PCB/airgradient-go-memory`) | W25N512GVEIG | U26 |
 | CO₂ sensor module | Senseair S12 (revision 2 footprint) | U16 |
@@ -122,7 +122,7 @@ AGENTS.md                    # Points other AI agents to CLAUDE.md
 
 ## Fabrication
 
-Each board's `production/` directory holds a ready-to-order set: Gerber zip, BOM, designators, and pick-and-place positions in JLCPCB-compatible format (generated with Fabrication Toolkit). For v3 the sets are `Airgradient-GO_3.0` (main board) and `Touch_sensor_v2.1` (touch pad, unchanged from v2). The v2 sets are on tag `v2`.
+Each board's `production/` directory holds a ready-to-order set: Gerber zip, BOM, designators, and pick-and-place positions in JLCPCB-compatible format (generated with Fabrication Toolkit). For v3 the sets are `Airgradient-GO_3.1` (main board) and `Touch_sensor_v2.1` (touch pad, unchanged from v2). The v2 sets are on tag `v2`.
 
 The main board 3.1 is 6 layers, 0.8 mm thick (JLCPCB stack-up JLC06081H-2116, ENIG or OSP, vias filled and capped: it has vias in pads). Revisions 1.0 and 2.1 are 4 layers. The touch, LED and SCD4x boards are 2 layers.
 

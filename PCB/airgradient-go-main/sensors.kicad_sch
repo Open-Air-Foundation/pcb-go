@@ -2668,7 +2668,7 @@
 	)
 	(wire
 		(pts
-			(xy 120.65 124.46) (xy 133.35 124.46)
+			(xy 120.65 124.46) (xy 121.92 124.46)
 		)
 		(stroke
 			(width 0)
@@ -10224,6 +10224,57 @@
 			(justify left bottom)
 		)
 		(uuid "8d960b65-0cda-58a7-8f7c-b7f54907ea18")
+	)
+	(wire
+		(pts
+			(xy 121.92 124.46) (xy 133.35 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "51d53571-f231-41c7-8e5b-afa8b13aa352")
+	)
+	(label "S12_EN"
+		(at 121.92 124.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "32028cdf-a9d7-4934-819c-65406b3f8cd9")
+	)
+	(hierarchical_label "S12_EN"
+		(shape bidirectional)
+		(at 55.88 58.42 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "0a63eda8-e823-455b-ae91-bc4f63bc58f7")
+	)
+	(wire
+		(pts
+			(xy 55.88 58.42) (xy 60.96 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7c937f32-b953-4402-99a3-f63737170e7e")
+	)
+	(label "S12_EN"
+		(at 60.96 58.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "77d2a070-a51b-4d74-8b52-0b669422561a")
 	)
 	(embedded_fonts no)
 )

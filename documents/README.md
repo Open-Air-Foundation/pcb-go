@@ -71,7 +71,7 @@ The board carries the module. Take pad numbers and limits from the module datash
 | TI CSD83325L, dual N-FET | `Q3`; `Q6` in v3 | datasheet SLPS494C, November 2023 | 14 | [TI_CSD83325L_dual-NMOS_SLPS494C.pdf](power/TI_CSD83325L_dual-NMOS_SLPS494C.pdf) |
 | TI LM66200, ideal-diode switch | `U19` | datasheet SLVSG04, November 2021 | 21 | [TI_LM66200_ideal-diode_SLVSG04.pdf](power/TI_LM66200_ideal-diode_SLVSG04.pdf) |
 | TI TPS63802, buck-boost converter | `U8` | datasheet SLVSEU9D, January 2021 | 38 | [TI_TPS63802_buck-boost_SLVSEU9D.pdf](power/TI_TPS63802_buck-boost_SLVSEU9D.pdf) |
-| TI TPS7A02, LDO (fitted: TPS7A0228) | `U9` | datasheet SBVS277C, September 2022 | 48 | [TI_TPS7A02_LDO_SBVS277C.pdf](power/TI_TPS7A02_LDO_SBVS277C.pdf) |
+| TI TPS7A02, LDO (fitted on v2 and on v3 until 2026-12-01: TPS7A0228; 3.1 has no U9, R-V3-67) | `U9` | datasheet SBVS277C, September 2022 | 48 | [TI_TPS7A02_LDO_SBVS277C.pdf](power/TI_TPS7A02_LDO_SBVS277C.pdf) |
 | TI TPL5010, watchdog timer | `U7` | datasheet SNAS651A, September 2018 | 27 | [TI_TPL5010_watchdog-timer_SNAS651A.pdf](power/TI_TPL5010_watchdog-timer_SNAS651A.pdf) |
 | TI TPS27081A, load switch with slew-rate control | `U25` in v3 | datasheet SLVSBE9E, June 2015 | 26 | [TI_TPS27081A_load-switch_SLVSBE9E.pdf](power/TI_TPS27081A_load-switch_SLVSBE9E.pdf) |
 | Murata NCP15XH103F03RC, NTC thermistor | `NTC1`, `NTC2` | Murata's catalogue of the NCP series | 49 | [Murata_NTC-thermistors_NCP-series_catalog.pdf](power/Murata_NTC-thermistors_NCP-series_catalog.pdf) |
@@ -119,6 +119,7 @@ The Senseair S12 is in section 1.
 | S12 | "Modbus on S12 CO2" (TDE15927) and the reflow soldering instructions (TDE16239), both named by the S12 documents in section 1 | not in hand | Senseair |
 | ESP32-C5 | technical reference manual v1.1 | 1746 pages, 15 MB | www.espressif.com |
 | CO read-out, not fitted: LMP91002 (`U22`), ADS1115 (`U23`), TPS7A2030 (`U24`) | their TI datasheets | not fitted on any board | www.ti.com. `design/parts/` has extracts for the LMP91002 and the ADS1115 |
+| GNSS UART isolation on 3.1: RB751V40T1G (`D9`), SN74AUP1G34DCKR (`U27`) | onsemi and TI datasheets | not in hand yet: the simulation used stated assumptions for D9's leakage and capacitance and U27's thresholds and Ioff | onsemi.com, ti.com; LCSC C154819, C2675656 |
 | The two internal cables, the battery holder, the enclosure | none: the manufacturer has no document for them | | `SPEC-SHEET.md`, sections 7 and 10 |
 | The other parts only v1 has: the KNTC0805 thermistor, the GPS1003 antenna, the pouch cell | public datasheets for the first two; no specification is on record for the cell | | `SPEC-SHEET-v1.md` on branch `main` |
 | Every other part: resistors, capacitors, inductors, the fuse, the switches, the display's FPC socket, the unfitted microSD socket and second flash | its public datasheet | a search finds it | `PCB/airgradient-go-main/BOM.csv` gives the part number and the LCSC number |

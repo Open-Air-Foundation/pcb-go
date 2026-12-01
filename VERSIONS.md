@@ -21,9 +21,9 @@ v2 → v3 is written out in full, with the reason and the source of every number
 | Charger | BQ25628, input limit resistor 2.49K, input fuse 0.75 A | the same | BQ25628, 1.1K, fuse 2.6 A: a 2 A charge is possible |
 | Charger NTC | KNTC0805 10K (B 3950), divider 4.12K / 17.33K | NCP15XH103F03RC at the cell, divider 5.23k / 30.1k | as v2 |
 | System rail | TPS63802, 3.11 V (475K / 91K) | the same | TPS63802, 3.31 V (511K / 91K) |
-| Switched rail for the sensors | none | none | TPS27081A load switch, turned on and off by the I/O expander U17 (P6); eight solder jumpers choose the rail of the S12, SGP41, SHT4x, SPL07, GNSS, the header CN3, the I/O expander and the accelerometer |
+| Switched rail | none | none | TPS27081A load switch, turned on and off by the I/O expander U17 (P6), off by default; as built it feeds only the GNSS receiver. Eight solder jumpers choose the rail of the S12, SGP41, SHT4x, SPL07, GNSS, the header CN3, the I/O expander and the accelerometer |
 | Input of that converter | two Schottky diodes: USB or the charger's SYS | LM66200 ideal-diode mux: USB through 0.47 Ω, or SYS; then a 50 mΩ shunt | LM66200 passes SYS only (the USB leg is not fitted) |
-| GNSS backup supply | 2.8 V LDO or the 3.1 V rail, through two diodes | 2.8 V LDO alone, fed from the pack | as v2 |
+| GNSS backup supply | 2.8 V LDO or the 3.1 V rail, through two diodes | 2.8 V LDO alone, fed from the pack | the 3.31 V rail; no LDO (R-V3-67) |
 | Microcontroller | ESP32-C5-MINI-1, top right, back side | ESP32-C5-MINI-1, left edge, front side | as v2 |
 | I/O expander | TCA9536, 4 ports, one used | TCA6408A, 8 ports, seven used, its interrupt output not connected | TCA6408A, all eight used, interrupt output on IO6 |
 | What can interrupt the ESP32 | touch (IO1), accelerometer (IO3) | nothing | touch, accelerometer and charger, through the expander, on IO6 |
@@ -40,9 +40,9 @@ v2 → v3 is written out in full, with the reason and the source of every number
 | Where the parts are | 118 of 143 footprints on the back | 157 of 184 on the front | 198 of 229 on the front |
 | Screw holes | 2 of 2.5 mm, and 3 of 3.2 mm for standoffs | 4 of 2.5 mm, and 2 of 2.04 mm for the holder | 4 of 1.82 mm, and the same 2 for the holder |
 | Test pads on the board | 16 | none | none |
-| Parts in the schematic, without test points | 139, of them 9 not fitted | 184, 27 not fitted | 214, 28 not fitted |
+| Parts in the schematic, without test points | 139, of them 9 not fitted | 184, 27 not fitted | 216, 28 not fitted |
 
-v1 and v2 are 4-layer boards, v3 has six layers; all three are 0.8 mm thick. Places are named as the board is seen from the front. Not changed in any version: ESP32-C5-MINI-1, BQ25628, TPS63802, the 2.8 V LDO TPS7A0228, the watchdog TPL5010 with its 51K resistor, the W25N512 NAND, the TMUX121 switch and the 5 V switch for the SPS30, SHT4x, SGP41, S12, LIS2DH12, TAU1113, the e-paper booster and its 24-pin connector, the buzzer, the USB-C connector and both buttons.
+v1 and v2 are 4-layer boards, v3 has six layers; all three are 0.8 mm thick. Places are named as the board is seen from the front. Not changed in any version: ESP32-C5-MINI-1, BQ25628, TPS63802, the watchdog TPL5010 with its 51K resistor, the W25N512 NAND, the TMUX121 switch and the 5 V switch for the SPS30, SHT4x, SGP41, S12, LIS2DH12, TAU1113, the e-paper booster and its 24-pin connector, the buzzer, the USB-C connector and both buttons.
 
 ## 2. Firmware
 
@@ -85,8 +85,8 @@ Bold marks a change from the version before.
 | P3 | not connected | **ePaper D/C** | **CHG_INT** (charger interrupt, input) |
 | P4 | | **INT** (touch alert) | INT (touch alert) |
 | P5 | | **ACC_INT** | ACC_INT |
-| P6 | | **SD_CS** | **EN_SW** (the switched rail; R33 1M keeps it on) |
-| P7 | | not connected | not connected (was CO_MENB; MENB tied to GND, R-V3-54) |
+| P6 | | **SD_CS** | **EN_SW** (the switched rail, high = on; R33 100K to GND keeps it off) |
+| P7 | | not connected | **S12_EN** (low holds the S12 in shutdown; R44 keeps it on) |
 | Interrupt output | not connected | not connected | **EXP_INT, to IO6** |
 
 ### What else differs for firmware
@@ -114,7 +114,7 @@ Bold marks a change from the version before.
 | Protection and gauge | BQ27427 gauge only | BQ27742-G1 gauge and protector, CSD83325L FET pair, 5 mΩ sense resistor, its own NTC | a bare cell has no protection board. The protector that was chosen has a gauge in it, so the v1 gauge went |
 | Charger NTC | KNTC0805 10K (B 3950), divider 4.12K / 17.33K | NCP15XH103F03RC, divider 5.23k / 30.1k, placed at the cell | one NTC part for the charger and the protector |
 | Converter input | Schottky OR of USB and the charger's SYS | LM66200 ideal-diode mux, then a 50 mΩ shunt | no leak from the battery through the diode path while the device is off |
-| GNSS backup | 2.8 V LDO or the 3.1 V rail, through two diodes | the 2.8 V LDO alone, fed from the pack | the same. The backup now lasts only while a cell is in |
+| GNSS backup | 2.8 V LDO or the 3.1 V rail, through two diodes | the 2.8 V LDO alone, fed from the pack | the same. The backup now lasts only while a cell is in. (v3 drops the LDO: the backup runs from the rail, and ship mode ends it) |
 | I/O expander | TCA9536; touch alert, accelerometer interrupt, NAND CS, display D/C and the SPS30 switch on ESP32 pins | TCA6408A carries those five; IO1, IO3, IO4, IO15 and IO26 are left free | to keep ESP32 pins free for later use. The expander's interrupt output was not connected, so touch and motion could not interrupt the ESP32, and NAND CS and display D/C cost an I2C write each. v3 undoes most of this (section 4) |
 | LEDs | on the LED + touch board: LP5036, 10 RGB and 2 white | LP5036 and 4 RGB LEDs on the main board | the LED + touch board was dropped; the main board has room for four |
 | Touch | CAP1203 on the LED + touch board, above a bare touch pad | CAP1203 on the touch pad itself | one touch board instead of two stacked ones |
@@ -123,7 +123,7 @@ Bold marks a change from the version before.
 | microSD | none | socket place on the SPI bus, not fitted | an option for more storage |
 | CO sensor | none | footprint, not fitted and not connected | room for a later variant |
 | Connectors | battery (2 pins); LED + touch board and SPS30 on top-entry 5-pin BM05B; I2C on a 4-pin HCZZ0039-4 | three right-angle 5-pin HCZZ0032-5: SPS30, touch pad, I2C | the cables run differently in the new enclosure |
-| Pull-ups | 10K on NAND CS, EN_PM1, IO27 and the S12 enable | 100K; R33, IO27's pull-up, is EN_SW's at 1M since R-V3-52 | lower current |
+| Pull-ups | 10K on NAND CS, EN_PM1, IO27 and the S12 enable | 100K; R33, IO27's pull-up, became EN_SW's (1M, R-V3-52) and is a 100K pull-down since R-V3-68 | lower current |
 | Board | 62.90 × 86.98 mm; most parts on the back; ESP32 top right; 16 test pads | 62.90 × 88.29 mm with the cut-out; most parts on the front; ESP32 on the left edge; no test pads | the cut-out takes the top of the board, so the board was laid out again |
 | Mounting | 2 screw holes; 3 holes for standoffs | 4 screw holes; 2 holes for the holder's screws | the moulded battery holder replaces the standoffs and carries the touch board |
 
@@ -136,8 +136,8 @@ PCB revision 2.0 (branch `v2.0`) was the prototype of v2. Revision 2.1, the tag 
 The outline, the holder and every connector, switch and sensor stay where v2 has them. `CHANGES-v3.md` has each item with its reason.
 
 - Pins: I2C on IO2 / IO3; NAND CS and display D/C back on ESP32 pins; the expander's interrupt output on IO6, with touch, accelerometer and charger behind it; watchdog on IO4; `EEPA` from the S12 on IO9; a 32.768 kHz crystal on IO0 / IO1; display CS on IO15.
-- Power: rail 3.11 V → 3.31 V; a 2 A charge made possible on the input side; protection against a reversed cell and a fuse at the cell; the converter no longer sees raw USB voltage; a load switch on U17 P6 for the sensors' rail, with a jumper per part.
-- Signals: series resistors on SPI and UART0; an ESD part on USB; I2C pull-ups 4.7K; LED current halved.
+- Power: rail 3.11 V → 3.31 V; a 2 A charge made possible on the input side; protection against a reversed cell and a fuse at the cell; the converter no longer sees raw USB voltage; a load switch on U17 P6 for the GNSS receiver's rail, with a jumper per part (the sensors left that rail on 2026-12-01); the GNSS backup from the 3.31 V rail, its LDO removed; R80 discharges the switched rail.
+- Signals: series resistors on SPI and UART0; the GNSS UART isolated by a diode and a buffer while the receiver is off; the S12's enable on expander P7; an ESD part on USB; I2C pull-ups 4.7K; LED current halved.
 - GNSS antenna: matching network, pads and clear area as its manual draws them.
 - LEDs moved under the battery holder.
 - CO sensor: an unfitted read-out circuit.

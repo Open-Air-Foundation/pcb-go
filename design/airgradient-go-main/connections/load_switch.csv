@@ -1,4 +1,4 @@
-# Load switch and supply-select jumpers, intent 2026-11-18 (R-V3-39, R-V3-40). Sources: TPS27081A SLVSBE9E p3 (pins), p10-11 (R1, R2, C1; Equation 3), p12 (ON/OFF levels); the OpenAir MAX schematic (openair-max 89aacf5: U13-U19, R1 10k, R2 1k, C1 1 uF); ESP32-C5-MINI-1 v1.4 Table 4-3 p18 and Table 4-5 p19 (GPIO27 strap)
+# Load switch and supply-select jumpers, intent 2026-11-18 (R-V3-39, R-V3-40). Sources: TPS27081A SLVSBE9E p3 (pins), p10-11 (R1, R2, C1; Equation 3), p12 (ON/OFF levels); the OpenAir MAX schematic (openair-max 89aacf5: U13-U19, R1 10k, R2 1k, C1 1 uF); ESP32-C5-MINI-1 v1.4 Table 4-3 p18 and Table 4-5 p19 (GPIO27 strap). 2026-12-01: only the GNSS on VDD_SW (R-V3-63), R80 (R-V3-65), R33 100K to GND (R-V3-68); TCA6408A SCPS192E p7 (P-port 1 uA), TAU1113 Tuya PDF p23 5.2.2
 ref,pin,pin_name,net,note
 U25,4,VIN,+3.3V,source of the PFET: the always-on rail that also feeds U4
 U25,2,VOUT,VDD_SW,the switched rail
@@ -14,32 +14,34 @@ R77,1,,Net-(U25-R2),R2 10K: tRISE = 3.9 x R2 x C1 / VIN^(2/3) = 1.8 ms
 R77,2,,GND,
 C90,1,,VDD_SW,0.1 uF at VOUT: the output bypass the datasheet asks for close to the pins (SLVSBE9E p17); added with the second layout (R-V3-39)
 C90,2,,GND,
+R80,1,,VDD_SW,10K discharge (R-V3-65): VDD_SW below 0.3 V while off at U25's 20 uA leakage max
+R80,2,,GND,
 U17,9,P6,EN_SW,R-V3-52: was U4 IO27; P6 is an input after power-up and after reset
-R33,1,,EN_SW,1M pull-up (R-V3-52): the switch is on while U17 P6 is an input
+R33,1,,EN_SW,100K pull-down (R-V3-68; 1M pull-up from R-V3-52): the switch is off while U17 P6 is an input
 U4,35,IO27,EXP_RST,R-V3-52: into U17 ~RESET; reads high at reset (internal pull-up and R60)
 U17,1,~RESET,EXP_RST,R-V3-52
 R60,1,,EXP_RST,R-V3-52: reset pull-up
-R33,2,,+3.3V,
+R33,2,,GND,
 # R-V3-40: pad 2 of each jumper is the part's supply node; pad 1 is bridged to it in copper
-# JP1 to JP6: built on VDD_SW
-JP1,1,A,VDD_SW,as built
+# JP5: built on VDD_SW; JP1 to JP4 and JP6 built on +3.3V since R-V3-63
+JP1,1,A,+3.3V,as built since R-V3-63 (turned 180 degrees)
 JP1,2,C,VDD_SGP,U10 SGP41
-JP1,3,B,+3.3V,cut 1-2 and solder 2-3 for the always-on rail
-JP2,1,A,VDD_SW,as built
+JP1,3,B,VDD_SW,cut 1-2 and solder 2-3 for the switched rail
+JP2,1,A,+3.3V,as built since R-V3-63 (turned 180 degrees)
 JP2,2,C,VDD_SHT,U12 SHT4x
-JP2,3,B,+3.3V,cut 1-2 and solder 2-3 for the always-on rail
-JP3,1,A,VDD_SW,as built
+JP2,3,B,VDD_SW,cut 1-2 and solder 2-3 for the switched rail
+JP3,1,A,+3.3V,as built since R-V3-63 (turned 180 degrees)
 JP3,2,C,VDD_SPL,U13 SPL07
-JP3,3,B,+3.3V,cut 1-2 and solder 2-3 for the always-on rail
-JP4,1,A,VDD_SW,as built
+JP3,3,B,VDD_SW,cut 1-2 and solder 2-3 for the switched rail
+JP4,1,A,+3.3V,as built since R-V3-63 (turned 180 degrees)
 JP4,2,C,VDD_S12,U16 S12
-JP4,3,B,+3.3V,cut 1-2 and solder 2-3 for the always-on rail
+JP4,3,B,VDD_SW,cut 1-2 and solder 2-3 for the switched rail
 JP5,1,A,VDD_SW,as built
 JP5,2,C,VDD_GPS,U18 GNSS VCC
 JP5,3,B,+3.3V,cut 1-2 and solder 2-3 for the always-on rail
-JP6,1,A,VDD_SW,as built
+JP6,1,A,+3.3V,as built since R-V3-63 (turned 180 degrees)
 JP6,2,C,VDD_CN3,CN3 spare I2C header
-JP6,3,B,+3.3V,cut 1-2 and solder 2-3 for the always-on rail
+JP6,3,B,VDD_SW,cut 1-2 and solder 2-3 for the switched rail
 # JP7 and JP8: built on +3.3V
 JP7,1,A,+3.3V,as built
 JP7,2,C,VDD_EXP,U17 expander
@@ -60,7 +62,7 @@ C57,2,,VDD_SPL,
 U16,2,VCC,VDD_S12,
 C50,2,,VDD_S12,
 R44,2,,VDD_S12,EN pull-up
-U18,8,VCC,VDD_GPS,V_BCKP stays on VDD_BAK
+U18,8,VCC,VDD_GPS,V_BCKP (pin 6) on +3.3V since R-V3-67
 C65,2,,VDD_GPS,
 CN3,5,,VDD_CN3,
 C40,2,,VDD_CN3,
